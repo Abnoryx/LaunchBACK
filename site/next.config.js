@@ -1,1 +1,1 @@
-module.exports = { reactStrictMode: true, rewrites: async () => [{ source: '/planner', destination: '/planner/index.html' }] };
+module.exports = { reactStrictMode: true, experimental: { outputFileTracingIncludes: { '/api/*': ['./private/**/*'] } }, rewrites: async () => [{ source: '/planner', destination: '/planner/index.html' }] };
