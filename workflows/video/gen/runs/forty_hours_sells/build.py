@@ -157,6 +157,7 @@ def fit_holders(pd, n, texts):
 SIZE = {(n, 'scene 13/9'): 300 for n in (15, 16)}   # r2 'JUST' ran into the photo (3D camera: font size alone can't predict it)
 SIZE.update({(n, 'scene 11/14'): 76 for n in (10, 11)})   # 'seconds' under the big '8' (was 'Values' + '1')
 NUDGE = {(n, 'scene 13', 15): 220 for n in (15, 16)}   # ...and the clock photo beside it moves right, like 'WHOLE' it may crop at the edge
+ZOOM = {15: ('8th reel', 27, 1.065)}   # r3: the still clock photo sat dead once the words landed (orig footage keeps moving) -> slow push-in
 OFF = {10: [('scene 10', 2)]}   # r1 pin: the light-blue highlight on 'pitching' became a random red box
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}; TPLTEXT = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
@@ -199,6 +200,11 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     pd = json.load(open(out)); fit_holders(pd, n, texts)
     for (nn, cn, li), dx in NUDGE.items():
         if nn == n: _addx(_tr(next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li), 'ADBE Position'), dx)
+    if n in ZOOM:
+        cn, li, f = ZOOM[n]; L = next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li); sc = _tr(L, 'ADBE Scale')
+        (a, b), v0 = t['window'], sc.pop('v'); v1 = [v0[0] * f, v0[1] * f] + list(v0[2:])
+        e = [[(y - x) / (b - a), 33.333] for x, y in zip(v0, v1)]   # linear: constant speed, AE-style ease handles
+        sc['k'] = [dict(t=a, v=v0, ie=e, oe=e, **{'in': 6612, 'out': 6612}), dict(t=b, v=v1, ie=e, oe=e, **{'in': 6612, 'out': 6612})]
     for cn, li in OFF.get(n, []):   # layers that only made sense with the original words (user pins)
         for c in pd['comps']:
             for l in c['layers']:
