@@ -10,6 +10,11 @@
    "date": "2026-11-28",
    "note": "r2: last shots shit layout + overlapping; holders larger than the stuff inside; check everything animates, nothing cuts in",
    "change": "width rule (gen/textfit.py) for every replaced word; pills/bubbles resized to the words (s05, s17) with logo + Follow moving along; s14/s15 clock photo at the bottom so words sit on dark; s16 JUST smaller + photo nudged; s11 'seconds' clear of the 8; s09 docs dark-mode (white docs flickered as the cards swap); pop-in check vs the original reel: only template-designed flashes remain"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "A still photo standing in for moving footage froze the shot once the words landed (freezedetect >0.4 s where the original has none)",
+   "change": "Still photos that replace footage get a slow linear push-in (~6% over the shot; build.py ZOOM)"
   }
  ],
  "status": "draft"
