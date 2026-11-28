@@ -4,6 +4,8 @@ usage (from workflows/video): python3 gen/runs/forty_hours_sells/build.py [previ
 import json, os, re, subprocess, sys, glob
 from PIL import Image
 import numpy as np
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')))
+from gen import textfit
 HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 W = os.path.join(HERE, 'work'); os.makedirs(W, exist_ok=True)
 TPL = '/home/user/tpl/lib/sells'; A = os.path.join(VID, 'library', 'assets'); REAL = os.path.join(HERE, '..', 'forty_hours', 'assets_real')
@@ -27,17 +29,34 @@ RED = os.path.join(W, 'red'); os.makedirs(RED, exist_ok=True)
 # stretched', 'logo too big, gets cut off'). photos -> cover crop; documents -> contain on white; cutouts/logos -> contain on transparent at FILL.
 FIT = {'1914': ('contain', 0.55), '1969': ('contain', 0.55), '544': ('contain', 0.7), '2385': ('contain', 0.7), '534': ('contain', 0.7), '532': ('contain', 0.7),
        '530': ('contain', 0.7), '536': ('contain', 0.7), '538': ('contain', 0.7), '542': ('contain', 0.7), '1429': ('contain', 0.85), '1409': ('contain', 0.95),
-       '959': ('doc', 0.92), '1692': ('doc', 0.92), '1686': ('doc', 0.92), '1696': ('doc', 0.92), '805': ('cover', 1), '1694': ('cover', 1), '1656': ('cover', 1),
-       '1663': ('cover', 1), '1690': ('cover', 1), '1674': ('cover', 1)}
-def fitted(fid, src, w, h):
-    mode, k = FIT.get(fid, ('cover', 1)); o = os.path.join(RED, f'fit_{fid}.png')
+       '959': ('darkdoc', 0.92), '1692': ('doc', 0.92), '1686': ('doc', 0.92), '1696': ('doc', 0.92), '805': ('cover', 1), '1694': ('cover', 1), '1656': ('cover', 1),
+       '1663': ('bottom', 1), '1690': ('bottom', 1), '1674': ('cover', 1)}
+DIM = {k: (0.45, 0.8) for k in ('1674', '1656')}   # r2 user: 'shit layout', white words lost on the window
+FIT_N = {(15, '1674'): ('bottom', 1)}   # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
+def fitted(fid, src, w, h, n=0):
+    mode, k = FIT_N.get((n, fid)) or FIT.get(fid, ('cover', 1)); o = os.path.join(RED, f'fit_{fid}' + (f'_s{n}' if (n, fid) in FIT_N else '') + '.png')
     if os.path.exists(o): return o
     im = Image.open(src).convert('RGBA'); iw, ih = im.size
+    if mode == 'bottom':   # s14/s15 put words all over the middle of a full-frame still: whole clock at the bottom, words get the dark top
+        from PIL import ImageFilter
+        sc = max(w / iw, h / ih); bg = im.resize((round(iw * sc), round(ih * sc)), Image.LANCZOS)
+        x0, y0 = (bg.size[0] - w) // 2, (bg.size[1] - h) // 2; bg = bg.crop((x0, y0, x0 + w, y0 + h)).filter(ImageFilter.GaussianBlur(w / 24))
+        bg = Image.fromarray((np.asarray(bg).astype(float) * [0.32, 0.32, 0.32, 1]).astype(np.uint8))
+        fh = round(ih * w / iw); fg = im.resize((w, fh), Image.LANCZOS); a = np.asarray(fg).astype(float)
+        a[..., :3] *= 0.85; a[..., 3] *= np.clip(np.linspace(0, 1, fh) / 0.18, 0, 1)[:, None]   # feather its top edge into the dark
+        bg.alpha_composite(Image.fromarray(a.astype(np.uint8)), (0, h - fh)); bg.save(o); return o
     if mode == 'cover':
         sc = max(w / iw, h / ih); im = im.resize((round(iw * sc), round(ih * sc)), Image.LANCZOS)
-        x0, y0 = (im.size[0] - w) // 2, (im.size[1] - h) // 2; im.crop((x0, y0, x0 + w, y0 + h)).save(o); return o
+        x0, y0 = (im.size[0] - w) // 2, (im.size[1] - h) // 2; im = im.crop((x0, y0, x0 + w, y0 + h))
+        if fid in DIM:   # the template's dark film still -> our bright daylight photo: dim it (top most) so the white words on it read
+            a = np.asarray(im).astype(float); g = np.linspace(DIM[fid][0], DIM[fid][1], h)[:, None, None]; a[..., :3] *= g
+            im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+        im.save(o); return o
     sc = min(w * k / iw, h * k / ih); im = im.resize((max(1, round(iw * sc)), max(1, round(ih * sc))), Image.LANCZOS)
-    c = Image.new('RGBA', (w, h), (255, 255, 255, 255) if mode == 'doc' else (0, 0, 0, 0)); c.alpha_composite(im, ((w - im.size[0]) // 2, (h - im.size[1]) // 2)); c.save(o); return o
+    if mode == 'darkdoc':   # s09 swaps these card images every few frames: white docs read as white flicker on the dark wall (r2 user:
+        # 'check if anything cuts in') -> dark-mode doc, like the template's dark photos
+        a = np.asarray(im).copy(); a[..., :3] = 255 - a[..., :3]; a[..., :3] = (a[..., :3] * 0.9 + 14).astype(np.uint8); im = Image.fromarray(a)
+    c = Image.new('RGBA', (w, h), {'doc': (255, 255, 255, 255), 'darkdoc': (14, 14, 14, 255)}.get(mode, (0, 0, 0, 0))); c.alpha_composite(im, ((w - im.size[0]) // 2, (h - im.size[1]) // 2)); c.save(o); return o
 def red_gif(fid, p):   # animated gif (loading dots): blue/green/purple frames -> red
     from PIL import ImageSequence
     o = os.path.join(RED, f'red_{fid}.gif')
@@ -88,20 +107,78 @@ for k, v in lut.items():
     for i in range(0, len(d) - 2, 3):
         if d[i + 1] > d[i] + 8: d[i], d[i + 1] = d[i + 1], d[i]
 json.dump(lut, open(os.path.join(RED, 'luts_red.json'), 'w'))
+# Holders (pills/bubbles) sized for the template's words -> resized to ours (user r2: 'a lot of the stuff has a larger holder than the
+# stuff inside'). rects: shape layers whose Rectangle grows/shrinks by the same factor; texts: the words inside (children of rects[0]);
+# flow: words laid out one after the other on a line; k: font-size factor; mode left = keep the left edge (chat rows), center = stay centred.
+HOLDERS = {n: [dict(comp='scene 5', rects=[26, 27], texts=[24], mode='left'),                 # 'thing' bubble
+               dict(comp='scene 5', rects=[14], texts=[4], mode='left')] for n in (4, 5)}      # 'before it got clean.' bubble
+HOLDERS[17] = [dict(comp='scene 14', rects=[44, 45], texts=[37, 38, 28], flow=[37, 38], mode='center'),   # 'Be the one' / 'the one' button
+               dict(comp='scene 14', rects=[34, 33], texts=[26, 27], mode='left'),                        # 'who can show it.' bubble
+               dict(comp='scene 14', rects=[23], texts=[18], k={18: 0.85}, mode='left',                   # 'launch.back' pill: its mark and the
+                    push=[(17, 0.5355), (21, 0.5355 * 1.5873 * 0.63)])]                                   # Follow pill move right with the text
+def _tr(l, m):
+    g = next(x for x in l['props'] if x.get('m') == 'ADBE Transform Group'); return next(x for x in g['c'] if x['m'] == m)
+def _vals(p): return [k['v'] for k in p['k']] if p.get('k') else [p['v']]
+def _addx(p, dx):
+    for q in (p['k'] if p.get('k') else [p]): q['v'] = [q['v'][0] + dx] + list(q['v'][1:])
+def _rects(node, out):
+    if isinstance(node, dict):
+        if node.get('m') == 'ADBE Vector Shape - Rect': out.append(node)
+        for v in node.get('c') or []: _rects(v, out)
+    elif isinstance(node, list):
+        for v in node: _rects(v, out)
+    return out
+def fit_holders(pd, n, texts):
+    for h in HOLDERS.get(n, []):
+        c = next(c for c in pd['comps'] if c['name'] == h['comp']); L = {l['i']: l for l in c['layers']}
+        def right(i, txt, size, x):
+            d = L[i]['text']; w = textfit.width(d['font'], size, txt) * _vals(_tr(L[i], 'ADBE Scale'))[-1][0] / 100
+            return x + (w if d['justification'] == 7413 else w / 2 if d['justification'] == 7415 else 0)
+        orig = {i: next(x for x in TPLTEXT[n] if x['id'] == f"{h['comp']}/{i}") for i in h['texts']}
+        new = {i: (texts.get(f"{h['comp']}/{i}") or {}) for i in h['texts']}
+        new = {i: (v if isinstance(v, dict) else {'text': v}) for i, v in new.items()}
+        xs = {i: _vals(_tr(L[i], 'ADBE Position'))[-1][0] for i in h['texts']}; nx = dict(xs)
+        for a, b in zip(h.get('flow', []), h.get('flow', [])[1:]):   # keep the template's gap between words
+            o = orig[a]; gap = xs[b] - right(a, o['text'], o['size'], xs[a])
+            nx[b] = right(a, new[a]['text'], new[a].get('size', o['size']), nx[a]) + gap; _addx(_tr(L[b], 'ADBE Position'), nx[b] - xs[b])
+        r0 = max(right(i, orig[i]['text'], orig[i]['size'], xs[i]) for i in h['texts'])
+        r1 = max(right(i, new[i]['text'], new[i].get('size', orig[i]['size']), nx[i]) for i in h['texts'])
+        d = r1 - r0; f = None
+        for ri in h['rects']:   # the first rect holds the words; the others (glow, backing, trail) follow by the same factor
+            for r in _rects(L[ri]['props'], []):
+                sz = next(x for x in r['c'] if x['m'] == 'ADBE Vector Rect Size'); wmax = max(v[0] for v in _vals(sz)); f = f or max(0.2, (wmax + d) / wmax)
+                for q in (sz['k'] if sz.get('k') else [sz]): q['v'] = [q['v'][0] * f] + list(q['v'][1:])
+                if h['mode'] == 'left': _addx(next(x for x in r['c'] if x['m'] == 'ADBE Vector Rect Position'), wmax * (f - 1) / 2)
+        if h['mode'] == 'center':
+            for l in c['layers']:
+                if l.get('parent') == h['rects'][0] and l['i'] not in h['rects']: _addx(_tr(l, 'ADBE Position'), -d / 2)
+        for i, s in h.get('push', []): _addx(_tr(L[i], 'ADBE Position'), d * s)
+        print(f'  s{n:02d} holder {h["rects"]} {"+" if d >= 0 else ""}{d:.0f}px')
+SIZE = {(n, 'scene 13/9'): 300 for n in (15, 16)}   # r2 'JUST' ran into the photo (3D camera: font size alone can't predict it)
+SIZE.update({(n, 'scene 11/14'): 76 for n in (10, 11)})   # 'seconds' under the big '8' (was 'Values' + '1')
+NUDGE = {(n, 'scene 13', 15): 220 for n in (15, 16)}   # ...and the clock photo beside it moves right, like 'WHOLE' it may crop at the edge
 OFF = {10: [('scene 10', 2)]}   # r1 pin: the light-blue highlight on 'pitching' became a random red box
-slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}
+slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}; TPLTEXT = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
-    n = int(re.search(r'shot_(\d+)', f).group(1)); full = json.load(open(f)); t = full['template']; texts = {}
+    n = int(re.search(r'shot_(\d+)', f).group(1)); full = json.load(open(f)); t = full['template']; texts = {}; TPLTEXT[n] = t['params']['texts']
     dims = {str(q['id']): (q.get('width'), q.get('height')) for q in full['footage']}
+    box = {f"{c['name']}/{l['i']}" for c in full['comps'] for l in c['layers'] if (l.get('text') or {}).get('box_text')}
     for x in t['params']['texts']:
         k = x['text'].strip()
         if k in slots: texts[x['id']] = x['text'].replace(k, slots[k])
         elif any(len(q) > 30 and k.startswith(q[:30]) for q in slots): texts[x['id']] = slots[next(q for q in slots if len(q) > 30 and k.startswith(q[:30]))]   # long fine print, other line breaks
         else: texts[x['id']] = ' '; unmapped.setdefault(n, set()).add(k[:40])
+        # a word wider than the one it replaces runs into the photo / off frame: shrink it to the original's width (paragraph boxes wrap)
+        if (n, x['id']) in SIZE: texts[x['id']] = {'text': texts[x['id']], 'size': SIZE[(n, x['id'])]}; continue
+        held = next((h for h in HOLDERS.get(n, []) if x['id'].split('/')[0] == h['comp'] and int(x['id'].split('/')[1]) in h['texts']), None)
+        if held: sz = x['size'] * held.get('k', {}).get(int(x['id'].split('/')[1]), 1)   # its pill is resized to it instead
+        elif x['id'] in box: sz = x['size']
+        else: sz = textfit.fit(x['font'], x['size'], x['text'], texts[x['id']])
+        if sz != x['size']: texts[x['id']] = {'text': texts[x['id']], 'size': sz}
     foot = {}
     for x in t['params']['footage']:
         fid = str(x['id']); pth = os.path.join(TPL, 'assets', x['name'])
-        if fid in SWAP: foot[fid] = fitted(fid, SWAP[fid], *dims[fid]) if dims.get(fid, (None,))[0] else SWAP[fid]
+        if fid in SWAP: foot[fid] = fitted(fid, SWAP[fid], *dims[fid], n=n) if dims.get(fid, (None,))[0] else SWAP[fid]
         elif fid == '745': foot[fid] = red_gif(fid, pth)
         elif re.search(r'earnera|spotify|google|gemini|gmail|seth', x['name'], re.I): foot[fid] = fitted(fid, MARK, *dims[fid]) if dims.get(fid, (None,))[0] else MARK
         elif fid == '689':   # 'Emerald depth' palette screenshot: dark greens the hue test misses -> forced red copy
@@ -119,7 +196,9 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     out = os.path.join(W, f'proj_{n:02d}.json')
     r = subprocess.run([sys.executable, '-m', 'extract.aep_template', 'apply', f, pj, out], cwd=VID, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr)
-    pd = json.load(open(out))
+    pd = json.load(open(out)); fit_holders(pd, n, texts)
+    for (nn, cn, li), dx in NUDGE.items():
+        if nn == n: _addx(_tr(next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li), 'ADBE Position'), dx)
     for cn, li in OFF.get(n, []):   # layers that only made sense with the original words (user pins)
         for c in pd['comps']:
             for l in c['layers']:

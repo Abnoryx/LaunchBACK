@@ -99,7 +99,15 @@ UI chrome (notifications, posts, profiles) gets our badges, names and personalit
 Build per scene with `python3 -m extract.aep_template apply <shot_NN.json> <params.json> <out.json>`; params = `texts` (every layer showing the same
 original string gets the same new text), `accent` (red), `ease` (`quad_out`, from config), `footage` swaps (blank for third-party imagery: logos,
 phones, film stills, people; after swapping video footage run `rm -rf /tmp/engine-cache`, the engine caches video frames by id+time). Render each scene
-over its FULL window (never trimmed), keep the original order and handoffs, no extra effects. (The older per-shot build below still describes our own code templates.)
+over its FULL window (never trimmed), keep the original order and handoffs, no extra effects.
+**Layout must hold with our words (user, 2026-11-28: 'overlapping stuff', 'holder larger than the stuff inside'):** a replaced word may not
+be wider than the word it replaces — `gen/textfit.py` (`fit`) shrinks it to the original's width (paragraph boxes wrap instead). Pills,
+bubbles and buttons are resized to the new words, never left at the template's size (`HOLDERS` + `fit_holders` in
+`gen/runs/forty_hours_sells/build.py`; things beside the word — a logo, the Follow pill — move with it). 3D-camera scenes: font size can't
+predict screen width, so check stills and set the size by hand. White words on a bright swapped photo: dim it, or put the photo low and give the
+words the dark top (`bottom` fit). Before sending, run the pop-in check against the original reel's same scenes: anything that jumps in
+one frame in ours but not in the original is a bug (e.g. white docs swapped into a card that flips images every few frames read as flicker
+-> dark-mode docs). (The older per-shot build below still describes our own code templates.)
 `gen/runs/<name>/build.py` in the `scratch/michelin.py` pattern (one template build per shot -> master comp, VO
 timings). Strip-check each shot with CPU stills first. Render with `python3 -m gen.render <project.json> <out.mp4>
 <comps...>` (backend from `gen/config.json`; today Kaggle, ~15–45 min). Check twice: every 3rd frame + every cut at

@@ -77,3 +77,6 @@ Read this before any video work. Every rule below came from the user; keep it cu
 - **Placeholder VO (2026-11-28):** no ElevenLabs -> use Higgsfield audio, cheapest option, as placeholder VO (quote first).
 - **Online assets (2026-11-28):** search the web for legally usable real assets (free-licence/CC0 footage, photos, AE/motion elements); log licence + credit in brief.md.
 - **No filler at the end (2026-11-28):** if the group runs longer than the voice-over, cut the unused scenes from the end. Never pad with captions that aren't in the script; the 80% scene-use figure is not a rule that forces filler.
+- **Layout holds with our words (2026-11-28):** our words must fit the template's layout: nothing overlapping or running into photos, and every pill/bubble/box sized to the
+  words inside it (not left at the template's size). Every element animates in: anything that pops in a single frame (and doesn't in the
+  original template) gets fixed before sending.
