@@ -46,7 +46,13 @@ Sells (0.904 mean SSIM at 540p vs 0.868 manual full-res) and a from-scratch Psyc
    `/home/user/tpl/lib/<name>/` until then; back up with `kgl.tpl_backup backup` once it matters.
 6. **Known limits (say so in the report):** renders are video only (no audio track); no fitted colour LUT yet;
    540p approval is a sanity check, not final; engine gaps (unsupported effects) are flagged, not fixed.
-7. **IMPROVE IT EVERY RUN (user rule, 2026-11-29).** After each batch run, before the final message: append a dated
+7a. **Batch is for round 1 ONLY (user rule, 2026-11-29).** Every edit after r1 — user notes, fixes to failing scenes,
+   round 2, further iterations, the full-res final — is done the traditional way (Route A review rounds: motion +
+   transition check per scene, check twice, Edit Lab), **by the latest Opus model** (currently `claude-opus-5-5`: run the
+   work in an Opus subagent via the Agent tool with `model: opus`, or switch the session to Opus), never by re-running
+   the batch. The batch may still be re-run from `--stage 8` only to re-render after an engine fix, but the judging and
+   the fixing of those edits stays manual and on Opus. Hand Opus the report, the user's notes and `extract/LEARNINGS.md`.
+7b. **IMPROVE IT EVERY RUN (user rule, 2026-11-29).** After each batch run, before the final message: append a dated
    entry to `extract/BATCH_LEARNINGS.md` (what failed, why, the fix, the new gap), implement at least one improvement
    from its backlog or from what the run exposed (script in `extract/rescene_batch.py`, engine fixes in `engine/`),
    re-test it on an already-rendered project with `--stage 9` (free, no render), commit and push. If nothing went wrong,
