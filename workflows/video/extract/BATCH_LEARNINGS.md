@@ -39,3 +39,8 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   s09 (0.578). No scene STATIC. Batch usage per run is small (scripts + one report).
 - 2026-11-29 Psychology Trick (from scratch, no old files): first pass 0.782 as one scene (bad root + single precomp);
   per-cut 0.766, weak cuts c04 0.11, c16 0.20, c17 0.32, c06 0.50. Four unsupported effects. Rerun after fixes pending.
+- 2026-11-29 Psychology Trick rerun (from scratch, 15 shots after descent): mean SSIM 0.760 (scene-level, dark bar 0.70
+  because the run used the pre-paper-detect script; rerun `--stage 9` to apply it). Failing: s05 scene 2 0.529, s13 pen trans 0.199,
+  s14 wave 0.293. TOO STILL: s02 brain, s04 shape, s11 scene 8. TOO BUSY: s13 pen trans. Lesson: a `nohup ... &` job dies when the
+  tool call returns -> start with `setsid nohup ... < /dev/null & disown` and wait in the same call (or Monitor).
+  Backlog added: check the 3D scenes (brain is a GLB) - `modelopts.json` is not passed to the Kaggle render.
