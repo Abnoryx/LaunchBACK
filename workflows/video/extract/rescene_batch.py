@@ -59,10 +59,17 @@ if stage(4, 'route B cuts', f'{VID}/extract/runs/{N}/measure.json'): sh(sys.exec
 if stage(5, 'harvest', f'{LIB}/manifest.json'): sh(sys.executable, '-m', 'extract.aep_harvest', DUMP, proj_dir, N)
 # 6 shots
 SHOTS = f'{LIB}/shots.json'
-if stage(6, 'shots', SHOTS): sh(sys.executable, '-m', 'extract.aep_shots', DUMP, root, N, SHOTS)
+if stage(6, 'shots', SHOTS):
+    # a root that is one precomp spanning the whole reel has 1 shot: descend into it until the real cuts show (max 5 levels)
+    for _ in range(5):
+        sh(sys.executable, '-m', 'extract.aep_shots', DUMP, root, N, SHOTS)
+        j = json.load(open(SHOTS)); one = j['shots'][0] if len(j['shots']) == 1 else None
+        names_ = {c['name'] for c in d['comps']}
+        if not one or one.get('source') not in names_ or one['source'] == root: break
+        print(f'root {root!r} is a single precomp -> descending into {one["source"]!r}', flush=True); root = one['source']
 # 7 templates
 if stage(7, 'templates', f'{LIB}/templates'): sh(sys.executable, '-m', 'extract.aep_template', 'make', DUMP, SHOTS, f'{LIB}/templates')
-sj = json.load(open(SHOTS))
+sj = json.load(open(SHOTS)); root = sj.get('root', root)
 PAR = f'{LIB}/parity_shots.json'
 if not os.path.exists(PAR) and 'shots' in sj:   # scenes = project shot boundaries (frames at project fps)
     sh_ = sj['shots']
