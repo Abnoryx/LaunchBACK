@@ -27,3 +27,9 @@ Free plan: 20 posts per month. Validation probes with invalid bodies are safe (t
 3. Reels need the final full-res video (`workflows/video/renders/*_1080p.mp4`) at a URL PostZen can fetch, or an upload route from the spec; do not post the 540p preview. Check the spec for media rules (length, size, aspect) before the call.
 4. Posting copy must follow the run's `brief.md`/`script.txt` and use the handle `launch.back`; ask the user for the caption if none exists. No stock hashtags unless asked.
 5. Keep a one-line record of what was posted (date, post id, run) in the run folder, e.g. `gen/runs/<run>/posted.md`.
+
+## Posting times (research 2026-11-29; target audience = English-speaking creators, see the Shadow Op ICP: US, GB, CA, AU, NZ, IE, ZA)
+Public sources conflict (Sprout: weekday afternoons, Tue 1-7 pm / Wed 12-9 pm / Thu 12-2 pm; Buffer: Wed and Thu strongest; Later: overnight for Reels), so treat times as hypotheses and confirm with Instagram Insights / `GET /v1/analytics/best-time` once the account has history. Working plan (UTC, Nov-Mar offsets): primary **18:00 UTC Tue-Thu** = 1 pm ET, 10 am PT, 6 pm UK/IE, 8 pm ZA (the one slot where US, UK/IE and ZA are all awake); secondary **23:00 UTC** = 6 pm ET, 3 pm PT, 10 am Sydney, noon Auckland (add it only if Insights shows AU/NZ followers). Test 3 weeks, compare first-hour reach, then lock.
+
+## Hard stop: sound
+A reel without a voice-over or audio is NOT scheduled or posted unless the user says it should be silent in that turn (user cancelled the silent Michelin post on 2026-11-29). Check the video has an audio stream (`ffprobe`) before any publish/schedule.
