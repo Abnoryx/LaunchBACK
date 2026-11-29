@@ -40,7 +40,15 @@ DUMP = f'{LIB}/{N}.json'
 # 2 dump
 if stage(2, 'dump', DUMP): sh(sys.executable, '-m', 'extract.aep_dump', aep, DUMP)
 d = json.load(open(DUMP))
-root = a.root or max(d['comps'], key=lambda c: (round(c['dur'], 1), len(c.get('layers', []))))['name']
+def pick_root(d):
+    """Top-level timeline = a comp no other comp uses as a layer source; most enabled layers wins (audio-only comps lose)."""
+    names = {c['name'] for c in d['comps']}
+    used = {l.get('src') for c in d['comps'] for l in c.get('layers', []) if l.get('src') in names}
+    top = [c for c in d['comps'] if c['name'] not in used] or d['comps']
+    return max(top, key=lambda c: (sum(1 for l in c.get('layers', []) if l.get('enabled', True)), round(c['dur'], 1)))['name']
+
+
+root = a.root or pick_root(d)
 print('root comp:', root)
 # 3 coverage
 COV = f'{LIB}/coverage.json'
