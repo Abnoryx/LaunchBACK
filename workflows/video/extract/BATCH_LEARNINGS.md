@@ -1,0 +1,41 @@
+# Batch rescene learnings (read before every `extract.rescene_batch` run; append after every run)
+
+Script: `extract/rescene_batch.py`. Skill: `.claude/skills/rescene/SKILL.md` ("Batch mode").
+
+## Current behaviour (stages)
+1 unzip, 2 dump, 3 coverage, 4 reel cuts (Route B, no text), 5 harvest, 6 shots (auto root + auto descent),
+7 templates, 8 render 540p on Kaggle, 9 score + report (SSIM per scene with paper/dark bar, STATIC check,
+motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
+
+## Fixed so far (each found by a real run)
+- 2026-11-29 unzip exits 1 on filename-encoding warnings -> accept 0 and 1.
+- 2026-11-29 root comp: "longest comp" picked an audio-only comp (Psychology Trick). Now: comp no other comp uses,
+  most enabled layers.
+- 2026-11-29 a root that is one precomp spanning the whole reel gave 1 shot / 1 template (Psychology Trick: 1009 f).
+  Now descends (`sound design` -> `transition` -> `Comp 1`) until real cuts show: 15 shots.
+- 2026-11-29 paper/dark was always "dark" (0.70 bar). Now from the reel's middle-frame brightness; matches the manual
+  Sells paper list (11 scenes). Bug caught while testing: the scorer needs the FULL scene names, not `s01`.
+- 2026-11-29 added motion match (render change / reel change per frame; <0.5 TOO STILL, >2 TOO BUSY): a cheap stand-in
+  for the flow-based temporal metrics (tOF / warping error) that the literature pairs with fidelity metrics, because
+  SSIM and stills alone missed un-animated scenes before.
+
+## Known gaps / backlog (take the next one each run)
+1. No audio: renders are video only. Add the project's audio layers / the reel's audio as a reference track for review.
+2. No fitted colour LUT (the manual runs fitted one with `engine/fit_luts.py`); expect a colour/contrast gap on
+   scenes with Colorama-style grading. Automate the LUT fit as stage 8b (use only this project's frames).
+3. Unsupported effects are only listed (`coverage.json`): Psychology Trick showed Cartoonify, Sharpen, Set Matte,
+   BCC Edge Lighting. Implement in `engine/engine.js` (one fix serves every project), re-run `--stage 8`.
+4. Scoring is SSIM + motion-ratio only. Research (FloLPIPS, tOF, warping error, VMAF) suggests adding a perceptual
+   metric and a true optical-flow comparison; try LPIPS/VMAF on CPU for the worst 3 scenes only (keeps cost low).
+5. Weak-scene diagnosis is manual: auto-attach the layers/effects used by a failing scene next to its score so the
+   engine gap is visible without opening frames.
+6. Descent only follows single-precomp roots; handle roots with a few big precomps plus overlays.
+7. `--stage 9` re-decodes the whole render each time; cache frames if reports get run often.
+8. Library publish stage (full-res render, user approval, previews, catalog entry, Kaggle backup) is not scripted.
+9. Cut times come from the project; a trimmed/retimed reel needs the time map (aep_shots prints the offset) — check it.
+
+## Run log
+- 2026-11-29 Sells (from zip, 540p): mean SSIM 0.904 vs manual 0.868 (full-res, older engine); fails s02 (0.797 paper),
+  s09 (0.578). No scene STATIC. Batch usage per run is small (scripts + one report).
+- 2026-11-29 Psychology Trick (from scratch, no old files): first pass 0.782 as one scene (bad root + single precomp);
+  per-cut 0.766, weak cuts c04 0.11, c16 0.20, c17 0.32, c06 0.50. Four unsupported effects. Rerun after fixes pending.

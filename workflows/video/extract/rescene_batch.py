@@ -75,7 +75,13 @@ if not os.path.exists(PAR) and 'shots' in sj:   # scenes = project shot boundari
     sh_ = sj['shots']
     cuts = [s['start'] for s in sh_] + [sh_[-1]['end']]
     names = [f's{i+1:02d} {s.get("source", "")}' for i, s in enumerate(sh_)]
-    json.dump(dict(cuts=cuts, names=names, fps=sj.get('fps', 30), paper=[]), open(PAR, 'w'))
+    paper = []   # paper = bright scene: mean luma of the reel's middle frame > 0.5 (pass bar 0.80 instead of 0.70)
+    for i, nm in enumerate(names):
+        mid = (cuts[i] + cuts[i + 1]) // 2
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.reel, '-vf', f'select=eq(n\\,{mid}),scale=32:56,format=gray', '-frames:v', '1',
+                            '-f', 'rawvideo', '-'], capture_output=True)
+        if len(r.stdout) and np.frombuffer(r.stdout, np.uint8).mean() > 127: paper.append(nm)
+    json.dump(dict(cuts=cuts, names=names, fps=sj.get('fps', 30), paper=paper), open(PAR, 'w'))
 # 8 render 540p
 OUT = f'{LIB}/batch/r1'; STITCH = f'{OUT}/{N}_540p.mp4'
 FOOT = f'{LIB}/assets'
@@ -91,7 +97,7 @@ if a.stage <= 9:
     # motion check: per scene, share of frame pairs that change at all
     from PIL import Image
     pj = json.load(open(PAR)); cuts, names = pj['cuts'], pj['names']
-    rows, flags = [], []
+    rows, flags, ratio = [], [], []
     for i, nm in enumerate(names):
         fs = [f'{FR}/f{n:05d}.png' for n in range(cuts[i], min(cuts[i + 1], len(glob.glob(f'{FR}/f*.png'))))]
         if len(fs) < 4: continue
@@ -99,6 +105,13 @@ if a.stage <= 9:
         moving = float(np.mean([np.abs(a_[k + 1] - a_[k]).mean() > 0.4 for k in range(len(a_) - 1)]))
         rows.append((nm, moving))
         if moving < 0.3: flags.append(nm)
+        rr = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.reel, '-vf', f'select=between(n\\,{cuts[i]}\\,{cuts[i + 1] - 1}),scale=90:160,format=gray',
+                             '-vsync', '0', '-f', 'rawvideo', '-'], capture_output=True).stdout
+        rf = np.frombuffer(rr, np.uint8).reshape(-1, 160, 90).astype(np.int16)
+        if len(rf) > 3:
+            full = [np.asarray(Image.open(f).convert('L').resize((90, 160)), dtype=np.int16) for f in fs]
+            dr = np.abs(np.diff(rf[:len(full)], axis=0)).mean(); de = np.abs(np.diff(np.array(full)[:len(rf)], axis=0)).mean()
+            ratio.append((nm, de / dr if dr > 0.05 else 1.0))
     md = open(f'{LIB}/batch/batch.md').read()
     base = {}
     if a.baseline and os.path.exists(f'{TPL}/{a.baseline}'):
@@ -107,6 +120,8 @@ if a.stage <= 9:
             if m: base[m.group(1)] = float(m.group(2))
     out = [f'# Batch rescene report: {N}', '', f'root comp `{root}`, scenes {len(names)}, 540p, 1 sample', '', md, '', '## Motion check (share of frame pairs that change)', '']
     out += [f'- {nm}: {mv:.2f}' + ('  **STATIC?**' if nm in flags else '') for nm, mv in rows]
+    out += ['', '## Motion match vs the reel (render change / reel change per frame; 1.0 = same amount of motion)', '']
+    out += [f'- {nm}: {r_:.2f}' + ('  **TOO STILL**' if r_ < 0.5 else '  **TOO BUSY**' if r_ > 2 else '') for nm, r_ in ratio]
     if base:
         out += ['', '## Compared with the approved manual rescene', '', '| scene | batch | manual |', '|---|---|---|']
         for ln in md.splitlines():
