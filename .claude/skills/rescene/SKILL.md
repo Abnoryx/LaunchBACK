@@ -10,14 +10,53 @@ committed and pushed to `main` — not left on a side branch. Merge any work fro
 # /rescene — reel (+ .aep) in, per-shot templates out, smarter every run
 
 **Pick the route first:**
-- **Route A — .aep route** (default whenever we have the project, e.g. Earn Edits): exact scenes, all assets,
-  one template per shot, scored against the mp4. See "Route A" below. **Not built yet** — say so, and offer to build it.
+- **Batch mode — DEFAULT for any Earn Edits / owned .aep project** (user decision 2026-11-29: "good af", cheap on
+  usage): `python3 -m extract.rescene_batch <zip> <reel.mp4> <name> [--root COMP] [--stage N] [--baseline lib/x/parity/final.md]`.
+  Runs Route A stages 1–9 with NO agent review loop, then writes `/home/user/tpl/lib/<name>/batch_report.md`. See "Batch mode" below.
+- **Route A — manual .aep route**: the same steps by hand with review rounds. Only for scenes the batch report flags
+  as failing, or when the user asks for it. See "Route A" below.
 - **Route B — video-only route** (reels we don't own): steps 0–5 below. Measure, never copy their pixels.
 
 Code: `workflows/video/extract/` (Python, CPU). Plan + research: `workflows/video/EXTRACT_PLAN.md`,
 `workflows/video/reports/Reel reverse engineering methods.md`. Standing video rules: `workflows/video/REQUIREMENTS.md`
 (read it first; they apply here too — one job at a time, check twice, save outputs to git). Earn Edits .aep scenes
 may be used exactly (user has permission); other reels are reference only. Their files never go into git.
+
+## Batch mode (default) — one command, minimal usage
+
+**Why:** a manual rescene burns usage on review rounds; the batch spends it only on scenes that fail. Tested 2026-11-29:
+Sells (0.904 mean SSIM at 540p vs 0.868 manual full-res) and a from-scratch Psychology Trick (after the fixes below).
+**Read `extract/BATCH_LEARNINGS.md` first** (what the batch gets wrong, backlog, per-run log).
+
+1. **Inputs only:** the project zip + the posted reel mp4 (user supplies the reel; zip comes from the MEGA folder via
+   `extract.aep_fetch`, or `/home/user/tpl/zips`). Never read old dumps, templates, LUTs, notes or scores of the same
+   project unless the user asks — a "from scratch" rescene must not reuse anything. Restore `/home/user/tpl` first
+   (`python3 -m kgl.tpl_backup restore`) if missing.
+2. **Run** `python3 -m extract.rescene_batch ...` in the background (`nohup ... > /tmp/log &`) and watch for
+   `STATUS running` (tell the user the GPU started; tell them if queued > 20 min). Stages skip if their output exists;
+   `--stage N` restarts from N. Takes ~15 min, ~10 of which is the Kaggle 540p render.
+3. **Read only the report** (`batch_report.md`): per-scene SSIM against the paper (0.80) / dark (0.70) bar,
+   motion check (STATIC?), motion match vs the reel (TOO STILL / TOO BUSY), comparison with a manual baseline if given.
+   Send the user the 540p mp4 (`SendUserFile`) plus the side-by-side sheets of the weakest scenes. **Do not** view frame
+   strips scene by scene — that is the usage the batch exists to save.
+4. **Fix only what failed:** scenes below the bar or flagged STATIC/TOO STILL → engine gap (check `coverage.json`
+   unsupported effects first). Fix in the engine, never a per-shot hack, log it in `extract/LEARNINGS.md`, re-run
+   `--stage 8`. Everything passing → no usage spent on it.
+5. **Library:** only after the user approves a full-resolution render (REQUIREMENTS). Batch output stays private in
+   `/home/user/tpl/lib/<name>/` until then; back up with `kgl.tpl_backup backup` once it matters.
+6. **Known limits (say so in the report):** renders are video only (no audio track); no fitted colour LUT yet;
+   540p approval is a sanity check, not final; engine gaps (unsupported effects) are flagged, not fixed.
+7a. **Batch is for round 1 ONLY (user rule, 2026-11-29).** Every edit after r1 — user notes, fixes to failing scenes,
+   round 2, further iterations, the full-res final — is done the traditional way (Route A review rounds: motion +
+   transition check per scene, check twice, Edit Lab), **by the latest Opus model** (currently `claude-opus-5-5`: run the
+   work in an Opus subagent via the Agent tool with `model: opus`, or switch the session to Opus), never by re-running
+   the batch. The batch may still be re-run from `--stage 8` only to re-render after an engine fix, but the judging and
+   the fixing of those edits stays manual and on Opus. Hand Opus the report, the user's notes and `extract/LEARNINGS.md`.
+7b. **IMPROVE IT EVERY RUN (user rule, 2026-11-29).** After each batch run, before the final message: append a dated
+   entry to `extract/BATCH_LEARNINGS.md` (what failed, why, the fix, the new gap), implement at least one improvement
+   from its backlog or from what the run exposed (script in `extract/rescene_batch.py`, engine fixes in `engine/`),
+   re-test it on an already-rendered project with `--stage 9` (free, no render), commit and push. If nothing went wrong,
+   take the next item from the backlog. Keep the skill text in sync with the script.
 
 ## Route B — video only
 
