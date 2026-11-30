@@ -15,7 +15,7 @@ def pad(freqs, dur):
             ph = 2 * np.pi * f * (1 + det * 0.01) * t
             x += np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
     env = np.minimum(1, t / 0.8) * np.minimum(1, (dur - t) / 0.9)
-    return lp(x / (3 * len(freqs)), 0.07) * env
+    return lp(x / (3 * len(freqs)), 0.16) * env
 def bell(f, dur=1.4):
     t = np.arange(int(dur * SR)) / SR
     return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * f * 2.76 * t)) * np.exp(-t * 3.2)

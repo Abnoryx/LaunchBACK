@@ -85,14 +85,14 @@ if __name__ == '__main__':
     rel = float(sys.argv[sys.argv.index('--rel') + 1]) if '--rel' in sys.argv else -16
     build(sys.argv[1], sys.argv[2], rel)
 
-def mix_all(video, vo_wav, sfx_wav, music_wav, out, vo_delay_ms=350, dur=None, music_db=-16):
+def mix_all(video, vo_wav, sfx_wav, music_wav, out, vo_delay_ms=350, dur=None, music_db=-9):
     """VO -14 LUFS; SFX ducked; music music_db under VO (-30 LUFS), high-passed 120 Hz, -3 dB at 3 kHz for the voice band,
     sidechain-ducked ~8 dB while the VO speaks; limiter."""
     mg = VO_LUFS + music_db - (-17.2)          # generated bed measures about -17.2 LUFS
     fc = ("[1:a]loudnorm=I=-14:TP=-3:LRA=7,adelay=%d|%d,apad,asplit=3[v][vs1][vs2];"
           "[2:a]highpass=f=140,lowpass=f=14000[s0];[s0][vs1]sidechaincompress=threshold=0.04:ratio=6:attack=8:release=250[s];"
           "[3:a]volume=%.1fdB,highpass=f=120,equalizer=f=3000:t=q:w=1:g=-3[m0];"
-          "[m0][vs2]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=300[m];"
+          "[m0][vs2]sidechaincompress=threshold=0.03:ratio=2:attack=10:release=300[m];"
           "[v][s][m]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.84,aresample=48000[a]") % (vo_delay_ms, vo_delay_ms, mg)
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', video, '-i', vo_wav, '-i', sfx_wav, '-i', music_wav,
            '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k']
