@@ -1,0 +1,1308 @@
+[
+ {
+  "id": "ui_click/click_01",
+  "file": "ui_click/click_01.mp3",
+  "name": "Click 01",
+  "category": "ui_click",
+  "dur": 0.36,
+  "lufs": null,
+  "peak_db": -1.0,
+  "tags": [
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/click_02",
+  "file": "ui_click/click_02.mp3",
+  "name": "Click 02",
+  "category": "ui_click",
+  "dur": 0.36,
+  "lufs": null,
+  "peak_db": -1.0,
+  "tags": [
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/designed_click_01",
+  "file": "ui_click/designed_click_01.mp3",
+  "name": "Designed Click 01",
+  "category": "ui_click",
+  "dur": 0.22,
+  "lufs": null,
+  "peak_db": -1.2,
+  "tags": [
+   "designed",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/designed_click_02",
+  "file": "ui_click/designed_click_02.mp3",
+  "name": "Designed Click 02",
+  "category": "ui_click",
+  "dur": 0.12,
+  "lufs": null,
+  "peak_db": -4.0,
+  "tags": [
+   "designed",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/designed_click_03",
+  "file": "ui_click/designed_click_03.mp3",
+  "name": "Designed Click 03",
+  "category": "ui_click",
+  "dur": 0.12,
+  "lufs": null,
+  "peak_db": -0.5,
+  "tags": [
+   "designed",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/digital_click_01",
+  "file": "ui_click/digital_click_01.mp3",
+  "name": "Digital Click 01",
+  "category": "ui_click",
+  "dur": 0.29,
+  "lufs": null,
+  "peak_db": -0.7,
+  "tags": [
+   "digital",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/elevator_button",
+  "file": "ui_click/elevator_button.mp3",
+  "name": "Elevator Button",
+  "category": "ui_click",
+  "dur": 0.67,
+  "lufs": -20.3,
+  "peak_db": 0.3,
+  "tags": [
+   "elevator",
+   "button"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/floor_selection_button",
+  "file": "ui_click/floor_selection_button.mp3",
+  "name": "Floor Selection Button",
+  "category": "ui_click",
+  "dur": 0.55,
+  "lufs": -19.9,
+  "peak_db": 2.1,
+  "tags": [
+   "floor",
+   "selection",
+   "button"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/game_click_01",
+  "file": "ui_click/game_click_01.mp3",
+  "name": "Game Click 01",
+  "category": "ui_click",
+  "dur": 0.19,
+  "lufs": null,
+  "peak_db": -0.9,
+  "tags": [
+   "game",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/keyboard_typing_aggressive",
+  "file": "ui_click/keyboard_typing_aggressive.mp3",
+  "name": "Keyboard Typing - Aggressive",
+  "category": "ui_click",
+  "dur": 2.21,
+  "lufs": -22.4,
+  "peak_db": -0.9,
+  "tags": [
+   "keyboard",
+   "typing",
+   "aggressive"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/keyboard_typing_moderate_fast",
+  "file": "ui_click/keyboard_typing_moderate_fast.mp3",
+  "name": "Keyboard Typing - Moderate Fast",
+  "category": "ui_click",
+  "dur": 13.63,
+  "lufs": -31.8,
+  "peak_db": -0.8,
+  "tags": [
+   "keyboard",
+   "typing",
+   "moderate",
+   "fast"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/keyboard_typing_01",
+  "file": "ui_click/keyboard_typing_01.mp3",
+  "name": "Keyboard Typing 01",
+  "category": "ui_click",
+  "dur": 7.08,
+  "lufs": -33.8,
+  "peak_db": 0.3,
+  "tags": [
+   "keyboard",
+   "typing"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/keyboard_typing_02",
+  "file": "ui_click/keyboard_typing_02.mp3",
+  "name": "Keyboard Typing 02",
+  "category": "ui_click",
+  "dur": 31.1,
+  "lufs": -51.7,
+  "peak_db": -21.7,
+  "tags": [
+   "keyboard",
+   "typing"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/keyboard_typing_03",
+  "file": "ui_click/keyboard_typing_03.mp3",
+  "name": "Keyboard Typing 03",
+  "category": "ui_click",
+  "dur": 40.15,
+  "lufs": -41.8,
+  "peak_db": -11.0,
+  "tags": [
+   "keyboard",
+   "typing"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/laptop_keyboard_enter_key",
+  "file": "ui_click/laptop_keyboard_enter_key.mp3",
+  "name": "Laptop Keyboard - Enter Key",
+  "category": "ui_click",
+  "dur": 5.64,
+  "lufs": -31.4,
+  "peak_db": -0.1,
+  "tags": [
+   "laptop",
+   "keyboard",
+   "enter",
+   "key"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/laptop_keyboard_spacebar",
+  "file": "ui_click/laptop_keyboard_spacebar.mp3",
+  "name": "Laptop Keyboard - Spacebar",
+  "category": "ui_click",
+  "dur": 4.94,
+  "lufs": -35.0,
+  "peak_db": -0.9,
+  "tags": [
+   "laptop",
+   "keyboard",
+   "spacebar"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/marimba_click_01",
+  "file": "ui_click/marimba_click_01.mp3",
+  "name": "Marimba Click 01",
+  "category": "ui_click",
+  "dur": 0.86,
+  "lufs": -14.9,
+  "peak_db": -1.2,
+  "tags": [
+   "marimba",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/marimba_click_02",
+  "file": "ui_click/marimba_click_02.mp3",
+  "name": "Marimba Click 02",
+  "category": "ui_click",
+  "dur": 1.08,
+  "lufs": -14.7,
+  "peak_db": -0.9,
+  "tags": [
+   "marimba",
+   "click"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/mouse_middle_click",
+  "file": "ui_click/mouse_middle_click.mp3",
+  "name": "Mouse - Middle Click",
+  "category": "ui_click",
+  "dur": 1.34,
+  "lufs": -25.8,
+  "peak_db": -1.0,
+  "tags": [
+   "mouse",
+   "middle",
+   "click"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ui_click/mouse_click",
+  "file": "ui_click/mouse_click.mp3",
+  "name": "Mouse Click",
+  "category": "ui_click",
+  "dur": 1.42,
+  "lufs": -40.3,
+  "peak_db": -15.0,
+  "tags": [
+   "mouse",
+   "click"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "clock_alarm/clock_alarm_01",
+  "file": "clock_alarm/clock_alarm_01.mp3",
+  "name": "Clock Alarm 01",
+  "category": "clock_alarm",
+  "dur": 4.55,
+  "lufs": -15.5,
+  "peak_db": 0.0,
+  "tags": [
+   "clock",
+   "alarm"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "clock_alarm/clock_alarm_02",
+  "file": "clock_alarm/clock_alarm_02.mp3",
+  "name": "Clock Alarm 02",
+  "category": "clock_alarm",
+  "dur": 4.65,
+  "lufs": -8.1,
+  "peak_db": 0.0,
+  "tags": [
+   "clock",
+   "alarm"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "clock_alarm/clock_alarm_03",
+  "file": "clock_alarm/clock_alarm_03.mp3",
+  "name": "Clock Alarm 03",
+  "category": "clock_alarm",
+  "dur": 4.05,
+  "lufs": -7.5,
+  "peak_db": 0.0,
+  "tags": [
+   "clock",
+   "alarm"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "clock_alarm/clock_ticking_01",
+  "file": "clock_alarm/clock_ticking_01.mp3",
+  "name": "Clock Ticking 01",
+  "category": "clock_alarm",
+  "dur": 5.83,
+  "lufs": -26.5,
+  "peak_db": -5.5,
+  "tags": [
+   "clock",
+   "ticking"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "ambience/press_conference_busy_camera_shutters",
+  "file": "ambience/press_conference_busy_camera_shutters.mp3",
+  "name": "Press Conference - Busy Camera Shutters",
+  "category": "ambience",
+  "dur": 9.79,
+  "lufs": -25.4,
+  "peak_db": -0.7,
+  "tags": [
+   "press",
+   "conference",
+   "busy",
+   "camera",
+   "shutters"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/creepy_impact",
+  "file": "impact/creepy_impact.mp3",
+  "name": "Creepy Impact",
+  "category": "impact",
+  "dur": 5.59,
+  "lufs": -17.8,
+  "peak_db": -5.1,
+  "tags": [
+   "creepy",
+   "impact"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/dramatic_bass_hit",
+  "file": "impact/dramatic_bass_hit.mp3",
+  "name": "Dramatic Bass Hit",
+  "category": "impact",
+  "dur": 3.41,
+  "lufs": -20.2,
+  "peak_db": -5.6,
+  "tags": [
+   "dramatic",
+   "bass",
+   "hit"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/firework_impact",
+  "file": "impact/firework_impact.mp3",
+  "name": "Firework Impact",
+  "category": "impact",
+  "dur": 2.18,
+  "lufs": -19.6,
+  "peak_db": -6.2,
+  "tags": [
+   "firework",
+   "impact"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/low_bomb_impact",
+  "file": "impact/low_bomb_impact.mp3",
+  "name": "Low Bomb Impact",
+  "category": "impact",
+  "dur": 3.48,
+  "lufs": -17.2,
+  "peak_db": -6.0,
+  "tags": [
+   "low",
+   "bomb",
+   "impact"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/low_hit_01",
+  "file": "impact/low_hit_01.mp3",
+  "name": "Low Hit 01",
+  "category": "impact",
+  "dur": 12.43,
+  "lufs": -17.2,
+  "peak_db": -3.1,
+  "tags": [
+   "low",
+   "hit"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/low_hit_02",
+  "file": "impact/low_hit_02.mp3",
+  "name": "Low Hit 02",
+  "category": "impact",
+  "dur": 5.23,
+  "lufs": -10.8,
+  "peak_db": -2.1,
+  "tags": [
+   "low",
+   "hit"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/repeating_thud_bumps",
+  "file": "impact/repeating_thud_bumps.mp3",
+  "name": "Repeating Thud Bumps",
+  "category": "impact",
+  "dur": 3.38,
+  "lufs": -18.0,
+  "peak_db": -8.5,
+  "tags": [
+   "repeating",
+   "thud",
+   "bumps"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "impact/repeating_thud_knocks",
+  "file": "impact/repeating_thud_knocks.mp3",
+  "name": "Repeating Thud Knocks",
+  "category": "impact",
+  "dur": 3.48,
+  "lufs": -19.1,
+  "peak_db": -6.2,
+  "tags": [
+   "repeating",
+   "thud",
+   "knocks"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "money/coin_drop_01",
+  "file": "money/coin_drop_01.mp3",
+  "name": "Coin Drop 01",
+  "category": "money",
+  "dur": 4.2,
+  "lufs": -17.4,
+  "peak_db": 0.2,
+  "tags": [
+   "coin",
+   "drop"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "money/coin_drop_02",
+  "file": "money/coin_drop_02.mp3",
+  "name": "Coin Drop 02",
+  "category": "money",
+  "dur": 2.95,
+  "lufs": -20.0,
+  "peak_db": -0.5,
+  "tags": [
+   "coin",
+   "drop"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "money/coin_drop_03",
+  "file": "money/coin_drop_03.mp3",
+  "name": "Coin Drop 03",
+  "category": "money",
+  "dur": 5.28,
+  "lufs": -27.7,
+  "peak_db": 0.3,
+  "tags": [
+   "coin",
+   "drop"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "money/coins_tossed_on_table",
+  "file": "money/coins_tossed_on_table.mp3",
+  "name": "Coins Tossed on Table",
+  "category": "money",
+  "dur": 3.48,
+  "lufs": -21.8,
+  "peak_db": -3.2,
+  "tags": [
+   "coins",
+   "tossed",
+   "on",
+   "table"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "money/counting_banknotes",
+  "file": "money/counting_banknotes.mp3",
+  "name": "Counting Banknotes",
+  "category": "money",
+  "dur": 6.07,
+  "lufs": -24.4,
+  "peak_db": -3.3,
+  "tags": [
+   "counting",
+   "banknotes"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/fast_page_turn_01",
+  "file": "paper/fast_page_turn_01.mp3",
+  "name": "Fast Page Turn 01",
+  "category": "paper",
+  "dur": 1.54,
+  "lufs": -22.7,
+  "peak_db": -2.0,
+  "tags": [
+   "fast",
+   "page",
+   "turn"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/fast_page_turn_02",
+  "file": "paper/fast_page_turn_02.mp3",
+  "name": "Fast Page Turn 02",
+  "category": "paper",
+  "dur": 1.2,
+  "lufs": -20.2,
+  "peak_db": -2.0,
+  "tags": [
+   "fast",
+   "page",
+   "turn"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/page_turn_01",
+  "file": "paper/page_turn_01.mp3",
+  "name": "Page Turn 01",
+  "category": "paper",
+  "dur": 1.73,
+  "lufs": -22.3,
+  "peak_db": -3.9,
+  "tags": [
+   "page",
+   "turn"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/page_turn_02",
+  "file": "paper/page_turn_02.mp3",
+  "name": "Page Turn 02",
+  "category": "paper",
+  "dur": 1.34,
+  "lufs": -26.0,
+  "peak_db": -4.0,
+  "tags": [
+   "page",
+   "turn"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/page_turn_03",
+  "file": "paper/page_turn_03.mp3",
+  "name": "Page Turn 03",
+  "category": "paper",
+  "dur": 0.86,
+  "lufs": -21.8,
+  "peak_db": -3.8,
+  "tags": [
+   "page",
+   "turn"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/page_turn_04",
+  "file": "paper/page_turn_04.mp3",
+  "name": "Page Turn 04",
+  "category": "paper",
+  "dur": 2.83,
+  "lufs": -26.3,
+  "peak_db": -2.0,
+  "tags": [
+   "page",
+   "turn"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/paper_crumple_01",
+  "file": "paper/paper_crumple_01.mp3",
+  "name": "Paper Crumple 01",
+  "category": "paper",
+  "dur": 15.43,
+  "lufs": -32.1,
+  "peak_db": -0.7,
+  "tags": [
+   "paper",
+   "crumple"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/paper_crumple_02",
+  "file": "paper/paper_crumple_02.mp3",
+  "name": "Paper Crumple 02",
+  "category": "paper",
+  "dur": 6.58,
+  "lufs": -23.9,
+  "peak_db": -0.9,
+  "tags": [
+   "paper",
+   "crumple"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/paper_tear_01",
+  "file": "paper/paper_tear_01.mp3",
+  "name": "Paper Tear 01",
+  "category": "paper",
+  "dur": 1.03,
+  "lufs": -16.8,
+  "peak_db": -1.7,
+  "tags": [
+   "paper",
+   "tear"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "paper/paper_tear_02",
+  "file": "paper/paper_tear_02.mp3",
+  "name": "Paper Tear 02",
+  "category": "paper",
+  "dur": 2.11,
+  "lufs": -17.5,
+  "peak_db": -1.9,
+  "tags": [
+   "paper",
+   "tear"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "pen/marker_stroke_01",
+  "file": "pen/marker_stroke_01.mp3",
+  "name": "Marker Stroke 01",
+  "category": "pen",
+  "dur": 2.38,
+  "lufs": -17.5,
+  "peak_db": -0.0,
+  "tags": [
+   "marker",
+   "stroke"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "pen/marker_stroke_02",
+  "file": "pen/marker_stroke_02.mp3",
+  "name": "Marker Stroke 02",
+  "category": "pen",
+  "dur": 2.98,
+  "lufs": -15.5,
+  "peak_db": -1.0,
+  "tags": [
+   "marker",
+   "stroke"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "pen/pen_stroke_01",
+  "file": "pen/pen_stroke_01.mp3",
+  "name": "Pen Stroke 01",
+  "category": "pen",
+  "dur": 3.31,
+  "lufs": -19.3,
+  "peak_db": -1.0,
+  "tags": [
+   "pen",
+   "stroke"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "pen/pencil_stroke_01",
+  "file": "pen/pencil_stroke_01.mp3",
+  "name": "Pencil Stroke 01",
+  "category": "pen",
+  "dur": 5.66,
+  "lufs": -16.9,
+  "peak_db": -1.0,
+  "tags": [
+   "pencil",
+   "stroke"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "pen/pencil_stroke_02",
+  "file": "pen/pencil_stroke_02.mp3",
+  "name": "Pencil Stroke 02",
+  "category": "pen",
+  "dur": 2.86,
+  "lufs": -18.3,
+  "peak_db": -0.9,
+  "tags": [
+   "pencil",
+   "stroke"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "pen/pencil_stroke_03",
+  "file": "pen/pencil_stroke_03.mp3",
+  "name": "Pencil Stroke 03",
+  "category": "pen",
+  "dur": 5.23,
+  "lufs": -21.8,
+  "peak_db": -0.5,
+  "tags": [
+   "pencil",
+   "stroke"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "accent/brass_accent",
+  "file": "accent/brass_accent.mp3",
+  "name": "Brass Accent",
+  "category": "accent",
+  "dur": 3.91,
+  "lufs": -18.4,
+  "peak_db": 0.0,
+  "tags": [
+   "brass",
+   "accent"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "accent/sci_fi_buzz",
+  "file": "accent/sci_fi_buzz.mp3",
+  "name": "Sci-Fi Buzz",
+  "category": "accent",
+  "dur": 2.14,
+  "lufs": -16.8,
+  "peak_db": -0.2,
+  "tags": [
+   "sci",
+   "fi",
+   "buzz"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "riser/cymbal_riser",
+  "file": "riser/cymbal_riser.mp3",
+  "name": "Cymbal Riser",
+  "category": "riser",
+  "dur": 3.0,
+  "lufs": -24.1,
+  "peak_db": -8.2,
+  "tags": [
+   "cymbal",
+   "riser"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "riser/spiritual_riser_01",
+  "file": "riser/spiritual_riser_01.mp3",
+  "name": "Spiritual Riser 01",
+  "category": "riser",
+  "dur": 3.02,
+  "lufs": -16.4,
+  "peak_db": 0.0,
+  "tags": [
+   "spiritual",
+   "riser"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "riser/spiritual_riser_02",
+  "file": "riser/spiritual_riser_02.mp3",
+  "name": "Spiritual Riser 02",
+  "category": "riser",
+  "dur": 6.05,
+  "lufs": -15.2,
+  "peak_db": 0.0,
+  "tags": [
+   "spiritual",
+   "riser"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "riser/whoosh_riser_01",
+  "file": "riser/whoosh_riser_01.mp3",
+  "name": "Whoosh Riser 01",
+  "category": "riser",
+  "dur": 4.13,
+  "lufs": -26.6,
+  "peak_db": -12.7,
+  "tags": [
+   "whoosh",
+   "riser"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "riser/whoosh_riser_02",
+  "file": "riser/whoosh_riser_02.mp3",
+  "name": "Whoosh Riser 02",
+  "category": "riser",
+  "dur": 5.78,
+  "lufs": -25.0,
+  "peak_db": -9.4,
+  "tags": [
+   "whoosh",
+   "riser"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/cinematic_whoosh_hit",
+  "file": "whoosh/cinematic_whoosh_hit.mp3",
+  "name": "Cinematic Whoosh Hit",
+  "category": "whoosh",
+  "dur": 6.65,
+  "lufs": -13.2,
+  "peak_db": 0.0,
+  "tags": [
+   "cinematic",
+   "whoosh",
+   "hit"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/designed_medium_whoosh_01",
+  "file": "whoosh/designed_medium_whoosh_01.mp3",
+  "name": "Designed Medium Whoosh 01",
+  "category": "whoosh",
+  "dur": 1.58,
+  "lufs": -14.3,
+  "peak_db": -1.0,
+  "tags": [
+   "designed",
+   "medium",
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/designed_medium_whoosh_02",
+  "file": "whoosh/designed_medium_whoosh_02.mp3",
+  "name": "Designed Medium Whoosh 02",
+  "category": "whoosh",
+  "dur": 2.54,
+  "lufs": -15.0,
+  "peak_db": -1.0,
+  "tags": [
+   "designed",
+   "medium",
+   "whoosh"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/fast_small_whoosh_01",
+  "file": "whoosh/fast_small_whoosh_01.mp3",
+  "name": "Fast Small Whoosh 01",
+  "category": "whoosh",
+  "dur": 1.03,
+  "lufs": -15.7,
+  "peak_db": -2.7,
+  "tags": [
+   "fast",
+   "small",
+   "whoosh"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/fast_small_whoosh_02",
+  "file": "whoosh/fast_small_whoosh_02.mp3",
+  "name": "Fast Small Whoosh 02",
+  "category": "whoosh",
+  "dur": 1.01,
+  "lufs": -14.1,
+  "peak_db": -1.0,
+  "tags": [
+   "fast",
+   "small",
+   "whoosh"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/fast_small_whoosh_03",
+  "file": "whoosh/fast_small_whoosh_03.mp3",
+  "name": "Fast Small Whoosh 03",
+  "category": "whoosh",
+  "dur": 1.15,
+  "lufs": -13.9,
+  "peak_db": -0.2,
+  "tags": [
+   "fast",
+   "small",
+   "whoosh"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/human_swoosh_long",
+  "file": "whoosh/human_swoosh_long.mp3",
+  "name": "Human Swoosh - Long",
+  "category": "whoosh",
+  "dur": 2.33,
+  "lufs": -29.4,
+  "peak_db": -15.9,
+  "tags": [
+   "human",
+   "swoosh",
+   "long"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/human_whoosh",
+  "file": "whoosh/human_whoosh.mp3",
+  "name": "Human Whoosh",
+  "category": "whoosh",
+  "dur": 1.78,
+  "lufs": -32.9,
+  "peak_db": -20.8,
+  "tags": [
+   "human",
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/jet_takeoff",
+  "file": "whoosh/jet_takeoff.mp3",
+  "name": "Jet Takeoff",
+  "category": "whoosh",
+  "dur": 2.71,
+  "lufs": -11.3,
+  "peak_db": 0.0,
+  "tags": [
+   "jet",
+   "takeoff"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/large_whoosh_low_hum",
+  "file": "whoosh/large_whoosh_low_hum.mp3",
+  "name": "Large Whoosh - Low Hum",
+  "category": "whoosh",
+  "dur": 1.75,
+  "lufs": -14.6,
+  "peak_db": -3.0,
+  "tags": [
+   "large",
+   "whoosh",
+   "low",
+   "hum"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/large_whoosh_01",
+  "file": "whoosh/large_whoosh_01.mp3",
+  "name": "Large Whoosh 01",
+  "category": "whoosh",
+  "dur": 2.52,
+  "lufs": -15.4,
+  "peak_db": 0.0,
+  "tags": [
+   "large",
+   "whoosh"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/large_whoosh_02",
+  "file": "whoosh/large_whoosh_02.mp3",
+  "name": "Large Whoosh 02",
+  "category": "whoosh",
+  "dur": 1.61,
+  "lufs": -13.8,
+  "peak_db": -0.4,
+  "tags": [
+   "large",
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/large_whoosh_03",
+  "file": "whoosh/large_whoosh_03.mp3",
+  "name": "Large Whoosh 03",
+  "category": "whoosh",
+  "dur": 2.74,
+  "lufs": -15.5,
+  "peak_db": -1.0,
+  "tags": [
+   "large",
+   "whoosh"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/large_whoosh_04",
+  "file": "whoosh/large_whoosh_04.mp3",
+  "name": "Large Whoosh 04",
+  "category": "whoosh",
+  "dur": 2.74,
+  "lufs": -14.6,
+  "peak_db": -1.0,
+  "tags": [
+   "large",
+   "whoosh"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/low_fast_whoosh",
+  "file": "whoosh/low_fast_whoosh.mp3",
+  "name": "Low Fast Whoosh",
+  "category": "whoosh",
+  "dur": 1.07,
+  "lufs": -19.2,
+  "peak_db": -4.0,
+  "tags": [
+   "low",
+   "fast",
+   "whoosh"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/medium_whoosh_01",
+  "file": "whoosh/medium_whoosh_01.mp3",
+  "name": "Medium Whoosh 01",
+  "category": "whoosh",
+  "dur": 2.14,
+  "lufs": -16.3,
+  "peak_db": -1.7,
+  "tags": [
+   "medium",
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/medium_whoosh_02",
+  "file": "whoosh/medium_whoosh_02.mp3",
+  "name": "Medium Whoosh 02",
+  "category": "whoosh",
+  "dur": 1.87,
+  "lufs": -15.1,
+  "peak_db": -0.6,
+  "tags": [
+   "medium",
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/metal_string_rise",
+  "file": "whoosh/metal_string_rise.mp3",
+  "name": "Metal String Rise",
+  "category": "whoosh",
+  "dur": 4.85,
+  "lufs": -21.3,
+  "peak_db": -4.4,
+  "tags": [
+   "metal",
+   "string",
+   "rise"
+  ],
+  "size": "large",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/sci_fi_sweep_ultra_high",
+  "file": "whoosh/sci_fi_sweep_ultra_high.mp3",
+  "name": "Sci-Fi Sweep - Ultra High",
+  "category": "whoosh",
+  "dur": 1.27,
+  "lufs": -25.0,
+  "peak_db": -12.3,
+  "tags": [
+   "sci",
+   "fi",
+   "sweep",
+   "ultra",
+   "high"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/sci_fi_whoosh",
+  "file": "whoosh/sci_fi_whoosh.mp3",
+  "name": "Sci-Fi Whoosh",
+  "category": "whoosh",
+  "dur": 1.7,
+  "lufs": -18.7,
+  "peak_db": -4.1,
+  "tags": [
+   "sci",
+   "fi",
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/ultra_fast_whistle",
+  "file": "whoosh/ultra_fast_whistle.mp3",
+  "name": "Ultra Fast Whistle",
+  "category": "whoosh",
+  "dur": 0.53,
+  "lufs": -19.4,
+  "peak_db": -1.3,
+  "tags": [
+   "ultra",
+   "fast",
+   "whistle"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/whoosh_01",
+  "file": "whoosh/whoosh_01.mp3",
+  "name": "Whoosh 01",
+  "category": "whoosh",
+  "dur": 2.04,
+  "lufs": -24.3,
+  "peak_db": -10.1,
+  "tags": [
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/whoosh_02",
+  "file": "whoosh/whoosh_02.mp3",
+  "name": "Whoosh 02",
+  "category": "whoosh",
+  "dur": 2.19,
+  "lufs": -15.4,
+  "peak_db": 0.0,
+  "tags": [
+   "whoosh"
+  ],
+  "size": "medium",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ },
+ {
+  "id": "whoosh/whoosh_03",
+  "file": "whoosh/whoosh_03.mp3",
+  "name": "Whoosh 03",
+  "category": "whoosh",
+  "dur": 1.03,
+  "lufs": -38.2,
+  "peak_db": -19.4,
+  "tags": [
+   "whoosh"
+  ],
+  "size": "small",
+  "source": "EarnEdits SFX Pack (user-supplied, 2026-11-30)"
+ }
+]

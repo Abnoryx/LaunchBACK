@@ -1,42 +1,81 @@
-"""Subtle synthesized SFX bed: soft whoosh at each cut, tiny tick on short scenes, quiet low thud on the last cut.
-usage: python3 -m gen.sfx <durations,comma,separated> <out.wav> [gain_db=-24]"""
-import sys, numpy as np, wave
+"""SFX bed from library/sfx (EarnEdits pack): one whoosh per cut (peak lands on the cut), soft click on short beats,
+keyword accents (page turn, coin...), low hit on the hook, riser into the payoff, impact on the last scene.
+Peak-aligned, loudness-matched, high-passed. Mix under the VO with sidechain ducking (see mix()).
+  python3 -m gen.sfx <plan.json> <out.wav> [--rel -20]      (rel = dB below VO loudness of -14 LUFS)
+Subtle by design: <= ~0.8 events/s, whoosh lower than VO by ~20 dB."""
+import json, subprocess, sys, os, numpy as np
 SR = 48000
-rng = np.random.default_rng(7)
+LIB = os.path.join(os.path.dirname(__file__), '..', 'library', 'sfx')
+IDX = {e['id']: e for e in json.load(open(os.path.join(LIB, 'index.json')))}
+VO_LUFS = -14.0
 
-def whoosh(dur=0.32):
-    n = int(SR * dur); t = np.arange(n) / SR
-    x = rng.standard_normal(n)
-    # sweep a one-pole lowpass upward by mixing smoothed copies
-    out = np.zeros(n); y = 0.0
-    for i in range(n):
-        a = 0.02 + 0.5 * (i / n) ** 1.5
-        y += a * (x[i] - y); out[i] = y
-    env = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 2
-    return out * env
+def load(id_):
+    f = os.path.join(LIB, IDX[id_]['file'])
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
 
-def tick():
-    n = int(SR * 0.05); t = np.arange(n) / SR
-    return np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 90) * 0.6
+def peak_t(x):                      # time of the loudest 40 ms window
+    w = int(SR * .04); n = len(x) // w
+    if n < 2: return int(np.argmax(np.abs(x))) / SR
+    e = (x[:n * w].reshape(n, w) ** 2).mean(1)
+    return (int(np.argmax(e)) + .5) * w / SR
 
-def thud():
-    n = int(SR * 0.4); t = np.arange(n) / SR
-    return np.sin(2 * np.pi * (70 - 25 * t) * t) * np.exp(-t * 9)
+def lufs_est(x):
+    return -0.691 + 10 * np.log10((x ** 2).mean() + 1e-12)
 
-def main(durs, out, gain_db=-24):
-    total = sum(durs); buf = np.zeros(int((total + 1) * SR)); tc = 0.0
-    for k, d in enumerate(durs[:-1]):
-        tc += d; i = int((tc - 0.12) * SR)           # whoosh lands on the cut
-        w = whoosh(); w /= np.abs(w).max() + 1e-9
-        buf[i:i + len(w)] += w * (0.55 if d < 1.0 else 1.0)
-        if d < 1.0:
-            tk = tick(); j = int(tc * SR); buf[j:j + len(tk)] += tk * 0.7
-    tt = thud(); j = int((total - 0.55) * SR); buf[j:j + len(tt)] += tt * 0.8
-    buf = buf[:int(total * SR)]; buf /= np.abs(buf).max() + 1e-9
-    buf *= 10 ** (gain_db / 20)
-    with wave.open(out, "wb") as f:
+def place(buf, id_, t_peak, rel_db, fade=0.03, max_len=None):
+    x = load(id_)
+    if max_len: x = x[:int(max_len * SR)]
+    x = x * 10 ** ((VO_LUFS + rel_db - lufs_est(x[x != 0] if (x != 0).any() else x)) / 20)
+    x = np.clip(x, -0.5, 0.5)
+    n = int(fade * SR); x[-n:] *= np.linspace(1, 0, n); x[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR))
+    i0 = int((t_peak - min(peak_t(x), t_peak)) * SR)
+    seg = buf[i0:i0 + len(x)]; seg += x[:len(seg)]
+
+def pick_whoosh(d_prev, d_next):
+    d = min(d_prev, d_next)
+    if d < 0.9: return 'whoosh/fast_small_whoosh_01'
+    if d < 1.8: return 'whoosh/fast_small_whoosh_02'
+    if d < 2.6: return 'whoosh/medium_whoosh_02'
+    return 'whoosh/medium_whoosh_01'
+
+KEY = [('guide|book|map|read', 'paper/page_turn_03', -22), ('free|coin|money|\\$|price', 'money/coin_drop_02', -26)]
+
+def build(plan_path, out, rel=-20):
+    import re
+    sc = json.load(open(plan_path))['scenes']
+    durs = [s['seconds'] for s in sc]; texts = [s.get('text', '') for s in sc]
+    total = sum(durs); buf = np.zeros(int((total + 1) * SR), np.float32)
+    t = 0.0; last_click = -9
+    place(buf, 'impact/low_hit_02', 0.15, rel - 4, max_len=1.6)               # hook
+    for k, d in enumerate(durs):
+        if k:                                                                  # cut into scene k
+            place(buf, pick_whoosh(durs[k - 1], d), t - 0.03, rel)
+            if d < 1.0 and t - last_click > 1.0:
+                place(buf, 'ui_click/designed_click_02', t + 0.02, rel - 6); last_click = t
+            for pat, sid, r in KEY:
+                if re.search(pat, texts[k], re.I): place(buf, sid, t + 0.05, r, max_len=1.2); break
+        if k == len(durs) - 2:                                                 # riser into payoff
+            place(buf, 'riser/whoosh_riser_01', t + d - 0.05, rel - 4, max_len=d)
+        t += d
+    place(buf, 'impact/low_hit_02', total - durs[-1] + 0.1, rel - 4, max_len=1.8)  # payoff
+    buf = buf[:int(total * SR)]
+    import wave
+    with wave.open(out, 'wb') as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR)
-        f.writeframes((buf * 32767).astype(np.int16).tobytes())
+        f.writeframes((np.clip(buf, -1, 1) * 32767).astype(np.int16).tobytes())
 
-if __name__ == "__main__":
-    main([float(x) for x in sys.argv[1].split(",")], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else -24)
+def mix(video, vo_wav, sfx_wav, out, vo_delay_ms=350, dur=None):
+    """VO -> loudnorm -14; SFX highpassed 140 Hz and sidechain-ducked by the VO; limiter."""
+    fc = ("[1:a]loudnorm=I=-14:TP=-3:LRA=7,adelay=%d|%d,apad,asplit=2[v][vsc];"
+          "[2:a]highpass=f=140,lowpass=f=14000[s0];"
+          "[s0][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=8:release=250[s];"
+          "[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84,aresample=48000[a]") % (vo_delay_ms, vo_delay_ms)
+    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', video, '-i', vo_wav, '-i', sfx_wav,
+           '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k']
+    if dur: cmd += ['-t', str(dur)]
+    subprocess.run(cmd + ['-movflags', '+faststart', out], check=True)
+
+if __name__ == '__main__':
+    rel = float(sys.argv[sys.argv.index('--rel') + 1]) if '--rel' in sys.argv else -20
+    build(sys.argv[1], sys.argv[2], rel)
