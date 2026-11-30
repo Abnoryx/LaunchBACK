@@ -11,6 +11,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('zip'); ap.add_argument('reel'); ap.add_argument('name')
 ap.add_argument('--root'); ap.add_argument('--stage', type=int, default=1, help='start at this stage'); ap.add_argument('--baseline')
 ap.add_argument('--local', action='store_true', help='render stage 8 on this CPU (3 scenes in parallel) instead of Kaggle')
+ap.add_argument('--only', help='render only these scenes (e.g. s03,s04); the rest come from --reuse')
+ap.add_argument('--reuse', help='folder of earlier scene mp4s (e.g. <lib>/batch/r1) to copy for scenes not in --only')
 ap.add_argument('--tag', default='', help='suffix for the batch output folder/report, so a local run and a Kaggle run can coexist (e.g. _local)')
 a = ap.parse_args()
 N = a.name; LIB = f'{TPL}/lib/{N}'; SRC = f'{TPL}/src/{N}'; BATCH = f'{LIB}/batch{a.tag}'
@@ -100,8 +102,14 @@ def render_local():
     pj = json.load(open(PAR)); cuts_, names_ = pj['cuts'], pj['names']; fps_ = pj.get('fps', 30)
     foot = f'{FOOT},{VID}/library/assets'; luts = f'{FOOT}/luts.json'
 
+    want = set(a.only.split(',')) if a.only else None
+
     def one(i):
         lab = names_[i].split(' ')[0]; o = f'{OUT}/{lab}.mp4'
+        if want and lab not in want:   # unchanged scene: reuse the earlier render instead of drawing it again
+            src = f'{a.reuse}/{lab}.mp4'
+            if a.reuse and os.path.exists(src): shutil.copy(src, o); return lab, True
+            return lab, False
         if os.path.exists(o): return lab, True
         cmd = ['node', 'render.mjs', '--project', DUMP, '--footage', foot, '--comp', root, '--from', f'{cuts_[i] / fps_:.4f}',
                '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', '--preview', '540', '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]

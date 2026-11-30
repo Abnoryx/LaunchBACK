@@ -926,7 +926,8 @@ export class Engine {
           const [lw, lh] = this.sourceSize(L).map((v, i) => v || (i ? comp.h : comp.w)), a = PM('0003', 0) * Math.PI / 180, c = PM('0002', [lw / 2, lh / 2]);
           const amp = PM('0004', 0) * lh * 0.5 * sx, span = Math.abs(Math.cos(a)) * lh + Math.abs(Math.sin(a)) * lw;
           const o = g.target(cur.w, cur.h);
-          g.run('jaws', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uN: [-Math.sin(a), Math.cos(a)], uT: [Math.cos(a), Math.sin(a)],
+          // Center is measured from the top-left of the layer's content; a shape layer drawn around its anchor has rect [-w/2-pad .. w/2+pad], so shift by (rect centre - half the layer size). Hormozi scene 3: the opening sat in the corner
+          g.run('jaws', o, { uC: [(c[0] + (rect[0] + rect[2]) / 2 - lw / 2 - rect[0]) * sx, (c[1] + (rect[1] + rect[3]) / 2 - lh / 2 - rect[1]) * sx], uN: [-Math.sin(a), Math.cos(a)], uT: [Math.cos(a), Math.sin(a)],
             uS: PM('0001', 0) * (span * 0.5 * sx + amp), uAmp: amp, uPer: Math.max(2, (Math.abs(Math.cos(a)) * lw + Math.abs(Math.sin(a)) * lh) * sx / Math.max(1, PM('0005', 10))), uSharp: PM('0006', 1) === 1 ? 1 : 0 }, { uTex: cur });
           swap(o); break;
         }
