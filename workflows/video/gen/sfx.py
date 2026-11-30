@@ -1,7 +1,7 @@
 """SFX bed from library/sfx (EarnEdits pack): one whoosh per cut (peak lands on the cut), soft click on short beats,
 keyword accents (page turn, coin...), low hit on the hook, riser into the payoff, impact on the last scene.
 Peak-aligned, loudness-matched, high-passed. Mix under the VO with sidechain ducking (see mix()).
-  python3 -m gen.sfx <plan.json> <out.wav> [--rel -20]      (rel = dB below VO loudness of -14 LUFS)
+  python3 -m gen.sfx <plan.json> <out.wav> [--rel -20]      (rel = dB below VO of -14 LUFS; whoosh=rel, clicks rel-6, hits rel+4 per research)
 Subtle by design: <= ~0.8 events/s, whoosh lower than VO by ~20 dB."""
 import json, subprocess, sys, os, numpy as np
 SR = 48000
@@ -23,8 +23,10 @@ def peak_t(x):                      # time of the loudest 40 ms window
 def lufs_est(x):
     return -0.691 + 10 * np.log10((x ** 2).mean() + 1e-12)
 
-def place(buf, id_, t_peak, rel_db, fade=0.03, max_len=None):
+def place(buf, id_, t_peak, rel_db, fade=0.03, max_len=None, semis=0.0):
     x = load(id_)
+    if semis:                                   # pitch variation (also changes length)
+        r = 2 ** (semis / 12); x = np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x).astype(np.float32)
     if max_len: x = x[:int(max_len * SR)]
     x = x * 10 ** ((VO_LUFS + rel_db - lufs_est(x[x != 0] if (x != 0).any() else x)) / 20)
     x = np.clip(x, -0.5, 0.5)
@@ -32,33 +34,36 @@ def place(buf, id_, t_peak, rel_db, fade=0.03, max_len=None):
     i0 = int((t_peak - min(peak_t(x), t_peak)) * SR)
     seg = buf[i0:i0 + len(x)]; seg += x[:len(seg)]
 
-def pick_whoosh(d_prev, d_next):
-    d = min(d_prev, d_next)
-    if d < 0.9: return 'whoosh/fast_small_whoosh_01'
-    if d < 1.8: return 'whoosh/fast_small_whoosh_02'
-    if d < 2.6: return 'whoosh/medium_whoosh_02'
-    return 'whoosh/medium_whoosh_01'
+WH = {'s': ['whoosh/fast_small_whoosh_01', 'whoosh/fast_small_whoosh_02', 'whoosh/fast_small_whoosh_03'],
+      'm': ['whoosh/medium_whoosh_01', 'whoosh/medium_whoosh_02', 'whoosh/designed_medium_whoosh_01'],
+      'l': ['whoosh/large_whoosh_02', 'whoosh/medium_whoosh_02', 'whoosh/designed_medium_whoosh_02']}
+SEMIS = [0, 1.5, -1.5, 1.0, -1.0]
+
+def pick_whoosh(d_prev, d_next, k):
+    """3 variants per size, rotated, with +-1.5 semitone pitch shifts so no two cuts sound the same."""
+    d = min(d_prev, d_next); sz = 's' if d < 1.0 else 'm' if d < 2.4 else 'l'
+    return WH[sz][k % 3], SEMIS[k % len(SEMIS)]
 
 KEY = [('guide|book|map|read', 'paper/page_turn_03', -22), ('free|coin|money|\\$|price', 'money/coin_drop_02', -26)]
 
-def build(plan_path, out, rel=-20):
+def build(plan_path, out, rel=-16):
     import re
     sc = json.load(open(plan_path))['scenes']
     durs = [s['seconds'] for s in sc]; texts = [s.get('text', '') for s in sc]
     total = sum(durs); buf = np.zeros(int((total + 1) * SR), np.float32)
     t = 0.0; last_click = -9
-    place(buf, 'impact/low_hit_02', 0.15, rel - 4, max_len=1.6)               # hook
+    place(buf, 'impact/low_hit_02', 0.15, rel + 4, max_len=1.6)               # hook
     for k, d in enumerate(durs):
         if k:                                                                  # cut into scene k
-            place(buf, pick_whoosh(durs[k - 1], d), t - 0.03, rel)
+            w, sm = pick_whoosh(durs[k - 1], d, k); place(buf, w, t - 0.02, rel, max_len=1.3, semis=sm)
             if d < 1.0 and t - last_click > 1.0:
                 place(buf, 'ui_click/designed_click_02', t + 0.02, rel - 6); last_click = t
             for pat, sid, r in KEY:
                 if re.search(pat, texts[k], re.I): place(buf, sid, t + 0.05, r, max_len=1.2); break
         if k == len(durs) - 2:                                                 # riser into payoff
-            place(buf, 'riser/whoosh_riser_01', t + d - 0.05, rel - 4, max_len=d)
+            place(buf, 'riser/whoosh_riser_01', t + d - 0.05, rel, max_len=d)
         t += d
-    place(buf, 'impact/low_hit_02', total - durs[-1] + 0.1, rel - 4, max_len=1.8)  # payoff
+    place(buf, 'impact/low_hit_02', total - durs[-1] + 0.1, rel + 6, max_len=1.8)  # payoff
     buf = buf[:int(total * SR)]
     import wave
     with wave.open(out, 'wb') as f:
@@ -77,5 +82,5 @@ def mix(video, vo_wav, sfx_wav, out, vo_delay_ms=350, dur=None):
     subprocess.run(cmd + ['-movflags', '+faststart', out], check=True)
 
 if __name__ == '__main__':
-    rel = float(sys.argv[sys.argv.index('--rel') + 1]) if '--rel' in sys.argv else -20
+    rel = float(sys.argv[sys.argv.index('--rel') + 1]) if '--rel' in sys.argv else -16
     build(sys.argv[1], sys.argv[2], rel)

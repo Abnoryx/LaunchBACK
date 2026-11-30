@@ -35,7 +35,7 @@ asset — nothing to register or tag; files added later are picked up on the nex
 describes them with CLIP (`gen.embed`). Ours land in `library/previews/` (commit them); bought scenes in
 `/home/user/tpl/previews/` (private, backed up to Kaggle by the script, never git).
 
-**Standing rules (user):** NEVER add separate captions: the on-screen kinetic text is the captions. ALWAYS add subtle SFX: `python3 -m gen.sfx <scene durations> out.wav -10`, mix at volume 0.5 under the VO (about 18 dB below it).
+**Standing rules (user):** NEVER add separate captions: the on-screen kinetic text is the captions. ALWAYS add subtle SFX from the library (`workflows/video/library/sfx/`, 85 indexed EarnEdits sounds, research in `library/sfx/PRACTICE.md`): `python3 -m gen.sfx plan.json sfx.wav` then `gen.sfx.mix(video, vo.wav, sfx.wav, out)`. Rules baked in: whoosh peak lands on the cut (pre-roll), 3 variants per size rotated with +-1.5 semitone pitch, <=1 SFX per ~1.2 s and never two within 250 ms, one hit on the hook, ONE layered hit on the payoff, riser into it, high-pass 140 Hz, sidechain-duck under the VO, SFX 6-18 dB under the voice, check on a phone speaker. Music: default NONE for voiced story reels (serious/personal, dense facts); if wanted use original/CC0, then Pixabay/Mixkit tracks without the Content ID shield, 12-18 dB under the VO (6-10 in gaps), keep licence files; never trending tracks on a business account.
 
 ## 1. Voice first
 **Default voice: "Jack John - Conversational and Upbeat"** (ElevenLabs Library, voice_id `7EzWGsX10sAS4c9m9cPf`, American male, picked by the user), model **`eleven_v4`**. The key is a network secret on api.elevenlabs.io (header xi-api-key), so just call the API.
