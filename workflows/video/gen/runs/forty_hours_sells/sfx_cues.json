@@ -1,139 +1,160 @@
 {
-"levels": {
-"whoosh": -21,
-"pop": -19,
-"bubble": -18,
-"tick": -24,
-"click": -16
-},
+"dir": "sfx_pack",
 "cues": [
-[
-"whoosh",
-2.333
-],
-[
-"whoosh",
-3.133
-],
-[
-"pop",
-3.76
-],
-[
-"whoosh",
-4.266
-],
-[
-"whoosh",
-8.4
-],
-[
-"pop",
-10.1
-],
-[
-"pop",
-10.8
-],
-[
-"pop",
-11.67
-],
-[
-"whoosh",
-12.4
-],
-[
-"whoosh",
-14.233
-],
-[
-"whoosh",
-16.567
-],
-[
-"bubble",
-18.14
-],
-[
-"bubble",
-19.0
-],
-[
-"bubble",
-19.84
-],
-[
-"whoosh",
-20.334
-],
-[
-"bubble",
-21.36
-],
-[
-"bubble",
-21.83
-],
-[
-"whoosh",
-22.334
-],
-[
-"whoosh",
-24.734
-],
-[
-"tick",
-24.95
-],
-[
-"tick",
-25.45
-],
-[
-"tick",
-25.95
-],
-[
-"tick",
-26.45
-],
-[
-"tick",
-26.95
-],
-[
-"whoosh",
-27.034
-],
-[
-"tick",
-27.45
-],
-[
-"tick",
-27.95
-],
-[
-"tick",
-28.45
-],
-[
-"tick",
-28.95
-],
-[
-"whoosh",
-29.034
-],
-[
-"whoosh",
-30.801
-],
-[
-"click",
-31.55
-]
+{
+"f": "EarnEdits-SFX Pack/05 Money and Coins/EarnEdits - Counting Banknotes.mp3",
+"t": 2.0,
+"db": -24,
+"dur": 0.5
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 2.533,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 3.333,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Digital Click 01.mp3",
+"t": 3.76,
+"db": -20
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+"t": 4.466,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 8.6,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Marimba Click 01.mp3",
+"t": 10.1,
+"db": -22
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Marimba Click 01.mp3",
+"t": 10.8,
+"db": -22
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Marimba Click 01.mp3",
+"t": 11.67,
+"db": -22
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 12.6,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+"t": 14.433,
+"db": -17,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 01.mp3",
+"t": 14.433,
+"db": -19,
+"dur": 1.2,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Fast Page Turn 01.mp3",
+"t": 15.3,
+"db": -22,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+"t": 16.767,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 18.14,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 19.0,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 19.84,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 20.534,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 21.36,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 21.83,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 22.534,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+"t": 24.934,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/02 Clocks and Alarms/EarnEdits - Clock Ticking 01.mp3",
+"t": 24.934,
+"db": -26,
+"dur": 4.3
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 27.234,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Dramatic Bass Hit.mp3",
+"t": 29.234,
+"db": -19,
+"dur": 1.5,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 31.001,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Mouse Click.mp3",
+"t": 31.55,
+"db": -14,
+"dur": 0.3
+}
 ]
 }
