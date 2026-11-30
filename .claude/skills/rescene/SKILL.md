@@ -45,6 +45,25 @@ What each stage gives (and why it's done this way):
   VLMs reproduce looks but get timing wrong.
 - **Text** (`text.py`): RapidOCR word boxes on changed frames, linked into word tracks with their own move keys.
 
+## 1a. Cross-check and tolerances (before step 2; researched 2026-11-30)
+- **Cuts, second opinion:** `ffmpeg -i <video> -vf "scdet=t=10,metadata=print:file=scd.txt" -f null -` (score 0–100,
+  default 10; 8–14 is the useful range; per-frame `lavfi.scd.score`). Every frame where ours and scdet disagree gets
+  looked at in the ±6-frame strip; never auto-add. PySceneDetect's defaults/benchmark-best (Content 27/31, Adaptive
+  3.0/3.5) use `min_scene_len` 0.6 s: far too long for reels (shots of 6–10 frames), keep our `min_gap` 6.
+- **Cut tolerance:** hard cut ±1 frame; known detector bias (LEARNINGS): whip +2 f, crossfade ±5 f, momentum-matched
+  whips can be missed entirely. Report each cut with its tolerance, not as exact.
+- **Camera:** one similarity/homography = one plane. Mask OCR boxes and big moving props before fitting; if RANSAC
+  inliers fall under ~half the points (foreground dominates), mark that span `camera: unreliable`, don't trust the
+  curve. Residual flow that changes with depth = 2.5D parallax: per-layer motion, not one global camera.
+- **Eases:** fit each segment in normalised time/value (0–1). AE's default influence is exactly 1/3, not 0.33.
+  Progress leaving 0–1 = overshoot/back ease: keep it, never clamp. One cubic can't fit → split (real moves need 1–7
+  segments). Key times ±1 frame; check by plotting fitted vs tracked curve before trusting a value.
+- **Text timing:** OCR runs on sampled/changed frames, so its in/out is quantised: bisect each word's first and last
+  legible frame at full frame rate. Type-on/stagger: store per-character (or per-word) delay, not one in-time.
+- **Font ID (manual until built):** crop the sharpest static frame of the largest word, render the same string in each
+  candidate and diff; report a top-3 shortlist, never "exact". Classifiers score 86–99% on clean Google-Fonts renders,
+  worse on compressed video. Missing font = listed for the user, never silently substituted.
+
 ## 1b. Save the transitions as separate assets (user rule, 2026-11-24)
 Every rescene run also exports each DISTINCT transition on its own, with a preview video the user can watch:
 ```bash
@@ -108,6 +127,9 @@ assets in `/home/user/tpl/lib/<project>/`, scores per shot. Read LEARNINGS.md fi
    (needs `pip install py_aep`; ~6 s). Everything the engine reads: comps, precomps, layers, parenting, keyframes + eases,
    expressions, effects, masks/mattes, mixed-style text runs, fonts, 3D layers, cameras, lights, markers, audio layers.
    → checked 2026-11-21: psych re-dump renders identical to the old dump (8 frames, mean diff ≤ 0.002).
+   **Parser pitfalls:** .aep is big-endian RIFX; parsers never evaluate expressions (an expression-driven value in the
+   dump is the pre-expression value) and spatial `value_at_time` is approximate; fields the parser doesn't know are
+   simply absent, so "not in the dump" ≠ "not used". Check layer stretch/time-remap against the mp4 in step 4.
 2. **Coverage report before any render** — BUILT: `python3 -m extract.aep_coverage <dump.json> [out.json]` (uses the
    engine's own effect list and expression classifier). Then render 5 frames of the opening shot at 360p on CPU and
    look at them next to the reel before going further: it caught a reversed fold and a trim bug in Sells. (cheap): list every effect match-name, expression and layer feature in the
@@ -177,3 +199,5 @@ Order and choices: `EXTRACT_PLAN.md` phases P2–P4 and the research report's ra
 
 ## EVERY version ships with the Edit Lab (user rule, 2026-11-26)
 Every rescene deliverable (first pass and every revision) comes with the Edit Lab until the user approves the final version (one lab per run, registered in `workflows/video/edit_room/labs.json` via `lab.py`; parallel runs never share a lab, scratch file, or resolver port/cache): the same shared page as /gen (`workflows/video/edit_room/`, checklist in `edit_room/README.md`). Render previews, upload clips (`asset:true`), `python3 workflows/video/edit_room/room_from_templates.py <lib/<reel>/templates> clips.json room.json "<title>"`, `python3 workflows/video/edit_room/build.py room.json page.html`, run `node workflows/video/edit_room/tests/run.cjs` TWICE (both must pass), publish with `{db:{}, assets:{}, comments:{}}` to the same artifact URL, give the link with the render. Read pins with ArtifactData (`pins/reel`) and resolve with `workflows/video/edit_room/resolve_pins.py --run gen/runs/<run>` (see /gen §6b).
+
+Sources: ffmpeg.org/doxygen/7.1/vf__scdet_8c_source.html · scenedetect.com/docs/api/detectors.html · raw.githubusercontent.com/Breakthrough/PySceneDetect/main/benchmark/README.md · arxiv.org/abs/2001.05238 · community.adobe.com (translate keyframeeasing to cubic beziers) · arxiv.org/abs/2602.13889 · lottiefiles.github.io/lottie-docs/aep · forticheprod.github.io/aep_parser/limitations
