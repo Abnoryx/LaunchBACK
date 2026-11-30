@@ -44,3 +44,10 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   s14 wave 0.293. TOO STILL: s02 brain, s04 shape, s11 scene 8. TOO BUSY: s13 pen trans. Lesson: a `nohup ... &` job dies when the
   tool call returns -> start with `setsid nohup ... < /dev/null & disown` and wait in the same call (or Monitor).
   Backlog added: check the 3D scenes (brain is a GLB) - `modelopts.json` is not passed to the Kaggle render.
+- 2026-11-29/30 Alex Hormozi (zip + reel fetched by a Kaggle job from the user's MEGA links, `kgl/jobs/mega_fetch.py`): batch scored 0.899
+  on "4 shots", but those 'shots' are sfx/footage layers (`10th reel_2.mp4`, `keyboard single taps.mp4`, `paper rustling.mp4`), not scenes.
+  Per real cut (22 inner cuts): 21 of 23 at 0.87-0.998, c22 0.00 and c23 0.36 (blank/very different, last ~140 frames). The very high scores
+  may be inflated: the project embeds `10th reel_2.mp4` (0-453 f), which may be the creator's own render of the reel; verify before trusting.
+  Fixes to make: (1) shot splitter must ignore audio-only/sfx footage and embedded-reel layers and use inner cuts when the "shots" don't match
+  them; (2) flag any footage layer that is a full render of the reel; (3) per-cut scoring should be the default whenever inner cuts >> shots.
+  Infra: MEGA is blocked from this container (plain-HTTP storage hosts) but works from a Kaggle job; kgl.run now percent-encodes output URLs.
