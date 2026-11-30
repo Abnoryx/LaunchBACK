@@ -114,6 +114,27 @@ timings). Strip-check each shot with CPU stills first. Render with `python3 -m g
 full rate (text readable and on screen, props right, transitions clean, nothing static). Fix, re-render. Add VO +
 whoosh per cut + own SFX, mix to −14 LUFS. Commit (force-add the render) and send.
 
+## 6a. Voice, SFX, music, final (learned on forty_hours_sells, 2026-11-28..30)
+In this order; every step is a user rule in REQUIREMENTS.md.
+1. **Script follows the video.** Once the reel is built, rewrite the VO script to say exactly each scene's on-screen words, in on-screen
+   order, at about the original template VO's word count per scene (~2.9 words/s; the template's lines are in the group's BREAKDOWN.md §3.1).
+   Give the user ONE copy-paste paragraph (for ElevenLabs) plus a per-scene table. They record it themselves; don't time a VO that reads a
+   different text (ask instead).
+2. **Place the take on the template's ORIGINAL pacing.** Video timing never changes (the user rejected time-warping). Cut the take only at
+   its own silences (`silencedetect` + a syllable count per stretch to map stretches to lines; no transcription model is reachable here), put
+   each sentence where its scene's words come in (`gen/vo_place.py` + `vo_*_placement.json`; read reveal times from timestamped frame
+   strips). Never add pauses inside a sentence or at the ending; never chop lines into word-sized pieces; keep sentence gaps around 1 s.
+3. **SFX = the user's EarnEdits pack** (`earnedits-sfx-pack.zip`, unzip into the run's `sfx_pack/`, never commit): cue sheet `sfx_cues.json`
+   for `gen/sfx_mix.py` — small whooshes landing on cuts (peak-aligned), a hit on slams, clicks/marimba on word reveals and chat bubbles,
+   ticking under clocks, mouse click on button presses, -14..-26 dB. Synthesized SFX were rejected.
+4. **Music:** a subtle original instrumental (Higgsfield `elevenlabs_music_v2_5`, force_instrumental, ~11 credits for 2 takes), `music` in
+   the cue sheet at -36 dB RMS + 6 dB duck under the voice (= ~10 dB under it in gaps). Epidemic Sound downloads are blocked here.
+5. **Master:** `loudnorm=I=-14:TP=-1.5` on the mix, then mux.
+6. **Final video:** `build.py final` (samples 4, full res) -> `python3 -m kgl.render_multi` (Kaggle, ~1.5 h for 17 scenes; the CPU is
+   ~16x slower at final quality), then `stitch.py <dir> <out> 1080:1920` (its default is 540:960!) and ffprobe the deliverable before
+   calling it 1080p. A still photo standing in for moving footage gets a slow push-in so the shot never freezes (`ZOOM` in build.py).
+7. Copy to `workflows/video/renders/<run>_1080p.mp4`, send, Edit Lab.
+
 ## 6b. EVERY version ships with the Edit Lab (user rule, 2026-11-25/26)
 
 **Mandatory:** the first render AND every later round come with the Edit Lab (the Edit Room page, current shared template in `workflows/video/edit_room/`, full checklist in `edit_room/README.md`) until the user approves the final version. **One lab (artifact) per run**, registered in `edit_room/labs.json` via `edit_room/lab.py`; parallel runs never share a lab, a scratch file or a resolver port/cache (see `edit_room/README.md`). Test it TWICE (`node edit_room/tests/run.cjs`, both runs must pass) before publishing, republish to the same artifact URL, and hand the link over with the render. Don't ask the user to describe scenes in chat, let them point.
@@ -142,6 +163,13 @@ Learning works through the user's notes turning into rules — never through pop
 - New shots/props: just put the file in the library — the next run finds it, renders its preview and describes it.
 - Commit + push `gen/runs/<name>/`, new `library/previews/`, and the updated rules and learnings.
 
+## 8. Post (once the user says so)
+Use the `postzen` skill: caption written for the user's ICP (`.claude/skills/postzen/icp.md`) as one copy-paste block, 3-5 niche hashtags,
+time from PostZen best-time or Tue-Thu 12:30 pm ET. "Wednesday" means the date the user means: when it's ambiguous ("Wednesday" said
+on a Monday), say the exact date back before scheduling. Upload via `POST /v1/media/presign` + PUT, create with `scheduledFor` (ISO with
+offset) + `settings.postType: reel`, report the post id and status from the API, log it in `gen/runs/<run>/posted.md`, then
+`python3 -m gen.usage record <group> <run>`.
+
 ## Not built yet (say so when relevant)
-ElevenLabs needs connecting (key + voice id). Music bed selection, automatic SFX library, render backends other than
-Kaggle/local CPU.
+ElevenLabs API (the user records VO in ElevenLabs and uploads the mp3). A transcription model (Hugging Face is blocked; VO lines are
+mapped by pauses + syllable counts). Render backends other than Kaggle/local CPU.
