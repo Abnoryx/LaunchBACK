@@ -5,7 +5,7 @@ usage: python3 -m kgl.run <job.py> <out_dir> [input files/dirs ...] [--name resc
   to <out_dir>. Prelude: NVIDIA GL/Vulkan drivers are installed so Chrome/WebGL uses the GPU (see REQUIREMENTS.md).
 - Auth: the Kaggle key is injected by the environment's proxy for www.kaggle.com (never stored here).
   User name: env KAGGLE_USER or ~/.kaggle/kaggle.json."""
-import argparse, io, json, os, sys, tarfile, time, urllib.request, urllib.error, base64
+import argparse, io, json, os, sys, tarfile, time, urllib.request, urllib.error, urllib.parse, base64
 
 API = 'https://www.kaggle.com/api/v1'
 AUTH = 'Basic ' + base64.b64encode(b'dummy:proxy-injected').decode()   # the proxy replaces it with the saved key
@@ -111,7 +111,7 @@ def main():
         name = f['fileName']
         if not name.startswith('out/'): continue
         dst = os.path.join(a.out, name[4:]); os.makedirs(os.path.dirname(dst) or '.', exist_ok=True)
-        urllib.request.urlretrieve(f['url'], dst)
+        urllib.request.urlretrieve(urllib.parse.quote(f['url'], safe=":/?&=%@+~#"), dst)   # file names with spaces/emoji/curly quotes broke the URL
     print(f'{s} in {time.time() - t0:.0f}s -> {a.out}')
     sys.exit(0 if s == 'complete' else 1)
 
