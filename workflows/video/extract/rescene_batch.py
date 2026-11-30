@@ -41,11 +41,19 @@ DUMP = f'{LIB}/{N}.json'
 if stage(2, 'dump', DUMP): sh(sys.executable, '-m', 'extract.aep_dump', aep, DUMP)
 d = json.load(open(DUMP))
 def pick_root(d):
-    """Top-level timeline = a comp no other comp uses as a layer source; most enabled layers wins (audio-only comps lose)."""
-    names = {c['name'] for c in d['comps']}
-    used = {l.get('src') for c in d['comps'] for l in c.get('layers', []) if l.get('src') in names}
-    top = [c for c in d['comps'] if c['name'] not in used] or d['comps']
-    return max(top, key=lambda c: (sum(1 for l in c.get('layers', []) if l.get('enabled', True)), round(c['dur'], 1)))['name']
+    """The comp that BUILDS the picture: long enough to cover the reel, most visual layers (text, shapes, cameras, 3D,
+    nested comps). Sound-design wrappers that only hold one rendered video plus sfx lose (Hormozi lesson)."""
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.reel],
+                               capture_output=True, text=True).stdout.strip() or 0)
+
+    def score(c):
+        ls = [l for l in c.get('layers', []) if l.get('enabled', True)]
+        return (sum(1 for l in ls if l.get('type') in ('TextLayer', 'ShapeLayer', 'CameraLayer', 'ThreeDModelLayer') or l.get('src_type') == 'CompItem'),
+                len(ls))
+    cands = [c for c in d['comps'] if c['dur'] >= 0.8 * dur] or d['comps']
+    best = max(cands, key=score)
+    if score(best)[0] < 3: print(f'WARNING: best root {best["name"]!r} has almost no visual layers - this may be a sound-only project', flush=True)
+    return best['name']
 
 
 root = a.root or pick_root(d)
