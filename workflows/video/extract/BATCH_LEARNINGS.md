@@ -58,3 +58,10 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   CC Vector Blur). Lesson: the earlier 0.98 was a sound wrapper around the creator's finished video - never send a batch video before checking the root's layers.
   New: `--local` renders on CPU (needs `npm ci` and ghostscript here), `--tag` keeps local and Kaggle outputs apart.
   Backlog: implement Glow / Noise HLS Auto / Roto Brush first (they are in the real comp); Fire comps only matter if a scene uses them.
+- 2026-11-30 Hormozi v2 (only the 3 CC Jaws scenes re-rendered via `--only s03,s04,s05 --reuse batch/r1`, local CPU): mean 0.643 -> 0.722.
+  s03 0.275 -> 0.952 (pass), s04 0.370 -> 0.726 (still < 0.80 paper bar), s05 0.859 unchanged. Still failing: s04, s07 (.24, STATIC), s08 (.57, STATIC), s10 (.61), s13 (.70, TOO STILL).
+  Cause found: engine CC Jaws measured `Center` from the padded rect origin; shape layers are drawn around their anchor so the opening sat in the corner and the black cover hid
+  the scene. Fixed (centre shifted by rect centre - half layer size). SAME PATTERN (`c - rect[0]`) is used by twirl, spinblur, optics etc. -> likely the same bug for shape
+  layers; check them next. Added Glow (approx, ADBE Glo2; threshold is 0-255 in the dump), Brightness & Contrast, Noise HLS Auto alias.
+  Method that worked: single-frame render of the failing scene + reel frame side by side, disable one layer at a time in a copy of the dump to bisect, then one `console.warn`
+  (render.mjs only forwards warnings/errors from the page) to print rect/params. Backlog: s07/s08 (static) next; Sharpen/Unsharp/Lumetri/Roto Brush still unsupported.
