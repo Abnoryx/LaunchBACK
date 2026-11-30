@@ -3,5 +3,10 @@
   "group": "gen",
   "run": "michelin_gen",
   "date": "2026-11-25"
+ },
+ {
+  "group": "sells",
+  "run": "forty_hours_sells",
+  "date": "2026-11-30"
  }
 ]

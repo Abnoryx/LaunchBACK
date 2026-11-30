@@ -1,0 +1,1 @@
+- 2026-11-30: scheduled Instagram Reel @launch.back for 2026-12-02 12:30 ET (17:30 UTC), PostZen post m178be6ha1rk7ptc7dw0xhzqjx8k7cc8, status scheduled; video renders/forty_hours_sells_1080p.mp4 (VO take v3, original pacing); ICP caption + 5 niche hashtags.
