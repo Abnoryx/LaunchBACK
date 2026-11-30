@@ -37,8 +37,14 @@ describes them with CLIP (`gen.embed`). Ours land in `library/previews/` (commit
 
 ## 1. Voice first
 **Default voice: "Jack John - Conversational and Upbeat"** (ElevenLabs Library, voice_id `7EzWGsX10sAS4c9m9cPf`, American male, picked by the user), model **`eleven_v4`**. The key is a network secret on api.elevenlabs.io (header xi-api-key), so just call the API.
-**Free-tier trap (verified 2026-11-30):** free ElevenLabs accounts get HTTP 402 `paid_plan_required` for ANY Library voice over the API (stock/premade voices like Liam `TX3LPaxmHKxFdv7VOQHJ` and George `JBFqnCBsd6RMkjVDRZzb` work). So: if the plan is paid, call the API with Jack John; if still free, ask the user to generate the mp3 in the ElevenLabs website with Jack John + Eleven v4 (give them the script and speed ~1.1 if the VO is over the reel length) or to upgrade. Never silently swap voices. Instant voice cloning is also paid-only.
-Fit rule: VO length must match the reel (+-3%); speed up to 1.2 or tighten words before touching scene timings. Normalise to -14 LUFS, mux, then ffprobe-check that the audio stream exists before anything is scheduled.
+**Free-tier trap (verified 2026-11-30):** free ElevenLabs accounts get HTTP 402 `paid_plan_required` for ANY Library voice over the API (stock/premade voices like Liam `TX3LPaxmHKxFdv7VOQHJ` and George `JBFqnCBsd6RMkjVDRZzb` work). So: if the plan is paid, call the API with Jack John; if still free, ask the user to generate the mp3 in the ElevenLabs website with Jack John + Eleven v4 (give them the already-fitted script, see recipe below) or to upgrade. Never silently swap voices. Instant voice cloning is also paid-only. Free tier = 10k credits/month, no commercial licence, attribution required — flag this before a free-tier VO goes on the brand account.
+**Eleven v4 facts (docs, 2026-11):** only Stability + Similarity; **no Speed or Style setting, no SSML** (speed control exists only on Flash v2/v2.5 — never swap models for it). Pace and emotion go in the text: one square-bracket audio tag per clause, right before its words (`[excited]`, `[rushed]`, `[slowly]`, `[whispers]`); `...` for a short beat, `[pause]` sparingly (many break tags destabilise the read). Stiff read -> lower Stability a notch; drifting between takes -> raise it. Up to 10k chars/request. Generate 2–3 takes, keep the best.
+**VO-fitting recipe** (target: VO = reel length +-3%, ~2.6 words/s = `words_per_second`):
+1. Budget words before generating: `reel_seconds * 2.6`; cut words (show the user the diff, never silently) until the script fits.
+2. One request for the whole script (keeps prosody); if it must be split, send `previous_text`/`next_text` (or `previous_request_ids`, max 3) with the same model so the joins match.
+3. Still long: add `[rushed]` on filler lines, drop `[pause]`s; last resort `ffmpeg -af atempo=<=1.08` (pitch-safe, audible above ~1.1). Short: let scenes breathe on their FULL windows, never pad with silence mid-sentence.
+4. Timestamps: `/with-timestamps` (what `gen.voice` calls) -> `words.json`; v4 support there is unconfirmed in the docs — if it errors, align the mp3 (ElevenLabs forced alignment or local Whisper) instead of estimating.
+5. Mix: VO -14 LUFS integrated, true peak <= -1 dBTP (`loudnorm=I=-14:TP=-1:LRA=7`, two-pass), music bed 12–18 dB under the voice/ducked; mux, then ffprobe-check the audio stream exists before anything is scheduled.
 `python3 -m gen.voice gen/runs/<name>/script.txt gen/runs/<name>` -> `vo.mp3` + `words.json` (word timestamps; voice from `gen/config.json`). Not connected yet -> skip; timing is estimated and retimed later.
 First time: ask for the key with the secure credential form (host api.elevenlabs.io, header xi-api-key) and the
 voice id. Never ask for keys in chat.
@@ -47,7 +53,9 @@ voice id. Never ask for keys in chat.
 `python3 -m gen.beats gen/runs/<name>/script.txt [--words gen/runs/<name>/words.json] > gen/runs/<name>/beats.json`
 1–5 on-screen words per beat (text = VO), hook first, payoff last. Check the script shape: hook ≤10 words with a
 curiosity gap, short setup, 3–5 punchy points, payoff. Suggest tighter wording to the user if it's weak (never rewrite
-silently).
+silently). Retention: watch time/completion, then sends, rank Reels, and many viewers decide in the first 1.5–3 s — so
+frame 1 already moves and shows the hook text (no logo/intro, no slow fade-in), the hook is spoken AND on screen, and a
+new beat or open question lands every few seconds so there is no "dead" stretch; end on the payoff, not a long outro.
 
 ## 3. Creative direction (the Michelin way) -> `gen/runs/<name>/brief.md`
 - One-line concept; **visual spine**: 2 recurring props that carry the story (e.g. tyre = money, red book = audience)
@@ -55,6 +63,9 @@ silently).
 - World flips paper <-> dark every 1–3 shots; ≤3 invert flashes on world flips; camera never still; a new element
   every ≤0.5 s; kinetic type is the hero (most viewers are muted); phone-first big type and safe margins.
 - Brand kit (picks): red accent, one font pairing + one caption style, arrow whip transition, logo sting, own finish.
+- Captions/type (1080x1920): keep words out of the top ~220 px, bottom ~420 px and right ~120 px (Instagram UI);
+  1–5 words per card, max 2 lines, >= `min_text_px` (60), stroke/shadow so it reads on any background, word-timed to `words.json`
+  (active word in the red accent), on screen >= ~0.3 s per word.
 - Brand care: commentary words only — no third-party logos, mascots or marks.
 
 ## 4. Pick ONE group, plan its exact scenes -> `gen/runs/<name>/plan.json` + selects video + sign-off
@@ -105,6 +116,16 @@ timings). Strip-check each shot with CPU stills first. Render with `python3 -m g
 full rate (text readable and on screen, props right, transitions clean, nothing static). Fix, re-render. Add VO +
 whoosh per cut + own SFX, mix to −14 LUFS. Commit (force-add the render) and send.
 
+**Pre-send QA (every version; say in the report what passed):**
+- [ ] `ffprobe`: 1080x1920 (540x960 for preview rounds), 30 fps, H.264 + AAC 48 kHz, audio stream present (no silent reels).
+- [ ] `ffmpeg -af ebur128=peak=true`: -14 +-1 LUFS integrated, true peak <= -1 dBTP; VO intelligible over music/SFX.
+- [ ] VO length = reel +-3%; first word lands in the first 0.5 s; last word before the logo sting; no clipped word at a cut.
+- [ ] Frame 1 shows motion + hook text; no frame > 0.5 s without a new element or camera move.
+- [ ] Every on-screen word matches the VO/script (spelling, numbers), inside the safe zone, readable at phone size.
+- [ ] Two full check passes done (every 3rd frame + every cut at full rate); transitions only from the user's set.
+- [ ] Assets: real-first rule met, credits in `brief.md`, every generated stand-in listed; no third-party logos/handles.
+- [ ] Edit Lab published/updated for this version and both test runs pass; cooldown recorded after delivery.
+
 ## 6b. EVERY version ships with the Edit Lab (user rule, 2026-11-25/26)
 
 **Mandatory:** the first render AND every later round come with the Edit Lab (the Edit Room page, current shared template in `workflows/video/edit_room/`, full checklist in `edit_room/README.md`) until the user approves the final version. **One lab (artifact) per run**, registered in `edit_room/labs.json` via `edit_room/lab.py`; parallel runs never share a lab, a scratch file or a resolver port/cache (see `edit_room/README.md`). Test it TWICE (`node edit_room/tests/run.cjs`, both runs must pass) before publishing, republish to the same artifact URL, and hand the link over with the render. Don't ask the user to describe scenes in chat, let them point.
@@ -133,6 +154,18 @@ Learning works through the user's notes turning into rules — never through pop
 - New shots/props: just put the file in the library — the next run finds it, renders its preview and describes it.
 - Commit + push `gen/runs/<name>/`, new `library/previews/`, and the updated rules and learnings.
 
+## Known pitfalls
+- v4 has no speed setting: "speed 1.1" advice from older models does nothing — fit by words (§1 recipe).
+- Free-tier 402 on Library voices; free output also needs attribution and is non-commercial.
+- Splitting the VO into per-scene requests without `previous_text`/`next_text` gives mismatched tone at the joins.
+- Too many `[pause]`/break tags or several tags per clause make v4 read unstably; re-roll rather than stack tags.
+- Loudness: normalising before the music/SFX mix pushes the final over -1 dBTP — measure the FINAL mix, not the VO.
+- Text in the bottom ~420 px hides under the caption/audio bar; check a frame with the Reels UI overlay in mind.
 ## Not built yet (say so when relevant)
-ElevenLabs needs connecting (key + voice id). Music bed selection, automatic SFX library, render backends other than
-Kaggle/local CPU.
+Music bed selection, automatic SFX library, render backends other than Kaggle/local CPU.
+
+Sources: elevenlabs.io/docs/best-practices/prompting/eleven-v4 · elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4 ·
+elevenlabs.io/docs/api-reference/text-to-speech-with-timestamps · elevenlabs.io/docs/eleven-creative/quickstart ·
+elevenlabs.io/pricing/api · later.com/blog/instagram-reels-algorithm · opus.pro/blog/instagram-reels-hook-formulas ·
+hopperhq.com/blog/instagram-reel-size · forasoft.com/learn/audio-for-video/articles-audio/lufs-targets-per-platform-2026 ·
+opus.pro/blog/video-captions-for-maximum-readability
