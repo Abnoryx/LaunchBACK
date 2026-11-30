@@ -65,3 +65,7 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   layers; check them next. Added Glow (approx, ADBE Glo2; threshold is 0-255 in the dump), Brightness & Contrast, Noise HLS Auto alias.
   Method that worked: single-frame render of the failing scene + reel frame side by side, disable one layer at a time in a copy of the dump to bisect, then one `console.warn`
   (render.mjs only forwards warnings/errors from the page) to print rect/params. Backlog: s07/s08 (static) next; Sharpen/Unsharp/Lumetri/Roto Brush still unsupported.
+- 2026-11-30 Edit Lab for Hormozi v2: https://claude.ai/artifact/1KLpbon16hAnGkQEWrjR97 (registered in `edit_room/labs.json` as `hormozi`). Flow that works for a batch run:
+  stub publish to get the URL -> copy clips into the scratchpad (the asset upload only reads there) -> upload (14 files in one call) -> `room_from_templates.py` -> `build.py`
+  -> fixtures + `node tests/run.cjs` twice -> publish the same file path with `url`. The lab test hardcoded 20 thumbnails (gen reels); now compares against the real thumbnail count.
+  The built page keeps the template title "LaunchBack Edit Room"; sed it to "<Run> Edit Lab" in the scratch copy so labs are distinguishable in the gallery.
