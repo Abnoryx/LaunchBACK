@@ -77,3 +77,5 @@ Read this before any video work. Every rule below came from the user; keep it cu
 
 - **No separate captions, ever** (user, 2026-11-30): the reel's own on-screen kinetic text IS the caption track at all times. Never burn in or add a second subtitle/caption layer. (The Instagram post caption text in PostZen is separate and still written.)
 - **Subtle SFX on every reel** (user, 2026-11-30): a quiet synthesized bed (`gen/sfx.py`: soft whoosh on each cut, tick on very short scenes, low thud before the end), mixed ~18 dB under the VO; never competes with the voice. VO must stay intelligible.
+
+- **Regular posting days** (user, 2026-11-30): Mon 23:00 UTC, Wed 18:00 UTC, Fri 18:00 UTC on @launch.back; see `posting_schedule.json` and the postzen skill. First Michelin slot: Mon 2026-12-07 23:00 UTC.

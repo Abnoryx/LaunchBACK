@@ -1,0 +1,11 @@
+{
+ "account": "instagram @launch.back (PostZen accountId j97c875mefv7strge0xgxfnpbx8gyg3c)",
+ "audience": "English-speaking micro creators (US, GB, CA, AU, NZ, IE, ZA)",
+ "decided": "2026-11-30 (user)",
+ "regular_days": [
+  {"day": "Mon", "utc": "23:00", "local": "6 pm ET / 3 pm PT / 11 pm UK-IE / 10 am Tue Sydney / noon Tue Auckland"},
+  {"day": "Wed", "utc": "18:00", "local": "1 pm ET / 10 am PT / 6 pm UK-IE / 8 pm ZA"},
+  {"day": "Fri", "utc": "18:00", "local": "1 pm ET / 10 am PT / 6 pm UK-IE / 8 pm ZA"}
+ ],
+ "notes": "Times are hypotheses (Buffer, Sprout, Later disagree). Slots fixed in UTC; local times shift 1 h with daylight saving. Test 3 weeks, compare first-hour reach and skipRate in Insights / GET /v1/analytics/best-time, then adjust. Free plan = 20 posts/month (UTC month); 3 posts/week fits (about 13/month). Never publish or schedule without an explicit ask in that turn."
+}

@@ -66,6 +66,7 @@ A reel without a voice-over or audio is NOT scheduled or posted unless the user 
 Sources still conflict: Buffer (9.6M posts, Sep 2026) says Reels do best 6-11 pm local, Wed/Thu strongest; Sprout (2026) says Tue 1-7 pm, Wed 12-9 pm local; Later (975K reels) says midnight, Monday. No source clearly beats the plan, so keep it:
 - **Primary 18:00 UTC Tue-Thu** = 1 pm ET / 10 am PT / 6 pm UK+IE / 8 pm ZA (Nov-Mar). Only slot where US, UK/IE and ZA are all awake; inside Sprout's window, start of Buffer's evening window for UK/IE/ZA.
 - **Secondary 23:00 UTC** = 6 pm ET / 3 pm PT / 10 am Sydney / noon Auckland. Matches Buffer's Reels evening window for the US East coast; use it if Insights shows US-heavy or AU/NZ followers.
+- **Regular posting days (user, 2026-11-30): Mon 23:00 UTC, Wed 18:00 UTC, Fri 18:00 UTC** — stored in `workflows/video/posting_schedule.json`. Default to the next free slot there when the user says "post it"/"best time", but still show caption/media/time and wait for the explicit ask. Tue/Thu 18:00 UTC stay valid one-offs.
 - Daylight saving: slots stay fixed in UTC; local times shift by 1 h (US/UK/IE from Mar, AU/NZ from Apr/Oct). Restate local times when scheduling.
 - Test 3 weeks, compare first-hour reach and `skipRate`, then lock; switch to `GET /v1/analytics/best-time` once it returns slots.
 
