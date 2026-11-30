@@ -769,10 +769,20 @@ export class Engine {
             uOff: [(off[0] - rect[0]) * sx, (off[1] - rect[1]) * sx] }, { uTex: cur });
           swap(o); break;
         }
-        case 'ADBE Noise HLS2': case 'ADBE Noise HLS': {
-          const o = g.target(cur.w, cur.h), auto = e.m === 'ADBE Noise HLS2' && PM('0006', 0) === 0;
+        case 'ADBE Noise HLS2': case 'ADBE Noise HLS': case 'ADBE Noise HLS Auto2': {   // Auto = new grain every frame
+          const o = g.target(cur.w, cur.h), auto = e.m === 'ADBE Noise HLS Auto2' || (e.m === 'ADBE Noise HLS2' && PM('0006', 0) === 0);
           g.run('noisehls', o, { uL: PM('0003', 0) / 100, uPh: auto ? Math.floor(t * comp.fps) : PM('0006', 0), uGrain: Math.max(1, PM('0005', 1) * sx) }, { uTex: cur });
           swap(o); break;
+        }
+        case 'ADBE Glo2': { // AE Glow, approx: threshold (%), blur by radius, add back * intensity (params 0002 threshold, 0003 radius, 0004 intensity)
+          const bt = g.target(cur.w, cur.h); g.run('bright', bt, { uT: PM('0002', 60) > 100 ? PM('0002', 60) / 255 : PM('0002', 60) / 100 }, { uTex: cur });   // threshold is 0-255 in the dump (183 = 72 %)
+          const w = Math.max(1, PM('0003', 10) * sx * 0.5), bl = g.blur(bt, w, w); g.release(bt);
+          const o = g.target(cur.w, cur.h); g.run('add', o, { uK: PM('0004', 1) }, { uTex: bl, uDst: cur });
+          g.release(bl); swap(o); break;
+        }
+        case 'ADBE Brightness & Contrast 2': { // legacy B&C: brightness adds b/255, contrast scales about mid grey (exposure op: rgb*2^x + y)
+          const b = PM('0001', 0) / 255, k = Math.max(0.01, 1 + PM('0002', 0) / 100);
+          swap(g.color(cur, 3, { uA: [Math.log2(k), 0.5 - 0.5 * k + b, 1, 0] })); break;
         }
         case 'S_Glow': { // approx: threshold, blur by glow width, add back * brightness
           const bt = g.target(cur.w, cur.h); g.run('bright', bt, { uT: PM('0052', 0.6) }, { uTex: cur });
