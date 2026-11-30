@@ -61,4 +61,12 @@ Built and tested against a mock GitHub API (list, delete template/asset, edit no
 
 - **Edit Lab (build 11+):** `workflows/video/edit_room/` (README = ship checklist; template.html; build.py; tests/run.cjs). Published artifact https://claude.ai/artifact/6xxWDVcMFoMxEH9b1iZHJ6 for the Michelin run. Every render version must ship with it until the user approves the final.
 
+- **/gen monkey_jar (2026-11-30), Hormozi group:** script cut to the Hormozi reel's timing (`gen/runs/monkey_jar/script_hormozi.md`,
+  sent to the user); waiting on the user's own VO recording. Music bed generated with Higgsfield ElevenLabs Music v2.5 (5.82 credits,
+  royalty-free, 40 s): `gen/runs/monkey_jar/audio/music_bed.mp3`. SFX: use the Hormozi project's own sfx comp
+  (`sfx earnera 10th reel (converted).aep/sfx/` inside the zip) plus the other template zips' whooshes. Licensed, so never in git.
+  Hormozi source files: kernel output of Kaggle `mega-fetch` (reel mp4 + 546 MB zip; URLs must be percent-encoded) -> `/home/user/tpl/hz/`.
+  The Hormozi lib (dump/templates) was never backed up to Kaggle. Rebuild with
+  `python3 -m extract.rescene_batch /home/user/tpl/hz/hormozi.zip /home/user/tpl/hz/reel.mp4 hormozi --root "10th reel" --until 7`.
+  That needs `pip install py_aep`, which the auto-mode check refused in this session, so the user must allow it. Then run `kgl.tpl_backup backup`.
 - **Open for round 3 (2026-11-28):** the Michelin reel's Instagram post/profile cards (assets_gen/out/ui_post.jpg, ui_profile.jpg) and S07 B-roll are still AI-generated; per the new REAL-first rule they need a real launch.back screenshot and a real free clip (Wikimedia was rate-limiting, user to supply or retry later).
