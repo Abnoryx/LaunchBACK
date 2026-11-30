@@ -35,6 +35,8 @@ asset — nothing to register or tag; files added later are picked up on the nex
 describes them with CLIP (`gen.embed`). Ours land in `library/previews/` (commit them); bought scenes in
 `/home/user/tpl/previews/` (private, backed up to Kaggle by the script, never git).
 
+**Standing rules (user):** NEVER add separate captions: the on-screen kinetic text is the captions. ALWAYS add subtle SFX: `python3 -m gen.sfx <scene durations> out.wav -10`, mix at volume 0.5 under the VO (about 18 dB below it).
+
 ## 1. Voice first
 **Default voice: "Jack John - Conversational and Upbeat"** (ElevenLabs Library, voice_id `7EzWGsX10sAS4c9m9cPf`, American male, picked by the user), model **`eleven_v4`**. The key is a network secret on api.elevenlabs.io (header xi-api-key), so just call the API.
 **Free-tier trap (verified 2026-11-30):** free ElevenLabs accounts get HTTP 402 `paid_plan_required` for ANY Library voice over the API (stock/premade voices like Liam `TX3LPaxmHKxFdv7VOQHJ` and George `JBFqnCBsd6RMkjVDRZzb` work). So: if the plan is paid, call the API with Jack John; if still free, ask the user to generate the mp3 in the ElevenLabs website with Jack John + Eleven v4 (give them the already-fitted script, see recipe below) or to upgrade. Never silently swap voices. Instant voice cloning is also paid-only. Free tier = 10k credits/month, no commercial licence, attribution required — flag this before a free-tier VO goes on the brand account.
