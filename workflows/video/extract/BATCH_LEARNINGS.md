@@ -51,3 +51,10 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   Fixes to make: (1) shot splitter must ignore audio-only/sfx footage and embedded-reel layers and use inner cuts when the "shots" don't match
   them; (2) flag any footage layer that is a full render of the reel; (3) per-cut scoring should be the default whenever inner cuts >> shots.
   Infra: MEGA is blocked from this container (plain-HTTP storage hosts) but works from a Kaggle job; kgl.run now percent-encodes output URLs.
+- 2026-11-30 Hormozi REAL run (root = `10th reel`, 13 shots, paper/dark bars applied, Kaggle 540p after ~2 h queue; local CPU render
+  (`--local --tag _local`, 3 scenes parallel, ~2 s/frame/process) ran as backup): mean SSIM 0.643. Pass: s01 .88, s02 .90, s05 .86, s06 .86, s12 .80.
+  Fail: s03 .28, s04 .37, s07 .24, s08 .57, s10 .61, s13 .70 (paper). STATIC: s07, s08; TOO STILL: s03, s13.
+  Coverage: 16 unsupported effects (Glow, Noise HLS Auto, Roto Brush & Refine Edge in `10th reel`; Fire comps: Scatter, CC Composite, CC Particle Systems II,
+  CC Vector Blur). Lesson: the earlier 0.98 was a sound wrapper around the creator's finished video - never send a batch video before checking the root's layers.
+  New: `--local` renders on CPU (needs `npm ci` and ghostscript here), `--tag` keeps local and Kaggle outputs apart.
+  Backlog: implement Glow / Noise HLS Auto / Roto Brush first (they are in the real comp); Fire comps only matter if a scene uses them.
