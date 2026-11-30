@@ -10,9 +10,10 @@ TPL = '/home/user/tpl'
 ap = argparse.ArgumentParser()
 ap.add_argument('zip'); ap.add_argument('reel'); ap.add_argument('name')
 ap.add_argument('--root'); ap.add_argument('--stage', type=int, default=1, help='start at this stage'); ap.add_argument('--baseline')
-ap.add_argument('--local', action='store_true', help='render on this CPU instead of Kaggle (slow)')
+ap.add_argument('--local', action='store_true', help='render stage 8 on this CPU (3 scenes in parallel) instead of Kaggle')
+ap.add_argument('--tag', default='', help='suffix for the batch output folder/report, so a local run and a Kaggle run can coexist (e.g. _local)')
 a = ap.parse_args()
-N = a.name; LIB = f'{TPL}/lib/{N}'; SRC = f'{TPL}/src/{N}'
+N = a.name; LIB = f'{TPL}/lib/{N}'; SRC = f'{TPL}/src/{N}'; BATCH = f'{LIB}/batch{a.tag}'
 os.makedirs(LIB, exist_ok=True)
 
 
@@ -91,17 +92,42 @@ if not os.path.exists(PAR) and 'shots' in sj:   # scenes = project shot boundari
         if len(r.stdout) and np.frombuffer(r.stdout, np.uint8).mean() > 127: paper.append(nm)
     json.dump(dict(cuts=cuts, names=names, fps=sj.get('fps', 30), paper=paper), open(PAR, 'w'))
 # 8 render 540p
-OUT = f'{LIB}/batch/r1'; STITCH = f'{OUT}/{N}_540p.mp4'
+OUT = f'{BATCH}/r1'; STITCH = f'{OUT}/{N}_540p.mp4'
 FOOT = f'{LIB}/assets'
-if stage(8, 'render 540p', STITCH):
+def render_local():
+    """CPU render, 3 scenes at a time (4 cores), then stitch. ~2 s/frame at 540p per process."""
+    from concurrent.futures import ThreadPoolExecutor
+    pj = json.load(open(PAR)); cuts_, names_ = pj['cuts'], pj['names']; fps_ = pj.get('fps', 30)
+    foot = f'{FOOT},{VID}/library/assets'; luts = f'{FOOT}/luts.json'
+
+    def one(i):
+        lab = names_[i].split(' ')[0]; o = f'{OUT}/{lab}.mp4'
+        if os.path.exists(o): return lab, True
+        cmd = ['node', 'render.mjs', '--project', DUMP, '--footage', foot, '--comp', root, '--from', f'{cuts_[i] / fps_:.4f}',
+               '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', '--preview', '540', '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
+        if os.path.exists(luts): cmd += ['--luts', luts]
+        r = subprocess.run(cmd, cwd=f'{VID}/engine', capture_output=True, text=True)
+        ok = r.returncode == 0 and os.path.exists(o)
+        print(lab, 'ok' if ok else 'FAILED ' + r.stderr[-300:], flush=True); return lab, ok
+    shutil.rmtree('/tmp/ec-%s-0' % N, ignore_errors=True)
+    with ThreadPoolExecutor(3) as ex: res = list(ex.map(one, range(len(names_))))
+    good = [l for l, ok in res if ok]
+    open(f'{OUT}/list.txt', 'w').write('\n'.join(f"file '{OUT}/{l}.mp4'" for l in good))
+    sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/list.txt', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', STITCH)
+    if len(good) < len(names_): print('WARNING: scenes failed:', [l for l, ok in res if not ok], flush=True)
+
+
+if stage(8, 'render 540p', STITCH) and a.local:
+    os.makedirs(OUT, exist_ok=True); render_local()
+elif stage(8, 'render 540p', STITCH):
     os.makedirs(OUT, exist_ok=True)
     extra = '--samples 1 --preview 540' + (f' --luts footage/luts.json' if os.path.exists(f'{FOOT}/luts.json') else '')
     sh(sys.executable, '-m', 'kgl.render', DUMP, STITCH, root, '--shots', PAR, '--footage', FOOT, '--extra', extra)
 # 9 score + report
 if a.stage <= 9:
-    FR = f'{LIB}/batch/frames'; shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
+    FR = f'{BATCH}/frames'; shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
     sh('ffmpeg', '-v', 'error', '-i', STITCH, '-vf', 'scale=360:640', '-start_number', '0', f'{FR}/f%05d.png')
-    sh(sys.executable, '-I', f'{VID}/engine/parity.py', FR, a.reel, '30', f'{LIB}/batch', 'batch', PAR)
+    sh(sys.executable, '-I', f'{VID}/engine/parity.py', FR, a.reel, '30', f'{BATCH}', 'batch', PAR)
     # motion check: per scene, share of frame pairs that change at all
     from PIL import Image
     pj = json.load(open(PAR)); cuts, names = pj['cuts'], pj['names']
@@ -120,7 +146,7 @@ if a.stage <= 9:
             full = [np.asarray(Image.open(f).convert('L').resize((90, 160)), dtype=np.int16) for f in fs]
             dr = np.abs(np.diff(rf[:len(full)], axis=0)).mean(); de = np.abs(np.diff(np.array(full)[:len(rf)], axis=0)).mean()
             ratio.append((nm, de / dr if dr > 0.05 else 1.0))
-    md = open(f'{LIB}/batch/batch.md').read()
+    md = open(f'{BATCH}/batch.md').read()
     base = {}
     if a.baseline and os.path.exists(f'{TPL}/{a.baseline}'):
         for ln in open(f'{TPL}/{a.baseline}'):
@@ -135,5 +161,5 @@ if a.stage <= 9:
         for ln in md.splitlines():
             m = re.match(r'\| (s\d+)[^|]*\|[^|]*\|[^|]*\| ([\d.]+) \|', ln)
             if m and m.group(1) in base: out.append(f'| {m.group(1)} | {m.group(2)} | {base[m.group(1)]:.3f} |')
-    open(f'{LIB}/batch_report.md', 'w').write('\n'.join(out) + '\n')
-    print('\n'.join(out[-60:])); print('report ->', f'{LIB}/batch_report.md')
+    open(f'{LIB}/batch_report{a.tag}.md', 'w').write('\n'.join(out) + '\n')
+    print('\n'.join(out[-60:])); print('report ->', f'{LIB}/batch_report{a.tag}.md')
