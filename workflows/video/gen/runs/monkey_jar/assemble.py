@@ -19,4 +19,5 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', silent], capture_output=True, text=True).stdout)
 wav = f'{tmp}/mix.wav'; subprocess.run([sys.executable, os.path.join(HERE, 'mix.py'), f'{dur:.3f}', wav], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+import shutil; shutil.rmtree(tmp, ignore_errors=True)   # scratch parts (bought-scene renders) never stay in the repo
 print(f'{dur:.2f} s ->', out)
