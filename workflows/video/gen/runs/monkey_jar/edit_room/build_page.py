@@ -7,14 +7,14 @@ clips = json.load(open(os.path.join(HERE, 'clips.json'))) if os.path.exists(os.p
 man = json.load(open(os.path.join(RUN, 'work', 'manifest.json')))
 CHROME = {'launch.back', '@launch.back', 'launch.back · Original audio', 'Lyrics', 'LAUNCH.BACK', '1', '11:02 PM • 30 Nov 26 • 1.2M Views'}
 data, seen = [], set()
-for e, f in zip(man['entries'], sorted(glob.glob('/home/user/tpl/lib/hormozi/templates/shot_*.json'))):
-    t = json.load(open(f))['template']; n = e['label']; words, chrome, done = [], [], set()
+for e in man['entries']:
+    n = e['label']; t = json.load(open(f'/home/user/tpl/lib/hormozi/templates/shot_{n}.json'))['template']; words, chrome, done = [], [], set()
     for x in t['params']['texts']:
-        k = x['id']
-        if k in seen or k not in slots or slots[k] in done or not slots[k].strip(): continue
-        seen.add(k); done.add(slots[k]); (chrome if slots[k].strip() in CHROME else words).append({'k': x['text'].strip(), 'v': slots[k]})
+        k = x['id']; v = slots.get(k); v = v.get('text', '') if isinstance(v, dict) else v   # a slot may also set fill/size
+        if k in seen or v is None or v in done or not v.strip(): continue
+        seen.add(k); done.add(v); (chrome if v.strip() in CHROME else words).append({'k': x['text'].strip(), 'v': v})
     data.append({'id': 's' + n, 'n': n, 'sec': round(e['to'] - e['from'], 3), 'clip': clips.get(n, ''), 'words': words, 'chrome': chrome})
-dur = [d['sec'] for d in data]; cuts = [round(sum(dur[:i + 1]), 3) for i in range(len(dur))]   # last cut = start of the logo sting
+dur = [d['sec'] for d in data]; cuts = [round(sum(dur[:i + 1]), 3) for i in range(len(dur) - 1)]   # the logo sting counts as part of the last scene
 lab = sys.argv[2] if len(sys.argv) > 2 else 'v1'
 room = {'title': 'Monkey & Jar', 'run': 'monkey_jar', 'sub': f'monkey_jar · {lab} · Hormozi cut', 'scenes': data, 'reel': clips.get('reel', ''), 'cuts': cuts}
 tmp = os.path.join(HERE, 'room.json'); json.dump(room, open(tmp, 'w'), ensure_ascii=False, indent=1)
