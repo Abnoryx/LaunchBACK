@@ -1,6 +1,12 @@
 {
  "run": "monkey_jar",
- "notes": [],
+ "notes": [
+  {
+   "date": "2026-12-01",
+   "note": "the 3rd scene doesn't seem necessary. Add to your skill that if a shot or scene from the og is not needed in our recreation then don't use it, only if you're sure",
+   "change": "dropped Hormozi s03 (journal list repeated 'reaches in / grabs the rice'); rule added to /gen SKILL.md \u00a74 and REQUIREMENTS"
+  }
+ ],
  "status": "draft",
  "picked": [
   "hormozi/s01",

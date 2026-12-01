@@ -7,21 +7,24 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 SFX = '/home/user/tpl/src/hormozi/Alex Hormozi on Positioning (Not Motivation)/(Footage)/sfx earnera 10th reel (converted).aep/sfx'
 TOTAL = float(sys.argv[1]); OUT = sys.argv[2]
 
-# VO: line -> start time in the reel (on the scene that carries its words); see script_hormozi.md
-STARTS = [0.16, 4.3, 6.9, 10.5, 13.2, 16.5, 20.2, 23.4, 26.3, 29.3, 32.65, 34.75]
-# SFX: (time, file, gain dB) - whoosh on every cut, typing on typed text, hits on the slams
-CUES = [(0.25, 'keyboard single taps.mp4', -14), (1.1, 'button click response.mp4', -12),
-        (3.08, 'good woosh.mp4', -10), (3.4, 'typewriter fastt ui.mp4', -18),
-        (5.48, 'woosh short.mp4', -11), (6.1, 'keyboard single taps.mp4', -16),
-        (7.82, 'air wooshh woooshhh.mp4', -10), (9.0, 'pop pop pop pop pop.mp4', -14),
-        (10.45, 'good woosh.mp4', -10), (11.0, 'message sent, received.mp4', -14), (13.3, 'paper flutter good.mp4', -14),
-        (16.4, 'subtle kaching.mp4', -10), (16.6, 'paper flow, money.mp4', -16),
-        (19.0, 'fire burn.mp4', -16), (19.4, 'low hit.mp4', -9),
-        (20.35, 'low hit difff.mp4', -10), (21.0, 'stamp click.mp4', -14),
-        (22.98, 'tennis smash.mp4', -11), (23.88, 'low hit.mp4', -9), (24.95, 'glitch hit.mp4', -11),
-        (26.25, 'crumble paper.mp4', -13), (29.5, 'stamp click.mp4', -12), (30.95, 'camera shutter swoosh.mp4', -10),
-        (31.1, 'camera titee digital.mp4', -14), (32.2, 'low hit.mp4', -10), (33.4, 'low hit.mp4', -10), (34.7, 'low hit.mp4', -9),
-        (34.6, 'riser smooth end.mp4', -16), (35.45, 'low hit difff.mp4', -8)]
+# v2 (user notes): scene 3 removed, the voice re-timed so each line starts as its words appear, a pause after line 1, read at 1.1x
+TEMPO = 1.1
+STARTS = [0.15, 4.0, 6.3, 8.65, 10.9, 14.3, 18.1, 20.95, 24.0, 26.6, 29.7, 31.6]
+DROP = (5.45, 7.75)          # the removed scene's window in the original reel's time (its cut woosh moves to the next cut)
+SHIFT = 7.8667 - 5.5333
+# SFX in the ORIGINAL reel's time: whoosh on the cuts, typing on typed text, hits on the slams (no pop on the app grid: user)
+CUES0 = [(0.25, 'keyboard single taps.mp4', -14), (1.1, 'button click response.mp4', -12),
+         (3.08, 'good woosh.mp4', -10), (3.4, 'typewriter fastt ui.mp4', -18),
+         (7.82, 'air wooshh woooshhh.mp4', -10),
+         (10.45, 'good woosh.mp4', -10), (11.0, 'message sent, received.mp4', -14), (13.3, 'paper flutter good.mp4', -14),
+         (16.4, 'woosh short.mp4', -11), (16.6, 'water drops.mp4', -16),
+         (19.0, 'fire burn.mp4', -12), (19.4, 'low hit.mp4', -9),
+         (20.35, 'low hit difff.mp4', -10), (21.0, 'stamp click.mp4', -14),
+         (22.98, 'tennis smash.mp4', -11), (23.88, 'low hit.mp4', -9), (24.95, 'glitch hit.mp4', -11),
+         (26.25, 'crumble paper.mp4', -13), (29.5, 'stamp click.mp4', -12), (30.95, 'camera shutter swoosh.mp4', -10),
+         (31.1, 'camera titee digital.mp4', -14), (32.2, 'low hit.mp4', -10), (33.4, 'low hit.mp4', -10), (34.7, 'low hit.mp4', -9),
+         (34.6, 'riser smooth end.mp4', -16), (35.45, 'low hit difff.mp4', -8)]
+CUES = [(t if t < DROP[0] else t - SHIFT, f, g) for t, f, g in CUES0 if not DROP[0] <= t < DROP[1]]
 
 
 def load(path, start=None, dur=None):
@@ -38,9 +41,11 @@ def place(bus, clip, t, db=0.0):
 
 N = int(TOTAL * SR); vo = np.zeros((N, 2), np.float32); fx = np.zeros_like(vo); mu = np.zeros_like(vo)
 lines = json.load(open(os.path.join(HERE, 'vo_lines.json')))
+fast = os.path.join(HERE, 'audio', f'vo_x{TEMPO}.wav')
+if not os.path.exists(fast): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'audio', 'vo.mp3'), '-af', f'atempo={TEMPO}', '-ar', str(SR), fast], check=True)
 for ln, t in zip(lines, STARTS):
-    a, b = ln['start'] - 0.06, ln['end'] + 0.14
-    c = load(os.path.join(HERE, 'audio', 'vo.mp3'), a, b - a); f = int(0.015 * SR)
+    a, b = ln['start'] / TEMPO - 0.05, ln['end'] / TEMPO + 0.12
+    c = load(fast, a, b - a); f = int(0.015 * SR)
     c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
     place(vo, c, t - 0.06)
 for t, name, db in CUES: place(fx, load(os.path.join(SFX, name))[: int(2.5 * SR)], t, db)
