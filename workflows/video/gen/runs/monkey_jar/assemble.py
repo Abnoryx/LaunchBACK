@@ -5,8 +5,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.abspath(os.path
 kag, loc, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); SZ = sys.argv[4] if len(sys.argv) > 4 else '540:960'
 STING = (os.path.join(VID, 'renders', 'michelin_v2_quad_1080p.mp4'), 50.95, 54.7)   # the LaunchBack logo sting (logo PNGs are not in git)
 tmp = out + '.parts'; os.makedirs(tmp, exist_ok=True); parts = []
-for n in range(1, 14):
-    lab = f'{n:02d}'; src = next((p for p in (f'{loc}/{lab}.mp4', f'{kag}/{lab}.mp4') if os.path.exists(p)), None)
+import json
+for lab in [e['label'] for e in json.load(open(os.path.join(HERE, 'work', 'manifest.json')))['entries']]:
+    src = next((p for p in (f'{loc}/{lab}.mp4', f'{kag}/{lab}.mp4') if os.path.exists(p)), None)
     if not src: sys.exit(f'scene {lab} missing')
     p = f'{tmp}/{lab}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'scale={SZ},fps=30,setsar=1', '-an', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', p], check=True)

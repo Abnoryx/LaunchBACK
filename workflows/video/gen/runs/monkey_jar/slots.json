@@ -75,7 +75,7 @@
  "10th reel/5": "launch.back",
  "10th reel/52": "launch.back",
  "10th reel/42": {
-  "text": "feels like \nlosing",
+  "text": "Because \nletting go",
   "fill": [
    0.97,
    0.95,
@@ -84,7 +84,7 @@
   "size": 100
  },
  "10th reel/41": {
-  "text": "the rice.",
+  "text": "feels like \nlosing rice",
   "fill": [
    0.97,
    0.95,
@@ -92,8 +92,8 @@
   ],
   "size": 100
  },
- "paper/0": "Because ",
- "paper/1": "letting go",
+ "paper/0": "Open ",
+ "paper/1": "the hand.",
  "10th reel/48": "CHARGE",
  "10th reel/32": "for what you already do",
  "10th reel/54": "Open the hand. Charge for the thing you already do.",
