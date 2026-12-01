@@ -3,5 +3,10 @@
   "group": "gen",
   "run": "michelin_gen",
   "date": "2026-11-25"
+ },
+ {
+  "group": "hormozi",
+  "run": "monkey_jar",
+  "date": "2026-12-01"
  }
 ]

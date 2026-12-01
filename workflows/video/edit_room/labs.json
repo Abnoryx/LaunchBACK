@@ -8,5 +8,10 @@
   "url": "https://claude.ai/artifact/1KLpbon16hAnGkQEWrjR97",
   "title": "Hormozi Edit Lab",
   "kind": "rescene"
+ },
+ "monkey_jar": {
+  "url": "https://claude.ai/artifact/DZcghtScwbi6SqJmL4Dg3P",
+  "title": "Monkey Jar Edit Lab",
+  "kind": "gen"
  }
 }
