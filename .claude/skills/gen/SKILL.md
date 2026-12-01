@@ -99,6 +99,10 @@ silently).
 gen.groups` lists them: `sells`, `gen`, `stop`, `psych` = our rebuild of the Psychology Trick). Use its scenes in order from the start, as many as the script fills (`gen/config.json`
 `group.min_scene_use` is only a planner hint); **scenes after the voice-over ends are cut from the end, never filled with made-up captions** (user, 2026-11-28: "if it's not used remove it from the end"), the EXACT shots, in the ORIGINAL order, so the cuts, handoffs and transitions
 between scenes come straight from the original video (mixing scenes from different videos gave bad cuts and transitions).
+**User rule (2026-12-01): drop an original scene our story doesn't need** ("if a shot or scene from the og is not needed in our recreation
+then don't use it, only if you're sure"). If a scene has no line of our script to carry, or would only repeat the beat before or after it,
+leave it out (the remaining scenes keep their order and handoffs) and say which and why in the scene table. Only when sure; if in doubt, keep it and ask.
+Also cut a creator's own call to action/ad at the end of an original (e.g. Hormozi's "comment EDITORS" tail).
 ```bash
 python3 -m gen.groups gen/runs/<name>/script.txt --out gen/runs/<name>/plan.json     # ranks groups, plans the best (--group G to force)
 python3 -m gen.score gen/runs/<name>/plan.json                                       # group rules: one group, >=80% of scenes, original order, the ease
