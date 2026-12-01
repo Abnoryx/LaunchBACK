@@ -70,3 +70,14 @@ Built and tested against a mock GitHub API (list, delete template/asset, edit no
   `python3 -m extract.rescene_batch /home/user/tpl/hz/hormozi.zip /home/user/tpl/hz/reel.mp4 hormozi --root "10th reel" --until 7`.
   That needs `pip install py_aep`, which the auto-mode check refused in this session, so the user must allow it. Then run `kgl.tpl_backup backup`.
 - **Open for round 3 (2026-11-28):** the Michelin reel's Instagram post/profile cards (assets_gen/out/ui_post.jpg, ui_profile.jpg) and S07 B-roll are still AI-generated; per the new REAL-first rule they need a real launch.back screenshot and a real free clip (Wikimedia was rate-limiting, user to supply or retry later).
+
+### /gen forty_hours_sells (2026-11-28..30, run `gen/runs/forty_hours_sells/`) — SHIPPED (scheduled)
+- Sells group, scenes 01-17, script v2 (`script_v2.txt`) written to the on-screen words, user's ElevenLabs take `vo_v3.mp3` placed on the
+  original pacing (`vo_v3_placement.json`), EarnEdits SFX (`sfx_cues.json`, pack in `sfx_pack/`, not in git: re-unzip the user's
+  `earnedits-sfx-pack.zip`), generated music `music/bed_a.mp3` (not in git). Final: `workflows/video/renders/forty_hours_sells_1080p.mp4`
+  (git-ignored *.mp4; rebuild = `final/` Kaggle scenes -> stitch 1080:1920 -> vo_place -> sfx_mix -> loudnorm -> mux).
+- Instagram @launch.back: PostZen post `m178be6ha1rk7ptc7dw0xhzqjx8k7cc8`, scheduled Wed 2026-12-09 12:30 ET (17:30 UTC). See `posted.md`.
+- Edit Lab https://claude.ai/artifact/PK9rfeubaArCt5BMGr83gF is two rounds behind the final (user stopped the update; nothing depends on it).
+- Open: caption still has two lines from script v1 ("One rebuilt at 2am", "Your expertise works the same way"); optional PostZen
+  comment automation for "SHOW"; no logo sting (logo PNGs missing); s17 "who can show it" words touch for ~0.3 s while flying in.
+- User's take: "start messy and get better later".

@@ -1,0 +1,165 @@
+{
+"dir": "sfx_pack",
+"cues": [
+{
+"f": "EarnEdits-SFX Pack/05 Money and Coins/EarnEdits - Counting Banknotes.mp3",
+"t": 2.6,
+"db": -24,
+"dur": 0.5
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 3.337,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 4.337,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Digital Click 01.mp3",
+"t": 4.866,
+"db": -20
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+"t": 5.73,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 8.239,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Marimba Click 01.mp3",
+"t": 9.66,
+"db": -22
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Marimba Click 01.mp3",
+"t": 10.396,
+"db": -22
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Marimba Click 01.mp3",
+"t": 11.307,
+"db": -22
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 12.27,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+"t": 13.378,
+"db": -17,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 01.mp3",
+"t": 13.378,
+"db": -19,
+"dur": 1.2,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Fast Page Turn 01.mp3",
+"t": 13.936,
+"db": -22,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+"t": 14.984,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 16.108,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 16.974,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 18.1,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 18.624,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 19.143,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+"t": 19.431,
+"db": -21
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 19.865,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+"t": 21.608,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/02 Clocks and Alarms/EarnEdits - Clock Ticking 01.mp3",
+"t": 21.608,
+"db": -26,
+"dur": 5.1
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+"t": 24.05,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Dramatic Bass Hit.mp3",
+"t": 26.712,
+"db": -19,
+"dur": 1.5,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+"t": 27.841,
+"db": -20,
+"peak": true
+},
+{
+"f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Mouse Click.mp3",
+"t": 28.175,
+"db": -14,
+"dur": 0.3
+}
+],
+"music": {
+"f": "music/bed_a.mp3",
+"db": -36,
+"duck_db": -6
+}
+}

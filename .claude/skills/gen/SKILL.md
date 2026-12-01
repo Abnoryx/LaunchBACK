@@ -4,7 +4,7 @@ description: "Turn a full video script into a finished LaunchBack reel: creative
 ---
 
 ## Always land on main
-Everything this skill produces or changes (code, runs, learnings, library entries, renders, skill edits) must be
+**All pushes go to `main` unless the user says otherwise (user rule, 2026-12-01).** Everything this skill produces or changes (code, runs, learnings, library entries, renders, skill edits) must be
 committed and pushed to `main` — not left on a side branch. Merge any work from other branches into `main` as well.
 
 # /gen — script in, finished reel out, better every run
@@ -25,6 +25,45 @@ creative decision points — don't skip them, and don't hand it the mechanical w
 Sonnet does everything else (voice, scoring, assets, build, render, checks, learning). Give the advisor the script,
 brief and `gen/LEARNINGS.md` as context; treat its output as advice, the decisions and the files stay Sonnet's.
 
+## The first-try flow (user, 2026-12-01: "gen first try") — follow it in this order, every run
+Plan and evidence: `workflows/video/IMPROVEMENTS_2026-12.md`. Two approvals from the user (idea, script) and one before posting;
+everything else runs on its own and must pass the gate before the user sees it.
+A. **Brief, asked ONCE** (AskUserQuestion; save the answers in `gen/runs/<name>/brief.json`, reuse next time): voice (Jack John via
+   the API, or the user records in ElevenLabs), pacing (template's original — default), SFX (EarnEdits pack — default), music bed
+   (on — default), posting slot (PostZen best-time / Tue–Thu 12:30 ET).
+B. **Ideas from vidIQ — top 5.** Give vidIQ the WHOLE context pack `workflows/video/gen/vidiq_context.md` (mission, ask, context —
+   all of it, never a one-line topic): `vidiq_instagram_tiktok_outlier_search` (concept, IG+TikTok, the ICP as audienceQuery: e.g.
+   `Culture/Region: US/UK/CA/AU English-speaking; Global: false; Demographics: expert creators 20k-100k followers who teach a skill;`)
+   for what's breaking out now (5 credits), plus `vidiq_youtube_video_idea` when a YouTube channel exists. Rank 5 ideas (hook, message,
+   evidence, CTA keyword) and show them; **wait for the user to pick one.**
+C. **Template first, then the script that fits it.** Pick the group/scenes for the idea (selects preview as before), then
+   `python3 -m gen.slots <group> <first>-<last> gen/runs/<name>` -> `slots_brief.md` (per scene: length, word budget at the original
+   VO's 2.9 words/s, the on-screen strings in order) + `slots.json` skeleton. Call `vidiq_before_scripts_outlines_and_edits` with the
+   request = the context pack's script ASK + the approved idea, sources = the context pack and `slots_brief.md` (kind text), the
+   duration as a limit; write the script one line per scene so each line USES its scene's slots; check it with
+   `vidiq_before_stating_script_length`. Save `script_scenes.json` ([{scene, line}]) and fill `slots.json` from the lines.
+D. **Show the script for approval** in a copyable code block, with ElevenLabs v4 [bracket directions] inline (e.g. [short pause],
+   [slightly thoughtful], [confident], [beat]) and delivery notes outside the block. Ask: "record it in ElevenLabs, or shall I generate
+   it with Jack John?" — Jack John - Conversational and Upbeat is in the user's ElevenLabs library (`gen/config.json`, eleven_v4):
+   `python3 -m gen.voice <script.txt> gen/runs/<name>` (check `/v1/user/subscription` first: free plan = 10k characters/month).
+   A take the user records: `python3 -m gen.voice align <take.mp3> <script.txt> gen/runs/<name>/words.json` (ElevenLabs forced
+   alignment; a high loss means the take doesn't match the script — say so, don't guess).
+E. **Build + place:** build the scenes (content-fit is automatic in `aep_template apply`; a "too long for this box" WARNING means
+   shorten that slot's words), then `python3 -m gen.vo_plan words.json script_scenes.json scene_starts.json placement.json` (each line
+   starts as its scene comes in, cut only where the take breathes) -> `gen/vo_place.py` -> SFX cue sheet + music (`gen/sfx_mix.py`) ->
+   `python3 -m gen.master mix.wav mix_m.wav` (-14 LUFS, true-peak safe) -> mux.
+F. **The gate:** `python3 -m gen.qc <reel.mp4> --run gen/runs/<name> --ref <original reel on the same timeline> [--final] --vo
+   placement.json --words words.json --script script_scenes.json --caption caption.txt` must PASS before anything is sent: file
+   (1080x1920 for finals, 30 fps, audio), loudness, every script word in the take, VO gaps <= 1.4 s, caption numbers said, no new
+   freeze/black/pop-in vs the original, text overlaps and Instagram safe zone vs the original, legibility warnings. A flagged moment
+   judged to be template design goes in `gen/runs/<name>/qc_allow.json` WITH its reason (shown in every report). Then self-critique:
+   look at a frame strip of every scene against its line before sending (the gate's numbers cover motion; eyes cover taste).
+G. Send the render + Edit Lab (§6b). Caption from the FINAL script (postzen skill); post as a PostZen draft / scheduled post only after
+   the user's yes; say the exact date back ("Wed 9 Dec, 12:30 ET").
+Not built yet (say so when it matters): taste model from approved/rejected picks (CLIP previews exist; needs the verdict log first),
+pixel-exact overlap lint via engine layer isolation (today: geometry from the fit graph), TransNetV2/OCR/font-ID for /rescene video-only,
+a second GPU backend.
+
 ## 0. Load what earlier runs learned
 Read `REQUIREMENTS.md`, `ROADMAP.md`, `gen/LEARNINGS.md` and `gen/rules.json`. Name the run: `gen/runs/<name>/`; save
 the script there as `script.txt`.
@@ -35,11 +74,10 @@ asset — nothing to register or tag; files added later are picked up on the nex
 describes them with CLIP (`gen.embed`). Ours land in `library/previews/` (commit them); bought scenes in
 `/home/user/tpl/previews/` (private, backed up to Kaggle by the script, never git).
 
-## 1. Voice first (if ElevenLabs is connected)
-`python3 -m gen.voice gen/runs/<name>/script.txt gen/runs/<name>` -> `vo.mp3` + `words.json` (word timestamps, the
-user's cloned voice from `gen/config.json`). Not connected yet -> skip; timing is estimated and retimed later.
-First time: ask for the key with the secure credential form (host api.elevenlabs.io, header xi-api-key) and the
-voice id. Never ask for keys in chat.
+## 1. Voice (see the first-try flow, step D)
+The voice comes AFTER the script is fitted to the template and approved: Jack John via `python3 -m gen.voice` (ElevenLabs API,
+eleven_v4, word timestamps) or the user's own ElevenLabs take, timed with `python3 -m gen.voice align`. ElevenLabs is connected
+(key injected by the proxy for api.elevenlabs.io; never ask for it in chat). Higgsfield placeholder voices only if ElevenLabs is down.
 
 ## 2. Beat sheet
 `python3 -m gen.beats gen/runs/<name>/script.txt [--words gen/runs/<name>/words.json] > gen/runs/<name>/beats.json`
@@ -58,8 +96,8 @@ silently).
 ## 4. Pick ONE group, plan its exact scenes -> `gen/runs/<name>/plan.json` + selects video + sign-off
 **User rule (2026-11-28): never build two reels in a row from the same source reel's shots.** A reel used by a previous run is blocked for 7 days (`gen/config.json` `group.cooldown_days`); the ledger is `gen/usage.json` (`python3 -m gen.usage` shows it and what is blocked). `gen.groups` skips blocked reels by itself (and warns if you force one; `--ignore-cooldown` only if the user says so). After a run's reel is delivered, record it: `python3 -m gen.usage record <group> <run>`. Reels become available again after a week.
 **User rule (2026-11-24): a reel is built from ONE group of scenes, never a mix.** A group = one rescened video (`python3 -m
-gen.groups` lists them: `sells`, `gen`, `stop`, `psych` = our rebuild of the Psychology Trick). Use most (>= 80%, `gen/config.json`
-`group.min_scene_use`) if not all of its scenes, the EXACT shots, in the ORIGINAL order, so the cuts, handoffs and transitions
+gen.groups` lists them: `sells`, `gen`, `stop`, `psych` = our rebuild of the Psychology Trick). Use its scenes in order from the start, as many as the script fills (`gen/config.json`
+`group.min_scene_use` is only a planner hint); **scenes after the voice-over ends are cut from the end, never filled with made-up captions** (user, 2026-11-28: "if it's not used remove it from the end"), the EXACT shots, in the ORIGINAL order, so the cuts, handoffs and transitions
 between scenes come straight from the original video (mixing scenes from different videos gave bad cuts and transitions).
 ```bash
 python3 -m gen.groups gen/runs/<name>/script.txt --out gen/runs/<name>/plan.json     # ranks groups, plans the best (--group G to force)
@@ -74,11 +112,11 @@ Between scenes keep the original handoff. If a cut or transition must be ADDED, 
 **Ease:** every bezier ease in every scene becomes the ONE graph in `gen/config.json` `ease` (`quad_out` now; named graphs in
 `library/style.py` `EASE_GRAPHS`, more to come from the user) so scenes look like one creator's. **No texturising** (user, 2026-11-24:
 no texture, blend-mode or displacement passes). Then `python3 -m gen.selects gen/runs/<name>/plan.json` -> `selects.mp4`: the
-group's scenes exactly as stored, in order (don't commit it if it holds bought scenes). Send it with the scene table (scene, seconds,
+group's scenes exactly as stored, in order (don't commit it if it holds bought scenes). **Always SEND the selects video to the user** (`SendUserFile`, display render; user, 2026-11-28: "I can't see it" — a path in the repo is not visible to them). Send it with the scene table (scene, seconds,
 allotted text) and the brief. **No spend and no build before the user signs off.**
 
 ## 5. Assets — REAL first, generated only when no real one exists (user rules 2026-11-25 and 2026-11-28)
-**Real-world screenshots and B-roll are mandatory whenever one is available.** The Instagram page, profile, post, phone UI, browser/desktop UI and any footage of a real place, person, food or product must be a REAL image or clip, not an AI-looking recreation (user, 2026-11-28: "even the insta page looked AI, you could have gone and got a real image"). Order of preference for every visible asset: (1) a real screenshot or photo of the actual thing (our own real launch.back Instagram page/posts/profile, real app screens, real product shots: ask the user for or capture these; never fabricate a "screenshot" of a real platform with generated art), (2) real free-licence footage and photos (Wikimedia Commons public-domain/CC0, Unsplash `images.unsplash.com`, user-supplied files; check the licence, keep the credit in the run's `brief.md`), (3) a library asset, (4) only then a generated one. A generated asset is a last resort, and must never imitate a real screenshot or real footage. Fetch real assets EARLY in the run and politely (one request at a time, cache them under `gen/runs/<run>/assets_real/` and `library/assets/`): Wikimedia rate-limits this machine hard (429 on upload.wikimedia.org, even its API) when you search many times; pexels.com/pixabay.com answer 403, mixkit/archive.org do not resolve. If nothing real can be fetched, STOP and ask the user for a clip/screenshot instead of silently falling back to generated art, and list every generated stand-in in the version's notes.
+**Real-world screenshots and B-roll are mandatory whenever one is available.** The Instagram page, profile, post, phone UI, browser/desktop UI and any footage of a real place, person, food or product must be a REAL image or clip, not an AI-looking recreation (user, 2026-11-28: "even the insta page looked AI, you could have gone and got a real image"). Order of preference for every visible asset: (1) a real screenshot or photo of the actual thing (our own real launch.back Instagram page/posts/profile, real app screens, real product shots: ask the user for or capture these; never fabricate a "screenshot" of a real platform with generated art), (2) real free-licence footage, photos and After Effects/motion assets found online (user, 2026-11-28: "use everything you can find online legally": free-licence/CC0/public-domain/free-to-use-commercially sources; keep licence + credit in `brief.md`) (Wikimedia Commons public-domain/CC0, Unsplash `images.unsplash.com`, user-supplied files; check the licence, keep the credit in the run's `brief.md`), (3) a library asset, (4) only then a generated one. A generated asset is a last resort, and must never imitate a real screenshot or real footage. Fetch real assets EARLY in the run and politely (one request at a time, cache them under `gen/runs/<run>/assets_real/` and `library/assets/`): Wikimedia rate-limits this machine hard (429 on upload.wikimedia.org, even its API) when you search many times; pexels.com/pixabay.com answer 403, mixkit/archive.org do not resolve. If nothing real can be fetched, STOP and ask the user for a clip/screenshot instead of silently falling back to generated art, and list every generated stand-in in the version's notes.
 
 ### Generated assets (only when no real one exists; user rule 2026-11-25)
 The scenes of a group come with the original video's assets (wallpapers, photos, B-roll, logos, icons, badges). **Do not leave them as-is, and
@@ -96,12 +134,42 @@ UI chrome (notifications, posts, profiles) gets our badges, names and personalit
 Build per scene with `python3 -m extract.aep_template apply <shot_NN.json> <params.json> <out.json>`; params = `texts` (every layer showing the same
 original string gets the same new text), `accent` (red), `ease` (`quad_out`, from config), `footage` swaps (blank for third-party imagery: logos,
 phones, film stills, people; after swapping video footage run `rm -rf /tmp/engine-cache`, the engine caches video frames by id+time). Render each scene
-over its FULL window (never trimmed), keep the original order and handoffs, no extra effects. (The older per-shot build below still describes our own code templates.)
+over its FULL window (never trimmed), keep the original order and handoffs, no extra effects.
+**Content-fit is automatic now (2026-11-30):** `extract.aep_template apply` reflows every template from its stored `fit` graph (holders hug the words, morph between word states, followers move, free words copy-fit, screen-limited); a `WARNING ... too long for this box` means shorten the words or pick another template; pass `"fit": false` only to compare. Run-level `HOLDERS` lists (forty_hours_sells) are no longer needed.
+**Layout must hold with our words (user, 2026-11-28: 'overlapping stuff', 'holder larger than the stuff inside'):** a replaced word may not
+be wider than the word it replaces — `gen/textfit.py` (`fit`) shrinks it to the original's width (paragraph boxes wrap instead). Pills,
+bubbles and buttons are resized to the new words, never left at the template's size (`HOLDERS` + `fit_holders` in
+`gen/runs/forty_hours_sells/build.py`; things beside the word — a logo, the Follow pill — move with it). 3D-camera scenes: font size can't
+predict screen width, so check stills and set the size by hand. White words on a bright swapped photo: dim it, or put the photo low and give the
+words the dark top (`bottom` fit). Before sending, run the pop-in check against the original reel's same scenes: anything that jumps in
+one frame in ours but not in the original is a bug (e.g. white docs swapped into a card that flips images every few frames read as flicker
+-> dark-mode docs). (The older per-shot build below still describes our own code templates.)
 `gen/runs/<name>/build.py` in the `scratch/michelin.py` pattern (one template build per shot -> master comp, VO
 timings). Strip-check each shot with CPU stills first. Render with `python3 -m gen.render <project.json> <out.mp4>
 <comps...>` (backend from `gen/config.json`; today Kaggle, ~15–45 min). Check twice: every 3rd frame + every cut at
 full rate (text readable and on screen, props right, transitions clean, nothing static). Fix, re-render. Add VO +
 whoosh per cut + own SFX, mix to −14 LUFS. Commit (force-add the render) and send.
+
+## 6a. Voice, SFX, music, final (learned on forty_hours_sells, 2026-11-28..30)
+In this order; every step is a user rule in REQUIREMENTS.md.
+1. **Script follows the video.** Once the reel is built, rewrite the VO script to say exactly each scene's on-screen words, in on-screen
+   order, at about the original template VO's word count per scene (~2.9 words/s; the template's lines are in the group's BREAKDOWN.md §3.1).
+   Give the user ONE copy-paste paragraph (for ElevenLabs) plus a per-scene table. They record it themselves; don't time a VO that reads a
+   different text (ask instead).
+2. **Place the take on the template's ORIGINAL pacing.** Video timing never changes (the user rejected time-warping). Cut the take only at
+   its own silences (`silencedetect` + a syllable count per stretch to map stretches to lines; no transcription model is reachable here), put
+   each sentence where its scene's words come in (`gen/vo_place.py` + `vo_*_placement.json`; read reveal times from timestamped frame
+   strips). Never add pauses inside a sentence or at the ending; never chop lines into word-sized pieces; keep sentence gaps around 1 s.
+3. **SFX = the user's EarnEdits pack** (`earnedits-sfx-pack.zip`, unzip into the run's `sfx_pack/`, never commit): cue sheet `sfx_cues.json`
+   for `gen/sfx_mix.py` — small whooshes landing on cuts (peak-aligned), a hit on slams, clicks/marimba on word reveals and chat bubbles,
+   ticking under clocks, mouse click on button presses, -14..-26 dB. Synthesized SFX were rejected.
+4. **Music:** a subtle original instrumental (Higgsfield `elevenlabs_music_v2_5`, force_instrumental, ~11 credits for 2 takes), `music` in
+   the cue sheet at -36 dB RMS + 6 dB duck under the voice (= ~10 dB under it in gaps). Epidemic Sound downloads are blocked here.
+5. **Master:** `loudnorm=I=-14:TP=-1.5` on the mix, then mux.
+6. **Final video:** `build.py final` (samples 4, full res) -> `python3 -m kgl.render_multi` (Kaggle, ~1.5 h for 17 scenes; the CPU is
+   ~16x slower at final quality), then `stitch.py <dir> <out> 1080:1920` (its default is 540:960!) and ffprobe the deliverable before
+   calling it 1080p. A still photo standing in for moving footage gets a slow push-in so the shot never freezes (`ZOOM` in build.py).
+7. Copy to `workflows/video/renders/<run>_1080p.mp4`, send, Edit Lab.
 
 ## 6b. EVERY version ships with the Edit Lab (user rule, 2026-11-25/26)
 
@@ -131,6 +199,12 @@ Learning works through the user's notes turning into rules — never through pop
 - New shots/props: just put the file in the library — the next run finds it, renders its preview and describes it.
 - Commit + push `gen/runs/<name>/`, new `library/previews/`, and the updated rules and learnings.
 
+## 8. Post (once the user says so)
+Use the `postzen` skill: caption written for the user's ICP (`.claude/skills/postzen/icp.md`) as one copy-paste block, 3-5 niche hashtags,
+time from PostZen best-time or Tue-Thu 12:30 pm ET. "Wednesday" means the date the user means: when it's ambiguous ("Wednesday" said
+on a Monday), say the exact date back before scheduling. Upload via `POST /v1/media/presign` + PUT, create with `scheduledFor` (ISO with
+offset) + `settings.postType: reel`, report the post id and status from the API, log it in `gen/runs/<run>/posted.md`, then
+`python3 -m gen.usage record <group> <run>`.
+
 ## Not built yet (say so when relevant)
-ElevenLabs needs connecting (key + voice id). Music bed selection, automatic SFX library, render backends other than
-Kaggle/local CPU.
+Taste model, engine-isolated overlap lint, render backends other than Kaggle/local CPU (see the first-try flow).
