@@ -31,7 +31,7 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
    engine gap is visible without opening frames.
 6. Descent only follows single-precomp roots; handle roots with a few big precomps plus overlays.
 7. `--stage 9` re-decodes the whole render each time; cache frames if reports get run often.
-8. Library publish stage (full-res render, user approval, previews, catalog entry, Kaggle backup) is not scripted.
+8. Library publish: DONE as `extract/library_publish.py` (2026-11-30, first used on Hormozi); still needs the full-res render + approval step around it.
 9. Cut times come from the project; a trimmed/retimed reel needs the time map (aep_shots prints the offset) — check it.
 
 ## Run log
@@ -69,3 +69,7 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   stub publish to get the URL -> copy clips into the scratchpad (the asset upload only reads there) -> upload (14 files in one call) -> `room_from_templates.py` -> `build.py`
   -> fixtures + `node tests/run.cjs` twice -> publish the same file path with `url`. The lab test hardcoded 20 thumbnails (gen reels); now compares against the real thumbnail count.
   The built page keeps the template title "LaunchBack Edit Room"; sed it to "<Run> Edit Lab" in the scratch copy so labs are distinguishable in the gallery.
+- 2026-11-30 Hormozi saved to the library on the user's explicit ask, from the 540p v2 batch (not a full-res final): `python3 -m extract.library_publish hormozi "Hormozi reel" --batch batch_v2 --round "540p batch v2 (not full res)"`.
+  13 scenes + 234 assets added to `library/catalog.json` by TEXT insert (the file has hand-compacted entries, a json round trip would reformat it); scenes under their bar are `draft` with a known-gap note;
+  previews -> /home/user/tpl/previews/hormozi/, CLIP descriptions refreshed (needs `pip install tokenizers` here), Kaggle backup done (1.1 GB).
+  /gen auto-includes every folder under /home/user/tpl/lib/*/templates regardless of status, so the test copies `sellsb` and `psychnew` are also visible to /gen: remove them from the lib folder if /gen should not see them.

@@ -1847,6 +1847,311 @@
     ],
     "use": "test shot for the library site, delete it"
    }
+  },
+  "hormozi/s01": {
+   "file": "tpl:lib/hormozi/templates/shot_01.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 1 f0-94",
+   "window": [
+    0.0,
+    3.13333
+   ],
+   "slots": {
+    "texts": 20,
+    "footage": 41,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.881,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 94,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s02": {
+   "file": "tpl:lib/hormozi/templates/shot_02.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 2 f94-166",
+   "window": [
+    3.13333,
+    5.53333
+   ],
+   "slots": {
+    "texts": 13,
+    "footage": 24,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.9,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 72,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s03": {
+   "file": "tpl:lib/hormozi/templates/shot_03.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 3 f166-236",
+   "window": [
+    5.53333,
+    7.86667
+   ],
+   "slots": {
+    "texts": 13,
+    "footage": 25,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.952,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 70,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s04": {
+   "file": "tpl:lib/hormozi/templates/shot_04.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 4 f236-315",
+   "window": [
+    7.86667,
+    10.5
+   ],
+   "slots": {
+    "texts": 21,
+    "footage": 46,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.726,
+    "bar": 0.8,
+    "meets_bar": false,
+    "frames": 79,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "hormozi/s05": {
+   "file": "tpl:lib/hormozi/templates/shot_05.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 5(1) f315-493",
+   "window": [
+    10.5,
+    16.43333
+   ],
+   "slots": {
+    "texts": 33,
+    "footage": 70,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.859,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 178,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s06": {
+   "file": "tpl:lib/hormozi/templates/shot_06.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel bitcoinn.png (3D Depth) f493-571",
+   "window": [
+    16.43333,
+    19.03333
+   ],
+   "slots": {
+    "texts": 16,
+    "footage": 41,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.857,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 78,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s07": {
+   "file": "tpl:lib/hormozi/templates/shot_07.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 6 f571-611",
+   "window": [
+    19.03333,
+    20.36667
+   ],
+   "slots": {
+    "texts": 16,
+    "footage": 41,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.241,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 40,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "hormozi/s08": {
+   "file": "tpl:lib/hormozi/templates/shot_08.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel scene 7 f611-690",
+   "window": [
+    20.36667,
+    23.0
+   ],
+   "slots": {
+    "texts": 11,
+    "footage": 21,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.566,
+    "bar": 0.8,
+    "meets_bar": false,
+    "frames": 79,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "hormozi/s09": {
+   "file": "tpl:lib/hormozi/templates/shot_09.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel From KlickPin CF Breaking Bad Zone on Instagram Well that is Money laundering 💵 [Video] [Video] _ Funny short video clips Funny short videos Breaking bad.mp4 f690-717",
+   "window": [
+    23.0,
+    23.9
+   ],
+   "slots": {
+    "texts": 2,
+    "footage": 4,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.567,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 27,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "hormozi/s10": {
+   "file": "tpl:lib/hormozi/templates/shot_10.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel earnera logo.png f717-749",
+   "window": [
+    23.9,
+    24.96667
+   ],
+   "slots": {
+    "texts": 4,
+    "footage": 5,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.605,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 32,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "hormozi/s11": {
+   "file": "tpl:lib/hormozi/templates/shot_11.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel From KlickPin CF Pin by CYM on 收集视频 [Video] _ Film photography tips Ads creative advertising ideas Film treatment.mp4 f749-788",
+   "window": [
+    24.96667,
+    26.26667
+   ],
+   "slots": {
+    "texts": 6,
+    "footage": 7,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.745,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 39,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s12": {
+   "file": "tpl:lib/hormozi/templates/shot_12.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel thumb pin.png f788-931",
+   "window": [
+    26.26667,
+    31.03333
+   ],
+   "slots": {
+    "texts": 17,
+    "footage": 22,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.796,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 143,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "hormozi/s13": {
+   "file": "tpl:lib/hormozi/templates/shot_13.json",
+   "kind": "aep_scene",
+   "source": "Hormozi reel White Solid 8 f931-1175",
+   "window": [
+    31.03333,
+    39.16667
+   ],
+   "slots": {
+    "texts": 14,
+    "footage": 8,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.696,
+    "bar": 0.8,
+    "meets_bar": false,
+    "frames": 244,
+    "round": "540p batch v2 (not full res)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
   }
  },
  "transitions": {
@@ -3724,6 +4029,756 @@
    "file": "tpl:lib/gen/assets/Whoosh Fast 02.wav",
    "source": "Generation Effect .aep footage",
    "status": "draft",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Artwork 1.ai": {
+   "file": "tpl:lib/hormozi/assets/Artwork 1.ai",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Artwork 12.ai": {
+   "file": "tpl:lib/hormozi/assets/Artwork 12.ai",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Artwork 14.ai": {
+   "file": "tpl:lib/hormozi/assets/Artwork 14.ai",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Artwork 27.ai": {
+   "file": "tpl:lib/hormozi/assets/Artwork 27.ai",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/air wooshh woooshhh.mp4": {
+   "file": "tpl:lib/hormozi/assets/air wooshh woooshhh.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/alarm beep beep beep.mp4": {
+   "file": "tpl:lib/hormozi/assets/alarm beep beep beep.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/button click response.mp4": {
+   "file": "tpl:lib/hormozi/assets/button click response.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/button double click ui.mp4": {
+   "file": "tpl:lib/hormozi/assets/button double click ui.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/camera shutter swoosh.mp4": {
+   "file": "tpl:lib/hormozi/assets/camera shutter swoosh.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/camera titee digital.mp4": {
+   "file": "tpl:lib/hormozi/assets/camera titee digital.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/comfirmation ui.mp4": {
+   "file": "tpl:lib/hormozi/assets/comfirmation ui.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/crumble paper.mp4": {
+   "file": "tpl:lib/hormozi/assets/crumble paper.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/crunch crunchhh.mp4": {
+   "file": "tpl:lib/hormozi/assets/crunch crunchhh.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/fire burn.mp4": {
+   "file": "tpl:lib/hormozi/assets/fire burn.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/gearsss.mp4": {
+   "file": "tpl:lib/hormozi/assets/gearsss.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/glitch hit.mp4": {
+   "file": "tpl:lib/hormozi/assets/glitch hit.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/good woosh.mp4": {
+   "file": "tpl:lib/hormozi/assets/good woosh.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/hologram idk.mp4": {
+   "file": "tpl:lib/hormozi/assets/hologram idk.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Keyboard short phrases.mp4": {
+   "file": "tpl:lib/hormozi/assets/Keyboard short phrases.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/keyboard single taps.mp4": {
+   "file": "tpl:lib/hormozi/assets/keyboard single taps.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/low hit difff.mp4": {
+   "file": "tpl:lib/hormozi/assets/low hit difff.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/low hit.mp4": {
+   "file": "tpl:lib/hormozi/assets/low hit.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/message sent, received.mp4": {
+   "file": "tpl:lib/hormozi/assets/message sent, received.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/paper flow, money.mp4": {
+   "file": "tpl:lib/hormozi/assets/paper flow, money.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/paper flutter good.mp4": {
+   "file": "tpl:lib/hormozi/assets/paper flutter good.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/paper flutter.mp4": {
+   "file": "tpl:lib/hormozi/assets/paper flutter.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/paper rustling.mp4": {
+   "file": "tpl:lib/hormozi/assets/paper rustling.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/pop pop pop pop pop.mp4": {
+   "file": "tpl:lib/hormozi/assets/pop pop pop pop pop.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Riser kinda digital.mp4": {
+   "file": "tpl:lib/hormozi/assets/Riser kinda digital.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/riser smooth end.mp4": {
+   "file": "tpl:lib/hormozi/assets/riser smooth end.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/stamp click.mp4": {
+   "file": "tpl:lib/hormozi/assets/stamp click.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/subtle kaching.mp4": {
+   "file": "tpl:lib/hormozi/assets/subtle kaching.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/tennis smash.mp4": {
+   "file": "tpl:lib/hormozi/assets/tennis smash.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/ting clink.mp4": {
+   "file": "tpl:lib/hormozi/assets/ting clink.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/typewriter fastt ui.mp4": {
+   "file": "tpl:lib/hormozi/assets/typewriter fastt ui.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/ui positive longish.mp4": {
+   "file": "tpl:lib/hormozi/assets/ui positive longish.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/water drops.mp4": {
+   "file": "tpl:lib/hormozi/assets/water drops.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/woosh short.mp4": {
+   "file": "tpl:lib/hormozi/assets/woosh short.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Radio.mp3": {
+   "file": "tpl:lib/hormozi/assets/Radio.mp3",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/1 type & delete Audio Extracted.wav": {
+   "file": "tpl:lib/hormozi/assets/1 type & delete Audio Extracted.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/1 type & delete Audio Extracted_1.wav": {
+   "file": "tpl:lib/hormozi/assets/1 type & delete Audio Extracted_1.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/1 type & delete.wav": {
+   "file": "tpl:lib/hormozi/assets/1 type & delete.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/2 type & delete Audio Extracted.wav": {
+   "file": "tpl:lib/hormozi/assets/2 type & delete Audio Extracted.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/2 type & delete Audio Extracted_1.wav": {
+   "file": "tpl:lib/hormozi/assets/2 type & delete Audio Extracted_1.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/2 type & delete.wav": {
+   "file": "tpl:lib/hormozi/assets/2 type & delete.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/3 type & delete Audio Extracted.wav": {
+   "file": "tpl:lib/hormozi/assets/3 type & delete Audio Extracted.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/3 type & delete Audio Extracted_1.wav": {
+   "file": "tpl:lib/hormozi/assets/3 type & delete Audio Extracted_1.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/3 type & delete.wav": {
+   "file": "tpl:lib/hormozi/assets/3 type & delete.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/4 type & delete Audio Extracted.wav": {
+   "file": "tpl:lib/hormozi/assets/4 type & delete Audio Extracted.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/4 type & delete Audio Extracted_1.wav": {
+   "file": "tpl:lib/hormozi/assets/4 type & delete Audio Extracted_1.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/4 type & delete.wav": {
+   "file": "tpl:lib/hormozi/assets/4 type & delete.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/7.wav": {
+   "file": "tpl:lib/hormozi/assets/7.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/11.wav": {
+   "file": "tpl:lib/hormozi/assets/11.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Display Digits 1.wav": {
+   "file": "tpl:lib/hormozi/assets/Display Digits 1.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Icon 15.wav": {
+   "file": "tpl:lib/hormozi/assets/Icon 15.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/mixkit-sci-fi-loading-operative-system-2529.wav": {
+   "file": "tpl:lib/hormozi/assets/mixkit-sci-fi-loading-operative-system-2529.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/10th reel_2.mp4": {
+   "file": "tpl:lib/hormozi/assets/10th reel_2.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/classic_wine_bottle_with_label.glb": {
+   "file": "tpl:lib/hormozi/assets/classic_wine_bottle_with_label.glb",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/2025-12-26 10-11-56.mp4": {
+   "file": "tpl:lib/hormozi/assets/2025-12-26 10-11-56.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/add in last.mp4": {
+   "file": "tpl:lib/hormozi/assets/add in last.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/earnera.sfx.finalll.mp4": {
+   "file": "tpl:lib/hormozi/assets/earnera.sfx.finalll.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/earnera.sfx.finalll_1.mp4": {
+   "file": "tpl:lib/hormozi/assets/earnera.sfx.finalll_1.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/earnera.sfx.finalll_2.mp4": {
+   "file": "tpl:lib/hormozi/assets/earnera.sfx.finalll_2.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/earnera.sfx.finalll_3.mp4": {
+   "file": "tpl:lib/hormozi/assets/earnera.sfx.finalll_3.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/From KlickPin CF Breaking Bad Zone on Instagram Well that is Money laundering 💵 [Video] [Video] _ Funny short video clips Funny short videos Breaking bad.mp4": {
+   "file": "tpl:lib/hormozi/assets/From KlickPin CF Breaking Bad Zone on Instagram Well that is Money laundering 💵 [Video] [Video] _ Funny short video clips Funny short videos Breaking bad.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/From KlickPin CF Pin by CYM on 收集视频 [Video] _ Film photography tips Ads creative advertising ideas Film treatment.mp4": {
+   "file": "tpl:lib/hormozi/assets/From KlickPin CF Pin by CYM on 收集视频 [Video] _ Film photography tips Ads creative advertising ideas Film treatment.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/From KlickPin CF Pinterest Pin-29343835067637246.mp4": {
+   "file": "tpl:lib/hormozi/assets/From KlickPin CF Pinterest Pin-29343835067637246.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/From KlickPin CF Super 8 film and a perfect couple in 2025 _ Wedding video inspiration Film wedding photography Wedding videos.mp4": {
+   "file": "tpl:lib/hormozi/assets/From KlickPin CF Super 8 film and a perfect couple in 2025 _ Wedding video inspiration Film wedding photography Wedding videos.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Green Screen Cartoon (4K Effects _ Free Download Link).mp4": {
+   "file": "tpl:lib/hormozi/assets/Green Screen Cartoon (4K Effects _ Free Download Link).mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/LIGHT BOKEH TRANSITIONS 30.mp4": {
+   "file": "tpl:lib/hormozi/assets/LIGHT BOKEH TRANSITIONS 30.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/sound design_1.mp4": {
+   "file": "tpl:lib/hormozi/assets/sound design_1.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/tiktok_ahormozi_7347160741645946155.mp4": {
+   "file": "tpl:lib/hormozi/assets/tiktok_ahormozi_7347160741645946155.mp4",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/dust 02.mov": {
+   "file": "tpl:lib/hormozi/assets/dust 02.mov",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/vecteezy_play-and-pause-stop-media-player-button-animation-with-hand_47619022.mov": {
+   "file": "tpl:lib/hormozi/assets/vecteezy_play-and-pause-stop-media-player-button-animation-with-hand_47619022.mov",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/0c9f17ed990f0fe49d2c05367decd4de.jpg": {
+   "file": "tpl:lib/hormozi/assets/0c9f17ed990f0fe49d2c05367decd4de.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/9f4d2a566f3956ceceb7ddbc4b0b2ef8.jpg": {
+   "file": "tpl:lib/hormozi/assets/9f4d2a566f3956ceceb7ddbc4b0b2ef8.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/99b7530f26b9ac84ce181855a69ace90.jpg": {
+   "file": "tpl:lib/hormozi/assets/99b7530f26b9ac84ce181855a69ace90.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/actual halftone.jpg": {
+   "file": "tpl:lib/hormozi/assets/actual halftone.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/alex hormozi books.jpg": {
+   "file": "tpl:lib/hormozi/assets/alex hormozi books.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/blue tick mark.jpg": {
+   "file": "tpl:lib/hormozi/assets/blue tick mark.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/camera winder frame.jpg": {
+   "file": "tpl:lib/hormozi/assets/camera winder frame.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/chatgpt icon.jpg": {
+   "file": "tpl:lib/hormozi/assets/chatgpt icon.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/cursor.jpg": {
+   "file": "tpl:lib/hormozi/assets/cursor.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/dbd2ee4a078259ede1d209c4b814b0e0.jpg": {
+   "file": "tpl:lib/hormozi/assets/dbd2ee4a078259ede1d209c4b814b0e0.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/DownloadGraph_page-0001.jpg": {
+   "file": "tpl:lib/hormozi/assets/DownloadGraph_page-0001.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/halftone bigger.jpg": {
+   "file": "tpl:lib/hormozi/assets/halftone bigger.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/hand cursor.jpg": {
+   "file": "tpl:lib/hormozi/assets/hand cursor.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/led.jpg": {
+   "file": "tpl:lib/hormozi/assets/led.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/line graph.jpg": {
+   "file": "tpl:lib/hormozi/assets/line graph.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/media player.jpg": {
+   "file": "tpl:lib/hormozi/assets/media player.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/newpaper texture.jpg": {
+   "file": "tpl:lib/hormozi/assets/newpaper texture.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/scratch.jpg": {
+   "file": "tpl:lib/hormozi/assets/scratch.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot_2025-12-14-12-55-19-799_com.instagram.android.jpg": {
+   "file": "tpl:lib/hormozi/assets/Screenshot_2025-12-14-12-55-19-799_com.instagram.android.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/TV Screen.jpg": {
+   "file": "tpl:lib/hormozi/assets/TV Screen.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/wall texture.jpg": {
+   "file": "tpl:lib/hormozi/assets/wall texture.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/windows xp wallpaper.jpg": {
+   "file": "tpl:lib/hormozi/assets/windows xp wallpaper.jpg",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/alex traansss.png": {
+   "file": "tpl:lib/hormozi/assets/alex traansss.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/apps.png": {
+   "file": "tpl:lib/hormozi/assets/apps.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/bitcoinn.png": {
+   "file": "tpl:lib/hormozi/assets/bitcoinn.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/clippy-2024-11-18-13-34-58-67.png": {
+   "file": "tpl:lib/hormozi/assets/clippy-2024-11-18-13-34-58-67.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/earnera logo.png": {
+   "file": "tpl:lib/hormozi/assets/earnera logo.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/google-drive.png": {
+   "file": "tpl:lib/hormozi/assets/google-drive.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/icons8-gmail-100.png": {
+   "file": "tpl:lib/hormozi/assets/icons8-gmail-100.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/icons8-google-calendar-144.png": {
+   "file": "tpl:lib/hormozi/assets/icons8-google-calendar-144.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/IMG_0264.PNG": {
+   "file": "tpl:lib/hormozi/assets/IMG_0264.PNG",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/IMG_0267.PNG": {
+   "file": "tpl:lib/hormozi/assets/IMG_0267.PNG",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/led overlay.png": {
+   "file": "tpl:lib/hormozi/assets/led overlay.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/MATH7-5-1-X-2.png": {
+   "file": "tpl:lib/hormozi/assets/MATH7-5-1-X-2.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/nerd-face_1f913.png": {
+   "file": "tpl:lib/hormozi/assets/nerd-face_1f913.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/paper trans.png": {
+   "file": "tpl:lib/hormozi/assets/paper trans.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-18 094953.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-18 094953.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-19 205500.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-19 205500.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-19 212959.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-19 212959.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-21 105721.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-21 105721.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-23 100045.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-23 100045.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-23 100058.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-23 100058.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot 2025-12-23 210152.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot 2025-12-23 210152.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Screenshot_27.png": {
+   "file": "tpl:lib/hormozi/assets/Screenshot_27.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/smiling-face-with-sunglasses_1f60e.png": {
+   "file": "tpl:lib/hormozi/assets/smiling-face-with-sunglasses_1f60e.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/thumb pin.png": {
+   "file": "tpl:lib/hormozi/assets/thumb pin.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Twitter-X-App-Icon-PNG.png": {
+   "file": "tpl:lib/hormozi/assets/Twitter-X-App-Icon-PNG.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/wine bottle.png": {
+   "file": "tpl:lib/hormozi/assets/wine bottle.png",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/162.mp3": {
+   "file": "tpl:lib/hormozi/assets/162.mp3",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/impact.aac": {
+   "file": "tpl:lib/hormozi/assets/impact.aac",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "hormozi/Riser Swooshy.wav": {
+   "file": "tpl:lib/hormozi/assets/Riser Swooshy.wav",
+   "source": "Hormozi reel .aep footage",
+   "status": "approved",
    "license": "Earn Edits template: use only, private"
   }
  },

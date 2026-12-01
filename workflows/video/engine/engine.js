@@ -250,6 +250,14 @@ export class Engine {
         break;
       }
     }
+    // Posterize Time re-renders what is below at the stepped time: preload that time too (else its video frames were missing
+    // and footage vanished on every frame where the stepped time differs: Hormozi s09/s10/s11)
+    if (!opts.tw) for (const L of comp.layers) {
+      const pe = L.adjustment_layer && this.active(L, t) ? findM(L, 'ADBE Effect Parade')?.c?.find((e) => e.m === 'ADBE Posterize Time' && !e.off) : null;
+      if (!pe) continue;
+      const fr = evalProp(findM(pe, 'ADBE Posterize Time-0001'), t) ?? 12, tq = Math.floor(t * fr + 1e-6) / fr;
+      if (Math.abs(tq - t) > 1e-6) await this.prepare(comp, tq, depth, { tw: 1 });
+    }
     for (const L of comp.layers) {
       if (!this.active(L, t) && !(L.is_track_matte && t >= L.in_point && t < L.out_point)) continue;
       for (const e of findM(L, 'ADBE Effect Parade')?.c || []) {
@@ -519,6 +527,7 @@ export class Engine {
       else if (e.m === 'ADBE Box Blur2') pad = Math.max(pad, PM('0001', 0) * 2);
       else if (e.m === 'ADBE Drop Shadow') pad = Math.max(pad, PM('0004', 5) + PM('0005', 0) * 1.2);
       else if (e.m === 'PEDG') pad = Math.max(pad, 160);
+      else if (e.m === 'ADBE Scatter') pad = Math.max(pad, PM('0001', 0) / 5);
       else if (e.m === 'ADBE Wave Warp') pad = Math.max(pad, PM('0002', 10) * 1.2);
     }
     return Math.min(600, Math.ceil(pad * sx));
@@ -531,13 +540,18 @@ export class Engine {
     const sx = tg.w / (rect[2] - rect[0]);
     let cur = tg;
     const swap = (n) => { if (n !== cur) { g.release(cur); cur = n; } };
+    // AE effect points on a shape or text layer are in a comp-sized layer space whose centre is the content origin, but the
+    // content rect is in shape/text coords: shift it so every (q - rect[0]) point lands right (Hormozi Fire_Glow BG Flicker
+    // radial ramp sat 540/960 px off -> flat background; the 'Ignore' Bezier Warp mesh 0..1080 x 0..1920 missed the glyphs).
+    // Width/sx unchanged; the CC Jaws formula is shift-invariant.
+    const prect = (L.type === 'ShapeLayer' || L.type === 'TextLayer') && !isAdjustment ? [rect[0] + comp.w / 2, rect[1] + comp.h / 2, rect[2] + comp.w / 2, rect[3] + comp.h / 2] : rect;
     for (const e of fx.c) {
       if (e.off) continue;
       // effect limited to masks (Compositing Options): run it, then keep its result only inside those masks
       const refs = isAdjustment ? [] : this.effectMaskRefs(e);
       const before = refs.length ? g.target(cur.w, cur.h) : null;
       if (before) g.copy(cur, before);
-      this._applyEffect(comp, L, t, e, rect, sx, () => cur, (n) => swap(n), isAdjustment);
+      this._applyEffect(comp, L, t, e, prect, sx, () => cur, (n) => swap(n), isAdjustment);
       if (before) {
         const mask = this.maskTarget(L, t, { tg: { w: cur.w, h: cur.h }, rect }, refs);
         const o = g.target(cur.w, cur.h);
@@ -634,7 +648,12 @@ export class Engine {
           swap(o);
           break;
         }
-        case 'CS Vignette': swap(g.color(cur, 8, { uK: Math.min(1, PM('0001', 100) / 250) })); break;
+        case 'CS Vignette': { // CC Vignette: cos^4 falloff, circular in px; focal = half width / tan(AoV/2) x 1.1 (fitted on Hormozi s08
+          // paper: 0.84 at the side edge, 0.50 at the top, 0.41 in the corner; the old UV-elliptical 0.6-corner look was far too weak vertically)
+          const c = PM('0003', [comp.w / 2, comp.h / 2]), aov = Math.max(1, Math.min(179, PM('0002', 45))) * Math.PI / 360;
+          const f = ((rect[2] - rect[0]) / 2) / Math.tan(aov) * 1.1 * sx;
+          swap(g.color(cur, 8, { uA: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx, f, Math.max(0, PM('0001', 100)) / 100] })); break;
+        }
         case 'ADBE CurvesCustom': {
           const cv = (e.c || []).find((x) => x.v && x.v._curves);
           if (cv) { const lut = g.lutTex(curvesLut(cv.v.channels)); swap(g.color(cur, 4, {}, lut)); g.deleteTex(lut); }
@@ -780,9 +799,33 @@ export class Engine {
           const o = g.target(cur.w, cur.h); g.run('add', o, { uK: PM('0004', 1) }, { uTex: bl, uDst: cur });
           g.release(bl); swap(o); break;
         }
-        case 'ADBE Brightness & Contrast 2': { // legacy B&C: brightness adds b/255, contrast scales about mid grey (exposure op: rgb*2^x + y)
-          const b = PM('0001', 0) / 255, k = Math.max(0.01, 1 + PM('0002', 0) / 100);
-          swap(g.color(cur, 3, { uA: [Math.log2(k), 0.5 - 0.5 * k + b, 1, 0] })); break;
+        case 'ADBE Lumetri': { // subset (approx): Exposure (stops), Saturation (100 = neutral), Vibrance as half-strength extra
+          // saturation; curves/wheels/creative/HSL are not decoded (the Hormozi use sets only these three)
+          const ex = PM('0011', 0), sat = (PM('0020', 100) - 100) + PM('0030', 0) * 0.5;
+          if (Math.abs(ex) > 1e-3) swap(g.color(cur, 3, { uA: [ex, 0, 1, 0] }));
+          if (Math.abs(sat) > 1e-3) swap(g.color(cur, 13, { uA: [0, 0, sat, 0] }));
+          break;
+        }
+        case 'ADBE Unsharp Mask2': case 'ADBE Sharpen': { // approx: cur + amount x (cur - gaussian); Sharpen = 1 px radius
+          const amt = (e.m === 'ADBE Sharpen' ? PM('0001', 0) : PM('0001', 50)) / 100, sig = Math.max(0.5, (e.m === 'ADBE Sharpen' ? 1 : PM('0002', 1) * 0.5) * sx);
+          if (amt > 1e-3) { const bl = g.blur(cur, sig, sig), o = g.target(cur.w, cur.h); g.run('mix', o, { uK: 1 + amt, uHasMask: 0 }, { uTex: cur, uDst: bl, uMask: g.blank }); g.release(bl); swap(o); }
+          break;
+        }
+        case 'ADBE Brightness & Contrast 2': {
+          if (PM('0003', 0)) { // Use Legacy: brightness adds b/255, contrast scales about mid grey (exposure op: rgb*2^x + y)
+            const b = PM('0001', 0) / 255, k = Math.max(0.01, 1 + PM('0002', 0) / 100);
+            swap(g.color(cur, 3, { uA: [Math.log2(k), 0.5 - 0.5 * k + b, 1, 0] })); break;
+          }
+          // modern (default) B&C keeps black and white fixed (the legacy add lifted Hormozi s09's blacks 1 -> 9). Approx curve:
+          // brightness = midtone gamma (+-150 -> exponent 1/1.5..1/0.5; b/100 lifted s09's median 52 -> 92 vs the reel's 44, b/300 -> 67:
+          // still too bright, AE's real curve is milder or something later darkens), contrast = blend toward a smoothstep S-curve
+          const b = PM('0001', 0) / 300, c = PM('0002', 0) / 100, ch = new Float32Array(256);
+          for (let i = 0; i < 256; i++) {
+            let x = Math.pow(i / 255, 1 / Math.max(0.05, 1 + b));
+            x = Math.min(1, Math.max(0, x + c * (x * x * (3 - 2 * x) - x)));
+            ch[i] = Math.round(x * 255);
+          }
+          const lut = g.lutTex([ch, ch, ch]); swap(g.color(cur, 4, {}, lut)); g.deleteTex(lut); break;
         }
         case 'S_Glow': { // approx: threshold, blur by glow width, add back * brightness
           const bt = g.target(cur.w, cur.h); g.run('bright', bt, { uT: PM('0052', 0.6) }, { uTex: cur });
@@ -910,6 +953,12 @@ export class Engine {
           if (amt > 0.1) { const o = g.target(cur.w, cur.h); g.run('spinblur', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uAng: 0, uZoom: amt / 300 }, { uTex: cur }); swap(o); }
           break;
         }
+        case 'ADBE Scatter': { // approx: random displacement up to +-Amount/5 px (reach fitted on Hormozi scene 6: Amount 500 spreads the
+          // glow ellipse edge ~100 px; +-Amount/2 dissolved it over the frame); Grain 1 both, 2 horizontal, 3 vertical; Randomize Every Frame
+          const amt = PM('0001', 0) * 0.4 * sx, gr = PM('0002', 1);
+          if (amt > 0.5) { const o = g.target(cur.w, cur.h); g.run('scatter', o, { uAmt: amt, uPh: PM('0003', 0) ? Math.floor(t * comp.fps) : 0, uAx: [gr === 3 ? 0 : 1, gr === 2 ? 0 : 1] }, { uTex: cur }); swap(o); }
+          break;
+        }
         case 'ADBE Noise2': { // Amount %, Use Color Noise, Clip; new pattern every frame
           const o = g.target(cur.w, cur.h);
           g.run('noisergb', o, { uAmt: PM('0001', 0) / 100, uPh: Math.floor(t * comp.fps), uColor: PM('0002', 1), uClip: PM('0003', 1) }, { uTex: cur });
@@ -975,6 +1024,9 @@ export class Engine {
         case 'ADBE Noise Alpha2': case 'ADBE Optics Compensation': break;
         // identity at the values these projects use, or a <=5 px shift: deliberately a no-op
         case 'ADBE Easy Levels2': case 'ADBE Displacement Map': break;
+        // generator that replaces the layer's pixels with particles: not implemented, but never show the source solid
+        // (it drew a full blue slab over Hormozi scene 6); the particles themselves are missing
+        case 'CC Particle Systems II': { this.warn('effect not implemented (layer cleared): ' + e.m); const o = g.target(cur.w, cur.h); g.clear(o); swap(o); break; }
         case 'ADBE Slider Control': case 'ADBE Checkbox Control': case 'ADBE Layer Control': case 'ADBE Color Control': case 'ADBE Point Control': case 'ADBE Angle Control': break;
         default: if (!e.m.startsWith('Pseudo/')) this.warn('effect not implemented: ' + e.m + ' (' + e.n + ')'); // Pseudo/ = control-only presets
       }
@@ -1035,7 +1087,8 @@ export class Engine {
       run.sort((a, b) => cmp(a, b) || b.L.i - a.L.i);
       ordered.push(...run);
     }
-    for (const it of ordered) this.drawLayer(comp, it.L, it.t, out, it.cam, it.cache, { ...opts, tcL: tc });
+    // onlyBelow is for this comp's layer list only: passed into precomps it hid their layers (Posterize Time over a precomp)
+    for (const it of ordered) this.drawLayer(comp, it.L, it.t, out, it.cam, it.cache, { ...opts, onlyBelow: undefined, tcL: tc });
     return out;
   }
 

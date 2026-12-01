@@ -90,6 +90,10 @@ const SHADERS = {
   noisergb: `${FS_HEAD} uniform float uAmt, uPh, uColor, uClip; void main(){ vec4 c = texture(uTex, vUV); vec2 q = floor(vUV*uRes);
     vec3 n = fract(sin(vec3(dot(q + uPh*7.13, vec2(12.9898, 78.233)), dot(q + uPh*3.71, vec2(39.346, 11.135)), dot(q + uPh*5.27, vec2(73.156, 52.235))))*43758.5453) - 0.5;
     if (uColor < 0.5) n = vec3(n.x); vec3 r = c.rgb + n*uAmt*c.a; o = vec4(uClip > 0.5 ? clamp(r, 0.0, c.a) : r, c.a); }`,
+  // Scatter (approx): each pixel reads a random neighbour up to +-uAmt/2 px away (uAx masks the axes: Grain), new pattern per uPh
+  scatter: `${FS_HEAD} uniform float uAmt, uPh; uniform vec2 uAx; void main(){ vec2 q = floor(vUV*uRes);
+    vec2 r = fract(sin(vec2(dot(q + uPh*7.13, vec2(12.9898, 78.233)), dot(q + uPh*3.71, vec2(39.346, 11.135))))*43758.5453) - 0.5;
+    o = texture(uTex, vUV + r*uAx*uAmt/uRes); }`,
   jaws: `${FS_HEAD} uniform vec2 uC, uN, uT; uniform float uS, uAmp, uPer, uSharp; void main(){
     // CC Jaws: the layer splits along a toothed line through uC (tangent uT, normal uN); halves slide apart by uS
     vec2 p = vUV*uRes - uC; float x = dot(p, uT), y = dot(p, uN); float ph = fract(x/uPer);
@@ -148,6 +152,7 @@ const SHADERS = {
     else if (uMode == 13) b = mix(1.0-min((1.0-dc3)/max(sc3,1e-4), 1.0), vec3(1.0), step(1.0-1e-4, dc3)); // (classic) color burn
     else if (uMode == 14) b = max(sc3, dc3);           // lighten
     else if (uMode == 15) b = dot(sc3,vec3(.2126,.7152,.0722)) > dot(dc3,vec3(.2126,.7152,.0722)) ? sc3 : dc3; // lighter color
+    else if (uMode == 16) b = min(dc3/max(1.0-sc3, 1e-4), 1.0); // (classic) color dodge
     else b = sc3;
     vec3 rgb = (1.0-d.a)*s.rgb + (1.0-s.a)*d.rgb + s.a*d.a*b;
     if (uMode == 9) { o = d * s.a; return; }           // stencil alpha
@@ -174,7 +179,7 @@ const SHADERS = {
     else if (uOp == 5) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = vec3(step(uK, l)); }                 // threshold
     else if (uOp == 6) { rgb = 1.0 - rgb; }                                                                       // invert
     else if (uOp == 7) { vec2 p = vUV*uRes; vec2 d = uB.xy-uA.xy; float f = clamp(dot(p-uA.xy,d)/max(dot(d,d),1e-3),0.0,1.0); rgb *= mix(mix(vec3(uA.z), vec3(uA.w), f), vec3(1.0), 1.0-uK); } // gradient multiply: start value uA.z -> end value uA.w (S_Gradient, Combine=Multiply)
-    else if (uOp == 8) { vec2 p = vUV - 0.5; float v = 1.0 - uK*dot(p,p)*2.0; rgb *= clamp(v,0.0,1.0); }         // vignette
+    else if (uOp == 8) { vec2 p = vUV*uRes - uA.xy; float x = dot(p,p)/(uA.z*uA.z); rgb *= mix(1.0, 1.0/((1.0+x)*(1.0+x)), uA.w); } // vignette: cos^4 law, uA = centre px, focal px, amount
     else if (uOp == 9) { // dot halftone (AM, 45 deg): uK = cell px, uA = ink, uB = paper
       vec2 p = vUV*uRes; float c = 0.70710678; mat2 R = mat2(c,-c,c,c); vec2 q = R*p; vec2 cell = floor(q/uK)*uK + 0.5*uK;
       vec2 cp = transpose(R)*cell; vec4 s = texture(uTex, cp/uRes); float l = s.a > 0.0 ? dot(s.rgb/s.a, vec3(.2126,.7152,.0722)) : 1.0;
@@ -446,4 +451,4 @@ export class GL {
   }
 }
 
-export const BLEND = { 5212: 0, 5216: 1, 5222: 2, 5226: 3, 5227: 4, 5220: 5, 5223: 5, 5233: 6, 5234: 6, 5235: 7, 5228: 8, 5240: 9, 5217: 12, 5218: 13, 5219: 13, 5221: 14, 5246: 15 };
+export const BLEND = { 5212: 0, 5216: 1, 5222: 2, 5226: 3, 5227: 4, 5220: 5, 5223: 5, 5233: 6, 5234: 6, 5235: 7, 5228: 8, 5240: 9, 5217: 12, 5218: 13, 5219: 13, 5221: 14, 5246: 15, 5224: 16, 5225: 16 };
