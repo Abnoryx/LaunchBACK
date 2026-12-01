@@ -1863,11 +1863,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.881,
+    "ssim_reel": 0.876,
     "bar": 0.8,
     "meets_bar": true,
     "frames": 94,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -1886,11 +1886,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.9,
+    "ssim_reel": 0.896,
     "bar": 0.7,
     "meets_bar": true,
     "frames": 72,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -1909,11 +1909,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.952,
+    "ssim_reel": 0.949,
     "bar": 0.7,
     "meets_bar": true,
     "frames": 70,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -1932,11 +1932,11 @@
    },
    "status": "draft",
    "score": {
-    "ssim_reel": 0.726,
+    "ssim_reel": 0.721,
     "bar": 0.8,
     "meets_bar": false,
     "frames": 79,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
@@ -1956,11 +1956,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.859,
+    "ssim_reel": 0.857,
     "bar": 0.7,
     "meets_bar": true,
     "frames": 178,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -1979,11 +1979,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.857,
+    "ssim_reel": 0.905,
     "bar": 0.8,
     "meets_bar": true,
     "frames": 78,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -2002,14 +2002,14 @@
    },
    "status": "draft",
    "score": {
-    "ssim_reel": 0.241,
+    "ssim_reel": 0.649,
     "bar": 0.7,
     "meets_bar": false,
     "frames": 40,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
-   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
   },
   "hormozi/s08": {
    "file": "tpl:lib/hormozi/templates/shot_08.json",
@@ -2026,14 +2026,14 @@
    },
    "status": "draft",
    "score": {
-    "ssim_reel": 0.566,
+    "ssim_reel": 0.583,
     "bar": 0.8,
     "meets_bar": false,
     "frames": 79,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
-   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
   },
   "hormozi/s09": {
    "file": "tpl:lib/hormozi/templates/shot_09.json",
@@ -2050,11 +2050,11 @@
    },
    "status": "draft",
    "score": {
-    "ssim_reel": 0.567,
+    "ssim_reel": 0.535,
     "bar": 0.7,
     "meets_bar": false,
     "frames": 27,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
@@ -2074,11 +2074,11 @@
    },
    "status": "draft",
    "score": {
-    "ssim_reel": 0.605,
+    "ssim_reel": 0.675,
     "bar": 0.7,
     "meets_bar": false,
     "frames": 32,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
@@ -2098,11 +2098,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.745,
+    "ssim_reel": 0.765,
     "bar": 0.7,
     "meets_bar": true,
     "frames": 39,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -2121,11 +2121,11 @@
    },
    "status": "approved",
    "score": {
-    "ssim_reel": 0.796,
+    "ssim_reel": 0.738,
     "bar": 0.7,
     "meets_bar": true,
     "frames": 143,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   },
@@ -2148,7 +2148,7 @@
     "bar": 0.8,
     "meets_bar": false,
     "frames": 244,
-    "round": "540p batch v2 (not full res)"
+    "round": "full res 1080x1920, 1 sample, local CPU"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."

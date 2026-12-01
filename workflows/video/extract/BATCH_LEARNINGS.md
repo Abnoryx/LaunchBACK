@@ -73,3 +73,13 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   13 scenes + 234 assets added to `library/catalog.json` by TEXT insert (the file has hand-compacted entries, a json round trip would reformat it); scenes under their bar are `draft` with a known-gap note;
   previews -> /home/user/tpl/previews/hormozi/, CLIP descriptions refreshed (needs `pip install tokenizers` here), Kaggle backup done (1.1 GB).
   /gen auto-includes every folder under /home/user/tpl/lib/*/templates regardless of status, so the test copies `sellsb` and `psychnew` are also visible to /gen: remove them from the lib folder if /gen should not see them.
+- 2026-12-01 Regression check of the Opus WIP engine changes (dd280e1, NOT on main) vs the engine before it, sparse frames (3 fps, 540p, 1 sample), per-scene SSIM vs reel:
+  Sells (23 scenes) mean 0.899 -> 0.906, no scene worse by > 0.01; Psychology Trick (psychnew, 15 scenes) mean 0.741 -> 0.738, worse: s05 0.509 -> 0.467.
+  Hormozi v2 -> v3 (new engine): mean 0.722 -> 0.761; s07 0.24 -> 0.66, s06 .86 -> .91, s10 .61 -> .68, s11 .75 -> .77; worse: s12 .80 -> .74 (still passes), s09 .57 -> .54.
+  Stop and Generation Effect could not be checked here (lib/stop is not in the Kaggle backup; lib/gen has no footage). Open: find what makes psychnew s05 and Hormozi s12 worse
+  (suspects: the shape/text effect-point rect shift, modern B&C, Glow) before merging the engine changes to main. Method: `scratchpad/regress.py` (old engine via `git archive <commit>~1`, symlinked node_modules).
+- 2026-12-01 Hormozi FULL-RES final (local CPU, `--local --full --tag _full`, 1080x1920, 1 sample, ~2 h wall for 13 scenes at 3 in parallel; load avg ~10 on 4 cores): mean SSIM 0.757 (540p v3 was 0.761, so 540p scores predict full res well).
+  Pass: s01 .876, s02 .896, s03 .949, s05 .857, s06 .905, s11 .765, s12 .738. Fail: s04 .721 (bar .80), s07 .649 (.70), s08 .583 (.80), s09 .535 (.70), s10 .675 (.70), s13 .696 (.80, TOO STILL).
+  Library: `hormozi/*` entries REPLACED from this run with `python3 -m extract.library_publish hormozi "Hormozi reel" --batch batch_full --round "full res ..." --replace` (13 scenes + 125 assets; 6 draft: s04 s07 s08 s09 s10 s13);
+  previews are scaled to 540p by the publisher; Kaggle backup refreshed (1.09 GB). The catalog holds 125 distinct Hormozi asset names (the manifest lists 234 items sharing names).
+  Housekeeping: `git status` shows tracked `__pycache__/*.pyc` and `library/previews/embed.npz` as modified after these commands; never commit them (restore with git checkout).
