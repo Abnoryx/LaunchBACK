@@ -132,8 +132,10 @@ def apply(tpl_path, params_path, out):
     acc = P.get('accent')
     if isinstance(acc, str): acc = [int(acc[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     hue = colorsys.rgb_to_hls(*acc)[0] * 360 if acc else None
+    KEYERS = re.compile(r'keylight|color key|colour key|linear color key|color range|difference matte|chroma', re.I)
     def walk(ps):
         for p in ps:
+            if KEYERS.search(p.get('n', '') + ' ' + str(p.get('m', ''))): continue   # a keyer's screen colour must match the footage, never the accent
             if hue is not None and not p.get('syn'):
                 if is_col(p.get('v')) and inb(p['v']): p['v'] = recolor(p['v'], band, hue)
                 for k in p.get('k', []):

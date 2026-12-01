@@ -769,10 +769,20 @@ export class Engine {
             uOff: [(off[0] - rect[0]) * sx, (off[1] - rect[1]) * sx] }, { uTex: cur });
           swap(o); break;
         }
-        case 'ADBE Noise HLS2': case 'ADBE Noise HLS': {
-          const o = g.target(cur.w, cur.h), auto = e.m === 'ADBE Noise HLS2' && PM('0006', 0) === 0;
+        case 'ADBE Noise HLS2': case 'ADBE Noise HLS': case 'ADBE Noise HLS Auto2': {   // Auto = new grain every frame
+          const o = g.target(cur.w, cur.h), auto = e.m === 'ADBE Noise HLS Auto2' || (e.m === 'ADBE Noise HLS2' && PM('0006', 0) === 0);
           g.run('noisehls', o, { uL: PM('0003', 0) / 100, uPh: auto ? Math.floor(t * comp.fps) : PM('0006', 0), uGrain: Math.max(1, PM('0005', 1) * sx) }, { uTex: cur });
           swap(o); break;
+        }
+        case 'ADBE Glo2': { // AE Glow, approx: threshold (%), blur by radius, add back * intensity (params 0002 threshold, 0003 radius, 0004 intensity)
+          const bt = g.target(cur.w, cur.h); g.run('bright', bt, { uT: PM('0002', 60) > 100 ? PM('0002', 60) / 255 : PM('0002', 60) / 100 }, { uTex: cur });   // threshold is 0-255 in the dump (183 = 72 %)
+          const w = Math.max(1, PM('0003', 10) * sx * 0.5), bl = g.blur(bt, w, w); g.release(bt);
+          const o = g.target(cur.w, cur.h); g.run('add', o, { uK: PM('0004', 1) }, { uTex: bl, uDst: cur });
+          g.release(bl); swap(o); break;
+        }
+        case 'ADBE Brightness & Contrast 2': { // legacy B&C: brightness adds b/255, contrast scales about mid grey (exposure op: rgb*2^x + y)
+          const b = PM('0001', 0) / 255, k = Math.max(0.01, 1 + PM('0002', 0) / 100);
+          swap(g.color(cur, 3, { uA: [Math.log2(k), 0.5 - 0.5 * k + b, 1, 0] })); break;
         }
         case 'S_Glow': { // approx: threshold, blur by glow width, add back * brightness
           const bt = g.target(cur.w, cur.h); g.run('bright', bt, { uT: PM('0052', 0.6) }, { uTex: cur });
@@ -916,7 +926,8 @@ export class Engine {
           const [lw, lh] = this.sourceSize(L).map((v, i) => v || (i ? comp.h : comp.w)), a = PM('0003', 0) * Math.PI / 180, c = PM('0002', [lw / 2, lh / 2]);
           const amp = PM('0004', 0) * lh * 0.5 * sx, span = Math.abs(Math.cos(a)) * lh + Math.abs(Math.sin(a)) * lw;
           const o = g.target(cur.w, cur.h);
-          g.run('jaws', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uN: [-Math.sin(a), Math.cos(a)], uT: [Math.cos(a), Math.sin(a)],
+          // Center is measured from the top-left of the layer's content; a shape layer drawn around its anchor has rect [-w/2-pad .. w/2+pad], so shift by (rect centre - half the layer size). Hormozi scene 3: the opening sat in the corner
+          g.run('jaws', o, { uC: [(c[0] + (rect[0] + rect[2]) / 2 - lw / 2 - rect[0]) * sx, (c[1] + (rect[1] + rect[3]) / 2 - lh / 2 - rect[1]) * sx], uN: [-Math.sin(a), Math.cos(a)], uT: [Math.cos(a), Math.sin(a)],
             uS: PM('0001', 0) * (span * 0.5 * sx + amp), uAmp: amp, uPer: Math.max(2, (Math.abs(Math.cos(a)) * lw + Math.abs(Math.sin(a)) * lh) * sx / Math.max(1, PM('0005', 10))), uSharp: PM('0006', 1) === 1 ? 1 : 0 }, { uTex: cur });
           swap(o); break;
         }
