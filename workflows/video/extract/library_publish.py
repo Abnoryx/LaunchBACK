@@ -84,7 +84,7 @@ os.makedirs(f'{TPL}/previews/{a.name}', exist_ok=True); n = 0
 for k in tmpl:
     sid = k.split('/')[1]; src = f'{B}/r1/{sid}.mp4'
     if os.path.exists(src):
-        tmp = f'/tmp/{a.name}_{sid}.mp4'; shutil.copy(src, tmp); PV.keep(tmp, dict(id=k, preview=f'{TPL}/previews/{a.name}/{sid}')); n += 1
+        tmp = f'/tmp/{a.name}_{sid}.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', tmp], check=True); PV.keep(tmp, dict(id=k, preview=f'{TPL}/previews/{a.name}/{sid}')); n += 1
 print('previews:', n)
 subprocess.run([sys.executable, '-m', 'gen.embed'], cwd=VID)
 if not a.no_backup: subprocess.run([sys.executable, '-m', 'kgl.tpl_backup', 'backup'], cwd=VID)

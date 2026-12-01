@@ -78,3 +78,8 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   Hormozi v2 -> v3 (new engine): mean 0.722 -> 0.761; s07 0.24 -> 0.66, s06 .86 -> .91, s10 .61 -> .68, s11 .75 -> .77; worse: s12 .80 -> .74 (still passes), s09 .57 -> .54.
   Stop and Generation Effect could not be checked here (lib/stop is not in the Kaggle backup; lib/gen has no footage). Open: find what makes psychnew s05 and Hormozi s12 worse
   (suspects: the shape/text effect-point rect shift, modern B&C, Glow) before merging the engine changes to main. Method: `scratchpad/regress.py` (old engine via `git archive <commit>~1`, symlinked node_modules).
+- 2026-12-01 Hormozi FULL-RES final (local CPU, `--local --full --tag _full`, 1080x1920, 1 sample, ~2 h wall for 13 scenes at 3 in parallel; load avg ~10 on 4 cores): mean SSIM 0.757 (540p v3 was 0.761, so 540p scores predict full res well).
+  Pass: s01 .876, s02 .896, s03 .949, s05 .857, s06 .905, s11 .765, s12 .738. Fail: s04 .721 (bar .80), s07 .649 (.70), s08 .583 (.80), s09 .535 (.70), s10 .675 (.70), s13 .696 (.80, TOO STILL).
+  Library: `hormozi/*` entries REPLACED from this run with `python3 -m extract.library_publish hormozi "Hormozi reel" --batch batch_full --round "full res ..." --replace` (13 scenes + 125 assets; 6 draft: s04 s07 s08 s09 s10 s13);
+  previews are scaled to 540p by the publisher; Kaggle backup refreshed (1.09 GB). The catalog holds 125 distinct Hormozi asset names (the manifest lists 234 items sharing names).
+  Housekeeping: `git status` shows tracked `__pycache__/*.pyc` and `library/previews/embed.npz` as modified after these commands; never commit them (restore with git checkout).
