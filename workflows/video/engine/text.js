@@ -43,9 +43,6 @@ const FONT_MAP = [
   [/^Anton/, () => ({ family: 'Anton', weight: 400 })],
   // Round 8 (atipo, all-caps heavy condensed) is not available: Anton is the closest condensed heavy face, drawn in caps
   [/^ROUND8/, () => ({ family: 'Anton', weight: 400, caps: true })],
-  // Tusker Grotesk (not owned): first digit = width; 1xxx-3xxx are very narrow -> League Gothic, wider cuts -> Anton
-  [/^TuskerGrotesk-[1-3]\d{3}/, () => ({ family: 'League Gothic', weight: 400 })],
-  [/^TuskerGrotesk-/, () => ({ family: 'Anton', weight: 400 })],
   [/^Montserrat-(\w+)/, (m) => ({ family: 'Montserrat', weight: W[m[1]] ?? 800 })],
   [/^BarlowCondensed-/, () => ({ family: 'Barlow Condensed', weight: 900 })],
   [/^SpaceGrotesk-/, () => ({ family: 'Space Grotesk', weight: 500 })],
@@ -253,11 +250,7 @@ function drawTextAE(anim, ss) {
   const runAt = (i) => (anim.runs || []).find((r) => i >= r.s && i < r.e) || {};
   const glyphs = [];
   let maxSize = anim.size;
-  for (const [li, ln0] of anim.lines.entries()) {
-    // a line with no cached layout (x/y = FLT_MAX, no advances: Hormozi 'PROCEDURAL FIRE') made a canvas too large to
-    // exist, so the text vanished: lay it out at x 0, y = line x leading, with natural widths (runs/sizes kept)
-    const noLay = !(Math.abs(ln0.x) < 1e30 && Math.abs(ln0.y) < 1e30) || !ln0.adv?.length;
-    const ln = noLay ? { ...ln0, x: 0, y: li * (anim.leading || anim.size * 1.2) } : ln0;
+  for (const ln of anim.lines) {
     // AE's cached advances exclude tracking and (for point text) justification: add both here
     const row = [];
     let trAcc = 0, xAcc = 0;
@@ -272,7 +265,7 @@ function drawTextAE(anim, ss) {
       const fm = mapFont(font);
       if (anim.caps || r.caps || fm.caps) ch = ch.toUpperCase();
       let w = Math.max(0, a1 - a0);
-      if (fm.natural || noLay) { meas.font = `${fm.italic ? 'italic ' : ''}${fm.weight} ${size * (fm.sizeScale || 1)}px "${fm.family}"`; w = meas.measureText(ch).width; }
+      if (fm.natural) { meas.font = `${fm.italic ? 'italic ' : ''}${fm.weight} ${size * (fm.sizeScale || 1)}px "${fm.family}"`; w = meas.measureText(ch).width; }
       row.push({ c: anim.chars[i], ch, x: ln.x + xAcc + trAcc, w, y: ln.y - (r.bshift || 0), size, font,
         fill: r.fill || anim.fill, vs: r.vs ?? anim.vscale ?? 1 });
       xAcc += w;
