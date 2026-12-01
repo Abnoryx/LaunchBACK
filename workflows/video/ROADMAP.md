@@ -1,5 +1,7 @@
 # Roadmap (agreed with the user; remind them after a few rounds of video tweaks)
 
+**Now (2026-12-01): /gen first-try, /rescene ≤2 tries** — research + build order in `IMPROVEMENTS_2026-12.md` (§8).
+
 Done so far: engine reproduces their project at SSIM 0.86 (11/12 shots), all cuts exact — proves the engine can draw this style.
 Now: rebuild from scratch, template-first.
 
