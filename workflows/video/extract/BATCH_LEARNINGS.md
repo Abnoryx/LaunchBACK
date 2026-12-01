@@ -73,3 +73,8 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   13 scenes + 234 assets added to `library/catalog.json` by TEXT insert (the file has hand-compacted entries, a json round trip would reformat it); scenes under their bar are `draft` with a known-gap note;
   previews -> /home/user/tpl/previews/hormozi/, CLIP descriptions refreshed (needs `pip install tokenizers` here), Kaggle backup done (1.1 GB).
   /gen auto-includes every folder under /home/user/tpl/lib/*/templates regardless of status, so the test copies `sellsb` and `psychnew` are also visible to /gen: remove them from the lib folder if /gen should not see them.
+- 2026-12-01 Regression check of the Opus WIP engine changes (dd280e1, NOT on main) vs the engine before it, sparse frames (3 fps, 540p, 1 sample), per-scene SSIM vs reel:
+  Sells (23 scenes) mean 0.899 -> 0.906, no scene worse by > 0.01; Psychology Trick (psychnew, 15 scenes) mean 0.741 -> 0.738, worse: s05 0.509 -> 0.467.
+  Hormozi v2 -> v3 (new engine): mean 0.722 -> 0.761; s07 0.24 -> 0.66, s06 .86 -> .91, s10 .61 -> .68, s11 .75 -> .77; worse: s12 .80 -> .74 (still passes), s09 .57 -> .54.
+  Stop and Generation Effect could not be checked here (lib/stop is not in the Kaggle backup; lib/gen has no footage). Open: find what makes psychnew s05 and Hormozi s12 worse
+  (suspects: the shape/text effect-point rect shift, modern B&C, Glow) before merging the engine changes to main. Method: `scratchpad/regress.py` (old engine via `git archive <commit>~1`, symlinked node_modules).
