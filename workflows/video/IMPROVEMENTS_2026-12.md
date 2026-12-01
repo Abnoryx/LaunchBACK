@@ -94,6 +94,15 @@ Try 1 must be fully automatic and self-checked; try 2 absorbs the user's notes.
   (todo: today /gen's build does it per run), motion check vs the reel before showing (rule), Edit Lab.
 - Proof per template before it enters the library: `extract/test_fit.py` stress + parity score + motion check.
 
+## Built 2026-12-01
+- Final gate `gen/qc.py` (file, loudness, VO coverage + gaps, caption numbers, motion vs the original with a reasoned allow list,
+  layout overlap + safe zone vs the original from the fit graph, legibility warnings). Caught on the shipped forty_hours_sells final:
+  -16.5 LUFS (fixed by `gen/master.py` -> -14.6), and it fails the old 540p-called-final file and a caption number the VO never says.
+- Voice: Jack John (ElevenLabs, eleven_v4) via `gen.voice`; ElevenLabs forced alignment for recorded takes (`gen.voice align`).
+- `gen/slots.py` (script brief that fits the template), `gen/vo_plan.py` (automatic placement from word times), vidIQ context pack +
+  first-try flow in the /gen skill.
+- Still todo: taste model, engine-isolated overlap lint, TransNetV2/OCR/font-ID for Route B, second GPU backend.
+
 ## 8. Build order (most retries removed per hour of work)
 
 1. Final QC gate (§3 File + Audio + Copy) — catches the 540p, caption and gap misses. Small.

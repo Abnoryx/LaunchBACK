@@ -1,0 +1,12 @@
+[
+ {
+  "from": 64,
+  "to": 68,
+  "why": "s01 money-bill stop-motion flip: the template animates it on twos (checked by eye vs the original, 2026-11-28)"
+ },
+ {
+  "from": 450,
+  "to": 495,
+  "why": "s09 card image swaps with 2-frame highlight flashes: template design; docs are dark-mode so they read like the original (2026-11-28)"
+ }
+]

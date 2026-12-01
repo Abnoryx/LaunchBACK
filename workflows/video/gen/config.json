@@ -3,8 +3,10 @@
  "words_per_second": 2.6,
  "voice": {
   "provider": "elevenlabs",
-  "voice_id": null,
-  "model": "eleven_multilingual_v2"
+  "voice_id": "7EzWGsX10sAS4c9m9cPf",
+  "model": "eleven_v4",
+  "voice_name": "Jack John - Conversational and Upbeat",
+  "words_per_second": 2.9
  },
  "rules": {
   "shot_seconds": [

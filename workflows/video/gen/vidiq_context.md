@@ -1,0 +1,27 @@
+# vidIQ context pack (give ALL of this to vidIQ on every /gen idea and script call)
+
+Paste the three blocks into vidIQ's `request` / `userGoal` / `sources` (kind "text") so it never works from a one-line topic.
+Keep it current: when the brand, offer or ICP changes, change it here (and in `.claude/skills/postzen/icp.md`).
+
+## MISSION
+LaunchBack (Instagram @launch.back) makes short, premium motion-design reels that make expert creators feel seen and want help turning
+their expertise into a product. Business model (Shadow Op): we build the course/community/product with the creator for a 30% revenue
+share. Every reel earns attention from that one buyer and moves them toward a DM ("Comment SHOW").
+
+## ASK (fill per call)
+- Ideas: "Give me the top 5 Instagram Reel ideas for this mission and audience, each with: hook (first 3 s), core message, why it will
+  work now (outlier evidence), the comment keyword CTA, and which proof/feeling it leaves. Rank them."
+- Script: "Write the voice-over for the approved idea so it fits this template EXACTLY: the per-scene slot brief below (scene length,
+  word budget, on-screen strings). One line per scene, said while that scene is on screen; the on-screen words come from the line;
+  ~2.9 words/s; total <= the brief's word budget. Mark delivery with ElevenLabs v4 [bracket directions]."
+
+## CONTEXT
+- Audience (ICP, full doc: `.claude/skills/postzen/icp.md`): English-speaking creators (US, UK, CA, AU, NZ, IE, ZA), 20k-100k followers,
+  teach a skill, comments full of "can you teach this?", post 3+/week, engagement > 3.5%, no course/product yet.
+- Platform: Instagram Reels, 9:16, ~30-45 s, no on-screen face; kinetic-type motion graphics from bought After Effects templates
+  ("Content That Actually Sells", "Stop Trying to Please Everyone"), red accent #E10600, handle launch.back.
+- Voice: Jack John - Conversational and Upbeat (ElevenLabs Eleven v4), or the user's own take; conversational, confident, no hype.
+- Ranking signals to write for: hold the first 3 s, watch to the end, sends per reach (make it shareable to a creator friend), comments.
+- What worked / user's taste so far: concrete numbers and behind-the-scenes truth ("this 8-second shot took 40 hours"), the messy part
+  is the product, short punchy lines that match the words on screen; no generic hype, no stock hashtags, no fake claims.
+- Constraints: every line must fit the scene's on-screen slots; no claims we can't back; caption is written from the final script.

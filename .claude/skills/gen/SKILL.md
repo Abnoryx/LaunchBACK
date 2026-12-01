@@ -4,7 +4,7 @@ description: "Turn a full video script into a finished LaunchBack reel: creative
 ---
 
 ## Always land on main
-Everything this skill produces or changes (code, runs, learnings, library entries, renders, skill edits) must be
+**All pushes go to `main` unless the user says otherwise (user rule, 2026-12-01).** Everything this skill produces or changes (code, runs, learnings, library entries, renders, skill edits) must be
 committed and pushed to `main` — not left on a side branch. Merge any work from other branches into `main` as well.
 
 # /gen — script in, finished reel out, better every run
@@ -25,6 +25,45 @@ creative decision points — don't skip them, and don't hand it the mechanical w
 Sonnet does everything else (voice, scoring, assets, build, render, checks, learning). Give the advisor the script,
 brief and `gen/LEARNINGS.md` as context; treat its output as advice, the decisions and the files stay Sonnet's.
 
+## The first-try flow (user, 2026-12-01: "gen first try") — follow it in this order, every run
+Plan and evidence: `workflows/video/IMPROVEMENTS_2026-12.md`. Two approvals from the user (idea, script) and one before posting;
+everything else runs on its own and must pass the gate before the user sees it.
+A. **Brief, asked ONCE** (AskUserQuestion; save the answers in `gen/runs/<name>/brief.json`, reuse next time): voice (Jack John via
+   the API, or the user records in ElevenLabs), pacing (template's original — default), SFX (EarnEdits pack — default), music bed
+   (on — default), posting slot (PostZen best-time / Tue–Thu 12:30 ET).
+B. **Ideas from vidIQ — top 5.** Give vidIQ the WHOLE context pack `workflows/video/gen/vidiq_context.md` (mission, ask, context —
+   all of it, never a one-line topic): `vidiq_instagram_tiktok_outlier_search` (concept, IG+TikTok, the ICP as audienceQuery: e.g.
+   `Culture/Region: US/UK/CA/AU English-speaking; Global: false; Demographics: expert creators 20k-100k followers who teach a skill;`)
+   for what's breaking out now (5 credits), plus `vidiq_youtube_video_idea` when a YouTube channel exists. Rank 5 ideas (hook, message,
+   evidence, CTA keyword) and show them; **wait for the user to pick one.**
+C. **Template first, then the script that fits it.** Pick the group/scenes for the idea (selects preview as before), then
+   `python3 -m gen.slots <group> <first>-<last> gen/runs/<name>` -> `slots_brief.md` (per scene: length, word budget at the original
+   VO's 2.9 words/s, the on-screen strings in order) + `slots.json` skeleton. Call `vidiq_before_scripts_outlines_and_edits` with the
+   request = the context pack's script ASK + the approved idea, sources = the context pack and `slots_brief.md` (kind text), the
+   duration as a limit; write the script one line per scene so each line USES its scene's slots; check it with
+   `vidiq_before_stating_script_length`. Save `script_scenes.json` ([{scene, line}]) and fill `slots.json` from the lines.
+D. **Show the script for approval** in a copyable code block, with ElevenLabs v4 [bracket directions] inline (e.g. [short pause],
+   [slightly thoughtful], [confident], [beat]) and delivery notes outside the block. Ask: "record it in ElevenLabs, or shall I generate
+   it with Jack John?" — Jack John - Conversational and Upbeat is in the user's ElevenLabs library (`gen/config.json`, eleven_v4):
+   `python3 -m gen.voice <script.txt> gen/runs/<name>` (check `/v1/user/subscription` first: free plan = 10k characters/month).
+   A take the user records: `python3 -m gen.voice align <take.mp3> <script.txt> gen/runs/<name>/words.json` (ElevenLabs forced
+   alignment; a high loss means the take doesn't match the script — say so, don't guess).
+E. **Build + place:** build the scenes (content-fit is automatic in `aep_template apply`; a "too long for this box" WARNING means
+   shorten that slot's words), then `python3 -m gen.vo_plan words.json script_scenes.json scene_starts.json placement.json` (each line
+   starts as its scene comes in, cut only where the take breathes) -> `gen/vo_place.py` -> SFX cue sheet + music (`gen/sfx_mix.py`) ->
+   `python3 -m gen.master mix.wav mix_m.wav` (-14 LUFS, true-peak safe) -> mux.
+F. **The gate:** `python3 -m gen.qc <reel.mp4> --run gen/runs/<name> --ref <original reel on the same timeline> [--final] --vo
+   placement.json --words words.json --script script_scenes.json --caption caption.txt` must PASS before anything is sent: file
+   (1080x1920 for finals, 30 fps, audio), loudness, every script word in the take, VO gaps <= 1.4 s, caption numbers said, no new
+   freeze/black/pop-in vs the original, text overlaps and Instagram safe zone vs the original, legibility warnings. A flagged moment
+   judged to be template design goes in `gen/runs/<name>/qc_allow.json` WITH its reason (shown in every report). Then self-critique:
+   look at a frame strip of every scene against its line before sending (the gate's numbers cover motion; eyes cover taste).
+G. Send the render + Edit Lab (§6b). Caption from the FINAL script (postzen skill); post as a PostZen draft / scheduled post only after
+   the user's yes; say the exact date back ("Wed 9 Dec, 12:30 ET").
+Not built yet (say so when it matters): taste model from approved/rejected picks (CLIP previews exist; needs the verdict log first),
+pixel-exact overlap lint via engine layer isolation (today: geometry from the fit graph), TransNetV2/OCR/font-ID for /rescene video-only,
+a second GPU backend.
+
 ## 0. Load what earlier runs learned
 Read `REQUIREMENTS.md`, `ROADMAP.md`, `gen/LEARNINGS.md` and `gen/rules.json`. Name the run: `gen/runs/<name>/`; save
 the script there as `script.txt`.
@@ -35,14 +74,10 @@ asset — nothing to register or tag; files added later are picked up on the nex
 describes them with CLIP (`gen.embed`). Ours land in `library/previews/` (commit them); bought scenes in
 `/home/user/tpl/previews/` (private, backed up to Kaggle by the script, never git).
 
-## 1. Voice first (if ElevenLabs is connected)
-`python3 -m gen.voice gen/runs/<name>/script.txt gen/runs/<name>` -> `vo.mp3` + `words.json` (word timestamps, the
-user's cloned voice from `gen/config.json`). Not connected yet -> skip; timing is estimated and retimed later.
-First time: ask for the key with the secure credential form (host api.elevenlabs.io, header xi-api-key) and the
-voice id. Never ask for keys in chat.
-**Placeholder VO (user, 2026-11-28):** when ElevenLabs isn't connected, make the placeholder voice-over with the Higgsfield
-audio option (`generate_audio`, the CHEAPEST voice/model; quote credits first), so cuts are timed to real speech. Save it as
-`vo.mp3` + estimate `words.json`; swap to the cloned voice later.
+## 1. Voice (see the first-try flow, step D)
+The voice comes AFTER the script is fitted to the template and approved: Jack John via `python3 -m gen.voice` (ElevenLabs API,
+eleven_v4, word timestamps) or the user's own ElevenLabs take, timed with `python3 -m gen.voice align`. ElevenLabs is connected
+(key injected by the proxy for api.elevenlabs.io; never ask for it in chat). Higgsfield placeholder voices only if ElevenLabs is down.
 
 ## 2. Beat sheet
 `python3 -m gen.beats gen/runs/<name>/script.txt [--words gen/runs/<name>/words.json] > gen/runs/<name>/beats.json`
@@ -172,5 +207,4 @@ offset) + `settings.postType: reel`, report the post id and status from the API,
 `python3 -m gen.usage record <group> <run>`.
 
 ## Not built yet (say so when relevant)
-ElevenLabs API (the user records VO in ElevenLabs and uploads the mp3). A transcription model (Hugging Face is blocked; VO lines are
-mapped by pauses + syllable counts). Render backends other than Kaggle/local CPU.
+Taste model, engine-isolated overlap lint, render backends other than Kaggle/local CPU (see the first-try flow).

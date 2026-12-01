@@ -4,6 +4,7 @@ description: "Reverse-engineer a short-form motion-graphics reel (Instagram/TikT
 ---
 
 ## Always land on main
+**All pushes go to `main` unless the user says otherwise (user rule, 2026-12-01).**
 Everything this skill produces or changes (code, runs, learnings, library entries, renders, skill edits) must be
 committed and pushed to `main` — not left on a side branch. Merge any work from other branches into `main` as well.
 
@@ -163,6 +164,12 @@ assets in `/home/user/tpl/lib/<project>/`, scores per shot. Read LEARNINGS.md fi
 
 First test project: "Stop Trying to Please Everyone" (zip + old dump `tpl/an/json/stop.json` already restored). Then
 sells, gen, Zeigarnik when bought. Which reel in `tpl/reels/names.txt` matches stop/sells/gen: confirm with the user.
+
+## Two tries at most (user, 2026-12-01)
+Try 1 is fully automatic and checked before the user sees it: dump -> coverage -> harvest -> shots -> templates (content-fit graph
+stored) -> `python3 -m extract.test_fit` -> render -> parity + the motion/transition check vs the reel -> Edit Lab. Try 2 = the user's
+notes plus anything my own review found. Never show a try that fails its own checks. Video-only (Route B) gaps that still cost tries:
+TransNetV2 cuts, OCR text timing, a Google-Fonts classifier shortlist (IMPROVEMENTS_2026-12.md §7; model hosts must be reachable).
 
 ## Content-fit: every template must take ANY words first time (user rule, 2026-11-30)
 "Every asset like text boxes ... matched to the things filling it, morphed and matched ... animations saved so the replaced assets
