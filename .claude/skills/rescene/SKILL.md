@@ -35,6 +35,15 @@ Sells (0.904 mean SSIM at 540p vs 0.868 manual full-res) and a from-scratch Psyc
 2. **Run** `python3 -m extract.rescene_batch ...` in the background (`nohup ... > /tmp/log &`) and watch for
    `STATUS running` (tell the user the GPU started; tell them if queued > 20 min). Stages skip if their output exists;
    `--stage N` restarts from N. Takes ~15 min, ~10 of which is the Kaggle 540p render.
+2b. **Options added 2026-11-30 (all in `extract/rescene_batch.py`):** `--local` renders stage 8 on this container's CPU
+   (3 scenes in parallel, ~2 s/frame at 540p per process; needs `cd workflows/video && npm ci` and `apt-get install -y ghostscript imagemagick`
+   once per container) with Kaggle as the backup when the queue is short; `--tag _v2` keeps a second run's output/report apart
+   (`batch_v2/`, `batch_report_v2.md`) so a local and a Kaggle run can coexist; `--only s03,s04 --reuse <lib>/batch/r1` re-renders just the
+   changed scenes and copies the rest (never re-render unchanged scenes). Root comp = the comp that BUILDS the picture (covers the reel,
+   most text/shape/camera/3D/precomp layers; sound-design wrappers lose), and a root that is one precomp is descended automatically.
+   Start long jobs detached (`setsid nohup ... < /dev/null & disown`) and wait in the same call or with Monitor, or they die when the call returns.
+   **Getting the files:** MEGA downloads from this container are blocked (plain-HTTP storage hosts); a Kaggle job can fetch them:
+   `python3 -m kgl.run kgl/jobs/mega_fetch.py <outdir> <fetch.json {"urls": [...]}> --name mega-fetch --no-gpu` (only with the user's OK), or use Drive/Kaggle uploads.
 3. **Read only the report** (`batch_report.md`): per-scene SSIM against the paper (0.80) / dark (0.70) bar,
    motion check (STATIC?), motion match vs the reel (TOO STILL / TOO BUSY), comparison with a manual baseline if given.
    Send the user the 540p mp4 (`SendUserFile`) plus the side-by-side sheets of the weakest scenes. **Do not** view frame
@@ -42,8 +51,12 @@ Sells (0.904 mean SSIM at 540p vs 0.868 manual full-res) and a from-scratch Psyc
 4. **Fix only what failed:** scenes below the bar or flagged STATIC/TOO STILL → engine gap (check `coverage.json`
    unsupported effects first). Fix in the engine, never a per-shot hack, log it in `extract/LEARNINGS.md`, re-run
    `--stage 8`. Everything passing → no usage spent on it.
-5. **Library:** only after the user approves a full-resolution render (REQUIREMENTS). Batch output stays private in
-   `/home/user/tpl/lib/<name>/` until then; back up with `kgl.tpl_backup backup` once it matters.
+5. **Library:** only after the user approves a full-resolution render (REQUIREMENTS), or says "save it" explicitly. Batch output stays
+   private in `/home/user/tpl/lib/<name>/` until then. To publish: `python3 -m extract.library_publish <name> "<Title>" --batch batch_v2 --round "<what was rendered>"`
+   (catalog text-insert, scenes under their bar as `draft` with a known-gap note, previews, CLIP descriptions (`pip install tokenizers`), Kaggle backup).
+   Note /gen auto-includes every `/home/user/tpl/lib/*/templates` folder regardless of status, so delete test copies (e.g. `sellsb`, `psychnew`) from there.
+5b. **Always check the picture before sending a batch video:** read the root comp's layers and the shot names first. A project whose "root" holds one
+   rendered video plus sfx (Hormozi's sound-design comp) scores ~0.98 against itself and is not a rescene.
 6. **Known limits (say so in the report):** renders are video only (no audio track); no fitted colour LUT yet;
    540p approval is a sanity check, not final; engine gaps (unsupported effects) are flagged, not fixed.
 7a. **Batch is for round 1 ONLY (user rule, 2026-11-29).** Every edit after r1 — user notes, fixes to failing scenes,
