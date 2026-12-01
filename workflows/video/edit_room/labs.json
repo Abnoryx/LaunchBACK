@@ -4,9 +4,24 @@
   "title": "Michelin reel",
   "kind": "gen"
  },
+ "forty_hours": {
+  "url": "https://claude.ai/artifact/XJWVAnRDVeG83tZPc5yue8",
+  "title": "Forty hours reel",
+  "kind": "gen"
+ },
+ "forty_hours_sells": {
+  "url": "https://claude.ai/artifact/PK9rfeubaArCt5BMGr83gF",
+  "title": "Forty hours reel (sells)",
+  "kind": "gen"
+ },
  "hormozi": {
   "url": "https://claude.ai/artifact/1KLpbon16hAnGkQEWrjR97",
   "title": "Hormozi Edit Lab",
   "kind": "rescene"
+ },
+ "monkey_jar": {
+  "url": "https://claude.ai/artifact/DZcghtScwbi6SqJmL4Dg3P",
+  "title": "Monkey Jar Edit Lab",
+  "kind": "gen"
  }
 }

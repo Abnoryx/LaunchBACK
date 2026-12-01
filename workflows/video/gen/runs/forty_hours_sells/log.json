@@ -1,0 +1,46 @@
+{
+ "run": "forty_hours_sells",
+ "notes": [
+  {
+   "date": "2026-11-28",
+   "note": "what rule you idiot if it's not used remove it from the end bruv",
+   "change": "Cut scenes 18-23 (after the VO ends); reel 35.5 s; skill + REQUIREMENTS: unused trailing scenes are removed, never padded with invented captions"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "r2: last shots shit layout + overlapping; holders larger than the stuff inside; check everything animates, nothing cuts in",
+   "change": "width rule (gen/textfit.py) for every replaced word; pills/bubbles resized to the words (s05, s17) with logo + Follow moving along; s14/s15 clock photo at the bottom so words sit on dark; s16 JUST smaller + photo nudged; s11 'seconds' clear of the 8; s09 docs dark-mode (white docs flickered as the cards swap); pop-in check vs the original reel: only template-designed flashes remain"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "A still photo standing in for moving footage froze the shot once the words landed (freezedetect >0.4 s where the original has none)",
+   "change": "Still photos that replace footage get a slow linear push-in (~6% over the shot; build.py ZOOM)"
+  },
+  {
+   "date": "2026-11-30",
+   "note": "Epidemic Sound downloads (via Higgsfield) are blocked here: pdn.epidemicsound.com is not on the network allowlist",
+   "change": "Subtle SFX are synthesized: gen/sfx_synth.py makes whoosh/pop/tick/click/bubble, gen/sfx_mix.py lays a per-run sfx_cues.json (whoosh 0.2 s before each cut, pops on word reveals, bubbles on messages, ticks under clocks, click on button presses) under the VO at -16..-24 dB"
+  },
+  {
+   "date": "2026-11-30",
+   "note": "User rejected synthesized SFX ('Those are shit') and gave the EarnEdits SFX pack",
+   "change": "Use the user's EarnEdits pack for SFX (gen/sfx_mix.py cue sheet, peak-aligned whooshes/hits on cuts, -14..-26 dB); sfx_synth.py removed"
+  },
+  {
+   "date": "2026-11-30",
+   "note": "First music level (-26 dB RMS) sat only 2 dB under the voice; first mix came out -24 LUFS",
+   "change": "Music bed at -36 dB RMS + 6 dB duck = ~10 dB under voice in gaps; loudnorm the mix to -14 LUFS / TP -1.5 before muxing"
+  },
+  {
+   "date": "2026-11-30",
+   "note": "Phrase-by-phrase VO placement (20 cuts) sounded choppy ('too many audio cuts'); separately, the 'final' was stitched at stitch.py's 540:960 default and sent as 1080p",
+   "change": "Keep VO nearly whole and time-warp the video to it (gen/flow.py); stitch finals with 1080:1920 and ffprobe the deliverable"
+  },
+  {
+   "date": "2026-12-01",
+   "note": "User: every holder must be matched to what fills it, animations kept, perfect first time (research asked)",
+   "change": "Built extract/fit_graph.py (hug+padding, copy-fit, n-slice, animation kept, morph between word states, followers, screen-space limit via camera projection) stored by aep_template make, applied by apply; proven by extract/test_fit.py (42 stress cases, 0 failures) + renders"
+  }
+ ],
+ "status": "draft"
+}

@@ -7,6 +7,8 @@ A template is a project JSON holding only the comps and footage that shot needs,
 Params are applied by `apply`; everything not exposed stays locked. Templates hold their files' data: they live in
 the private template folder, never in git."""
 import sys, os, re, json, copy, colorsys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from extract import fit_graph
 
 ACCENT_BAND = (100, 170)   # hue degrees treated as the project's accent (green family); measured per project
 
@@ -75,6 +77,7 @@ def make(dump, shots_path, out_dir):
                             'source': s['source'], 'params': {
                                 'texts': texts, 'accent': {'band': ACCENT_BAND, 'uses': len(acc), 'default': max(acc, key=acc.count) if acc else None},
                                 'footage': [{'id': f['id'], 'name': f['name'], 'file': f.get('file')} for f in footage if f.get('file')]}}}
+        tpl['template']['fit'] = fit_graph.detect(tpl)   # which box holds which words, flows, followers (see extract/fit_graph.py)
         p = f"{out_dir}/shot_{s['shot']:02d}.json"
         json.dump(tpl, open(p, 'w'))
         print(f"shot {s['shot']:>2} {s['frames']:>4}f  comps {len(comps):>2}  footage {len(footage):>3}  texts {len(texts):>2}  accent uses {len(acc):>3}  {s['source'][:40]}")
@@ -112,16 +115,27 @@ def set_eases(d, graph):
 
 def apply(tpl_path, params_path, out):
     """params: {"texts": {"<comp>/<i>": "new text" | {text, font, size, fill}}, "accent": [r,g,b] (0-1) or "#rrggbb",
-               "footage": {"<id>": "/path/to/new/file"}}"""
+               "footage": {"<id>": "/path/to/new/file"}, "fit": true}
+    fit (default on): holders hug the new words, free words are copy-fitted to the template's width, flows/followers reflow
+    (extract/fit_graph.py; an explicit size in texts wins)."""
     tpl = json.load(open(tpl_path)); P = json.load(open(params_path)); d = copy.deepcopy(tpl)
+    if P.get('fit', True) and P.get('texts'):   # layout follows the new words BEFORE they go in (geometry is read with the old ones)
+        graph = d['template'].get('fit') or fit_graph.detect(d)
+        old = {x['id']: {'text': x['text'], 'size': x['size']} for x in d['template']['params']['texts']}
+        new = {k: ({'text': v} if isinstance(v, str) else dict(v)) for k, v in P['texts'].items()}
+        for k, sz in fit_graph.reflow(d, graph, old, new).items():
+            if not new[k].get('size'): new[k]['size'] = sz
+        P = dict(P, texts=new)
     band = tuple(d['template']['params']['accent']['band'])
     bands = [tuple(b) for b in P.get('bands', [])] or [band]   # hue bands (degrees) recoloured to the accent; default = the project's own accent band
     inb = lambda v: any(in_band(v, b) for b in bands)
     acc = P.get('accent')
     if isinstance(acc, str): acc = [int(acc[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     hue = colorsys.rgb_to_hls(*acc)[0] * 360 if acc else None
+    KEYERS = re.compile(r'keylight|color key|colour key|linear color key|color range|difference matte|chroma', re.I)
     def walk(ps):
         for p in ps:
+            if KEYERS.search(p.get('n', '') + ' ' + str(p.get('m', ''))): continue   # a keyer's screen colour must match the footage, never the accent
             if hue is not None and not p.get('syn'):
                 if is_col(p.get('v')) and inb(p['v']): p['v'] = recolor(p['v'], band, hue)
                 for k in p.get('k', []):
