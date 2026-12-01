@@ -39,6 +39,19 @@ def red_copy(fid, path):
     return out
 
 
+def patch(n, path):   # project-level edits after extract.aep_template apply
+    d = json.load(open(path))
+    for c in d['comps']:
+        for l in c['layers']:
+            if l.get('type') == 'ThreeDModelLayer' and 'wine_bottle' in l['name']: l['enabled'] = False   # alcohol bottle off: the real jar (735) carries the beat
+            for p in l['props']:   # Color Balance (HLS) hue shifts turned the original teal into green; on our red they land on magenta -> no shift
+                for e in p.get('c', []):
+                    if e.get('n', '').startswith('Color Balance (HLS)'):
+                        for q in e.get('c', []):
+                            if q.get('n') == 'Hue' and not q.get('k'): q['v'] = 0.0
+    json.dump(d, open(path, 'w'))
+
+
 entries, report = [], {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     n = int(re.search(r'shot_(\d+)', f).group(1)); t = json.load(open(f))['template']
@@ -54,6 +67,7 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     out = os.path.join(W, f'proj_{n:02d}.json')
     r = subprocess.run([sys.executable, '-m', 'extract.aep_template', 'apply', f, pj, out], cwd=VID, capture_output=True, text=True)
     if r.returncode: sys.exit(f'apply failed for shot {n}: {r.stderr[-400:]}')
+    patch(n, out)
     a, b = t['window']; b = min(b, END.get(n, b))
     entries.append(dict(project=out, comp=t['root'], **{'from': a, 'to': b}, label=f'{n:02d}', footage=['hz', 'red', 'new'], extra=EXTRA))
 man = dict(footage={'hz': f'{TPL}/assets', 'red': RED, 'new': NEW}, entries=entries, fps=30)
