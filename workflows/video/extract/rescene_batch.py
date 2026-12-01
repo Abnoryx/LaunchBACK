@@ -11,6 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('zip'); ap.add_argument('reel'); ap.add_argument('name')
 ap.add_argument('--root'); ap.add_argument('--stage', type=int, default=1, help='start at this stage'); ap.add_argument('--baseline')
 ap.add_argument('--local', action='store_true', help='render stage 8 on this CPU (3 scenes in parallel) instead of Kaggle')
+ap.add_argument('--full', action='store_true', help='with --local: full resolution (1080x1920, no --preview), for the final render')
 ap.add_argument('--only', help='render only these scenes (e.g. s03,s04); the rest come from --reuse')
 ap.add_argument('--reuse', help='folder of earlier scene mp4s (e.g. <lib>/batch/r1) to copy for scenes not in --only')
 ap.add_argument('--until', type=int, default=99, help='stop after this stage (e.g. 7 = templates only, no render)')
@@ -113,7 +114,7 @@ def render_local():
             return lab, False
         if os.path.exists(o): return lab, True
         cmd = ['node', 'render.mjs', '--project', DUMP, '--footage', foot, '--comp', root, '--from', f'{cuts_[i] / fps_:.4f}',
-               '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', '--preview', '540', '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
+               '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', *([] if a.full else ['--preview', '540']), '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
         if os.path.exists(luts): cmd += ['--luts', luts]
         r = subprocess.run(cmd, cwd=f'{VID}/engine', capture_output=True, text=True)
         ok = r.returncode == 0 and os.path.exists(o)

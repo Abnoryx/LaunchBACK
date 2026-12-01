@@ -7,7 +7,7 @@ import argparse, json, os, re, shutil, subprocess, sys
 
 VID = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TPL = '/home/user/tpl'
 ap = argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('title')
-ap.add_argument('--batch', default='batch'); ap.add_argument('--round', default='540p batch'); ap.add_argument('--no-backup', action='store_true')
+ap.add_argument('--batch', default='batch'); ap.add_argument('--round', default='540p batch'); ap.add_argument('--no-backup', action='store_true'); ap.add_argument('--replace', action='store_true', help='drop existing <name>/ entries first (e.g. after a full-res final)')
 a = ap.parse_args()
 LIB = f'{TPL}/lib/{a.name}'; B = f'{LIB}/{a.batch}'
 LIC_T = 'Earn Edits template: use only, private (never commit or redistribute the file)'; LIC_A = 'Earn Edits template: use only, private'
@@ -41,7 +41,23 @@ man = json.load(open(f'{LIB}/manifest.json'))
 for it in man.get('footage', []):
     assets[f'{a.name}/{it["file"]}'] = dict(file=f'tpl:lib/{a.name}/assets/{it["file"]}', source=f'{a.title} .aep footage', status='approved', license=LIC_A)
 
-raw = open(CAT).read().split('\n'); old = json.loads('\n'.join(raw))
+raw = open(CAT).read().split('\n')
+
+
+def drop_entries(lines, prefix):
+    """Delete every multi-line `  "<prefix>...": {` block (text edit, so the rest of the file stays byte-identical)."""
+    out, skip = [], False
+    for l in lines:
+        if not skip and l.startswith(f'  "{prefix}') and l.endswith('{'): skip = True; continue
+        if skip:
+            if l in ('  },', '  }'): skip = False
+            continue
+        out.append(l)
+    return '\n'.join(out).replace(',\n }', '\n }').split('\n')   # a section's last entry had a comma before its closing brace
+
+
+if a.replace: raw = drop_entries(raw, f'{a.name}/')
+old = json.loads('\n'.join(raw))
 
 
 def insert(lines, section, entries):
