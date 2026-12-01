@@ -100,6 +100,7 @@ Build per scene with `python3 -m extract.aep_template apply <shot_NN.json> <para
 original string gets the same new text), `accent` (red), `ease` (`quad_out`, from config), `footage` swaps (blank for third-party imagery: logos,
 phones, film stills, people; after swapping video footage run `rm -rf /tmp/engine-cache`, the engine caches video frames by id+time). Render each scene
 over its FULL window (never trimmed), keep the original order and handoffs, no extra effects.
+**Content-fit is automatic now (2026-11-30):** `extract.aep_template apply` reflows every template from its stored `fit` graph (holders hug the words, morph between word states, followers move, free words copy-fit, screen-limited); a `WARNING ... too long for this box` means shorten the words or pick another template; pass `"fit": false` only to compare. Run-level `HOLDERS` lists (forty_hours_sells) are no longer needed.
 **Layout must hold with our words (user, 2026-11-28: 'overlapping stuff', 'holder larger than the stuff inside'):** a replaced word may not
 be wider than the word it replaces — `gen/textfit.py` (`fit`) shrinks it to the original's width (paragraph boxes wrap instead). Pills,
 bubbles and buttons are resized to the new words, never left at the template's size (`HOLDERS` + `fit_holders` in

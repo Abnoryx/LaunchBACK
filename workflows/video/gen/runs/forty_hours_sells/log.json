@@ -35,6 +35,11 @@
    "date": "2026-11-30",
    "note": "Phrase-by-phrase VO placement (20 cuts) sounded choppy ('too many audio cuts'); separately, the 'final' was stitched at stitch.py's 540:960 default and sent as 1080p",
    "change": "Keep VO nearly whole and time-warp the video to it (gen/flow.py); stitch finals with 1080:1920 and ffprobe the deliverable"
+  },
+  {
+   "date": "2026-12-01",
+   "note": "User: every holder must be matched to what fills it, animations kept, perfect first time (research asked)",
+   "change": "Built extract/fit_graph.py (hug+padding, copy-fit, n-slice, animation kept, morph between word states, followers, screen-space limit via camera projection) stored by aep_template make, applied by apply; proven by extract/test_fit.py (42 stress cases, 0 failures) + renders"
   }
  ],
  "status": "draft"
