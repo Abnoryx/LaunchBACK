@@ -25,13 +25,13 @@ Free plan: 20 posts per month. Validation probes with invalid bodies are safe (t
 1. **Never publish, schedule or delete a post unless the user asks for that in the current turn.** "Approved" for a reel render is not approval to post it. Drafts (no `publishNow`, no `scheduledFor`) are safe: create a draft when the user says "get it ready to post".
 2. Before any publish or schedule, show the user exactly what will go out (account, caption, media file, time) and get a clear yes. After it goes out, report the post id and status from the API, not from memory.
 3. Reels need the final full-res video (`workflows/video/renders/*_1080p.mp4`) at a URL PostZen can fetch, or an upload route from the spec; do not post the 540p preview. Check the spec for media rules (length, size, aspect) before the call.
-4. Posting copy must follow the run's `brief.md`/`script.txt` and use the handle `launch.back`. If there is no caption, WRITE one (user, 2026-11-30: "No caption btw, I want a copy paste"): give it in chat as one copy-paste block. Hashtags: only the small ICP-targeted set below, never generic stock tags.
+4. **No caption** (user rule, 2026-12-02: "no caption, save that rule"): reels are posted with an EMPTY caption (`content: ""`), and no caption is written or saved unless the user asks for one in that turn. (This replaces the 2026-11-30 "write a copy-paste caption" rule.) If the user does ask for a caption, use the playbook below, the run's `brief.md`/`script.txt` and the handle `launch.back`.
 5. Keep a one-line record of what was posted (date, post id, run) in the run folder, e.g. `gen/runs/<run>/posted.md`.
 
 ## Who every post is for: the ICP (user, 2026-11-30)
 Read `icp.md` (this folder) before writing any caption or picking a time. In short: English-speaking (US, UK, CA, AU, NZ, IE, ZA) creators with 20k-100k followers who teach a skill, get "can you teach this?" comments, post 3+/week and have no course/product yet. LaunchBack/Shadow Op builds that product for a 30% rev share.
 
-**Caption playbook (attract the ICP):**
+**Caption playbook (only when the user asks for a caption; default is none, rule 4):**
 - Line 1 = hook in the ICP's words (their hours, their expertise, their DMs full of questions); it shows before "more", so keep it under ~125 characters.
 - Body = the reel's script lines, tightened; then one line that names the ICP's situation (teach a skill, audience asks for more, nothing to sell them yet).
 - CTA = a keyword to comment (e.g. "Comment SHOW") or "follow @launch.back"; comments are what reaches more of the ICP.
