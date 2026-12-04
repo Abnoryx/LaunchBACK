@@ -8,5 +8,7 @@
       "mcp__Higgsfield__get_workflow_instructions",
       "mcp__Higgsfield__show_medias"
     ]
-  }
+  },
+  "model": "opusplan",
+  "autoCompactWindow": 400000
 }
