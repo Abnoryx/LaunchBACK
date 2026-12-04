@@ -1,0 +1,18 @@
+[page] [.WebGL-0x193c003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 1/120 t=4.000 4.26s/frame
+[page] [.WebGL-0x193c003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] [.WebGL-0x193c003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x193c003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 11/120 t=4.333 1.75s/frame
+frame 21/120 t=4.667 1.40s/frame
+frame 31/120 t=5.000 1.05s/frame
+frame 41/120 t=5.333 0.89s/frame
+frame 51/120 t=5.667 0.80s/frame
+frame 61/120 t=6.000 0.75s/frame
+frame 71/120 t=6.333 0.75s/frame
+frame 81/120 t=6.667 0.78s/frame
+frame 91/120 t=7.000 1.38s/frame
+frame 101/120 t=7.333 1.78s/frame
+frame 111/120 t=7.667 1.94s/frame
+warnings: []
