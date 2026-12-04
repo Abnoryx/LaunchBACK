@@ -81,3 +81,9 @@ Built and tested against a mock GitHub API (list, delete template/asset, edit no
 - Open: caption still has two lines from script v1 ("One rebuilt at 2am", "Your expertise works the same way"); optional PostZen
   comment automation for "SHOW"; no logo sting (logo PNGs missing); s17 "who can show it" words touch for ~0.3 s while flying in.
 - User's take: "start messy and get better later".
+
+
+## wrong_views (psych, top-of-funnel) - state 2026-12-04 night
+- Round 1 (old 13-line script, user's take) was sent at 540p; user: pacing/structure weak, "looks weird". Opus review => script v2 (`gen/runs/wrong_views/script_scenes_v2.json`, 81 words, same 13 scenes/durations) and build.py already switched to v2 words/props (new cards wv_counter_zero/saves.png). v1 take (take.mp3, words_use.json, placement.json, wrong_views_r1.mp4) no longer matches the picture.
+- NEXT: user records the v2 script in ElevenLabs studio -> `gen.voice align` -> `gen.vo_plan` with script_scenes_v2.json + scene_starts.json -> render (Kaggle was queued 30+ min on 2026-12-04; CPU fallback = gen/runs/wrong_views/cpu/run.sh, 8 chunks, ~15 min) -> master (two-pass loudnorm then +1.7 dB/limiter lands -14.5 LUFS) -> gen.qc (psych has no template reference: pass --ref only if a real original exists; selects.mp4 gives false motion fails) -> Edit Lab -> send.
+- Known template-owned issues not fixed: S5 glove/card covers "numbers"; S8 LaunchBack arrow over the big word; S12 needle over the big word; S12 CTA small. Music: Higgsfield credits too low (2.61 vs 4.8); free CC0 music hosts blocked by the proxy except Wikimedia (its upload host returned an error page), so no music bed yet. SFX pack (EarnEdits zip) not provided.

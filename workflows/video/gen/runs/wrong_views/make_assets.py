@@ -27,3 +27,5 @@ def card(num, label, fill, strike, out):
 
 card('1,000,000', 'views', 0.97, True, 'wv_counter_million.png')
 card('100', 'right people', 1.0, False, 'wv_counter_hundred.png')
+card('1,000,000', '0 sales', 0.97, True, 'wv_counter_zero.png')
+card('+240', 'saves', 0.85, False, 'wv_counter_saves.png')
