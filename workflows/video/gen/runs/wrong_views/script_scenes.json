@@ -44,12 +44,8 @@
   "line": "Stop counting views. Count the right ones."
  },
  {
-  "scene": "follow_needle",
-  "line": "Follow to grow real fans"
- },
- {
   "scene": "needle_solo",
-  "line": "who stay and save."
+  "line": "Follow to grow real fans."
  },
  {
   "scene": "share_card",

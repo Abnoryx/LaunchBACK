@@ -132,17 +132,6 @@
    "text": "Stop counting views. Count the right ones."
   },
   {
-   "scene": "follow_needle",
-   "seconds": 2.97,
-   "original": [
-    "follow for more",
-    "insight",
-    "that \nmove the",
-    "Needle"
-   ],
-   "text": "Follow to grow real fans"
-  },
-  {
    "scene": "needle_solo",
    "seconds": 1.7,
    "original": [
@@ -151,7 +140,7 @@
     "that\nmove the",
     "Needle"
    ],
-   "text": "who stay and save."
+   "text": "Follow to grow real fans."
   },
   {
    "scene": "share_card",
