@@ -35,6 +35,13 @@ def main():
         total_w += budget; total_s += dur
         for s in texts: skel.setdefault(s, '')
         lines.append(f"| s{n:02d} | {dur:.2f} s | ~{budget} words | " + ' / '.join(x.replace('\n', ' ').replace('\r', ' ') for x in texts) + ' |')
+    if not lines:   # our own code-template groups (psych) have no bought .aep scenes: take their scenes and words from gen.groups
+        from gen import groups as GR
+        for i, s in enumerate(GR.groups().get(group, []), 1):
+            if not lo <= i <= hi or not s['seconds']: continue
+            budget = round(s['seconds'] * WPS); total_w += budget; total_s += s['seconds']
+            for x in s['strings']: skel.setdefault(x, '')
+            lines.append(f"| s{i:02d} ({s['id']}) | {s['seconds']:.2f} s | ~{budget} words | " + ' / '.join(x.replace('\n', ' ') for x in s['strings']) + ' |')
     head = (f"# Script brief: {group} scenes {lo}-{hi}\n\nTotal {total_s:.1f} s, about {total_w} spoken words at {WPS} words/s (the original VO's pace).\n"
             "Rules: each scene's line is said while that scene is on screen and USES that scene's on-screen slots (the new on-screen words are\n"
             "taken from the line); keep each slot about as long as the original string (layout fits, but much longer words get shrunk); no\n"
