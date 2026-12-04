@@ -15,8 +15,8 @@ Everything lives in `workflows/video/` (`gen/` = this skill's code). Follow the 
 renders, quote credits first, short status block at the end of every reply, original-touch picks 1/2/3/4/6.
 
 ## Models — required
-Run /gen on the **latest Sonnet** (currently `claude-sonnet-5-5`) as the main model, with **Opus 5.5**
-(`claude-opus-5-5`) as the creative advisor. If the session isn't on the latest Sonnet, say so and switch before
+Run /gen with `/model opusplan` (user rule, 2026-12-04) and the **latest Sonnet** (currently `claude-sonnet-5-5`) as the main model; **all creative direction comes from the latest Opus** (currently **Opus 5.5**,
+`claude-opus-5-5`) as the creative advisor. If the session isn't on the latest Sonnet, say so and switch before
 starting. Consult the advisor (an Opus 5.5 subagent via the Agent tool, `model: opus`, or `/advisor`) at the
 creative decision points — don't skip them, and don't hand it the mechanical work:
 - §2: sanity-check the beat sheet and any tighter script wording.

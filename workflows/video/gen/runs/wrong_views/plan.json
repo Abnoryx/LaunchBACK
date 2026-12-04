@@ -1,0 +1,171 @@
+{
+ "group": "psych",
+ "ease": "original",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "hero_word",
+   "seconds": 3.23,
+   "original": [
+    "ever",
+    "WONDER",
+    "why",
+    "test drive",
+    "work so",
+    "well",
+    "?"
+   ],
+   "text": "Ever wonder why a million views changed nothing?"
+  },
+  {
+   "scene": "disc_brain",
+   "seconds": 1.47,
+   "original": [
+    "it\u2019s called",
+    "Endowment",
+    "effect"
+   ],
+   "text": "It's called vanity metrics."
+  },
+  {
+   "scene": "word_panel",
+   "seconds": 2.0,
+   "original": [
+    "Once",
+    "something",
+    "feels like it\u2019s",
+    "YOURS"
+   ],
+   "text": "Views from the wrong people"
+  },
+  {
+   "scene": "hand_flame",
+   "seconds": 1.63,
+   "original": [
+    "don\u2019t wanna",
+    "Let it Go"
+   ],
+   "text": "don't buy, don't stay."
+  },
+  {
+   "scene": "word_prop_pop",
+   "seconds": 3.2,
+   "original": [
+    "Apple",
+    "let you",
+    "iphone 15",
+    "use the phone",
+    "before you",
+    "buy"
+   ],
+   "text": "Big numbers look great until you check who's watching."
+  },
+  {
+   "scene": "brand_box",
+   "seconds": 3.67,
+   "original": [
+    "IKEA",
+    "Good Stuff !!",
+    "soft sofa\ntop rated\nlovely bed",
+    "invites you to",
+    "Sit",
+    "touch",
+    "imagine"
+   ],
+   "text": "The wrong crowd will like, follow, then vanish."
+  },
+  {
+   "scene": "calendar_flip",
+   "seconds": 3.07,
+   "original": [
+    "Casper",
+    "gives you",
+    "nights to",
+    "sleep",
+    "on it"
+   ],
+   "text": "The right people save it, share it, come back."
+  },
+  {
+   "scene": "statement_flip",
+   "seconds": 2.97,
+   "original": [
+    "This isn\u2019t just",
+    "marketing",
+    "it\u2019s",
+    "psychology"
+   ],
+   "text": "That's the audience that builds you."
+  },
+  {
+   "scene": "dark_docs",
+   "seconds": 2.57,
+   "original": [
+    "let people",
+    "experience",
+    "your",
+    "product"
+   ],
+   "text": "A hundred right people"
+  },
+  {
+   "scene": "brain_collage",
+   "seconds": 2.03,
+   "original": [
+    "&",
+    "it becomes\ntheirs",
+    "In their",
+    "mind",
+    "Brain"
+   ],
+   "text": "beat a million wrong ones."
+  },
+  {
+   "scene": "flythrough_words",
+   "seconds": 2.37,
+   "original": [
+    "that\u2019s how",
+    "you sell",
+    "without",
+    "selling"
+   ],
+   "text": "Stop counting views. Count the right ones."
+  },
+  {
+   "scene": "follow_needle",
+   "seconds": 2.97,
+   "original": [
+    "follow for more",
+    "insight",
+    "that \nmove the",
+    "Needle"
+   ],
+   "text": "Follow to grow real fans"
+  },
+  {
+   "scene": "needle_solo",
+   "seconds": 1.7,
+   "original": [
+    "follow for more",
+    "insight",
+    "that\nmove the",
+    "Needle"
+   ],
+   "text": "who stay and save."
+  },
+  {
+   "scene": "share_card",
+   "seconds": 1.93,
+   "original": [
+    "Share this",
+    "SHARE",
+    "with",
+    "someone",
+    "who",
+    "needs",
+    "it"
+   ],
+   "text": "Send this to a creator friend."
+  }
+ ]
+}
