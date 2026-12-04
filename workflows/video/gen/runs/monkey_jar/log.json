@@ -1,0 +1,32 @@
+{
+ "run": "monkey_jar",
+ "notes": [
+  {
+   "date": "2026-12-01",
+   "note": "the 3rd scene doesn't seem necessary. Add to your skill that if a shot or scene from the og is not needed in our recreation then don't use it, only if you're sure",
+   "change": "dropped Hormozi s03 (journal list repeated 'reaches in / grabs the rice'); rule added to /gen SKILL.md \u00a74 and REQUIREMENTS"
+  },
+  {
+   "date": "2026-12-02",
+   "note": "The reaches in and grabs the rice bit is kinda messed add more camera movement to that part and remove the apps part coz that don't make sense there",
+   "change": "scene 4: app-grid layers off; the camera null chain's fly-to-apps keys rewritten into a framed drift + roll + end swing around REACH IN / GRABS THE / RICE"
+  }
+ ],
+ "status": "approved",
+ "picked": [
+  "hormozi/s01",
+  "hormozi/s02",
+  "hormozi/s03",
+  "hormozi/s04",
+  "hormozi/s05",
+  "hormozi/s06",
+  "hormozi/s07",
+  "hormozi/s08",
+  "hormozi/s09",
+  "hormozi/s10",
+  "hormozi/s11",
+  "hormozi/s12",
+  "hormozi/s13"
+ ],
+ "assets": []
+}

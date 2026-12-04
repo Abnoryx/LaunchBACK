@@ -100,13 +100,28 @@ SWAP[1575] = still(1575, cover(os.path.join(R, 'coins_pile.jpg'), *wh(1575)))
 SWAP[733] = still(733, cover(os.path.join(R, 'open_hands.jpg'), *wh(733)))
 SWAP[774] = still(774, cover(os.path.join(R, 'rice_0.jpg'), *wh(774)))
 # cut-outs in the original's spot: bitcoin -> real gold coins, wine bottle -> real storage jar
-SWAP[1577] = still(1577, fit_into_alpha_box(key_bg(os.path.join(R, 'gold_coins.jpg'), tol=30), orig(1577), *wh(1577)))
+def rice_scoop(src, seed=7):
+    """A loose scoop of real rice grains: an irregular soft-edged blob cut from the rice photo (v2: user wanted rice, not coins)."""
+    im = Image.open(src).convert('RGB'); w, h = im.size; c = im.crop((int(w * .3), int(h * .3), int(w * .7), int(h * .7))).resize((700, 700))
+    rng = np.random.default_rng(seed); yy, xx = np.mgrid[0:700, 0:700] / 700 - .5; ang = np.arctan2(yy, xx); r = np.hypot(xx, yy)
+    edge = .36 + sum(rng.uniform(.015, .04) * np.sin(k * ang + rng.uniform(0, 6.28)) for k in (2, 3, 5, 7))
+    al = np.clip((edge - r) * 900, 0, 255).astype(np.uint8)
+    al = np.array(Image.fromarray(al).filter(ImageFilter.GaussianBlur(1.5)))
+    out = c.convert('RGBA'); out.putalpha(Image.fromarray(al.astype(np.uint8))); return out.crop(out.getchannel('A').getbbox())
+
+
+SWAP[1577] = still(1577, fit_into_alpha_box(rice_scoop(os.path.join(R, 'rice_0.jpg')), orig(1577), *wh(1577)))   # white rice: the depth stack's darker copies give it sides
 SWAP[735] = still(735, fit_into_alpha_box(key_bg(os.path.join(R, 'jar_0_crop.jpg'), tol=20), orig(735), *wh(735)))
 # marks: app icons, X icon, creator logo -> LaunchBack
-SWAP[1059] = still(1059, icons_like(orig(1059), *wh(1059)))
-SWAP[1292] = still(1292, mark_on(*wh(1292), 0.8))
-SWAP[1172] = still(1172, mark_on(*wh(1172), 0.8))
+# v2: the user wants the real apps and their real logos here -> apps.png stays as it is (no swap, no recolour)
+SWAP[1292] = still(1292, mark_on(*wh(1292), 0.5))   # v2: smaller, it was cut off at the edge
+SWAP[1172] = still(1172, mark_on(*wh(1172), 0.5))
 # music bar (a third-party song title) -> our own now-playing bar
 SWAP[1361] = still(1361, now_playing(*wh(1361)))
+# v2: a real burning match (macro, on black) for the fire the engine can't draw (CC Particle Systems): added as a screen layer in build.py
+fl = os.path.join(O, 'flame.mp4')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '45', '-t', '4', '-i', os.path.join(R, 'vid_flame.webm'), '-vf',
+                "crop=300:600:330:40,scale=300:600,lutyuv=y='max(0,min(255,(val-60)*1.5))',fps=30,format=yuv420p", '-an', '-c:v', 'libx264', '-crf', '18', os.path.join(O, 'flame4.mp4')], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '4', '-i', os.path.join(O, 'flame4.mp4'), '-t', '16', '-c', 'copy', fl], check=True)
 json.dump({str(k): v for k, v in SWAP.items()}, open(os.path.join(O, 'swap.json'), 'w'), indent=1)
 print(len(SWAP), 'assets ->', O)

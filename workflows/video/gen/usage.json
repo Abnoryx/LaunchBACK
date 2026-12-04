@@ -8,5 +8,10 @@
   "group": "sells",
   "run": "forty_hours_sells",
   "date": "2026-11-30"
+ },
+ {
+  "group": "hormozi",
+  "run": "monkey_jar",
+  "date": "2026-12-01"
  }
 ]
