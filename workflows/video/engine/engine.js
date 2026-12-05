@@ -773,7 +773,12 @@ export class Engine {
         case 'ADBE Find Edges': { const o = g.target(cur.w, cur.h); g.run('findedges', o, { uInv: PM('0001', 0), uBlend: PM('0002', 0) / 100 }, { uTex: cur }); swap(o); break; }
         case 'ADBE Radial Blur': { // Type 1 = spin (amount in degrees), 2 = zoom
           const amt = PM('0001', 0), c = PM('0002', [540, 960]), zoom = PM('0003', 1) === 2;
-          if (amt > 0) { const o = g.target(cur.w, cur.h); g.run('spinblur', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uAng: zoom ? 0 : amt * Math.PI / 180, uZoom: zoom ? amt / 100 : 0 }, { uTex: cur }); swap(o); }
+          if (amt > 0) { const o = g.target(cur.w, cur.h); g.run('spinblur', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uAng: zoom ? 0 : amt * Math.PI / 180, uZoom: zoom ? amt / 100 : 0, uN: Math.max(8, Math.min(64, Math.round(PM('0004', 24)))) }, { uTex: cur }); swap(o); }
+          break;
+        }
+        case 'ADBE Motion Blur': { // Directional Blur: 0001 direction (deg), 0002 length (px at comp scale)
+          const ang = PM('0001', 0) * Math.PI / 180, len = PM('0002', 10) * sx;
+          if (len > 0.5) { const o = g.target(cur.w, cur.h); g.run('dirblur', o, { uDir: [Math.cos(ang) * len, -Math.sin(ang) * len], uN: Math.max(8, Math.min(64, Math.round(len / 2))) }, { uTex: cur }); swap(o); }
           break;
         }
         case 'ADBE Roughen Edges': { // approx: noisy threshold of the blurred alpha

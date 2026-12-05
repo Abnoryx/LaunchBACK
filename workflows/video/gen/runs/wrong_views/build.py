@@ -44,7 +44,8 @@ SHOTS = [
 ]
 
 
-def build():
+def build(FX=(), first5=False, out_name='wv_tpl.json'):
+    import fx as FXM
     p = Project()
     aeb.EASE_OVERRIDE = S.QUAD_OUT   # one ease family (gen/config.json `ease`); 2026-12-05: the user never said 'no quad_out'
     parts, t = [], 0.0
@@ -53,19 +54,29 @@ def build():
         c = mod.build(p, name, **params)
         dur = mod.DUR_F * F
         parts.append((c, t, dur)); t += dur
+    if first5: parts = parts[:5]; t = parts[-1][1] + parts[-1][2]
     m = p.comp('WV', dur=t)
+    FXM.top_layers(m, p, FX, [t0 for _, t0, _ in parts][1:], t)
     for c, t0, dur in reversed(parts):
-        m.precomp(c, t0, t0 + dur, start=t0)
+        L = m.precomp(c, t0, t0 + dur, start=t0)
+        FXM.scene_xform(m, L, t0, t0 + dur, FX)
     m.finalize()
-    out = os.path.join(HERE, 'wv_tpl.json')
+    out = os.path.join(HERE, out_name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     p.dump(out)
-    d = json.load(open(out)); n = palette_swap.apply(d)
+    d = json.load(open(out)); FXM.post(d, FX); n = palette_swap.apply(d)
     txt = json.dumps(d).replace('KODAK PORTRA 400', 'LAUNCH.BACK 400').replace('earnera.co', 'launch.back')   # no third-party marks
     open(out, 'w').write(txt)
     print(out, f'{t:.2f}s', 'recoloured', n)
+    if out_name != 'wv_tpl.json': return
     json.dump({'names': [c.name for c, _, _ in parts], 'starts': [round(t0, 3) for _, t0, _ in parts], 'durs': [round(d_, 3) for _, _, d_ in parts]}, open(os.path.join(HERE, 'scenes.json'), 'w'))
     for c, t0, dur in parts: print(f'{c.name:5s} {t0:6.2f} {dur:5.2f}')
 
 
 if __name__ == '__main__':
-    build()
+    # python3 build.py                      -> wv_tpl.json (the round-5 reel, no test effects)
+    # python3 build.py fx=radial first5     -> fx/wv_radial.json ; fx=all -> every effect, full video
+    a = sys.argv[1:]; tag = next((x[3:] for x in a if x.startswith('fx=')), '')
+    FX = __import__('fx').ALL if tag == 'all' else tuple(t for t in tag.split(',') if t)
+    if FX: build(FX, 'first5' in a, f'fx/wv_{tag.replace(",", "_")}.json')
+    else: build()
