@@ -1,18 +1,18 @@
-[page] [.WebGL-0x3a24003ade00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x3a24003ade00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x3a24003ade00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x3a24003ade00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-frame 1/115 t=28.000 1.93s/frame
+[page] [.WebGL-0x2d3400365e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 1/115 t=28.000 1.68s/frame
+[page] [.WebGL-0x2d3400365e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x2d3400365e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x2d3400365e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 [page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
-frame 11/115 t=28.333 0.95s/frame
-frame 21/115 t=28.667 0.76s/frame
+frame 11/115 t=28.333 0.89s/frame
+frame 21/115 t=28.667 0.72s/frame
 frame 31/115 t=29.000 0.71s/frame
-frame 41/115 t=29.333 0.69s/frame
-frame 51/115 t=29.667 0.69s/frame
-frame 61/115 t=30.000 0.75s/frame
-frame 71/115 t=30.333 0.82s/frame
-frame 81/115 t=30.667 0.88s/frame
-frame 91/115 t=31.000 0.95s/frame
-frame 101/115 t=31.333 1.00s/frame
-frame 111/115 t=31.667 0.93s/frame
+frame 41/115 t=29.333 0.71s/frame
+frame 51/115 t=29.667 0.70s/frame
+frame 61/115 t=30.000 0.76s/frame
+frame 71/115 t=30.333 0.84s/frame
+frame 81/115 t=30.667 0.91s/frame
+frame 91/115 t=31.000 0.99s/frame
+frame 101/115 t=31.333 1.04s/frame
+frame 111/115 t=31.667 0.97s/frame
 warnings: []
