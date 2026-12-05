@@ -1,6 +1,6 @@
 """Back up / restore /home/user/tpl (the bought templates: fonts, reels, zips, analysis notes) as a PRIVATE Kaggle
 dataset (<user>/launchback-tpl). Not in git on purpose (licence: use, not redistribution).
-usage: python3 -m kgl.tpl_backup backup     (fonts, reels, zips, previews, an/ + lib/ notes and dumps; plus lib/*/render_footage; skips regenerable x/, lib/*/assets, frames)
+usage: python3 -m kgl.tpl_backup backup [--force]    (refuses unless this container restored first - a backup REPLACES the latest version; --force for a deliberate fresh start; fonts, reels, zips, previews, an/ + lib/ notes and dumps; plus lib/*/render_footage; skips regenerable x/, lib/*/assets, frames)
        python3 -m kgl.tpl_backup restore    (downloads and unpacks into /home/user/tpl)"""
 import os, sys, tarfile, time, urllib.request, zipfile, io
 from .run import call, user
@@ -10,6 +10,8 @@ KEEP_EXT = ('.md', '.json', '.tsv', '.py', '.txt')
 
 
 def backup():
+    if not os.path.exists(f'{TPL}/.restored') and '--force' not in sys.argv:
+        sys.exit('refusing: this container never ran `kgl.tpl_backup restore`, so a backup would replace the full Kaggle copy with a partial one. Restore first (or --force).')
     owner = user(); tgz = '/tmp/launchback_tpl.tgz'
     with tarfile.open(tgz, 'w:gz') as t:
         for d in ('fonts', 'reels', 'zips', 'previews'):   # previews: /gen's renders of the bought scenes
@@ -39,6 +41,7 @@ def restore():
     raw = call('GET', f'/datasets/download/{owner}/{SLUG}', raw=True)   # a zip holding tpl.tgz
     z = zipfile.ZipFile(io.BytesIO(raw)); os.makedirs(TPL, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(z.read('tpl.tgz'))) as t: t.extractall(TPL)
+    open(f'{TPL}/.restored', 'w').write(time.strftime('%Y-%m-%d %H:%M'))   # backup() checks this
     print('restored ->', TPL, os.listdir(TPL))
 
 

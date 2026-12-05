@@ -1,5 +1,5 @@
 """wrong_views: the 13 'psych' scenes (follow_needle removed from the library 2026-12-04; needle_solo carries the CTA) in original order, our words/props.
-usage (from workflows/video): python3 gen/runs/wrong_views/build.py -> gen/runs/wrong_views/wv_tpl.json (comp 'WV'). Original eases kept (user: no quad_out)."""
+usage (from workflows/video): python3 gen/runs/wrong_views/build.py -> gen/runs/wrong_views/wv_tpl.json (comp 'WV'). Every bezier ease -> quad_out (gen/config.json `ease`; user, 2026-12-05: they never asked for 'no quad_out')."""
 import importlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..'))
@@ -46,7 +46,7 @@ SHOTS = [
 
 def build():
     p = Project()
-    aeb.EASE_OVERRIDE = None   # keep each template's own eases (user, 2026-12-04: no quad_out)
+    aeb.EASE_OVERRIDE = S.QUAD_OUT   # one ease family (gen/config.json `ease`); 2026-12-05: the user never said 'no quad_out'
     parts, t = [], 0.0
     for name, tpl, params in SHOTS:
         mod = importlib.import_module(f'library.templates.{tpl}')

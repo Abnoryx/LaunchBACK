@@ -86,6 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('job'); ap.add_argument('out'); ap.add_argument('inputs', nargs='*')
     ap.add_argument('--name', default='rescene-job'); ap.add_argument('--no-gpu', action='store_true')
+    ap.add_argument('--max-wait', type=float, default=0, help='give up watching after N seconds (the job keeps running; collect it with kgl.fetch)')
     a = ap.parse_args(); owner = user(); gpu = not a.no_gpu
     t0 = time.time()
     if a.inputs: upload_inputs(a.inputs, owner, a.name + '-in'); print(f'inputs uploaded {time.time() - t0:.0f}s', flush=True)
@@ -103,6 +104,8 @@ def main():
         s = call('GET', f'/kernels/status?userName={owner}&kernelSlug={a.name}')['status'].lower()
         if s != last: print(f'STATUS {s} after {time.time() - t0:.0f}s', flush=True); last = s   # e.g. 'STATUS running' = GPU started
         if s in ('complete', 'error', 'cancelacknowledged', 'cancelrequested'): break
+        if a.max_wait and time.time() - t0 > a.max_wait:
+            sys.exit(f'still {s} after {a.max_wait:.0f}s - NOT re-pushing; collect later: python3 -m kgl.fetch {a.name} {a.out}')
     out = call('GET', f'/kernels/output?userName={owner}&kernelSlug={a.name}')
     os.makedirs(a.out, exist_ok=True)
     log = ''.join(e.get('data', '') for e in json.loads(out.get('log') or '[]'))

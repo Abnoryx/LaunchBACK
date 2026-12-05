@@ -21,7 +21,7 @@ for i, e in enumerate(man['entries']):
     entries.append(dict(project=rel, comp=e['comp'], **{'from': e['from'], 'to': e['to']}, label=e['label'], footage=foot, extra=extra.split()))
 json.dump(dict(comps=entries, fps=man.get('fps', 30)), open(os.path.join(tmp, 'render.json'), 'w'))
 res = os.path.join(tmp, 'res')
-subprocess.run([sys.executable, '-m', 'kgl.run', os.path.join(HERE, 'jobs', 'render.py'), res, v, os.path.join(tmp, 'render.json'), '--name', 'render-job'], cwd=VID)
+subprocess.run([sys.executable, '-m', 'kgl.run', os.path.join(HERE, 'jobs', 'render.py'), res, v, os.path.join(tmp, 'render.json'), '--name', os.environ.get('KGL_NAME', 'render-job')], cwd=VID)   # KGL_NAME=render-<run>: own slug per run (parallel chats)
 print(open(os.path.join(res, 'kaggle.log')).read()[-3000:] if os.path.exists(os.path.join(res, 'kaggle.log')) else '')
 for f in os.listdir(res) if os.path.isdir(res) else []:
     if f.endswith('.mp4'): shutil.move(os.path.join(res, f), os.path.join(outdir, f)); print('->', os.path.join(outdir, f))
