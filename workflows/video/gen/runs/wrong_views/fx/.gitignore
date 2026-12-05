@@ -1,0 +1,5 @@
+tmp/
+progress.txt
+out/*.part
+still/*.mp4
+still/*.log
