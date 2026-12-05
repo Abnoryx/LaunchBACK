@@ -263,6 +263,7 @@ export class Engine {
       for (const e of findM(L, 'ADBE Effect Parade')?.c || []) {
         if (e.off) continue;
         if (e.m === 'ADBE AudSpect') await this.loadPcm(this.audSpectSource(comp, e));
+        if (e.m === 'ADBE Displacement Map') { const u = this.layerSourceRef(comp, findM(e, 'ADBE Displacement Map-0001')?.v, t); if (u) await this.loadImage(u); }
         if (e.m === 'ADBE Compound Blur') { const u = this.layerSourceRef(comp, findM(e, 'ADBE Compound Blur-0001')?.v, t); if (u) await this.loadImage(u); }
       }
       if (L.src_id == null) continue;
@@ -1028,7 +1029,21 @@ export class Engine {
         } break;
         case 'ADBE Noise Alpha2': case 'ADBE Optics Compensation': break;
         // identity at the values these projects use, or a <=5 px shift: deliberately a no-op
-        case 'ADBE Easy Levels2': case 'ADBE Displacement Map': break;
+        case 'ADBE Easy Levels2': break;
+        case 'ADBE Displacement Map': { // map = the referenced layer's source picture stretched to this layer (luminance, 0.5 = no shift);
+          // Max Horizontal/Vertical Displacement are in px; with no map layer it stays a no-op (older projects)
+          const map = this.layerSourceImage(comp, PM('0001', 0), t);
+          if (map) {
+            const tex = g.texFromImage(map), o = g.target(cur.w, cur.h);
+            g.run('dispmap', o, { uAmt: [PM('0003', 5) * sx, PM('0005', 5) * sx] }, { uTex: cur, uMap: tex }); g.deleteTex(tex); swap(o);
+          } break;
+        }
+        case 'ADBE Pro Levels2': { // AE Levels (all channels): 0003 input black, 0004 input white, 0005 gamma, 0006 output black, 0007 output white (0..255)
+          const ib = PM('0003', 0), iw = PM('0004', 255), ga = Math.max(0.1, PM('0005', 1)), ob = PM('0006', 0), ow = PM('0007', 255);
+          const ch = new Uint8Array(256);
+          for (let i = 0; i < 256; i++) { const x = Math.min(1, Math.max(0, (i - ib) / ((iw - ib) || 1))); ch[i] = Math.max(0, Math.min(255, Math.round(ob + (ow - ob) * Math.pow(x, 1 / ga)))); }
+          const lut = g.lutTex([ch, ch, ch]); swap(g.color(cur, 4, {}, lut)); g.deleteTex(lut); break;
+        }
         // generator that replaces the layer's pixels with particles: not implemented, but never show the source solid
         // (it drew a full blue slab over Hormozi scene 6); the particles themselves are missing
         case 'CC Particle Systems II': { this.warn('effect not implemented (layer cleared): ' + e.m); const o = g.target(cur.w, cur.h); g.clear(o); swap(o); break; }
@@ -1156,7 +1171,9 @@ export class Engine {
       g.run('mix', o, { uK: 1, uHasMask: 1 }, { uTex: tg, uDst: g.blank, uMask: mask });
       g.deleteTex(mask); g.release(tg); tg = o;
     }
-    const pad = this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0]));
+    // per-depth depth of field: camera DOF on -> blur radius (comp px) from the layer's distance to the focus plane (study/v6.md)
+    const dofR = is3D ? this.dofRadius(cam, m, t) : 0;
+    const pad = Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0])), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0]))));
     if (pad > 0) {
       const sx = tg.w / (ct.rect[2] - ct.rect[0]);
       const big = g.target(tg.w + 2 * pad, tg.h + 2 * pad); g.clear(big);
@@ -1165,6 +1182,7 @@ export class Engine {
       ct.rect = [ct.rect[0] - pad / sx, ct.rect[1] - pad / sx, ct.rect[2] + pad / sx, ct.rect[3] + pad / sx];
     }
     tg = this.applyEffects(comp, L, t, tg, ct.rect);
+    if (dofR > 0.15) { const sxD = tg.w / (ct.rect[2] - ct.rect[0]), bl = g.blur(tg, dofR * sxD, dofR * sxD); g.release(tg); tg = bl; }
     tg = this.applyStyles(L, t, tg, ct.rect);
     // quad corners in layer space → clip
     const [x0, y0, x1, y1] = ct.rect;
@@ -1206,6 +1224,16 @@ export class Engine {
       g.release(dst);
     }
     g.release(tg); if (matte) g.release(matte);
+  }
+
+  // blur sigma in comp px for a 3D layer at world matrix m: aperture*|d-focus|/d*blurLevel*0.5 (0 when the camera's DOF is off)
+  dofRadius(cam, m, t) {
+    const co = cam.dof; if (!co) return 0;
+    const on = findM(co, 'ADBE Camera Depth of Field'); if (!on || !evalProp(on, t)) return 0;
+    const pv = (mn, d) => { const p = findM(co, mn); return p ? evalProp(p, t) : d; };
+    const focus = pv('ADBE Camera Focus Distance', cam.zoom), ap = pv('ADBE Camera Aperture', 185), lvl = pv('ADBE Camera Blur Level', 100) / 100;
+    const d = xf(cam.view, xf(m, [0, 0, 0, 1]))[2];
+    return d > 1 ? 0.5 * ap * Math.abs(d - focus) / d * lvl : 0;
   }
 
   // the mask used by "Path Options > Path" (1-based mask index), or null

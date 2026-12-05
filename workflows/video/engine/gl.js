@@ -45,6 +45,8 @@ const SHADERS = {
   turbdisp: `${FS_HEAD} ${NOISE} uniform float uAmt, uSize, uEvo; uniform vec2 uOff; uniform int uOct; void main(){
     vec2 p = (vUV*uRes - uOff)/uSize + uEvo; vec2 d = vec2(fbm(p, uOct, 0.5, 2.0), fbm(p+31.7, uOct, 0.5, 2.0)) - 0.5;
     o = texture(uTex, vUV + d*uAmt/uRes); }`,
+  dispmap: `${FS_HEAD} uniform sampler2D uMap; uniform vec2 uAmt; void main(){ vec3 m = texture(uMap, vUV).rgb;
+    float l = dot(m, vec3(0.299, 0.587, 0.114)) - 0.5; o = texture(uTex, vUV + vec2(l*2.0*uAmt.x, -l*2.0*uAmt.y)/uRes); }`,
   noisehls: `${FS_HEAD} uniform float uL, uPh, uGrain; void main(){ vec4 c = texture(uTex, vUV);
     vec2 q = floor(vUV*uRes/uGrain); float n = fract(sin(dot(q + uPh*7.13, vec2(12.9898, 78.233)))*43758.5453) - 0.5;
     o = vec4(clamp(c.rgb + n*uL*c.a, 0.0, 1.0), c.a); }`,

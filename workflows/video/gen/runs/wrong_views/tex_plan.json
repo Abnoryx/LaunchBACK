@@ -1,0 +1,53 @@
+{
+  "textures": {
+    "tex_crumpled_paper.png": {"note": "Neutral grey crumpled paper (mean lum 0.43). Default class blend OVERLAY; SOFT_LIGHT for gentle use on light plates, HARD_LIGHT for gritty dark scenes. S1/S2 plates already show crumpled paper, so it is used there only on text, not as a second bg layer."}
+  },
+  "scenes": {
+    "S1": {
+      "fg": [
+        {"layer": 8, "tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "disp": 3, "anim": {"step": 8, "seed": 11}, "why": "Hero 'MILLION' is the dominant red block; paper crease breaks the flat red so it reads as printed ink on the paper plate. Slow step, calm opener."},
+        {"layer": 10, "tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "disp": 2, "why": "'views. Zero sales.' is the second read line; subtle static grain ties it to the hero, small disp keeps it legible."}
+      ]
+    },
+    "S2": {
+      "fg": [
+        {"layer": 15, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 3, "anim": {"step": 8, "seed": 21}, "why": "'WRONG' is the key term of the scene; living grain gives it weight next to the brain disc."},
+        {"layer": 16, "tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "disp": 2, "why": "Red script 'people' accent; light static texture so the italic stays crisp."}
+      ]
+    },
+    "S3": {
+      "bg": {"tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "anim": {"step": 5, "seed": 31}, "why": "Dark 'base' plate is flat; crumpled overlay at quick step gives the aggressive 'then OUT' beat a nervous, living grunge floor."},
+      "fg": [
+        {"layer": 6, "tex": "tex_crumpled_paper.png", "blend": "HARD_LIGHT", "disp": 4, "anim": {"step": 5, "seed": 32}, "why": "Giant 'OUT' fill is the hero; hard light + bigger disp makes it feel torn and gritty."},
+        {"layer": 5, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 3, "anim": {"step": 5, "seed": 32}, "why": "Rim copy of 'OUT' shares seed with the fill so outline and body break up together."},
+        {"layer": 1, "tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "disp": 2, "why": "'then' panel word, readable lead-in; light static touch only."}
+      ]
+    },
+    "S4": {
+      "bg": {"tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "anim": {"step": 5, "seed": 41}, "why": "Same dark base family as S3; quick living grunge continues the aggressive run (different seed so it does not look looped across the cut)."},
+      "fg": [
+        {"layer": 7, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 3, "anim": {"step": 5, "seed": 42}, "why": "'never stay' is the big read line; grain so it sits in the scorched scene instead of floating as clean white."},
+        {"layer": 9, "tex": "tex_crumpled_paper.png", "blend": "HARD_LIGHT", "disp": 5, "anim": {"step": 5, "seed": 43}, "why": "Open red-rim hand is the hero prop; big disp gives a hand-drawn, wavering edge next to the flame."},
+        {"layer": 10, "tex": "tex_crumpled_paper.png", "blend": "HARD_LIGHT", "disp": 5, "anim": {"step": 5, "seed": 43}, "why": "Mid hand pose, same seed as open pose so the swap does not pop."},
+        {"layer": 11, "tex": "tex_crumpled_paper.png", "blend": "HARD_LIGHT", "disp": 5, "anim": {"step": 5, "seed": 43}, "why": "Pinch hand pose, same seed as the other poses."}
+      ]
+    },
+    "S5": {
+      "bg": {"tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "why": "Cream plate is flatter than S1/S2; static soft-light crease adds paper depth without distracting from the glove/camera build. No anim: calm scene."},
+      "fg": [
+        {"layer": 20, "tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "disp": 3, "anim": {"step": 9, "seed": 51}, "why": "Red serif 'Big' is the hero word; slow living grain matches S1 hero treatment (bookend)."},
+        {"layer": 8, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 4, "anim": {"step": 9, "seed": 52}, "why": "Glove fist pose, big cut-out prop; texture + disp sells the collage-cutout look."},
+        {"layer": 9, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 4, "anim": {"step": 9, "seed": 52}, "why": "Glove half pose, same seed as all glove poses."},
+        {"layer": 10, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 4, "anim": {"step": 9, "seed": 52}, "why": "Glove near pose, same seed."},
+        {"layer": 11, "tex": "tex_crumpled_paper.png", "blend": "OVERLAY", "disp": 4, "anim": {"step": 9, "seed": 52}, "why": "Glove open pose, same seed."},
+        {"layer": 19, "tex": "tex_crumpled_paper.png", "blend": "SOFT_LIGHT", "disp": 2, "why": "Red script 'watching' payoff word; light static grain, small disp to keep the script clean."}
+      ]
+    }
+  },
+  "wanted_textures": [
+    {"kind": "dark grunge / scorched concrete (black-dominant, light specks)", "for": "S3/S4 bg", "why": "SCREEN/LIGHTEN dust and specks on the dark plates read better than neutral crumple overlay; lets the red glow breathe."},
+    {"kind": "fine light paper grain / newsprint fibre (white-dominant)", "for": "S1/S2/S5 text + S5 bg", "why": "MULTIPLY a fine grain on red hero type for a printed-ink look without doubling the existing big creases of the paper plates."},
+    {"kind": "film scratches / dust on black", "for": "S3/S4 fg (OUT, never stay, hand)", "why": "SCREEN scratches give the aggressive beats a distressed print feel; animated at step 5."},
+    {"kind": "halftone / ink-bleed (white-dominant)", "for": "S5 glove + S2 disc", "why": "MULTIPLY halftone fits the Vox editorial collage-cutout style on props."}
+  ]
+}

@@ -95,10 +95,16 @@ button:active{transform:scale(.94)}
 .ph-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #0008;pointer-events:none;transform:translateX(-1px)}
 .ph-line::before{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 .insp{grid-column:3;grid-row:2;background:var(--bar);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;animation:slide .7s var(--spring) .1s backwards}
+.phead{display:flex;gap:8px;align-items:center}.phead span{font-size:12px;color:var(--muted);white-space:nowrap}.psearch{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+.pg{border:1px solid var(--line);border-radius:10px;background:var(--panel)}.pg summary{padding:10px 12px;cursor:pointer;font-weight:600;font-size:13px;min-height:40px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}.prow label{font-size:12px;color:var(--muted);grid-column:1/-1}
+.prow .pr{display:flex;gap:6px;grid-column:1}.prow .pr input[type=range]{flex:1;min-width:0}.prow .pr input[type=number]{width:64px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px}
+.prow select,.prow input[type=text]{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px}.prst{background:transparent;border:0;color:var(--muted);min-width:32px;min-height:32px}
+.lvbox{grid-column:1/-1}.lvrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lv{display:flex;flex-direction:column;font-size:10px;color:var(--muted)}.lv input{width:58px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px}.lvreset{margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
 .tabs{display:flex;border-bottom:1px solid var(--line);position:relative}
 .tabs button{flex:1;background:transparent;border:0;padding:12px 6px;font:600 13px var(--body);color:var(--muted);min-height:44px}
 .tabs button[aria-selected="true"]{color:var(--fg)}
-.tabs i{position:absolute;bottom:-1px;left:0;height:2px;width:33.333%;background:var(--accent);transition:transform .55s var(--spring)}
+.tabs i{position:absolute;bottom:-1px;left:0;height:2px;width:25%;background:var(--accent);transition:transform .55s var(--spring)}
 .pane{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
 .pane[hidden]{display:none}.pane.in{animation:slide .5s var(--spring)}
 .pane>*{animation:rise .55s var(--spring) backwards;animation-delay:calc(var(--i,0)*40ms)}.pane.still>*{animation:none}
@@ -175,9 +181,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px;min-height:32px
     </div>
   </main>
   <aside class="insp">
-    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pins" type="button">Pins</button><button role="tab" aria-selected="false" data-t="words" type="button">Words</button><button role="tab" aria-selected="false" data-t="proj" type="button">Project</button><i id="tabInk"></i></div>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pins" type="button">Pins</button><button role="tab" aria-selected="false" data-t="words" type="button">Words</button><button role="tab" aria-selected="false" data-t="params" type="button">Params</button><button role="tab" aria-selected="false" data-t="proj" type="button">Project</button><i id="tabInk"></i></div>
     <section class="pane" id="p-pins"><div class="gr" id="abw" inert><div class="gi" id="abi"></div></div><div id="plist" style="display:contents"></div></section>
     <section class="pane" id="p-words" hidden></section>
+    <section class="pane" id="p-params" hidden></section>
     <section class="pane" id="p-proj" hidden><label class="f" for="projNote">Notes for the whole reel</label><textarea id="projNote" placeholder="Pace, colours, voice-over, music…"></textarea>
       <p class="keys" style="display:block">Edits save by themselves. To hand them to Claude, tap <b>Send to Claude</b> (top right), or tell Claude in chat: <b>apply my edits</b>.</p>
       <p class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>⇧</kbd>+arrows 1 s · <kbd>[</kbd><kbd>]</kbd> scene · <kbd>P</kbd> pin mode · <kbd>G</kbd> group · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Auto/Precise/Frame · <kbd>Del</kbd> delete · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</p></section>
@@ -447,11 +454,13 @@ $('#typDone').onclick=()=>{if(document.activeElement&&document.activeElement.blu
 const pn=$('#projNote');let pt;pn.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(()=>{if(db)db.doc('project/main').set({note:pn.value,at:new Date().toISOString()}).then(done,fail)},700);sync('saving')});
 new ResizeObserver(()=>place()).observe(stage);
 buildRail();tabs();paintTool();paintBanner();open(DATA.reel?'reel':DATA.scenes[0].id);stats();sync();
+/*__PARAMS__*/
 (async()=>{try{db=await claude.use('db')}catch(e){db=null}
  if(!db){sync();return}
  const t=setTimeout(()=>{$('#sync').textContent='can’t reach saved edits yet'},10000);
  db.collection('scenes').onSnapshot(snap=>{clearTimeout(t);snap.docs.forEach(d=>{const s=DATA.scenes.find(z=>z.id===d.id);if(!s||!d.exists)return;const v=d.data(),x=st[s.id];if(timers[s.id]||writing['s'+s.id]||v.by===me)return;x.status=v.status||'';x.note=v.note||'';(v.words||[]).forEach(w=>{if(w.k in x.words)x.words[w.k]=w.v});(v.chrome||[]).forEach(w=>{if(w.k in x.chrome)x.chrome[w.k]=w.v})});stats();paintRail();paintBlocks();renderWords(false);sync()},()=>{$('#sync').textContent='saved edits unavailable'});
  db.collection('pins').onSnapshot(onPins,()=>{});
+ db.doc('params/main').onSnapshot(d=>{if(d.exists&&d.data().by!==me&&window.__paramsLoad)window.__paramsLoad(d.data().values||{})},()=>{});
  DATA.scenes.forEach(x=>{if(pendSave['s'+x.id]){delete pendSave['s'+x.id];saveScene(x)}});if(pendSave.preel){delete pendSave.preel;savePins('reel')}
  db.doc('project/main').onSnapshot(d=>{if(d.exists&&document.activeElement!==pn)pn.value=d.data().note||''},()=>{});
 })();
