@@ -1,6 +1,6 @@
 {
  "group": "psych",
- "ease": "original",
+ "ease": "quad_out",
  "keep_original_handoffs": true,
  "scenes": [
   {

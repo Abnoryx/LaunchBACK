@@ -18,7 +18,7 @@ lives in long prose that Claude re-types every run, and that prose is cut off af
    HANDOFF.md:81. No `caption.md` saved in the run. No first comment. The gate later found the shipped final at -16.5 LUFS and a
    caption number the VO never says (IMPROVEMENTS_2026-12.md:99-100, verified). The 1080p file is git-ignored and not in this container.
    Fix: GET the post, fix the caption with vidIQ, remaster + `gen.qc --final` if the media is re-fetchable, and update only after the user says yes.
-2. **monkey_jar (scheduled 4 Dec) went out with "no caption"** (gen/runs/monkey_jar/posted.md). That breaks the 2 Dec vidIQ-description rule. Check what is live.
+2. ~~monkey_jar went out with no caption~~ **Corrected 2026-12-05:** a vidIQ caption was added on 4 Dec (commit "Captions (vidIQ outlier research)..."), and it published 4 Dec 17:30 UTC with it. The user says they asked for **Friday NEXT week** (11 Dec), not 4 Dec: the date was wrong. posted.md doesn't record their words, so who misread can't be told. The rule "say the exact date back before scheduling" must live in postzen, and posted.md must quote the user's words.
 
 ## B. Broken commands and code bugs (all verified)
 | # | Where | What breaks | Fix |
@@ -47,7 +47,7 @@ lives in long prose that Claude re-types every run, and that prose is cut off af
 | B22 | rescene_batch.py:84, groups.py:25 | unapproved batch templates are immediately a /gen group (test copies `sellsb`, `psychnew` dodge the sells cooldown) | separate folder until publish; delete test copies |
 
 ## C. The user's latest corrections that never reached the rules (verified in gen/runs/wrong_views/brief.json)
-1. **"No quad_out graph, keep the template's original eases"** (2026-12-04). Still enforced by gen SKILL:117,146, gen/config.json `ease`, REQUIREMENTS:58, score.py:21.
+1. ~~"No quad_out"~~ **Corrected 2026-12-05: the user never said this.** An earlier session wrote it into wrong_views/brief.json and build.py, and this audit repeated it. quad_out stays; wrong_views brief/plan/build were set back to quad_out. Lesson: a run's brief can contain a session's misreading, so check before treating it as the user's words.
 2. **"ElevenLabs free plan: no API voice library"**. The skill still offers Jack John via the API (gen SKILL:32-33,47-49, config.json, REQUIREMENTS:82).
 3. **"3 reels/week"**. That can't work with a 7-day cooldown and about 2 healthy groups: today sells is blocked to 12-07 and hormozi to 12-08. `gen` has no footage and degraded previews. `stop` isn't in the Kaggle backup. psych was just used by wrong_views but isn't in usage.json.
 4. **Measured VO pace is 2.34-2.57 words/s** (wrong_views words*.json). Budgets assume 2.9 (slots.py:7) or 2.6 (groups.py:61, beats.py:30): about 20% too many words, which is why wrong_views needed 3 takes. Not in gen/LEARNINGS.md.

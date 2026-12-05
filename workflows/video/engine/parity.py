@@ -1,5 +1,5 @@
 """Score engine frames of the OG project against the posted reel, per shot.
-usage: python3 -I parity.py <frames_dir> <reel.mp4> <fps_of_frames_naming=30> <out_dir> [label]
+usage: python3 -I parity.py <frames_dir> <reel.mp4> <fps_of_frames_naming=30> <out_dir> [label] [shots.json]   (shots.json required for any reel but r1.mp4)
 Frames are named f%05d.png with the frame number at 30 fps (as render.mjs writes them).
 Writes <out_dir>/<label>.md (per-shot SSIM / mean abs diff / histogram distance) and side-by-side sheets."""
 import glob, io, os, subprocess, sys
@@ -14,6 +14,8 @@ NAMES = ["S1", "S1b", "S2", "S3", "S4", "S5", "S6", "S7", "S8a", "S8b", "S9", "S
 PAPER = {"S1", "S1b", "S3", "S4", "S6", "S8a", "S10"}
 if len(sys.argv) > 6:   # another reel: shots json {"cuts": [start..., end], "names": [...], "paper": [...]}
     _j = __import__("json").load(open(sys.argv[6])); CUTS, NAMES, PAPER = _j["cuts"], _j["names"], set(_j.get("paper", []))
+elif os.path.basename(reel) != "r1.mp4":
+    sys.exit("parity.py: no shots json (6th argument) - the built-in cuts are the Psychology Trick reel's (r1.mp4) only")
 W, H = 360, 640
 
 # whole reel decoded once, BT.709, at 360x640

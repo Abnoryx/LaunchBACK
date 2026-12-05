@@ -2,7 +2,7 @@
 usage: python3 -m gen.voice <script.txt> <out_dir>             -> vo.mp3 + words.json [{word, start, end}]  (generate; [bracket] directions kept)
        python3 -m gen.voice align <take.mp3> <script.txt> <out>  -> words.json for a take the user recorded (ElevenLabs forced alignment)
 Eleven v4 reads [bracketed directions] (e.g. [short pause], [slightly thoughtful], [confident]) and does not speak them; they are
-stripped before alignment. The free plan has 10k characters a month: check /v1/user/subscription before generating.
+stripped before alignment. Generating checks /v1/user/subscription first (plan_check): the free plan can't use library voices over the API and has 10k chars/month.
 Setup (once): user connects ElevenLabs; the API key is saved via the secure credential form for api.elevenlabs.io
 (header xi-api-key, injected by the proxy — never in chat or git); put the cloned voice_id in gen/config.json."""
 import base64, json, os, sys, urllib.request
@@ -21,8 +21,20 @@ def words_from_alignment(al):
     return out
 
 
+def plan_check(text):
+    """Stop before spending: the free plan can't use library voices (Jack John) over the API (user's plan, 2026-12-04), and has 10k chars/month."""
+    import datetime
+    req = urllib.request.Request('https://api.elevenlabs.io/v1/user/subscription', headers={'xi-api-key': 'proxy-injected'})
+    d = json.load(urllib.request.urlopen(req, timeout=30)); left = d['character_limit'] - d['character_count']
+    reset = datetime.datetime.utcfromtimestamp(d.get('next_character_count_reset_unix') or 0).strftime('%a %d %b')
+    print(f"ElevenLabs plan {d['tier']}: {left} characters left (resets {reset}); this script needs {len(text)}")
+    if d['tier'] == 'free': sys.exit('free plan: library voices like Jack John are not available over the API - ask the user to record the script in the ElevenLabs studio, then use: gen.voice align')
+    if len(text) > left: sys.exit(f'not enough characters left ({left} < {len(text)}); they reset {reset} - ask the user to record it in the studio instead')
+
+
 def speak(text, out_dir):
     if not CFG.get('voice_id'): sys.exit('set voice.voice_id in gen/config.json (the cloned voice) first')
+    plan_check(text)
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{CFG['voice_id']}/with-timestamps", method='POST',
                                  headers={'xi-api-key': 'proxy-injected', 'Content-Type': 'application/json'},
                                  data=json.dumps(dict(text=text, model_id=CFG['model'])).encode())

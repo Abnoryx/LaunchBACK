@@ -1,7 +1,8 @@
 """What a script must fit: per scene of a template group, the on-screen word slots (in time order) and the spoken-word budget at the
 original VO's pace. This is the brief handed to vidIQ (vidiq_before_scripts_outlines_and_edits) so the script fits the template the
 FIRST time (user, 2026-12-01). usage: python3 -m gen.slots <group> <first>-<last> [out_dir]
--> prints a table; writes <out_dir>/slots_brief.md (for vidIQ) and <out_dir>/slots.json skeleton {original on-screen string: ""}."""
+-> prints a table; writes <out_dir>/slots_brief.md (for vidIQ), <out_dir>/slots.json skeleton {original on-screen string: ""} and
+<out_dir>/scene_starts.json {scene: reel seconds it starts} for gen.vo_plan (scenes back to back from 0; edit it if scenes are dropped)."""
 import sys, os, json, glob
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 WPS = json.load(open(os.path.join(os.path.dirname(__file__), 'config.json')))['voice'].get('words_per_second', 2.9)
@@ -27,19 +28,19 @@ def scene_texts(tpl):
 def main():
     group, rng = sys.argv[1], sys.argv[2]; out = sys.argv[3] if len(sys.argv) > 3 else None
     lo, hi = (int(x) for x in rng.split('-'))
-    lines, skel, total_w, total_s = [], {}, 0, 0
+    lines, skel, total_w, total_s, starts = [], {}, 0, 0, {}
     for n in range(lo, hi + 1):
         p = f'/home/user/tpl/lib/{group}/templates/shot_{n:02d}.json'
         if not os.path.exists(p): continue
         texts, dur = scene_texts(json.load(open(p))); budget = round(dur * WPS)
-        total_w += budget; total_s += dur
+        starts[f'{n:02d}'] = round(total_s, 3); total_w += budget; total_s += dur
         for s in texts: skel.setdefault(s, '')
         lines.append(f"| s{n:02d} | {dur:.2f} s | ~{budget} words | " + ' / '.join(x.replace('\n', ' ').replace('\r', ' ') for x in texts) + ' |')
     if not lines:   # our own code-template groups (psych) have no bought .aep scenes: take their scenes and words from gen.groups
         from gen import groups as GR
         for i, s in enumerate(GR.groups().get(group, []), 1):
             if not lo <= i <= hi or not s['seconds']: continue
-            budget = round(s['seconds'] * WPS); total_w += budget; total_s += s['seconds']
+            budget = round(s['seconds'] * WPS); starts[s['id']] = round(total_s, 3); total_w += budget; total_s += s['seconds']
             for x in s['strings']: skel.setdefault(x, '')
             lines.append(f"| s{i:02d} ({s['id']}) | {s['seconds']:.2f} s | ~{budget} words | " + ' / '.join(x.replace('\n', ' ') for x in s['strings']) + ' |')
     head = (f"# Script brief: {group} scenes {lo}-{hi}\n\nTotal {total_s:.1f} s, about {total_w} spoken words at {WPS} words/s (the original VO's pace).\n"
@@ -50,7 +51,8 @@ def main():
     print(txt)
     if out:
         os.makedirs(out, exist_ok=True); open(f'{out}/slots_brief.md', 'w').write(txt); json.dump(skel, open(f'{out}/slots.json', 'w'), indent=1, ensure_ascii=False)
-        print('wrote', f'{out}/slots_brief.md', f'{out}/slots.json')
+        json.dump(starts, open(f'{out}/scene_starts.json', 'w'))
+        print('wrote', f'{out}/slots_brief.md', f'{out}/slots.json', f'{out}/scene_starts.json')
 
 
 if __name__ == '__main__':
