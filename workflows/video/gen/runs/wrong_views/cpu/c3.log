@@ -1,26 +1,7 @@
-[page] [.WebGL-0x2eb4003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-frame 1/120 t=12.000 4.34s/frame
-[page] [.WebGL-0x2eb4003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x2234003c2c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x2234003c2c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x2234003c2c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 1/120 t=12.000 4.55s/frame
 [page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
-[page] [.WebGL-0x2eb4003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x2eb4003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-frame 11/120 t=12.333 2.82s/frame
-frame 21/120 t=12.667 2.69s/frame
-frame 31/120 t=13.000 2.71s/frame
-frame 41/120 t=13.333 2.62s/frame
-frame 51/120 t=13.667 2.50s/frame
-frame 61/120 t=14.000 2.48s/frame
-frame 71/120 t=14.333 2.52s/frame
-frame 81/120 t=14.667 2.54s/frame
-frame 91/120 t=15.000 2.55s/frame
-[page] Failed to load resource: the server responded with a status of 404 (Not Found)
-[page] [engine] missing /asset/calendar_2.png
-[page] Failed to load resource: the server responded with a status of 404 (Not Found)
-[page] [engine] missing /asset/calendar_3.png
-[page] Failed to load resource: the server responded with a status of 404 (Not Found)
-[page] [engine] missing /asset/calendar_4.png
-[page] Failed to load resource: the server responded with a status of 404 (Not Found)
-[page] [engine] missing /asset/calendar_5.png
-frame 101/120 t=15.333 2.57s/frame
-frame 111/120 t=15.667 2.55s/frame
-warnings: ["missing /asset/calendar_2.png","missing /asset/calendar_3.png","missing /asset/calendar_4.png","missing /asset/calendar_5.png"]
+[page] [.WebGL-0x2234003c2c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 11/120 t=12.333 2.63s/frame
