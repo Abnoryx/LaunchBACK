@@ -1,9 +1,10 @@
 """The gate every /gen render passes before the user sees it (IMPROVEMENTS_2026-12.md §3). Each check compares against the original
 template where taste is involved, so the template's own design never fails.
 usage: python3 -m gen.qc <reel.mp4> --run gen/runs/<run> [--final] [--ref <original reel mp4, same timeline>] [--vo <placement.json>]
-       [--words <words.json> --script <script_scenes.json>] [--caption <caption.txt>]
+       [--words <words.json> --script <script_scenes.json>] [--caption <caption.md>] [--no-ref "<why>"]
+--final (anything headed to posting) FAILS when --vo/--words/--script/--caption or a motion reference is missing, instead of skipping.
 Checks: file (1080x1920 when --final, 30 fps, audio), loudness (-14 LUFS ±1.5, true peak <= -1 dBFS), VO (every script word in the take,
-gaps <= 1.4 s, nothing after the last line but the end card), caption (its numbers are said), motion (freeze/black/pop-in not in the
+gaps <= 1.4 s, nothing after the last line but the end card), caption (its numbers are said, <= 5 hashtags incl. the first comment), motion (freeze/black/pop-in not in the
 original), layout (text overlaps, Instagram safe zone vs the original), legibility (text vs what's behind it, >= 3:1).
 Exit 1 when anything fails; warnings don't fail."""
 import sys, os, re, json, glob, subprocess, argparse
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from extract import fit_graph as F
 from gen.voice import spoken
 
-SAFE = (0, 210, 1080 - 84, 1920 - 310)   # Instagram Reels UI: profile row on top, caption/buttons bottom, actions right (third-party guides)
+SAFE = (0, 250, 1080 - 84, 1920 - 350)   # Instagram Reels UI: profile row on top, caption/buttons bottom, actions right (2026 guides: top ~250, bottom ~350+)
 FAIL, WARN = [], []
 ALLOW = []   # [(first frame, last frame, reason)] from <run>/qc_allow.json: moments judged design by eye, with the reason
 
@@ -61,9 +62,16 @@ def nums(t):
     t = t.lower(); out = {int(x) for x in re.findall(r'\b(\d+)\b', t)}
     return out | {v for k, v in NUM.items() if re.search(rf'\b{k}\b', t)}
 def check_caption(cap, script):
-    if not (cap and script): return
-    c = open(cap).read(); s = ' '.join(x['line'] for x in json.load(open(script)))
-    miss = nums(c.split('#')[0]) - nums(s)
+    if not cap: return
+    c = open(cap).read()
+    if '## Caption' in c:   # caption.md layout: '## Caption' ... '## First comment' ...
+        body = c.split('## Caption', 1)[1]; cap_txt = body.split('## ', 1)[0]
+    else: cap_txt = body = c
+    tags = re.findall(r'(?<!\w)#\w+', body)
+    if len(tags) > 5: FAIL.append(f'caption: {len(tags)} hashtags (Instagram allows 5 per reel, caption + first comment)')
+    if not script: return
+    s = ' '.join(x['line'] for x in json.load(open(script)))
+    miss = nums(re.sub(r'(?<!\w)#\w+', '', cap_txt)) - nums(s)
     if miss: FAIL.append(f'caption: numbers {sorted(miss)} are in the caption but never said in the VO (caption must follow the final script)')
 
 
@@ -83,7 +91,9 @@ def pop_frames(mp4, w=135, h=240, cuts=False):
     return out
 def ref_from_previews(run, dur):
     """the template's own scenes (library previews, original content) stitched in the reel's order: the fair motion reference"""
-    M = json.load(open(os.path.join(run, 'work', 'manifest.json'))); grp = json.load(open(os.path.join(run, 'plan.json'))).get('group', '')
+    mp = os.path.join(run, 'work', 'manifest.json')
+    if not os.path.exists(mp): return None   # work/ is git-ignored: no build in this container
+    M = json.load(open(mp)); grp = json.load(open(os.path.join(run, 'plan.json'))).get('group', '')
     files, t = [], 0.0
     for e in M['entries']:
         if t >= dur - 0.05: break
@@ -181,11 +191,18 @@ def check_layout(run, mp4):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mp4'); ap.add_argument('--run'); ap.add_argument('--final', action='store_true')
     ap.add_argument('--ref'); ap.add_argument('--vo'); ap.add_argument('--words'); ap.add_argument('--script'); ap.add_argument('--caption')
+    ap.add_argument('--no-ref', help='reason there is no original to compare motion against (e.g. our own psych templates)')
     a = ap.parse_args()
+    if a.final:   # posting-bound: a missing input is a failure, never a silent skip
+        for k in ('vo', 'words', 'script', 'caption'):
+            if not getattr(a, k): FAIL.append(f'--final needs --{k}')
     if a.run and os.path.exists(os.path.join(a.run, 'qc_allow.json')):
         ALLOW.extend((x['from'], x['to'], x['why']) for x in json.load(open(os.path.join(a.run, 'qc_allow.json'))))
     dur = check_file(a.mp4, a.final); check_loudness(a.mp4); check_vo(a.vo, dur, a.words, a.script); check_caption(a.caption, a.script)
-    check_motion(a.mp4, a.ref or (ref_from_previews(a.run, dur) if a.run else None))
+    ref = a.ref or (ref_from_previews(a.run, dur) if a.run else None)
+    if not ref and a.final and not a.no_ref: FAIL.append('motion: no reference reel (pass --ref, build in this container, or --no-ref "<why>")')
+    if not ref and a.no_ref: WARN.append(f'motion: no reference ({a.no_ref})')
+    check_motion(a.mp4, ref)
     if a.run: check_layout(a.run, a.mp4)
     for w in WARN: print('  warn', w)
     for f in FAIL: print('  FAIL', f)

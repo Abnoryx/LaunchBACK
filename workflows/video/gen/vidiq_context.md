@@ -13,7 +13,7 @@ share. Every reel earns attention from that one buyer and moves them toward a DM
   work now (outlier evidence), the comment keyword CTA, and which proof/feeling it leaves. Rank them."
 - Script: "Write the voice-over for the approved idea so it fits this template EXACTLY: the per-scene slot brief below (scene length,
   word budget, on-screen strings). One line per scene, said while that scene is on screen; the on-screen words come from the line;
-  ~2.9 words/s; total <= the brief's word budget. Mark delivery with ElevenLabs v4 [bracket directions]."
+  ~2.45 words/s (the user's measured pace); total <= the brief's word budget. Mark delivery with ElevenLabs v4 [bracket directions]."
 
 ## CONTEXT
 - Audience (ICP, full doc: `.claude/skills/postzen/icp.md`): English-speaking creators (US, UK, CA, AU, NZ, IE, ZA), 20k-100k followers,
