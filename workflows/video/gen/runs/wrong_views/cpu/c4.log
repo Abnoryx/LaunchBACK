@@ -1,18 +1,18 @@
-[page] [.WebGL-0x1814003a5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x1814003a5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x1814003a5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-frame 1/120 t=16.000 1.49s/frame
+[page] [.WebGL-0x1684003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 1/120 t=16.000 1.66s/frame
+[page] [.WebGL-0x1684003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x1684003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 [page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
-[page] [.WebGL-0x1814003a5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-frame 11/120 t=16.333 1.17s/frame
-frame 21/120 t=16.667 1.16s/frame
-frame 31/120 t=17.000 1.14s/frame
-frame 41/120 t=17.333 1.14s/frame
-frame 51/120 t=17.667 1.14s/frame
-frame 61/120 t=18.000 1.19s/frame
-frame 71/120 t=18.333 1.18s/frame
-frame 81/120 t=18.667 1.11s/frame
-frame 91/120 t=19.000 1.03s/frame
-frame 101/120 t=19.333 0.96s/frame
-frame 111/120 t=19.667 0.90s/frame
+[page] [.WebGL-0x1684003b1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 11/120 t=16.333 1.24s/frame
+frame 21/120 t=16.667 1.19s/frame
+frame 31/120 t=17.000 1.13s/frame
+frame 41/120 t=17.333 1.09s/frame
+frame 51/120 t=17.667 1.09s/frame
+frame 61/120 t=18.000 1.10s/frame
+frame 71/120 t=18.333 1.08s/frame
+frame 81/120 t=18.667 1.02s/frame
+frame 91/120 t=19.000 0.94s/frame
+frame 101/120 t=19.333 0.88s/frame
+frame 111/120 t=19.667 0.83s/frame
 warnings: []

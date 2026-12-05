@@ -4,3 +4,15 @@
 frame 1/120 t=12.000 4.71s/frame
 [page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
 [page] [.WebGL-0x2384003b5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 11/120 t=12.333 2.62s/frame
+frame 21/120 t=12.667 2.47s/frame
+frame 31/120 t=13.000 2.45s/frame
+frame 41/120 t=13.333 2.35s/frame
+frame 51/120 t=13.667 2.25s/frame
+frame 61/120 t=14.000 2.24s/frame
+frame 71/120 t=14.333 2.28s/frame
+frame 81/120 t=14.667 2.29s/frame
+frame 91/120 t=15.000 2.30s/frame
+frame 101/120 t=15.333 2.33s/frame
+frame 111/120 t=15.667 2.34s/frame
+warnings: []
