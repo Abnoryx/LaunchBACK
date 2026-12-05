@@ -58,7 +58,7 @@ def build(FX=(), first5=False, out_name='wv_tpl.json'):
     m = p.comp('WV', dur=t)
     FXM.top_layers(m, p, FX, [t0 for _, t0, _ in parts][1:], t)
     for c, t0, dur in reversed(parts):
-        L = m.precomp(c, t0, t0 + dur, start=t0)
+        L = m.precomp(c, t0, t0 + dur, start=t0, d3='dolly' in FX)
         FXM.scene_xform(m, L, t0, t0 + dur, FX)
     m.finalize()
     out = os.path.join(HERE, out_name)

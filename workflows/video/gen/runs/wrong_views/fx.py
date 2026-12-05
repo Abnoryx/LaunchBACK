@@ -10,7 +10,8 @@ F = 30.0
 MATCH_CUTS = [6.7, 8.333, 15.2, 21.233, 25.833]     # cutting the curve (v3/v5): zoom-out into the cut, settle after it
 SWIPES = [3.233, 8.333, 18.267, 23.8]               # slab swipe hides the cut (v5 swipe)
 TEX = ('tex_crumpled_paper.png', 1920, 1280)        # real public-domain photo (PROVENANCE_wrong_views.md)
-ALL = ('radial', 'mblur', 'matchcut', 'swipe', 'texture', 'heat')
+ALL = ('radial', 'mblur', 'matchcut', 'swipe', 'texture', 'heat', 'dolly')
+STARTS = []   # scene start times, filled by top_layers (for the dolly camera)
 
 
 def _in(t, end): return t < end - 1e-3
@@ -18,6 +19,13 @@ def _in(t, end): return t < end - 1e-3
 
 def top_layers(m, proj, FX, cuts, end):
     """called BEFORE the scene precomps are added (layers append below)"""
+    if 'dolly' in FX:   # v6: flat cards in a 3D camera: dolly back after every cut (ease-out), focus-pull blur on the scene layers
+        STARTS[:] = [0.0] + list(cuts)
+        fr = []
+        for i in range(int(end * F) + 1):
+            t = i / F; s0 = max(x for x in STARTS if x <= t + 1e-6); p = min((t - s0) / 0.6, 1.0)
+            fr.append((t, 540, 960, -1500 + 450 * (1 - p) ** 3))
+        m.camera('dolly cam', 0, end, fr)
     if 'swipe' in FX:
         for T in [s for s in SWIPES if _in(s, end)]:
             L = m.shape('swipe slab', T - 0.4, T + 0.4, [aeb.rect_group(1700, 3000, color='#E10600')], motion_blur=True)
@@ -47,6 +55,9 @@ def top_layers(m, proj, FX, cuts, end):
 
 def scene_xform(m, L, t0, t1, FX):
     """cutting the curve on a scene's precomp layer: settle in after an incoming cut, zoom out into an outgoing one"""
+    if 'dolly' in FX:
+        m.transform(L, pos=[540, 960, 0], anchor=[540, 960, 0])
+        m.effects(L, gaussian(K((t0, 14, (0, 0, 0.3, 1)), (t0 + 0.4, 0), (t1, 0))))
     if 'matchcut' not in FX: return
     inn = any(abs(t0 - c) < 1e-3 for c in MATCH_CUTS)
     out = any(abs(t1 - c) < 1e-3 for c in MATCH_CUTS)
