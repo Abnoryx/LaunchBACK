@@ -27,9 +27,9 @@ def paper(w, h, seed):
     g = np.array(Image.fromarray(((grain * 18) + 128).clip(0, 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255.0 - 0.5
     fib = rng.normal(0, 1, (h, w)); fib = np.array(Image.fromarray(((fib * 30) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))) / 255.0 - 0.5
     cr = Image.open(os.path.join(A, 'tex_crumpled_paper.png')).convert('L')
-    ox = int(rng.integers(0, max(1, cr.size[0] - w // 2))); cr = cr.crop((ox, 0, ox + cr.size[0] // 2, cr.size[1])).resize((w, h), Image.BICUBIC)
+    ox = int(rng.integers(0, cr.size[0] // 2)); cr = cr.crop((ox, 0, ox + cr.size[0] // 2, cr.size[1])).resize((w, h), Image.BICUBIC)
     c = np.array(cr) / 255.0; c = c - np.array(cr.filter(ImageFilter.GaussianBlur(60))) / 255.0     # high-pass: creases only, no colour
-    shade = 1 + 0.05 * g[..., None] + 0.035 * fib[..., None] + 0.55 * c[..., None]
+    shade = 1 + 0.05 * g[..., None] + 0.035 * fib[..., None] + 0.42 * c[..., None]
     x = np.linspace(0, 1, w)
     curl = 0.90 + 0.10 * np.clip(x / 0.18, 0, 1) - 0.07 * np.clip((x - 0.80) / 0.20, 0, 1) ** 1.6 + 0.025 * np.exp(-((x - 0.3) / 0.08) ** 2)
     y = np.linspace(0, 1, h)
@@ -66,10 +66,11 @@ class Printer:
         self.y += int(size * (1 + gap))
 
     def row(self, left, right, size, fp=MONO, fill='.', gap=0.35):
-        f = font(fp, size); cw = f.getlength('0')
-        n = int((self.w - 2 * self.m) / cw)
-        dots = max(2, n - len(left) - len(right) - 2)
-        self.d.text((self.m, self.y), f'{left} {fill * dots} {right}', font=f, fill=255)
+        f = font(fp, size); dw = f.getlength(fill + ' ')
+        x0 = self.m + f.getlength(left + ' '); x1 = self.w - self.m - f.getlength(' ' + right)
+        self.d.text((self.m, self.y), left, font=f, fill=255)
+        self.d.text((self.w - self.m, self.y), right, font=f, fill=255, anchor='ra')
+        n = int((x1 - x0) / f.getlength(fill)); self.d.text((x1, self.y), fill * n, font=f, fill=255, anchor='ra')
         self.y += int(size * (1 + gap))
 
     def rule(self, ch='-', size=30):
@@ -169,31 +170,31 @@ def foot(p, msg):
 
 
 def zero(p):
-    s = int(p.w * 0.052)
+    s = int(p.w * 0.06)
     head(p, 'REACH RECEIPT')
     p.row('VIEWS', '1,000,000', s); p.row('LIKES', '48,210', s); p.row('FOLLOWS', '3,904', s)
     p.rule('-', int(p.w * 0.045))
     p.row('SALES', '0', s)
     p.space(p.w * 0.02)
-    p.text('1,000,000 VIEWS', int(p.w * 0.105), 'c', DOT, 0.0)
-    p.text('0 SALES', int(p.w * 0.17), 'c', DOT, 0.05)
+    p.text('1,000,000 VIEWS', int(p.w * 0.115), 'c', DOT, 0.0)
+    p.text('0 SALES', int(p.w * 0.22), 'c', DOT, 0.05)
     foot(p, 'NO CHANGE GIVEN')
 
 
 def saves(p):
-    s = int(p.w * 0.052)
+    s = int(p.w * 0.06)
     head(p, 'RIGHT CROWD')
     p.row('SAVES', '+240', s); p.row('SHARES', '+86', s); p.row('RETURNS', '+57', s)
     p.rule('-', int(p.w * 0.045))
     p.row('DMs', '+19', s)
     p.space(p.w * 0.02)
-    p.text('SAVES', int(p.w * 0.12), 'c', DOT, 0.0)
-    p.text('+240', int(p.w * 0.22), 'c', DOT, 0.05)
+    p.text('SAVES', int(p.w * 0.13), 'c', DOT, 0.0)
+    p.text('+240', int(p.w * 0.27), 'c', DOT, 0.05)
     foot(p, 'COME BACK SOON')
 
 
 def hundred(p):
-    s = int(p.w * 0.052)
+    s = int(p.w * 0.06)
     head(p, 'BUYERS RECEIPT')
     p.row('RIGHT PEOPLE', 'x100', s); p.row('WOULD BUY', '100', s); p.row('WRONG CROWD', '0', s)
     p.rule('-', int(p.w * 0.045))
@@ -208,10 +209,20 @@ def hundred_close(p):
     p.row('RIGHT PEOPLE', 'x100', s); p.row('WOULD BUY FROM YOU', '100', s)
     p.rule('-', int(p.w * 0.03))
     p.text('RIGHT PEOPLE x100', int(p.w * 0.085), 'c', DOT, 0.0)
+    p.text('100 BUYERS', int(p.w * 0.14), 'c', DOT, 0.0)
+
+
+def buyers(p):
+    """Itemised list of buyers (S9 back document)."""
+    s = int(p.w * 0.03)
+    p.space(p.w * 0.02)
+    for i in range(1, 15):
+        p.row(f'BUYER {i:03d}   FAN', 'PAID', s, gap=0.45)
+    p.text('...  x100', int(p.w * 0.05), 'c', DOT)
 
 
 if __name__ == '__main__':
-    W2 = 1080; RH = 1880; RW = 760          # 2x working size; placed props are downsampled
+    W2 = 1080; RH = 1560; RW = 760          # 2x working size; placed props are downsampled
     for name, fn, rot, seed in (('wv_receipt_zero.png', zero, -4.0, 11), ('wv_receipt_saves.png', saves, 3.5, 21)):
         rc = receipt(RW, RH, fn, seed, stamp_at=(RW * 0.5, RW * 0.17), stamp_size=int(RW * 0.30))
         cv = place(rc, W2, 1920, rot, name)
@@ -220,3 +231,6 @@ if __name__ == '__main__':
     rc = receipt(1864, 1300, hundred_close, 31)
     cv = Image.new('RGBA', (1864, 1200), (255, 255, 255, 255)); cv.alpha_composite(rc.crop((0, 0, 1864, 1200)))
     cv.convert('RGB').resize((932, 600), Image.LANCZOS).save(os.path.join(A, 'wv_receipt_hundred_doc.png')); print('wrote wv_receipt_hundred_doc.png')
+    rc = receipt(2256, 1900, buyers, 41)
+    cv = Image.new('RGBA', (2256, 1786), (255, 255, 255, 255)); cv.alpha_composite(rc.crop((0, 0, 2256, 1786)))
+    cv.convert('RGB').resize((1128, 893), Image.LANCZOS).save(os.path.join(A, 'wv_receipt_buyers_doc.png')); print('wrote wv_receipt_buyers_doc.png')
