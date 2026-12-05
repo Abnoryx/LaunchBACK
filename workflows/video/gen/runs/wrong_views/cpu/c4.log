@@ -1,4 +1,4 @@
-[page] [.WebGL-0x3d54003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x3914003bde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 [page] Failed to load resource: the server responded with a status of 404 (Not Found)
 [page] [engine] missing /asset/calendar_2.png
 [page] Failed to load resource: the server responded with a status of 404 (Not Found)
@@ -7,20 +7,20 @@
 [page] [engine] missing /asset/calendar_4.png
 [page] Failed to load resource: the server responded with a status of 404 (Not Found)
 [page] [engine] missing /asset/calendar_5.png
-[page] [.WebGL-0x3d54003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0x3d54003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-frame 1/120 t=16.000 1.44s/frame
+frame 1/120 t=16.000 1.14s/frame
+[page] [.WebGL-0x3914003bde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 [page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
-[page] [.WebGL-0x3d54003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[page] [.WebGL-0x3914003bde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x3914003bde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 frame 11/120 t=16.333 0.94s/frame
 frame 21/120 t=16.667 0.95s/frame
-frame 31/120 t=17.000 0.94s/frame
-frame 41/120 t=17.333 0.96s/frame
-frame 51/120 t=17.667 0.99s/frame
-frame 61/120 t=18.000 1.02s/frame
-frame 71/120 t=18.333 1.03s/frame
-frame 81/120 t=18.667 0.98s/frame
-frame 91/120 t=19.000 0.92s/frame
-frame 101/120 t=19.333 0.86s/frame
-frame 111/120 t=19.667 0.82s/frame
+frame 31/120 t=17.000 0.95s/frame
+frame 41/120 t=17.333 0.94s/frame
+frame 51/120 t=17.667 0.94s/frame
+frame 61/120 t=18.000 0.98s/frame
+frame 71/120 t=18.333 0.98s/frame
+frame 81/120 t=18.667 0.93s/frame
+frame 91/120 t=19.000 0.86s/frame
+frame 101/120 t=19.333 0.81s/frame
+frame 111/120 t=19.667 0.77s/frame
 warnings: ["missing /asset/calendar_2.png","missing /asset/calendar_3.png","missing /asset/calendar_4.png","missing /asset/calendar_5.png"]
