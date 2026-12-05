@@ -110,3 +110,5 @@ These rules came from the user; dates are when each was said. Keep this file cur
 ## Open asks
 - Fonts wanted from the user's own computer: Kokila, Didot, Bradley Hand, Times, Helvetica. Coolvetica regular is supplied.
 - After Effects later: keep templates portable to AE.
+
+- **Exception (2026-12-05, user request):** the texturing ban (11-24) is lifted for the wrong_views effect tests only (`gen/runs/wrong_views/fx/`, switches in `fx.py`). Default builds stay untextured.

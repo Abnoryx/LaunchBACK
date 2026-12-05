@@ -39,3 +39,10 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 - Delete test copies `sellsb` and `psychnew` from `/home/user/tpl/lib` if present (/gen picks up every folder there).
 - Logo PNGs (`library/assets/logo/*.png`) are missing, so there's no logo sting. Ask the user to re-send them.
 - Leftovers from the audit (`reports/SKILL_AUDIT_2026-12-05.md`): slots keyed by string (B21), and the alignment-loss threshold.
+
+## wrong_views FX tests (2026-12-05)
+- Reel is at round 5 (`renders/wrong_views_r5_540p.mp4`); nothing posted or scheduled.
+- `gen/runs/wrong_views/fx.py` + `build.py fx=<name> [first5]`: radial, mblur, matchcut, swipe, texture, heat, dolly (video 6), `fx=all`. Project JSONs in `fx/`, renders via `fx/render_all.sh` (CPU, 4 chunks, resumable; stitch manually with ffmpeg concat if `out/` is empty).
+- Engine additions: blend ids 9001-9004, Radial Blur quality (0004), `ADBE Motion Blur` directional blur.
+- Approximations: heat = Turbulent Displace (no displacement-map pass); texture strength via opacity/blend; dolly = real camera + whole-scene focus-pull blur (no per-depth DOF).
+- Renders in `fx/out/` (540p, scenes 1-5 each; `all_audio.mp4` = full video with VO+SFX).
