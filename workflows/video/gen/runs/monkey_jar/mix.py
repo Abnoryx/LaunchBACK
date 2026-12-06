@@ -40,14 +40,27 @@ def place(bus, clip, t, db=0.0):
 
 
 N = int(TOTAL * SR); vo = np.zeros((N, 2), np.float32); fx = np.zeros_like(vo); mu = np.zeros_like(vo)
-lines = json.load(open(os.path.join(HERE, 'vo_lines.json')))
-fast = os.path.join(HERE, 'audio', f'vo_x{TEMPO}.wav')
-if not os.path.exists(fast): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'audio', 'vo.mp3'), '-af', f'atempo={TEMPO}', '-ar', str(SR), fast], check=True)
-for ln, t in zip(lines, STARTS):
-    a, b = ln['start'] / TEMPO - 0.05, ln['end'] / TEMPO + 0.12
-    c = load(fast, a, b - a); f = int(0.015 * SR)
-    c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
-    place(vo, c, t - 0.06)
+# VO=deep: the user's re-recorded take (2026-12-06); each line is read at 1.1x, or faster only as far as it needs to to end where the original line ended
+DEEP = os.environ.get('MONKEY_VO') == 'deep'
+lines = json.load(open(os.path.join(HERE, 'vo_lines_deep.json' if DEEP else 'vo_lines.json')))
+if DEEP:
+    old = json.load(open(os.path.join(HERE, 'vo_lines.json')))
+    src = os.path.join(HERE, 'audio', 'vo_deep.mp3')
+    for ln, ol, t in zip(lines, old, STARTS):
+        tp = TEMPO * max(1.0, (ln['end'] - ln['start']) / (ol['end'] - ol['start']))
+        a, b = ln['start'] - 0.05, ln['end'] + 0.12
+        seg = os.path.join(HERE, 'audio', 'seg_tmp.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', src, '-af', f'atempo={tp:.4f}', '-ar', str(SR), seg], check=True)
+        c = load(seg); f = int(0.015 * SR); c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
+        place(vo, c, t - 0.06); os.remove(seg)
+else:
+    fast = os.path.join(HERE, 'audio', f'vo_x{TEMPO}.wav')
+    if not os.path.exists(fast): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'audio', 'vo.mp3'), '-af', f'atempo={TEMPO}', '-ar', str(SR), fast], check=True)
+    for ln, t in zip(lines, STARTS):
+        a, b = ln['start'] / TEMPO - 0.05, ln['end'] / TEMPO + 0.12
+        c = load(fast, a, b - a); f = int(0.015 * SR)
+        c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
+        place(vo, c, t - 0.06)
 for t, name, db in CUES: place(fx, load(os.path.join(SFX, name))[: int(2.5 * SR)], t, db)
 m = load(os.path.join(HERE, 'audio', 'music_bed.mp3'))[:N]; mu[:len(m)] = m
 # duck: music -9 dB under the voice (40 ms attack, 250 ms release), and a 1.2 s fade at the end
