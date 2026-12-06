@@ -10,3 +10,4 @@ scratch/tmp*/
 # Texturelabs.org textures: licence forbids redistribution (even free) and this repo is public -> never commit them
 library/assets/tex_tl_*
 library/assets/tex_user_*
+gen/runs/*/layer_pack/
