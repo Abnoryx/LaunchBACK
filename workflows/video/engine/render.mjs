@@ -1,8 +1,11 @@
 // Render a comp from a dumped .aep project with the WebGL engine in headless Chromium.
 // usage: node render.mjs --project dump.json --footage <dir> --comp "name" --from 8.5 --to 13.6 --out out.mp4 [--samples 8] [--fps N] [--frames-dir dir]
+//   [--pack dir]: also record every served file to dir/files/<sha1(url)><ext> + dir/manifest.json {url path+query: file}
+//   and dir/fonts.css (page.html's @font-face rules pointing at the packed fonts), for the Edit Lab viewer
 import fs from 'fs';
 import path from 'path';
 import { spawn, execFileSync } from 'child_process';
+import { createHash } from 'crypto';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -31,9 +34,21 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '-
 const page = await browser.newPage();
 page.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') console.error('[page]', m.text()); });
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
+const packDir = args.pack, manifest = {};
+if (packDir) fs.mkdirSync(path.join(packDir, 'files'), { recursive: true });
 await page.route('http://engine.local/**', async (route) => {
   const u = new URL(route.request().url());
   const p = decodeURIComponent(u.pathname);
+  if (packDir && !['/', '/project.json', '/config.json'].includes(p)) {   // --pack: keep a copy of every body served with 200
+    const fulfill = route.fulfill.bind(route), key = u.pathname + u.search;
+    route.fulfill = async (o) => {
+      await fulfill(o);
+      if (o.status && o.status !== 200) return;
+      const name = 'files/' + createHash('sha1').update(key).digest('hex') + path.extname(u.pathname).toLowerCase();
+      if (o.path) fs.copyFileSync(o.path, path.join(packDir, name)); else fs.writeFileSync(path.join(packDir, name), o.body);
+      manifest[key] = name;
+    };
+  }
   try {
     if (p === '/') return route.fulfill({ path: path.join(HERE, 'page.html') });
     if (p === '/project.json') return route.fulfill({ body: JSON.stringify(project), contentType: 'application/json' });
@@ -132,4 +147,10 @@ for (let k = 0; k < n; k++) {
 }
 if (ff) { ff.stdin.end(); await new Promise((r) => ff.on('close', r)); }
 console.log('warnings:', JSON.stringify(await page.evaluate(() => window.engineWarnings())));
+if (packDir) {
+  fs.writeFileSync(path.join(packDir, 'manifest.json'), JSON.stringify(manifest));
+  const faces = fs.readFileSync(path.join(HERE, 'page.html'), 'utf8').match(/@font-face\{[^}]*\}/g)
+    .filter((r) => manifest[r.match(/url\(([^)]+)\)/)[1]]).map((r) => r.replace(/url\(([^)]+)\)/, (_, k) => `url(${manifest[k]})`));
+  fs.writeFileSync(path.join(packDir, 'fonts.css'), faces.join('\n') + '\n');
+}
 await browser.close();
