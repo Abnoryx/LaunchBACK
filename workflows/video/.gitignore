@@ -11,3 +11,4 @@ scratch/tmp*/
 library/assets/tex_tl_*
 library/assets/tex_user_*
 gen/runs/*/layer_pack/
+gen/runs/*/work/final.log
