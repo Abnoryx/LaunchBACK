@@ -1,3 +1,5 @@
+> **ARCHIVED / DROPPED (user 2026-12-06 "Forget texturing"). Do not use.**
+
 # Texturing (standing spec, user 2026-12-05/06)
 
 Textures are decided per reel by the **Opus advisor** (`gen/runs/<run>/tex_plan.json`), shown to the user on before/after sheets

@@ -18,7 +18,8 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 - **Cooldown:** a group used by a run rests for 7 days (`gen.usage`). Keep that rule; the user will buy more template sets.
   - If every group is resting, `gen.groups` stops. Then ask the user: wait, rescene a new reel, or reuse one (`--group G --ignore-cooldown`).
 - **One ease:** every bezier becomes `gen/config.json` `ease` (`quad_out`). The user never said "no quad_out".
-- Texturing only as in `workflows/video/library/texturing.md`: Opus decides whether/where, the user approves the before/after sheets first, opacity untouched, Curves = strength.
+- Texturing is DROPPED (user 2026-12-06): do no texture work.
+- Every transition = box cut + heavy motion blur, and scenes get the depth effect (3D camera dolly + per-depth DOF): `workflows/video/library/transitions_motion.md`.
 - **Transitions:** keep the original handoffs. A new one may come only from `library/transitions/DVR92iPjRIw/`.
 - **Spend:** the user signs off on the group and the selects before any build or credit spend.
 - **Approvals:** idea, script, then posting. Everything else runs on its own and must pass `gen.qc` before the user sees it.

@@ -53,8 +53,9 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - One filler scene is allowed only for a real gap.
 - **No same group twice in a row:** a group rests 7 days after use (11-28; kept 12-05). Ledger: `gen.usage`.
 - **One ease:** `gen/config.json` `ease`, currently `quad_out` (11-24). The user never asked to remove it (12-05).
-- **Texturing (user 12-05/06, replaces the 11-24 ban):** Opus decides whether/where; method and rules in `library/texturing.md`; the user approves the before/after sheets before any render; user can add/swap/remove in the Edit Lab. Opacity is never changed; Curves is the strength control.
+- **Texturing: DROPPED (user 2026-12-06 "Forget texturing").** No texture work, plans, sheets or lab features unless the user re-opens it. `library/texturing.md` is archived only.
 - **Transitions:** only the user's reel DVR92iPjRIw (11-24): swipe, mask zoom, shape reveal, momentum match cut, shape morph, difference glitch (at most once), and hard cut.
+  - **Execution (user 2026-12-06), full spec `library/transitions_motion.md`:** every transition is a **box cut** (hard-edged box mask; interpretation assumed, user to confirm) with **heavy motion blur** (directional + radial, shutter 360, `--samples 4+`), and scenes get the **depth effect** (3D camera dolly-back after each cut plus per-depth DOF / focus pull; text stays in focus).
   - Scenes render at full length.
   - Other reels are lessons only (`research_notes/reels_2026-11-24_user_refs.md`).
 - **Layout holds with our words** (11-28, 11-30):
@@ -111,4 +112,5 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - Fonts wanted from the user's own computer: Kokila, Didot, Bradley Hand, Times, Helvetica. Coolvetica regular is supplied.
 - After Effects later: keep templates portable to AE.
 
-- **Texturing (2026-12-05/06):** the 11-24 ban is replaced by the Opus-decided, user-approved method in `library/texturing.md`. wrong_views is the first reel (plan `tex_plan.json`; nothing rendered until the sheets are approved).
+- **Texturing (2026-12-06):** dropped by the user ("Forget texturing"); the 12-05 method in `library/texturing.md` is archived, not to be used.
+- **Transitions execution (2026-12-06):** box cuts + heavy motion blur on all transitions, depth effect rule: `library/transitions_motion.md`.
