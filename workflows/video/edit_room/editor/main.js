@@ -13,6 +13,8 @@ import { renderProps } from './props.js';
 
 const ROOT = new URL('../', import.meta.url).href;
 const FULL_AFTER_MS = 250;
+const STALE_MSG = 'Not saving: choose Discard or Keep';
+const ZOOM_STEP = 1.5, ZOOM_MAX = 8;
 const P = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
@@ -23,6 +25,8 @@ const P = {
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
   key: '<path d="M12 3l9 9-9 9-9-9z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
   fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
@@ -48,8 +52,9 @@ const SHELL = `
 <div class="ed-banner" id="edBanner" role="alert" hidden><span>Edits from an older build</span><button type="button" id="edDiscard">Discard</button><button type="button" id="edKeep">Keep for Claude</button></div>
 <div class="ed-stage" id="edStage">
   <div class="ed-box" id="edBox"><canvas id="edCanvas"></canvas><svg class="ed-sel" id="edSel" preserveAspectRatio="none"></svg></div>
+  <div class="ed-touch" id="edTouch"></div>
   <div class="ed-ld" id="edLd"><i></i><span id="edLdT">Loading the reel…</span></div>
-  <button class="ed-ib ed-fit" id="edFit" type="button" aria-label="Fit the view" hidden>${icon('fit')}</button>
+  <div class="ed-zoom"><button class="ed-ib" id="edZoomIn" type="button" aria-label="Zoom in">${icon('plus')}</button><button class="ed-ib" id="edZoomOut" type="button" aria-label="Zoom out" disabled>${icon('minus')}</button><button class="ed-ib" id="edFit" type="button" aria-label="Fit the view" hidden>${icon('fit')}</button></div>
   <span class="ed-fps" id="edFps" hidden></span>
 </div>
 <div class="ed-tp">
@@ -90,7 +95,7 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
   root.innerHTML = SHELL;
   document.body.append(root);
   const $ = (id) => root.querySelector('#' + id);
-  const ld = $('edLd'), stage = $('edStage'), box = $('edBox'), canvas = $('edCanvas'), selSvg = $('edSel'), sheet = $('edSheet');
+  const ld = $('edLd'), stage = $('edStage'), touchEl = $('edTouch'), box = $('edBox'), canvas = $('edCanvas'), selSvg = $('edSel'), sheet = $('edSheet');
   const layersEl = $('edLayers'), propsEl = $('edProps'), scrub = $('edScrub'), sync = $('edSync');
   $('edBuild').textContent = ((document.getElementById('sub') || {}).textContent || '').match(/build \d+/)?.[0] || 'Edit mode';
   const me = Math.random().toString(36).slice(2, 10);
@@ -172,7 +177,8 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
 
   /* ---- edits ---- */
   const save = (snap) => {
-    if (!db || staleOpen) return lastSave;
+    if (staleOpen) { setSync(STALE_MSG); return lastSave; }
+    if (!db) return lastSave;
     dirty = false; setSync('saving…');
     const body = { by: me, base, ops: JSON.parse(JSON.stringify(snap.ops)), cursor: snap.cursor, at: new Date().toISOString() };
     lastSave = db.doc('edit/ops').set(body).then(() => setSync('saved'), () => setSync('not saved, retrying on the next edit'));
@@ -190,7 +196,7 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
   }
   function paintHistory() {
     $('edUndo').disabled = !h.canUndo; $('edRedo').disabled = !h.canRedo;
-    $('edSend').disabled = !cm || cm.state !== 'available' || (h.cursor === 0 && !keptStale);
+    $('edSend').disabled = staleOpen || !cm || cm.state !== 'available' || (h.cursor === 0 && !keptStale);
   }
 
   /* ---- selection, layers, props ---- */
@@ -240,13 +246,15 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
   propsEl.addEventListener('focusout', () => setTimeout(() => propsDirty && refreshProps(), 0));
 
   /* ---- canvas gestures ---- */
+  // gestures live on a transparent layer covering the stage (the zoom buttons sit above it, so pointer capture never
+  // swallows their clicks)
   const pointers = new Map();   // for the view pinch centre
-  stage.addEventListener('pointerdown', (e) => pointers.set(e.pointerId, e));
-  stage.addEventListener('pointermove', (e) => pointers.has(e.pointerId) && pointers.set(e.pointerId, e));
-  ['pointerup', 'pointercancel'].forEach((k) => stage.addEventListener(k, (e) => pointers.delete(e.pointerId)));
+  touchEl.addEventListener('pointerdown', (e) => pointers.set(e.pointerId, e));
+  touchEl.addEventListener('pointermove', (e) => pointers.has(e.pointerId) && pointers.set(e.pointerId, e));
+  ['pointerup', 'pointercancel'].forEach((k) => touchEl.addEventListener(k, (e) => pointers.delete(e.pointerId)));
   const k = () => comp.w / box.getBoundingClientRect().width;   // CSS px -> comp px (view zoom included)
   const toComp = (p) => { const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect(); return [(p.x + s.left - b.left) * k(), (p.y + s.top - b.top) * k()]; };
-  attachGestures(stage, {
+  attachGestures(touchEl, {
     hit: (p) => { if (sel == null || !quads || playing) return false; const [x, y] = toComp(p); return pick(quads.filter((q) => q.i === sel), x, y) != null; },
     tap: (p) => {
       if (playing) setPlaying(false);
@@ -254,18 +262,18 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
       const [x, y] = toComp(p);
       select(pick(quads, x, y));
     },
-    dragStart: () => { interacting = true; },
+    dragStart: () => { interacting = true; h.begin(); },   // one undo entry per gesture
     drag: (g, step) => {
       const L = layerOf(sel); if (!L) return;
       const s = k();
       for (const op of dragToOps(viewer.engine, comp, L, t, { ...step, dx: step.dx * s, dy: step.dy * s })) h.do(op);
       changed();
     },
-    dragEnd: () => { interacting = false; touch(); refreshProps(); },
+    dragEnd: () => { interacting = false; h.end(); touch(); refreshProps(); },
     viewPinch: (g, step) => {
       const pts = [...pointers.values()], s = stage.getBoundingClientRect();
       const mx = pts.reduce((a, e) => a + e.clientX, 0) / (pts.length || 1) - s.left, my = pts.reduce((a, e) => a + e.clientY, 0) / (pts.length || 1) - s.top;
-      const ns = Math.min(8, Math.max(1, view.s * step.scale)), f = ns / view.s;
+      const ns = Math.min(ZOOM_MAX, Math.max(1, view.s * step.scale)), f = ns / view.s;
       const cx = s.width / 2, cy = s.height / 2;   // the box scales about the stage centre
       view = { s: ns, x: (view.x - (mx - cx)) * f + (mx - cx) + step.dx, y: (view.y - (my - cy)) * f + (my - cy) + step.dy };
       if (ns <= 1.01) view = { s: 1, x: 0, y: 0 };
@@ -275,9 +283,17 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
   function paintView() {
     box.style.transform = view.s === 1 ? '' : `translate(${view.x}px,${view.y}px) scale(${view.s})`;
     $('edFit').hidden = view.s === 1;
+    $('edZoomOut').disabled = view.s === 1; $('edZoomIn').disabled = view.s >= ZOOM_MAX;
     paintSel();
   }
   $('edFit').onclick = () => { view = { s: 1, x: 0, y: 0 }; paintView(); };
+  const zoomBy = (f) => {   // tap alternative to the pinch: zoom about the stage centre
+    const ns = Math.min(ZOOM_MAX, Math.max(1, view.s * f));
+    view = ns <= 1.01 ? { s: 1, x: 0, y: 0 } : { s: ns, x: view.x * (ns / view.s), y: view.y * (ns / view.s) };
+    paintView();
+  };
+  $('edZoomIn').onclick = () => zoomBy(ZOOM_STEP);
+  $('edZoomOut').onclick = () => zoomBy(1 / ZOOM_STEP);
   function fit() {
     if (!comp) return;
     const w = stage.clientWidth - 16, hh = stage.clientHeight - 16, sc = Math.min(w / comp.w, hh / comp.h);
@@ -356,7 +372,7 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
     } catch (e) { setSync(e && e.code === 'consent_required' ? 'not sent: allow comments, then retry' : 'could not send: tell Claude "apply my edits"'); }
     sendBtn.classList.remove('busy');
   };
-  $('edDiscard').onclick = () => { staleOpen = false; $('edBanner').hidden = true; dirty = true; flush(); };
+  $('edDiscard').onclick = () => { staleOpen = false; $('edBanner').hidden = true; dirty = true; flush(); paintHistory(); };
   $('edKeep').onclick = async () => {
     try { await db.doc('edit/stale').set(api.stale); keptStale = api.stale.ops.slice(0, api.stale.cursor ?? api.stale.ops.length).length; } catch (e) { setSync('could not keep the old edits'); return; }
     staleOpen = false; $('edBanner').hidden = true; dirty = true; flush(); paintHistory();
@@ -410,7 +426,7 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
         if (r.stale) { h = new History(project, base, save); api.stale = saved; staleOpen = true; $('edBanner').hidden = false; } else h = r;
       } else h = new History(project, base, save);
       api.history = h;
-      setSync(db ? (saved && !staleOpen && saved.ops.length ? 'edits restored' : 'edits save by themselves') : 'not saving: no connection to saved edits');
+      setSync(staleOpen ? STALE_MSG : db ? (saved && saved.ops.length ? 'edits restored' : 'edits save by themselves') : 'not saving: no connection to saved edits');
       scrub.max = String(Math.max(0, Math.round(viewer.dur * viewer.fps) - 1));
       fit(); renderLayers(); refreshProps(); paintHistory();
       await draw('full');

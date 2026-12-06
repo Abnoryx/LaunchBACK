@@ -1,5 +1,6 @@
 // Edit mode page test. usage: node edit_room/tests/editor_page.cjs <out dir>/index.html
-// If <out dir>/index.html does not exist, the fixture lab is built there first (staged mini_project + pack + build_editor.py).
+// The fixture lab is (re)built in <out dir> on every run with build_editor.py, so the current editor/ files are tested; the
+// staged project + pack are made once in <out dir>_src (render.mjs --pack) and reused.
 // Serves <out dir> over http (as the artifact host would), stubs the artifact db/comments like run.cjs, and checks the
 // phone (390x664) and desktop (1280x800) layouts. Exits 1 on any FAIL.
 const { chromium } = require('playwright');
@@ -19,11 +20,11 @@ function buildFixture() {
   const red = p.comps.find((c) => c.name === 'Main').layers.find((L) => L.name === 'red');
   red.props[0].c.push({ n: 'Scale', m: 'ADBE Scale', v: [50, 50, 100] }, { n: 'Opacity', m: 'ADBE Opacity', v: 100 });
   fs.writeFileSync(path.join(src, 'project.json'), JSON.stringify(p));
-  execFileSync('node', [path.join(VIDEO, 'engine/render.mjs'), '--project', path.join(src, 'project.json'), '--footage', path.join(src, 'footage'), '--comp', 'Main', '--samples', '1', '--pack', path.join(src, 'pack'), '--preview', '540', '--cache', path.join(src, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
+  if (!fs.existsSync(path.join(src, 'pack', 'manifest.json'))) execFileSync('node', [path.join(VIDEO, 'engine/render.mjs'), '--project', path.join(src, 'project.json'), '--footage', path.join(src, 'footage'), '--comp', 'Main', '--samples', '1', '--pack', path.join(src, 'pack'), '--preview', '540', '--cache', path.join(src, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
   fs.writeFileSync(path.join(src, 'room.json'), JSON.stringify({ title: 'Fixture lab', run: 'fixture', reel: '', scenes: [{ id: 's01', n: '01', sec: 3, clip: '', words: [], chrome: [] }] }));
   execFileSync('python3', [path.join(VIDEO, 'edit_room/build_editor.py'), path.join(src, 'room.json'), path.join(src, 'project.json'), path.join(src, 'pack'), OUT, '--comp', 'Main'], { stdio: 'pipe' });
 }
-if (!fs.existsSync(index)) buildFixture();
+buildFixture();
 
 const STUB = (cfg) => `window.__cfg=${JSON.stringify(cfg)};(()=>{const cfg=window.__cfg,docs={},cbs={};window.__docs=docs;
  const mk=(c,id)=>({id,exists:true,data:()=>JSON.parse(JSON.stringify(docs[c+'/'+id]))});
@@ -66,6 +67,8 @@ async function open(b, vp, cfg) {
   await idle(pg);
   return pg;
 }
+const smallButtons = (pg) => pg.evaluate(async () => { await Promise.all(document.getAnimations().filter((x) => x.effect && x.effect.getTiming().iterations !== Infinity).map((x) => x.finished.catch(() => {})));   // entrance animations scale boxes
+  return [...document.querySelectorAll('#ed button')].filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [e.id || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 12), Math.round(r.width), Math.round(r.height)]; }).filter(([, w, h]) => w < 44 || h < 44); });
 const idle = (pg) => pg.evaluate(() => window.__editor.idle());
 const saved = (pg) => pg.evaluate(() => JSON.parse(JSON.stringify(window.__docs['edit/ops'] || null)));
 async function boxCenter(pg) { const r = await pg.locator('#ed canvas').boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; }
@@ -122,8 +125,14 @@ async function boxCenter(pg) { const r = await pg.locator('#ed canvas').bounding
       ok(after.n === n0 + 1 && after.v === 70, T('scrubbing Opacity 30 px changes it (' + after.v + ') as one history entry (' + n0 + ' -> ' + after.n + ')'));
       ok(!/pp-in/.test(after.focus || ''), T('no input focused after the scrub'));
       // every visible button is a 44x44 target
-      const small = await pg.evaluate(() => [...document.querySelectorAll('#ed button')].filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [e.id || e.textContent.trim().slice(0, 12), Math.round(r.width), Math.round(r.height)]; }).filter(([, w, h]) => w < 44 || h < 44));
-      ok(small.length === 0, T('every button is at least 44x44 (' + JSON.stringify(small) + ')'));
+      await pg.click('#edZoomIn'); await pg.waitForTimeout(300);   // Fit and zoom out show while zoomed
+      ok(await pg.evaluate(() => !document.getElementById('edFit').hidden && !document.getElementById('edZoomOut').disabled), T('zoom in button zooms the view (Fit shows)'));
+      let small = await smallButtons(pg);
+      await pg.click('#edFit'); await pg.click('#ed [role=tab][data-tab="layers"]'); await pg.waitForTimeout(700);
+      small = small.concat(await smallButtons(pg));
+      ok(small.length === 0, T('every button (top bar, transport, zoom/Fit, tabs, props, Layers) is at least 44x44 (' + JSON.stringify(small) + ')'));
+      const gap = await pg.evaluate(() => { const r = [...document.querySelectorAll('#ed .ed-row')].map((e) => e.querySelector('.ed-eye').getBoundingClientRect()); return Math.min(...r.slice(1).map((b, i) => b.top - r[i].bottom)); });
+      ok(gap >= 8, T('Layers rows keep >= 8 px between targets (' + gap + ')'));
       // Send: saves first, then one "Apply my edits" message
       await pg.click('#edSend'); await pg.waitForTimeout(600);
       const sent = await pg.evaluate(() => window.__sent || []);
@@ -135,7 +144,12 @@ async function boxCenter(pg) { const r = await pg.locator('#ed canvas').bounding
       // ops saved on an older build: banner, Keep for Claude moves them to edit/stale
       pg = await open(b, vp, { init: { 'edit/ops': { ...d2, base: 'f'.repeat(40) } } });
       ok(await pg.evaluate(() => { const e = document.getElementById('edBanner'); return !e.hidden && /older build/.test(e.textContent); }), T('stale ops show the older-build banner'));
-      await pg.click('#edKeep'); await pg.waitForTimeout(400);
+      const smallB = await smallButtons(pg); ok(smallB.length === 0, T('banner buttons are at least 44x44 (' + JSON.stringify(smallB) + ')'));
+      await pg.click('#ed [role=tab][data-tab="layers"]'); await pg.waitForTimeout(700);
+      await pg.locator('#ed .ed-eye').first().click(); await pg.waitForTimeout(700);   // an edit while the banner is open
+      ok(await pg.evaluate(() => document.getElementById('edSend').disabled && /Not saving: choose Discard or Keep/.test(document.getElementById('edSync').textContent) && window.__docs['edit/ops'].base === 'f'.repeat(40)), T('banner open: Send disabled, status says not saving, the old doc is untouched'));
+      await pg.click('#edKeep'); await pg.waitForTimeout(700);
+      ok(await pg.evaluate(() => !document.getElementById('edSend').disabled && window.__docs['edit/ops'].ops.length === 1 && window.__docs['edit/ops'].base !== 'f'.repeat(40)), T('after Keep: Send enabled and the new edit is saved'));
       ok(await pg.evaluate(() => !!window.__docs['edit/stale'] && window.__docs['edit/stale'].ops.length === 1 && document.getElementById('edBanner').hidden), T('Keep for Claude stores them in edit/stale'));
       ok(pg.errs.length === 0, T('no page errors (stale) (' + pg.errs.join(';').slice(0, 200) + ')'));
       await pg.close();

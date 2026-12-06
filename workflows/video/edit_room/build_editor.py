@@ -2,7 +2,7 @@
 usage: python3 edit_room/build_editor.py <room.json> <project.json> <pack dir> <out dir> [--comp NAME]
   <pack dir> = engine/render.mjs --pack output for the same project and comp (whole comp range).
   --comp     = the comp Edit mode shows (default: the longest comp no other comp uses as a layer).
-Writes <out dir>/index.html, editor/, engine/, nm/three/..., pack/, project.json. Publish the whole folder (mode replace)
+Clears <out dir> (an empty folder or an earlier build), then writes index.html, editor/, engine/, nm/three/..., pack/, project.json. Publish the whole folder (mode replace)
 to the run's lab URL (edit_room/labs.json) with capabilities {db:{}, assets:{}, comments:{}}.
 The edit/ops db doc's base is the SHA-1 of <out dir>/project.json (printed below); apply_edits.mjs checks it."""
 import hashlib, json, os, shutil, subprocess, sys, tempfile
@@ -14,7 +14,9 @@ THREE = ['build/three.module.js', 'examples/jsm/loaders/GLTFLoader.js', 'example
 LIMIT = 32 << 20   # artifact file limit
 
 args = [a for a in sys.argv[1:] if a != '--comp']
-comp_arg = sys.argv[sys.argv.index('--comp') + 1] if '--comp' in sys.argv else None
+i = sys.argv.index('--comp') if '--comp' in sys.argv else -1
+if i >= 0 and i + 1 >= len(sys.argv): sys.exit('--comp needs a comp name\n' + __doc__)
+comp_arg = sys.argv[i + 1] if i >= 0 else None
 if comp_arg: args.remove(comp_arg)
 if len(args) != 4: sys.exit(__doc__)
 room_f, proj_f, pack, out = args
@@ -22,7 +24,8 @@ out = os.path.abspath(out)
 
 raw = open(proj_f, 'rb').read(); project = json.loads(raw)
 if comp_arg:
-    if not any(c['name'] == comp_arg for c in project['comps']): sys.exit('no comp named ' + comp_arg)
+    if not any(c['name'] == comp_arg for c in project['comps']):
+        sys.exit('no comp named %r; comps: %s\n%s' % (comp_arg, ', '.join(c['name'] for c in project['comps']), __doc__))
     comp = comp_arg
 else:
     used = {L.get('src_id') for c in project['comps'] for L in c['layers']}
@@ -30,8 +33,11 @@ else:
 for f in ['manifest.json', 'config.json', 'fonts.css']:
     if not os.path.exists(os.path.join(pack, f)): sys.exit('pack is missing ' + f + ' (run engine/render.mjs --pack)')
 
-os.makedirs(out, exist_ok=True)
-for d in ['editor', 'engine', 'nm', 'pack']: shutil.rmtree(os.path.join(out, d), ignore_errors=True)
+# <out> is cleared so no stale file can be published; only an empty folder or an earlier build (has index.html) is cleared
+if os.path.isdir(out) and os.listdir(out):
+    if not os.path.exists(os.path.join(out, 'index.html')): sys.exit(out + ' is not empty and is not an earlier build: pick an empty folder')
+    shutil.rmtree(out)
+os.makedirs(out)
 room = json.load(open(room_f)); room['editor'] = {'comp': comp}
 with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as t: json.dump(room, t)
 subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), t.name, os.path.join(out, 'index.html')], check=True)
