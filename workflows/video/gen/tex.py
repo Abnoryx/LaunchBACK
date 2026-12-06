@@ -144,7 +144,7 @@ def _controls(pid, grp, e, fg):
     D = {d['key']: d for d in control_defs()}
     an = e.get('anim')
     R = lambda k, default, **kw: PR.param(f'{pid}.{k}', default, D[k]['label'], grp, D[k]['type'], D[k].get('lo', 0), D[k].get('hi', 100), D[k].get('step', 1), **kw)
-    on = R('on', True)
+    on = R('on', e.get('by') == 'user')   # Opus's plan starts OFF in the lab (user: zero-reset start); only textures the user adds start on
     file = R('file', e['tex'], choices=library())
     cls = stats(file)['class']
     blend = R('blend', e.get('blend') or BY_CLASS[cls][0], choices=list(BLENDS))
