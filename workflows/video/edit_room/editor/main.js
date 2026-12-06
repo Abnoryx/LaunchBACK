@@ -112,6 +112,13 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
   const setSync = (s) => { sync.textContent = s; };
   const layerOf = (i) => comp.layers.find((L) => L.i === i);
   const frame = () => 1 / viewer.fps;
+  // undo steps (gestures) up to a saved doc's op cursor; a doc without usable sizes counts ops
+  const gestures = (d) => {
+    const cur = d.cursor ?? d.ops.length, sz = Array.isArray(d.sizes) && d.sizes.reduce((a, b) => a + b, 0) === d.ops.length ? d.sizes : d.ops.map(() => 1);
+    let n = 0, at = 0;
+    for (const x of sz) { if (at + x > cur) break; at += x; n++; }
+    return n;
+  };
 
   /* ---- rendering ---- */
   function draw(quality) {
@@ -180,7 +187,7 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
     if (staleOpen) { setSync(STALE_MSG); return lastSave; }
     if (!db) return lastSave;
     dirty = false; setSync('saving…');
-    const body = { by: me, base, ops: JSON.parse(JSON.stringify(snap.ops)), cursor: snap.cursor, at: new Date().toISOString() };
+    const body = { by: me, base, ops: JSON.parse(JSON.stringify(snap.ops)), cursor: snap.cursor, sizes: snap.sizes, at: new Date().toISOString() };
     lastSave = db.doc('edit/ops').set(body).then(() => setSync('saved'), () => setSync('not saved, retrying on the next edit'));
     return lastSave;
   };
@@ -374,7 +381,7 @@ function buildEditor({ run = 'lab', comp: compName } = {}) {
   };
   $('edDiscard').onclick = () => { staleOpen = false; $('edBanner').hidden = true; dirty = true; flush(); paintHistory(); };
   $('edKeep').onclick = async () => {
-    try { await db.doc('edit/stale').set(api.stale); keptStale = api.stale.ops.slice(0, api.stale.cursor ?? api.stale.ops.length).length; } catch (e) { setSync('could not keep the old edits'); return; }
+    try { await db.doc('edit/stale').set(api.stale); keptStale = gestures(api.stale); } catch (e) { setSync('could not keep the old edits'); return; }
     staleOpen = false; $('edBanner').hidden = true; dirty = true; flush(); paintHistory();
   };
 

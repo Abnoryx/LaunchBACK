@@ -13,12 +13,14 @@ const OUT = path.dirname(index);
 let fails = 0; const log = [];
 const ok = (c, m) => { log.push((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 
-// the fixture: red solid at half size (so the frame has more than red in it) with an Opacity prop to scrub
+// the fixture: red solid at half size (so the frame has more than red in it) with an Opacity prop to scrub, and separated
+// keyed X/Y Position, so one drag emits two ops (one gesture = one undo step)
 function buildFixture() {
   const src = OUT + '_src'; fs.mkdirSync(path.join(src, 'footage'), { recursive: true });
   const p = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'mini_project.json'), 'utf8'));
   const red = p.comps.find((c) => c.name === 'Main').layers.find((L) => L.name === 'red');
-  red.props[0].c.push({ n: 'Scale', m: 'ADBE Scale', v: [50, 50, 100] }, { n: 'Opacity', m: 'ADBE Opacity', v: 100 });
+  const key = (v) => [0, 3].map((t) => ({ t, v, in: 6613, out: 6613, ie: [[0, 33.333]], oe: [[0, 33.333]] }));
+  red.props[0].c.push({ n: 'X Position', m: 'ADBE Position_0', k: key(540) }, { n: 'Y Position', m: 'ADBE Position_1', k: key(960) }, { n: 'Scale', m: 'ADBE Scale', v: [50, 50, 100] }, { n: 'Opacity', m: 'ADBE Opacity', v: 100 });
   fs.writeFileSync(path.join(src, 'project.json'), JSON.stringify(p));
   if (!fs.existsSync(path.join(src, 'pack', 'manifest.json'))) execFileSync('node', [path.join(VIDEO, 'engine/render.mjs'), '--project', path.join(src, 'project.json'), '--footage', path.join(src, 'footage'), '--comp', 'Main', '--samples', '1', '--pack', path.join(src, 'pack'), '--preview', '540', '--cache', path.join(src, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
   fs.writeFileSync(path.join(src, 'room.json'), JSON.stringify({ title: 'Fixture lab', run: 'fixture', reel: '', scenes: [{ id: 's01', n: '01', sec: 3, clip: '', words: [], chrome: [] }] }));
@@ -91,7 +93,7 @@ async function boxCenter(pg) { const r = await pg.locator('#ed canvas').bounding
       for (let i = 1; i <= 10; i++) { await pg.mouse.move(cx + i * 10, cy, { steps: 1 }); await pg.waitForTimeout(30); }
       await pg.mouse.up(); await idle(pg); await pg.waitForTimeout(700);
       const d1 = await saved(pg);
-      ok(!!d1 && d1.ops.length === 1 && d1.cursor === 1 && /^[0-9a-f]{40}$/.test(d1.base), T('drag 100 px saves one op (' + (d1 && d1.ops.length) + ')'));
+      ok(!!d1 && d1.ops.length === 2 && d1.cursor === 2 && JSON.stringify(d1.sizes) === '[2]' && /^[0-9a-f]{40}$/.test(d1.base), T('drag 100 px saves its X and Y ops as one gesture (' + JSON.stringify(d1 && { n: d1.ops.length, sizes: d1.sizes }) + ')'));
       ok(d1 && d1.base === require('crypto').createHash('sha1').update(fs.readFileSync(path.join(OUT, 'project.json'))).digest('hex'), T('base = sha1 of the shipped project.json'));
       const bShot = await shot(pg);
       ok(ssim(a, bShot) < 0.99, T('the canvas changes after the drag'));
@@ -108,9 +110,13 @@ async function boxCenter(pg) { const r = await pg.locator('#ed canvas').bounding
 
       // reload: ops come back from the db, frame still edited
       pg = await open(b, vp, { init: { 'edit/ops': d2 } });
-      ok(await pg.evaluate(() => { const s = window.__editor.history.snapshot(); return s.ops.length === 1 && s.cursor === 1; }), T('reload restores the ops'));
+      ok(await pg.evaluate(() => { const h = window.__editor.history, s = h.snapshot(); return s.ops.length === 2 && s.cursor === 2 && h.cursor === 1; }), T('reload restores the ops as one gesture'));
       const se = ssim(bShot, await shot(pg));
       ok(se >= 0.999, T('reload shows the edited frame (ssim ' + se + ')'));
+      await pg.click('#edUndo'); await idle(pg);
+      const su = ssim(a, await shot(pg));
+      ok(su >= 0.999 && await pg.evaluate(() => !window.__editor.history.canUndo), T('after reload one Undo reverts the whole drag (ssim ' + su + ')'));
+      await pg.click('#edRedo'); await idle(pg);
       // props: scrub the Opacity label 30 px -> one history entry
       const [cx2, cy2] = await boxCenter(pg);
       await pg.mouse.click(cx2 + 100, cy2); await idle(pg);   // red was dragged 100 px right
@@ -137,7 +143,7 @@ async function boxCenter(pg) { const r = await pg.locator('#ed canvas').bounding
       await pg.click('#edSend'); await pg.waitForTimeout(600);
       const sent = await pg.evaluate(() => window.__sent || []);
       ok(sent.length === 1 && /^Apply my edits \(fixture\): 2 changes/.test(sent[0].text), T('Send posts "Apply my edits (fixture): 2 changes" (' + (sent[0] && sent[0].text.slice(0, 60)) + ')'));
-      ok(((await saved(pg)) || { cursor: 0 }).cursor === 2, T('edits saved before sending'));
+      ok(((await saved(pg)) || { cursor: 0 }).cursor === 3, T('edits saved before sending (3 ops in 2 gestures)'));
       ok(pg.errs.length === 0, T('no page errors after reload/props/send (' + pg.errs.join(';').slice(0, 200) + ')'));
       await pg.close();
 
@@ -150,7 +156,10 @@ async function boxCenter(pg) { const r = await pg.locator('#ed canvas').bounding
       ok(await pg.evaluate(() => document.getElementById('edSend').disabled && /Not saving: choose Discard or Keep/.test(document.getElementById('edSync').textContent) && window.__docs['edit/ops'].base === 'f'.repeat(40)), T('banner open: Send disabled, status says not saving, the old doc is untouched'));
       await pg.click('#edKeep'); await pg.waitForTimeout(700);
       ok(await pg.evaluate(() => !document.getElementById('edSend').disabled && window.__docs['edit/ops'].ops.length === 1 && window.__docs['edit/ops'].base !== 'f'.repeat(40)), T('after Keep: Send enabled and the new edit is saved'));
-      ok(await pg.evaluate(() => !!window.__docs['edit/stale'] && window.__docs['edit/stale'].ops.length === 1 && document.getElementById('edBanner').hidden), T('Keep for Claude stores them in edit/stale'));
+      ok(await pg.evaluate(() => !!window.__docs['edit/stale'] && window.__docs['edit/stale'].ops.length === 2 && document.getElementById('edBanner').hidden), T('Keep for Claude stores them in edit/stale'));
+      await pg.click('#edSend'); await pg.waitForTimeout(600);
+      const sentS = await pg.evaluate(() => (window.__sent || []).map((x) => x.text));
+      ok(sentS.length === 1 && /: 1 change in Edit mode, plus 1 older edit kept in edit\/stale/.test(sentS[0]), T('Send counts kept old edits in gestures (' + (sentS[0] || '').slice(0, 90) + ')'));
       ok(pg.errs.length === 0, T('no page errors (stale) (' + pg.errs.join(';').slice(0, 200) + ')'));
       await pg.close();
     }
