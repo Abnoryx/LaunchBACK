@@ -53,7 +53,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - One filler scene is allowed only for a real gap.
 - **No same group twice in a row:** a group rests 7 days after use (11-28; kept 12-05). Ledger: `gen.usage`.
 - **One ease:** `gen/config.json` `ease`, currently `quad_out` (11-24). The user never asked to remove it (12-05).
-- **No texturising:** no texture, blend or displacement passes (11-24).
+- **Texturing (user 12-05/06, replaces the 11-24 ban):** Opus decides whether/where; method and rules in `library/texturing.md`; the user approves the before/after sheets before any render; user can add/swap/remove in the Edit Lab. Opacity is never changed; Curves is the strength control.
 - **Transitions:** only the user's reel DVR92iPjRIw (11-24): swipe, mask zoom, shape reveal, momentum match cut, shape morph, difference glitch (at most once), and hard cut.
   - Scenes render at full length.
   - Other reels are lessons only (`research_notes/reels_2026-11-24_user_refs.md`).
@@ -111,4 +111,4 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - Fonts wanted from the user's own computer: Kokila, Didot, Bradley Hand, Times, Helvetica. Coolvetica regular is supplied.
 - After Effects later: keep templates portable to AE.
 
-- **Exception (2026-12-05, user request):** the texturing ban (11-24) is lifted for the wrong_views effect tests only (`gen/runs/wrong_views/fx/`, switches in `fx.py`). Default builds stay untextured.
+- **Texturing (2026-12-05/06):** the 11-24 ban is replaced by the Opus-decided, user-approved method in `library/texturing.md`. wrong_views is the first reel (plan `tex_plan.json`; nothing rendered until the sheets are approved).
