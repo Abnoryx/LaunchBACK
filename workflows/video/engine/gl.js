@@ -33,9 +33,11 @@ const SHADERS = {
              + texture(uTex, vUV+vec2(-d.x,d.y)).rgb + 2.0*texture(uTex, vUV+vec2(0,d.y)).rgb + texture(uTex, vUV+d).rgb;
     vec3 e = clamp(sqrt(gx*gx+gy*gy), 0.0, 1.0); vec3 c = uInv > 0.5 ? e : 1.0 - e;
     o = vec4(mix(c*src.a, src.rgb, uBlend), src.a); }`,
-  spinblur: `${FS_HEAD} uniform vec2 uC; uniform float uAng, uZoom; void main(){ vec2 p = vUV*uRes - uC; vec4 s = vec4(0.0);
-    for (int i = 0; i < 24; i++){ float f = float(i)/23.0 - 0.5; float a = f*uAng; vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a))*p*(1.0+f*uZoom);
-      s += texture(uTex, (q+uC)/uRes); } o = s/24.0; }`,
+  spinblur: `${FS_HEAD} uniform vec2 uC; uniform float uAng, uZoom; uniform int uN; void main(){ vec2 p = vUV*uRes - uC; vec4 s = vec4(0.0);
+    for (int i = 0; i < 64; i++){ if (i >= uN) break; float f = float(i)/float(uN-1) - 0.5; float a = f*uAng; vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a))*p*(1.0+f*uZoom);
+      s += texture(uTex, (q+uC)/uRes); } o = s/float(uN); }`,
+  dirblur: `${FS_HEAD} uniform vec2 uDir; uniform int uN; void main(){ vec4 s = vec4(0.0);
+    for (int i = 0; i < 64; i++){ if (i >= uN) break; float f = float(i)/float(uN-1) - 0.5; s += texture(uTex, vUV + uDir*f/uRes); } o = s/float(uN); }`,
   roughen: `${FS_HEAD} ${NOISE} uniform sampler2D uBlur; uniform float uScale, uSharp, uEvo; uniform vec2 uOff; void main(){
     vec4 src = texture(uTex, vUV); float b = texture(uBlur, vUV).a; vec2 p = (vUV*uRes - uOff)/uScale + uEvo;
     float n = fbm(p, 2, 0.5, 2.0) - 0.5; float a = clamp((b - 0.5 + n*0.9)*(4.0*uSharp) + 0.5, 0.0, 1.0);
@@ -43,6 +45,8 @@ const SHADERS = {
   turbdisp: `${FS_HEAD} ${NOISE} uniform float uAmt, uSize, uEvo; uniform vec2 uOff; uniform int uOct; void main(){
     vec2 p = (vUV*uRes - uOff)/uSize + uEvo; vec2 d = vec2(fbm(p, uOct, 0.5, 2.0), fbm(p+31.7, uOct, 0.5, 2.0)) - 0.5;
     o = texture(uTex, vUV + d*uAmt/uRes); }`,
+  dispmap: `${FS_HEAD} uniform sampler2D uMap; uniform vec2 uAmt; void main(){ vec3 m = texture(uMap, vUV).rgb;
+    float l = dot(m, vec3(0.299, 0.587, 0.114)) - 0.5; o = texture(uTex, vUV + vec2(l*2.0*uAmt.x, -l*2.0*uAmt.y)/uRes); }`,
   noisehls: `${FS_HEAD} uniform float uL, uPh, uGrain; void main(){ vec4 c = texture(uTex, vUV);
     vec2 q = floor(vUV*uRes/uGrain); float n = fract(sin(dot(q + uPh*7.13, vec2(12.9898, 78.233)))*43758.5453) - 0.5;
     o = vec4(clamp(c.rgb + n*uL*c.a, 0.0, 1.0), c.a); }`,
@@ -153,6 +157,10 @@ const SHADERS = {
     else if (uMode == 14) b = max(sc3, dc3);           // lighten
     else if (uMode == 15) b = dot(sc3,vec3(.2126,.7152,.0722)) > dot(dc3,vec3(.2126,.7152,.0722)) ? sc3 : dc3; // lighter color
     else if (uMode == 16) b = min(dc3/max(1.0-sc3, 1e-4), 1.0); // (classic) color dodge
+    else if (uMode == 17) b = min(sc3, dc3);           // darken
+    else if (uMode == 18) b = mix(min(dc3, 2.0*sc3), max(dc3, 2.0*sc3-1.0), step(vec3(0.5), sc3)); // pin light
+    else if (uMode == 19) b = clamp(dc3 + 2.0*sc3 - 1.0, 0.0, 1.0); // linear light
+    else if (uMode == 20) b = mix(1.0-min((1.0-dc3)/max(2.0*sc3, 1e-4), 1.0), min(dc3/max(2.0*(1.0-sc3), 1e-4), 1.0), step(vec3(0.5), sc3)); // vivid light
     else b = sc3;
     vec3 rgb = (1.0-d.a)*s.rgb + (1.0-s.a)*d.rgb + s.a*d.a*b;
     if (uMode == 9) { o = d * s.a; return; }           // stencil alpha
@@ -451,4 +459,4 @@ export class GL {
   }
 }
 
-export const BLEND = { 5212: 0, 5216: 1, 5222: 2, 5226: 3, 5227: 4, 5220: 5, 5223: 5, 5233: 6, 5234: 6, 5235: 7, 5228: 8, 5240: 9, 5217: 12, 5218: 13, 5219: 13, 5221: 14, 5246: 15, 5224: 16, 5225: 16 };
+export const BLEND = { 5212: 0, 5216: 1, 5222: 2, 5226: 3, 5227: 4, 5220: 5, 5223: 5, 5233: 6, 5234: 6, 5235: 7, 5228: 8, 5240: 9, 5217: 12, 5218: 13, 5219: 13, 5221: 14, 5246: 15, 5224: 16, 5225: 16, 9001: 17, 9002: 18, 9003: 19, 9004: 20 };

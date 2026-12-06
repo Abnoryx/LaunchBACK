@@ -371,40 +371,6 @@
     }
    }
   },
-  "follow_needle": {
-   "file": "templates/follow_needle.py",
-   "source": "reel S9 f845-933",
-   "slots": [
-    "cta",
-    "accent",
-    "small",
-    "big",
-    "logo",
-    "hand",
-    "pen"
-   ],
-   "status": "draft",
-   "notes": "wave precomp + travelling Wave Warp",
-   "score": {
-    "ssim_reel": 0.719,
-    "frames": 88
-   },
-   "gen": {
-    "world": "paper",
-    "words": [
-     3,
-     6
-    ],
-    "hero": false,
-    "prop": false,
-    "use": "outro wave / call to action",
-    "stats": {
-     "picked": 0,
-     "approved": 0,
-     "rejected": 0
-    }
-   }
-  },
   "hand_flame": {
    "file": "templates/hand_flame.py",
    "source": "reel S2b f200-248",

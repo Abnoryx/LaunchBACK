@@ -1,0 +1,337 @@
+[
+ {
+  "word": "A",
+  "start": 0.08,
+  "end": 0.14
+ },
+ {
+  "word": "million",
+  "start": 0.26,
+  "end": 0.64
+ },
+ {
+  "word": "views.",
+  "start": 0.72,
+  "end": 1.12
+ },
+ {
+  "word": "Zero",
+  "start": 1.64,
+  "end": 1.94
+ },
+ {
+  "word": "sales.",
+  "start": 2.04,
+  "end": 2.44
+ },
+ {
+  "word": "The",
+  "start": 2.9,
+  "end": 2.98
+ },
+ {
+  "word": "wrong",
+  "start": 3.0,
+  "end": 3.22
+ },
+ {
+  "word": "people",
+  "start": 3.28,
+  "end": 3.56
+ },
+ {
+  "word": "watched.",
+  "start": 3.66,
+  "end": 4.04
+ },
+ {
+  "word": "They",
+  "start": 4.44,
+  "end": 4.56
+ },
+ {
+  "word": "scroll",
+  "start": 4.62,
+  "end": 4.92
+ },
+ {
+  "word": "in,",
+  "start": 5.02,
+  "end": 5.2
+ },
+ {
+  "word": "then",
+  "start": 5.5,
+  "end": 5.64
+ },
+ {
+  "word": "out.",
+  "start": 5.72,
+  "end": 5.92
+ },
+ {
+  "word": "Never",
+  "start": 6.42,
+  "end": 6.6
+ },
+ {
+  "word": "buy.",
+  "start": 6.7,
+  "end": 7.02
+ },
+ {
+  "word": "Never",
+  "start": 7.38,
+  "end": 7.56
+ },
+ {
+  "word": "stay.",
+  "start": 7.68,
+  "end": 7.96
+ },
+ {
+  "word": "Big",
+  "start": 8.44,
+  "end": 8.6
+ },
+ {
+  "word": "numbers?",
+  "start": 8.64,
+  "end": 9.04
+ },
+ {
+  "word": "Check",
+  "start": 9.46,
+  "end": 9.64
+ },
+ {
+  "word": "who's",
+  "start": 9.66,
+  "end": 9.84
+ },
+ {
+  "word": "watching.",
+  "start": 9.9,
+  "end": 10.3
+ },
+ {
+  "word": "The",
+  "start": 10.7,
+  "end": 10.78
+ },
+ {
+  "word": "wrong",
+  "start": 10.8,
+  "end": 11.02
+ },
+ {
+  "word": "crowd",
+  "start": 11.1,
+  "end": 11.44
+ },
+ {
+  "word": "likes,",
+  "start": 11.52,
+  "end": 11.86
+ },
+ {
+  "word": "follows,",
+  "start": 12.16,
+  "end": 12.64
+ },
+ {
+  "word": "vanishes.",
+  "start": 12.92,
+  "end": 13.5
+ },
+ {
+  "word": "The",
+  "start": 13.9,
+  "end": 14.0
+ },
+ {
+  "word": "right",
+  "start": 14.1,
+  "end": 14.32
+ },
+ {
+  "word": "crowd",
+  "start": 14.38,
+  "end": 14.72
+ },
+ {
+  "word": "saves,",
+  "start": 14.9,
+  "end": 15.34
+ },
+ {
+  "word": "shares,",
+  "start": 15.62,
+  "end": 16.059
+ },
+ {
+  "word": "returns.",
+  "start": 16.28,
+  "end": 16.9
+ },
+ {
+  "word": "So",
+  "start": 17.34,
+  "end": 17.48
+ },
+ {
+  "word": "stop",
+  "start": 17.58,
+  "end": 17.8
+ },
+ {
+  "word": "checking",
+  "start": 17.86,
+  "end": 18.16
+ },
+ {
+  "word": "views.",
+  "start": 18.26,
+  "end": 18.68
+ },
+ {
+  "word": "Check",
+  "start": 19.0,
+  "end": 19.22
+ },
+ {
+  "word": "saves.",
+  "start": 19.3,
+  "end": 19.76
+ },
+ {
+  "word": "A",
+  "start": 20.2,
+  "end": 20.24
+ },
+ {
+  "word": "hundred",
+  "start": 20.32,
+  "end": 20.56
+ },
+ {
+  "word": "people",
+  "start": 20.64,
+  "end": 20.88
+ },
+ {
+  "word": "who'd",
+  "start": 20.92,
+  "end": 21.08
+ },
+ {
+  "word": "buy",
+  "start": 21.1,
+  "end": 21.28
+ },
+ {
+  "word": "from",
+  "start": 21.34,
+  "end": 21.46
+ },
+ {
+  "word": "you",
+  "start": 21.52,
+  "end": 21.64
+ },
+ {
+  "word": "beat",
+  "start": 21.9,
+  "end": 22.04
+ },
+ {
+  "word": "a",
+  "start": 22.1,
+  "end": 22.16
+ },
+ {
+  "word": "million",
+  "start": 22.34,
+  "end": 22.7
+ },
+ {
+  "word": "who",
+  "start": 22.76,
+  "end": 22.88
+ },
+ {
+  "word": "won't.",
+  "start": 22.94,
+  "end": 23.24
+ },
+ {
+  "word": "Build",
+  "start": 23.64,
+  "end": 23.82
+ },
+ {
+  "word": "fans,",
+  "start": 24.02,
+  "end": 24.48
+ },
+ {
+  "word": "not",
+  "start": 24.72,
+  "end": 24.92
+ },
+ {
+  "word": "numbers.",
+  "start": 24.98,
+  "end": 25.46
+ },
+ {
+  "word": "Follow",
+  "start": 25.86,
+  "end": 26.14
+ },
+ {
+  "word": "for",
+  "start": 26.2,
+  "end": 26.3
+ },
+ {
+  "word": "real",
+  "start": 26.42,
+  "end": 26.6
+ },
+ {
+  "word": "growth.",
+  "start": 26.68,
+  "end": 27.02
+ },
+ {
+  "word": "Send",
+  "start": 27.46,
+  "end": 27.6
+ },
+ {
+  "word": "this",
+  "start": 27.62,
+  "end": 27.74
+ },
+ {
+  "word": "to",
+  "start": 27.8,
+  "end": 27.86
+ },
+ {
+  "word": "a",
+  "start": 27.9,
+  "end": 27.96
+ },
+ {
+  "word": "creator",
+  "start": 28.0,
+  "end": 28.3
+ },
+ {
+  "word": "friend.",
+  "start": 28.38,
+  "end": 28.66
+ }
+]

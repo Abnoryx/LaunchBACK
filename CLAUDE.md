@@ -66,6 +66,6 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ---
 
-**Video workflows:** before any work under `workflows/video/`, read `workflows/video/REQUIREMENTS.md` (the user's standing rules), `workflows/video/ROADMAP.md`, `workflows/video/IMPROVEMENTS_2026-12.md` (first-try plan) and `workflows/video/HANDOFF.md` (current state, what is not in git and how to restore it). Skills: `/rescene` (reel -> templates) and `/gen` (script -> reel). Keep these files current yourself so every new chat starts with full context — the user should never need to paste a handoff.
+**Video workflows:** before any work under `workflows/video/`, read `workflows/video/REQUIREMENTS.md` (the user's standing rules) and `workflows/video/HANDOFF.md` (current state, live/scheduled posts, how to restore what is not in git). Skills: `/rescene` (reel -> templates), `/gen` (script -> reel), `postzen` (posting); each has a short SKILL.md plus `reference/` files read at the step that needs them. Keep REQUIREMENTS and HANDOFF current yourself so every new chat starts with full context — the user should never need to paste a handoff. Replies: short, structured, status block at the end.
 
 **Git:** all pushes go to `main` unless the user says otherwise (user rule, 2026-12-01). Merge `origin/main` in first; never force-push `main`.

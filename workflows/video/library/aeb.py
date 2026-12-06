@@ -7,6 +7,8 @@ import json
 
 LIN, BEZ, HOLD = 6612, 6613, 6614
 NORMAL, MULTIPLY, SCREEN, OVERLAY, ADD, DIFFERENCE, EXCLUSION, STENCIL_ALPHA = 5212, 5216, 5222, 5226, 5220, 5233, 5235, 5240
+LIGHTEN, SOFT_LIGHT, HARD_LIGHT = 5221, 5227, 5228
+DARKEN, PIN_LIGHT, LINEAR_LIGHT, VIVID_LIGHT = 9001, 9002, 9003, 9004   # engine-only ids (engine/gl.js modes 17-20)
 MATTE_ALPHA, MATTE_ALPHA_INV, MATTE_LUMA, MATTE_LUMA_INV = 5013, 5014, 5015, 5016
 LEFT, RIGHT, CENTER = 7413, 7414, 7415
 
@@ -211,7 +213,7 @@ class Comp:
         f = self.proj.solid([1, 1, 1], self.w, self.h, 'adj')
         return self._layer('AVLayer', name, inp, out, src_id=f['id'], adjustment_layer=True, **kw)
 
-    def camera(self, name, inp, out, frames, zoom=None):
+    def camera(self, name, inp, out, frames, zoom=None, dof=None):
         """frames: list of (t, x, y, z[, zoom]) sampled every frame -> linear keys."""
         L = self._layer('CameraLayer', name, inp, out)
         L['three_d_layer'] = True
@@ -219,7 +221,11 @@ class Comp:
         L['props'].append(P('Transform', 'ADBE Transform Group', children=[P('Position', 'ADBE Position', keys=pos)]))
         zk = [(f[0], f[4]) for f in frames if len(f) > 4]
         zp = P('Zoom', 'ADBE Camera Zoom', keys=zk) if zk else P('Zoom', 'ADBE Camera Zoom', v=zoom or self.w * 1.38889)
-        L['props'].append(P('Camera Options', 'ADBE Camera Options Group', children=[zp]))
+        co = [zp]
+        if dof:   # dof = (focus_distance, aperture, blur_level%), each a value or K(...): per-depth blur in the engine
+            co += [P('Depth of Field', 'ADBE Camera Depth of Field', v=1), val('Focus Distance', 'ADBE Camera Focus Distance', dof[0]),
+                   val('Aperture', 'ADBE Camera Aperture', dof[1]), val('Blur Level', 'ADBE Camera Blur Level', dof[2])]
+        L['props'].append(P('Camera Options', 'ADBE Camera Options Group', children=co))
         return L
 
     def text(self, name, s, inp, out, font, size, color, tracking=0, justify=LEFT, leading=None, hscale=1.0, vscale=1.0,

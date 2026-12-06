@@ -22,6 +22,8 @@ def scene_info(path):
 
 def groups():
     G = {}
+    if not glob.glob(f'{TPL}/lib/*/templates'):
+        print(f'WARNING: no bought scene templates under {TPL}/lib (restore with: python3 -m kgl.tpl_backup restore); only our own psych group is available', file=sys.stderr)
     for d in sorted(glob.glob(f'{TPL}/lib/*/templates')):
         reel = d.split('/')[-2]; sc = []
         for f in sorted(glob.glob(f'{d}/shot_*.json')):
@@ -63,7 +65,9 @@ def main(a):
         cap = max(1, sum(x['words'] for x in G[k])); gs = sum(x['seconds'] or 0 for x in G[k])
         P = plan(script, G, k); fast = sum(1 for q in P if q['seconds'] and len(q['text'].split()) / q['seconds'] > 4) / len(P)   # share of scenes too dense to read
         return 0.5 * abs(math.log(W / cap)) + (abs(math.log(secs / gs)) if gs else 0.5) + fast
-    held = {} if '--ignore-cooldown' in a else USE.blocked(); rank = sorted((k for k in G if k not in held), key=dist) or sorted(G, key=dist)
+    held = {} if '--ignore-cooldown' in a else USE.blocked(); rank = sorted((k for k in G if k not in held), key=dist)
+    if not rank and not force:   # never reuse a resting reel without the user's say-so (user rule 2026-11-28)
+        sys.exit(f'every group is resting ({", ".join(f"{k} until {v}" for k, v in held.items())}): ask the user - wait, rescene a new reel, or reuse one (--group G --ignore-cooldown)')
     if held: print(f'cooldown: {", ".join(f"{k} (free again {v})" for k, v in held.items())} not used (same reel twice in a row; user rule 2026-11-28, --ignore-cooldown to override)')
     print(f'script: {W} words = {secs:.0f}s spoken'); [print(f"  {k:8s} {len(G[k]):2d} scenes {sum(x['seconds'] or 0 for x in G[k]):5.1f}s capacity {sum(x['words'] for x in G[k]):4d} words  distance {dist(k):.2f}") for k in rank]
     if force in held: print(f'WARNING: {force} was used recently (free again {held[force]}): the user asked not to reuse a reel twice in a row')

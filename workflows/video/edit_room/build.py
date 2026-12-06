@@ -5,5 +5,5 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); room = json.load(open(sys.argv[1]))
 room.setdefault('cuts', []); room.setdefault('reel', ''); room.setdefault('title', 'Edit Room'); room.setdefault('run', ''); room.setdefault('sub', room['run'])
 payload = json.dumps(room, ensure_ascii=False).replace('<', '\\u003c')
-html = open(os.path.join(HERE, 'template.html')).read().replace('/*__DATA__*/{}', payload)
+html = open(os.path.join(HERE, 'template.html')).read().replace('/*__DATA__*/{}', payload).replace('/*__PARAMS__*/', open(os.path.join(HERE, 'params_panel.js')).read())
 open(sys.argv[2], 'w').write(html); print('page', len(html), 'bytes;', len(room['scenes']), 'scenes;', sum(1 for s in room['scenes'] if s.get('clip')), 'clips')

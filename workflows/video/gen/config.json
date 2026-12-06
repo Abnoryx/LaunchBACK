@@ -1,12 +1,13 @@
 {
  "render_backend": "kaggle",
- "words_per_second": 2.6,
+ "words_per_second": 2.45,
+ "words_per_second_note": "the user's measured ElevenLabs-studio pace (wrong_views takes 2.34-2.57 w/s, 2026-12-04); one value for gen.groups, gen.beats and gen.slots",
  "voice": {
   "provider": "elevenlabs",
   "voice_id": "7EzWGsX10sAS4c9m9cPf",
   "model": "eleven_v4",
   "voice_name": "Jack John - Conversational and Upbeat",
-  "words_per_second": 2.9
+  "words_per_second": 2.45
  },
  "rules": {
   "shot_seconds": [

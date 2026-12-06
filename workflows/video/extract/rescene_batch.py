@@ -1,6 +1,7 @@
 """Batch /rescene (Route A steps 0-6, no agent review loop): zip + posted reel -> templates + 540p render + scores + report.
 usage: python3 -m extract.rescene_batch <zip> <reel.mp4> <name> [--root COMP] [--stage N] [--baseline lib/sells/parity/final.md]
-Every stage skips if its output exists (delete it to redo). Report: /home/user/tpl/lib/<name>/batch_report.md
+Every stage skips if its output exists, except with --stage N (N > 1): then stages >= N run again even if their output exists
+(stage 8 re-renders every scene, or only --only's scenes). --only/--reuse need --local. Report: /home/user/tpl/lib/<name>/batch_report.md
 Stages: 1 unzip, 2 dump, 3 coverage, 4 route-B cuts, 5 harvest, 6 shots, 7 templates, 8 render 540p (Kaggle), 9 score+report."""
 import argparse, glob, json, os, re, subprocess, sys, shutil
 import numpy as np
@@ -30,7 +31,7 @@ def sh(*cmd, **kw):
 
 def stage(i, msg, out=None):
     if i < a.stage or i > a.until: return False
-    if out and os.path.exists(out): print(f'[{i}] {msg}: have {out}'); return False
+    if out and os.path.exists(out) and a.stage <= 1: print(f'[{i}] {msg}: have {out}'); return False   # --stage N forces N..
     print(f'[{i}] {msg}', flush=True); return True
 
 
@@ -69,7 +70,7 @@ if stage(3, 'coverage', COV): sh(sys.executable, '-m', 'extract.aep_coverage', D
 # 4 cuts from the reel (route B)
 if stage(4, 'route B cuts', f'{VID}/extract/runs/{N}/measure.json'): sh(sys.executable, '-m', 'extract.run', a.reel, N, '--no-text')
 # 5 harvest
-if stage(5, 'harvest', f'{LIB}/manifest.json'): sh(sys.executable, '-m', 'extract.aep_harvest', DUMP, proj_dir, N)
+if stage(5, 'harvest', f'{LIB}/assets'):   # assets/ (not manifest.json): the Kaggle backup keeps the manifest but not the assets sh(sys.executable, '-m', 'extract.aep_harvest', DUMP, proj_dir, N)
 # 6 shots
 SHOTS = f'{LIB}/shots.json'
 if stage(6, 'shots', SHOTS):
@@ -109,17 +110,19 @@ def render_local():
     def one(i):
         lab = names_[i].split(' ')[0]; o = f'{OUT}/{lab}.mp4'
         if want and lab not in want:   # unchanged scene: reuse the earlier render instead of drawing it again
-            src = f'{a.reuse}/{lab}.mp4'
-            if a.reuse and os.path.exists(src): shutil.copy(src, o); return lab, True
+            src = f'{a.reuse}/{lab}.mp4' if a.reuse else o
+            if os.path.exists(src):
+                if os.path.abspath(src) != os.path.abspath(o): shutil.copy(src, o)
+                return lab, True
             return lab, False
-        if os.path.exists(o): return lab, True
+        if os.path.exists(o) and not want and a.stage <= 1: return lab, True   # cached; --stage 8 or --only re-renders
         cmd = ['node', 'render.mjs', '--project', DUMP, '--footage', foot, '--comp', root, '--from', f'{cuts_[i] / fps_:.4f}',
                '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', *([] if a.full else ['--preview', '540']), '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
         if os.path.exists(luts): cmd += ['--luts', luts]
         r = subprocess.run(cmd, cwd=f'{VID}/engine', capture_output=True, text=True)
         ok = r.returncode == 0 and os.path.exists(o)
         print(lab, 'ok' if ok else 'FAILED ' + r.stderr[-300:], flush=True); return lab, ok
-    shutil.rmtree('/tmp/ec-%s-0' % N, ignore_errors=True)
+    for k in range(3): shutil.rmtree(f'/tmp/ec-{N}-{k}', ignore_errors=True)   # all three workers' frame caches
     with ThreadPoolExecutor(3) as ex: res = list(ex.map(one, range(len(names_))))
     good = [l for l, ok in res if ok]
     open(f'{OUT}/list.txt', 'w').write('\n'.join(f"file '{OUT}/{l}.mp4'" for l in good))
@@ -130,12 +133,13 @@ def render_local():
 if stage(8, 'render 540p', STITCH) and a.local:
     os.makedirs(OUT, exist_ok=True); render_local()
 elif stage(8, 'render 540p', STITCH):
+    if a.only or a.full: sys.exit('--only/--reuse/--full need --local (the Kaggle path renders every scene at 540p)')
     os.makedirs(OUT, exist_ok=True)
     extra = '--samples 1 --preview 540' + (f' --luts footage/luts.json' if os.path.exists(f'{FOOT}/luts.json') else '')
     sh(sys.executable, '-m', 'kgl.render', DUMP, STITCH, root, '--shots', PAR, '--footage', FOOT, '--extra', extra)
 # 9 score + report
-if a.stage <= 9:
-    FR = f'{BATCH}/frames'; shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
+if a.stage <= 9 <= a.until:
+    FR =f'{BATCH}/frames'; shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
     sh('ffmpeg', '-v', 'error', '-i', STITCH, '-vf', 'scale=360:640', '-start_number', '0', f'{FR}/f%05d.png')
     sh(sys.executable, '-I', f'{VID}/engine/parity.py', FR, a.reel, '30', f'{BATCH}', 'batch', PAR)
     # motion check: per scene, share of frame pairs that change at all

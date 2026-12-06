@@ -1,4 +1,5 @@
-"""Smooth pacing: keep the VO (nearly) whole and bend the VIDEO to it (user, 2026-11-30: 'too many audio cuts, make it flow').
+"""REJECTED by the user 2026-11-30 ("change the pacing back to original") - not part of /gen; kept for reference only.
+Smooth pacing: keep the VO (nearly) whole and bend the VIDEO to it (user, 2026-11-30: 'too many audio cuts, make it flow').
 usage: flow.py plan <flow_plan.json> -> prints the timeline;  flow.py render <flow_plan.json> <vo> <silent.mp4> <out_vo.wav> <out_video.mp4>
 Chunks are cut only at sentence/phrase pauses; a pause may grow by at most its max extra so the next on-screen cue is reachable.
 Anchors pin a word to the frame where it appears; the video between anchors plays at a constant speed (clamped to plan.speed)."""

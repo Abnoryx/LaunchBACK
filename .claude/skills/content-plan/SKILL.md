@@ -1,0 +1,26 @@
+---
+name: content-plan
+description: Plan LaunchBack's Instagram content. Builds the monthly (4-week cycle) schedule (funnel stage + post type per slot) and the weekly idea brief researched with vidIQ. Use whenever the user asks what to post, for the monthly plan, the weekly plan, content ideas, or the next cycle, even if they don't say "content plan".
+---
+# /content-plan: monthly schedule, then weekly ideas
+
+Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-content-strategy-design.md`. Read it first. Detail lives in `reference/`; read the file for the step you're on.
+- `reference/monthly.md`: building a cycle (stage + type per slot), mix rules, review.
+- `reference/weekly.md`: the weekly vidIQ brief, credit budget, outputs.
+- `reference/research.md`: every rule's source and how far to trust it.
+
+## Standing rules
+- Slots: ONLY Mon 2:00 pm, Wed 12:30 pm, Thu 12:30 pm ET. Never other days or times.
+- Faceless. Funnel: TOFU / MOFU / BOFU. One CTA everywhere: **DM BUILD**. No rev share or money terms on posts.
+- Proof: real public comment (handle blurred, URL logged) or labelled "example". Never invent comments or results.
+- Every post: vidIQ caption, 3-5 niche hashtags, first comment, no title. Post only on the user's yes (postzen skill).
+- Replies: short and structured, status block at the end.
+
+## Flow
+| # | Step | Output | Stop for user? |
+|---|---|---|---|
+| 1 | Cycle: copy last `content/calendar/cycle-NN_*.md`, apply `monthly.md`, use last cycle's review | `content/calendar/cycle-NN_<start>.md` | yes: approve cycle |
+| 2 | Weekly brief (Fri, for next week + pre-brief next week's reel slots): `weekly.md` | `content/weeks/<ISO-week>.md` | yes: pick ideas |
+| 3 | Build: reel via `/gen`; carousel via Canva (see `monthly.md`) | files in the run folder | per `/gen` |
+| 4 | Post via the postzen skill | PostZen id in `posted.md` | yes before posting |
+| 5 | Monday review: metrics into the cycle file | "Review" table | no |

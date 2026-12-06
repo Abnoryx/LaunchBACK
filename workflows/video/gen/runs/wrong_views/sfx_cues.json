@@ -1,0 +1,137 @@
+{
+ "dir": "sfx_pack/EarnEdits-SFX Pack",
+ "cues": [
+  {
+   "f": "10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 3.23,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+   "t": 4.7,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+   "t": 6.7,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Medium Whoosh 02.mp3",
+   "t": 8.33,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Whoosh 01.mp3",
+   "t": 11.53,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 15.2,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 18.27,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+   "t": 21.23,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+   "t": 23.8,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Medium Whoosh 02.mp3",
+   "t": 25.83,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Whoosh 01.mp3",
+   "t": 28.2,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 29.9,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "04 Impacts/EarnEdits - Low Hit 01.mp3",
+   "t": 0.0,
+   "db": -18,
+   "dur": 0.8
+  },
+  {
+   "f": "05 Money and Coins/EarnEdits - Coin Drop 01.mp3",
+   "t": 1.5,
+   "db": -22,
+   "dur": 0.7
+  },
+  {
+   "f": "04 Impacts/EarnEdits - Low Hit 02.mp3",
+   "t": 6.7,
+   "db": -20,
+   "dur": 0.7
+  },
+  {
+   "f": "01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+   "t": 8.68,
+   "db": -24,
+   "dur": 0.3
+  },
+  {
+   "f": "01 Clicks and Typing/EarnEdits - Designed Click 02.mp3",
+   "t": 12.43,
+   "db": -24,
+   "dur": 0.3
+  },
+  {
+   "f": "01 Clicks and Typing/EarnEdits - Designed Click 03.mp3",
+   "t": 13.23,
+   "db": -24,
+   "dur": 0.3
+  },
+  {
+   "f": "04 Impacts/EarnEdits - Dramatic Bass Hit.mp3",
+   "t": 21.23,
+   "db": -20,
+   "dur": 0.9
+  },
+  {
+   "f": "01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+   "t": 30.8,
+   "db": -20,
+   "dur": 0.3
+  }
+ ]
+}

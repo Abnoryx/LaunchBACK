@@ -1,0 +1,1067 @@
+{
+ "S1": {
+  "start": 0.0,
+  "dur": 3.233,
+  "layers": [
+   {
+    "i": 0,
+    "name": "minimax 67",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 1,
+    "name": "minimax 96",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 2,
+    "name": "lens blur in",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 3,
+    "name": "film_edge.png",
+    "type": "AVLayer",
+    "blend": 5216,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 4,
+    "name": "edge blur",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 5,
+    "name": "fringe",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 6,
+    "name": "camera",
+    "type": "CameraLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 7,
+    "name": "kicker",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "A"
+   },
+   {
+    "i": 8,
+    "name": "hero",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "MILLION"
+   },
+   {
+    "i": 9,
+    "name": "q1",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": ""
+   },
+   {
+    "i": 10,
+    "name": "q2",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "views. Zero sales."
+   },
+   {
+    "i": 11,
+    "name": "sub1",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": ""
+   },
+   {
+    "i": 12,
+    "name": "sub2",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": ""
+   },
+   {
+    "i": 13,
+    "name": "markB 0",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 14,
+    "name": "markB 1",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 15,
+    "name": "markB 2",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 16,
+    "name": "markB 3",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 17,
+    "name": "markB 4",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 18,
+    "name": "markB 5",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 19,
+    "name": "markB 6",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 20,
+    "name": "markB 7",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 21,
+    "name": "markB 8",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 22,
+    "name": "markB 9",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 23,
+    "name": "markB 10",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 24,
+    "name": "markB 11",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 25,
+    "name": "markB 12",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 26,
+    "name": "markB 13",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 27,
+    "name": "markB 14",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 28,
+    "name": "markA 0",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 29,
+    "name": "markA 1",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 30,
+    "name": "markA 2",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 31,
+    "name": "markA 3",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 32,
+    "name": "markA 4",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 33,
+    "name": "markA 5",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 34,
+    "name": "markA 6",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 35,
+    "name": "markA 7",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 36,
+    "name": "markA 8",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 37,
+    "name": "markA 9",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 38,
+    "name": "markA 10",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 39,
+    "name": "markA 11",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 40,
+    "name": "markA 12",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 41,
+    "name": "markA 13",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 42,
+    "name": "markA 14",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "?"
+   },
+   {
+    "i": 43,
+    "name": "prop",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 44,
+    "name": "paper",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   }
+  ]
+ },
+ "S2": {
+  "start": 3.233,
+  "dur": 1.467,
+  "layers": [
+   {
+    "i": 0,
+    "name": "minimax 0",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 1,
+    "name": "minimax 43",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 2,
+    "name": "rgb time split",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 3,
+    "name": "banner ",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 4,
+    "name": "banner ",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 5,
+    "name": "banner wrong",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "wrong"
+   },
+   {
+    "i": 6,
+    "name": "banner people",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "people"
+   },
+   {
+    "i": 7,
+    "name": "banner ",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 8,
+    "name": "banner ",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 9,
+    "name": "banner ",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 10,
+    "name": "banner ",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 11,
+    "name": "banner bar",
+    "type": "ShapeLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 12,
+    "name": "definition",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": ""
+   },
+   {
+    "i": 13,
+    "name": "camera",
+    "type": "CameraLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 14,
+    "name": "kicker",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "the"
+   },
+   {
+    "i": 15,
+    "name": "term",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "WRONG"
+   },
+   {
+    "i": 16,
+    "name": "accent",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "people"
+   },
+   {
+    "i": 17,
+    "name": "scribble",
+    "type": "ShapeLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 18,
+    "name": "burst",
+    "type": "ShapeLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 19,
+    "name": "brain_side.glb",
+    "type": "ThreeDModelLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 20,
+    "name": "disc",
+    "type": "ShapeLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 21,
+    "name": "graph_paper.png",
+    "type": "AVLayer",
+    "blend": 5216,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 22,
+    "name": "paper",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   }
+  ]
+ },
+ "S3": {
+  "start": 4.7,
+  "dur": 2.0,
+  "layers": [
+   {
+    "i": 0,
+    "name": "film_edge_dark.png",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 1,
+    "name": "panel words",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "then"
+   },
+   {
+    "i": 2,
+    "name": "panel",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 3,
+    "name": "a",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "They"
+   },
+   {
+    "i": 4,
+    "name": "b",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "scroll in,"
+   },
+   {
+    "i": 5,
+    "name": "big rim",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "OUT"
+   },
+   {
+    "i": 6,
+    "name": "big",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "OUT"
+   },
+   {
+    "i": 7,
+    "name": "plate",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 8,
+    "name": "glow",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 9,
+    "name": "base",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   }
+  ]
+ },
+ "S4": {
+  "start": 6.7,
+  "dur": 1.633,
+  "layers": [
+   {
+    "i": 0,
+    "name": "lens blur out",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 1,
+    "name": "rgb time split",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 2,
+    "name": "edge blur",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 3,
+    "name": "film_edge_dark.png",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 4,
+    "name": "camera",
+    "type": "CameraLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 5,
+    "name": "flame_loop.mp4",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 6,
+    "name": "flame_loop.mp4",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 7,
+    "name": "big",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "never   stay"
+   },
+   {
+    "i": 8,
+    "name": "small",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "never buy,"
+   },
+   {
+    "i": 9,
+    "name": "hand_rim_open_red.png",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 10,
+    "name": "hand_rim_mid_red.png",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 11,
+    "name": "hand_rim_pinch_red.png",
+    "type": "AVLayer",
+    "blend": 5222,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 12,
+    "name": "glow",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 13,
+    "name": "base",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   }
+  ]
+ },
+ "S5": {
+  "start": 8.333,
+  "dur": 3.2,
+  "layers": [
+   {
+    "i": 0,
+    "name": "lens blur in",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 1,
+    "name": "lens blur out",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 2,
+    "name": "film_edge.png",
+    "type": "AVLayer",
+    "blend": 5216,
+    "adj": false,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 3,
+    "name": "edge blur",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 4,
+    "name": "fringe",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": true,
+    "d3": false,
+    "text": null
+   },
+   {
+    "i": 5,
+    "name": "LaunchBack t",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "LaunchBack turns expert knowledge into short, clean, finished reels."
+   },
+   {
+    "i": 6,
+    "name": "launch.back",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": "launch.back"
+   },
+   {
+    "i": 7,
+    "name": "camera",
+    "type": "CameraLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 8,
+    "name": "glove_cut_fist_red.png",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 9,
+    "name": "glove_cut_half_red.png",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 10,
+    "name": "glove_cut_near_red.png",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 11,
+    "name": "glove_cut_open_red.png",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 12,
+    "name": "label",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "numbers?"
+   },
+   {
+    "i": 13,
+    "name": "arrow",
+    "type": "ShapeLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 14,
+    "name": "antique_camera.glb",
+    "type": "ThreeDModelLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 15,
+    "name": "small",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": ""
+   },
+   {
+    "i": 16,
+    "name": "l1",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "check"
+   },
+   {
+    "i": 17,
+    "name": "l2",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "who's"
+   },
+   {
+    "i": 18,
+    "name": "accent band",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "watching"
+   },
+   {
+    "i": 19,
+    "name": "accent",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "watching"
+   },
+   {
+    "i": 20,
+    "name": "brand",
+    "type": "TextLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": "Big"
+   },
+   {
+    "i": 21,
+    "name": "path",
+    "type": "ShapeLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": true,
+    "text": null
+   },
+   {
+    "i": 22,
+    "name": "paper",
+    "type": "AVLayer",
+    "blend": 5212,
+    "adj": false,
+    "d3": false,
+    "text": null
+   }
+  ]
+ }
+}

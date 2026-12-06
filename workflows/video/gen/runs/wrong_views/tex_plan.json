@@ -1,0 +1,61 @@
+{
+ "scenes": {
+  "S1": {
+   "texture": true,
+   "why": "Hook on off-white paper with big red MILLION: halftone print look sells the editorial feel without fighting the motion blur.",
+   "bg": {"tex": "tex_tl_grunge_223.jpg", "blend": "MULTIPLY", "scale": 200, "anim": {"step": 8, "seed": 11}, "why": "Fine halftone speckle on the paper bg; light class -> multiply keeps the paper white, adds printed tooth."},
+   "fg": [
+    {"layer": 8, "tex": "tex_tl_cmykdotspattern.jpg", "blend": "OVERLAY", "disp": 3, "scale": 200, "anim": {"step": 6, "seed": 12}, "why": "Hero MILLION in red: CMYK dot screen inside the letters = printed-poster halftone, the user's favourite."},
+    {"layer": 10, "tex": "tex_tl_grunge_267.jpg", "blend": "MULTIPLY", "disp": 2, "scale": 220, "why": "Secondary line gets only fine paper grain so it stays readable; static."},
+    {"layer": 43, "tex": "tex_tl_grunge_221.jpg", "blend": "MULTIPLY", "disp": 2, "scale": 220, "why": "Prop picks up light concrete detail so it sits in the same printed world as the type."}
+   ]
+  },
+  "S2": {
+   "texture": true,
+   "why": "Fast 1.5s punch (WRONG people + brain disc): lively, quicker-stepping texture matches the aggression; brain 3D, disc and burst shapes left clean.",
+   "bg": {"tex": "tex_tl_grunge_221.jpg", "blend": "MULTIPLY", "scale": 220, "anim": {"step": 5, "seed": 21}, "why": "Light concrete detail over the graph-paper white gives depth; fast step for energy."},
+   "fg": [
+    {"layer": 15, "tex": "tex_tl_grunge_223.jpg", "blend": "MULTIPLY", "disp": 3, "scale": 200, "anim": {"step": 5, "seed": 22}, "why": "WRONG term gets halftone speckle bite, distressed-print edge via disp."},
+    {"layer": 16, "tex": "tex_tl_cmykdotspattern.jpg", "blend": "OVERLAY", "disp": 3, "scale": 200, "anim": {"step": 5, "seed": 23}, "why": "Accent 'people' (red) gets CMYK dots, consistent with S1 hero."}
+   ]
+  },
+  "S3": {
+   "texture": true,
+   "why": "Dark near-black plate with embossed OUT: needs film life on the bg and tactile detail in the letters, otherwise it reads as flat digital black.",
+   "bg": {"tex": "tex_tl_film_185.jpg", "blend": "SCREEN", "scale": 200, "anim": {"step": 6, "seed": 31}, "why": "Film scratches/dust on black; dark class -> screen only lifts the specks, black stays black."},
+   "fg": [
+    {"layer": 6, "tex": "tex_tl_grunge_222.jpg", "blend": "OVERLAY", "disp": 3, "scale": 220, "anim": {"step": 7, "seed": 32}, "why": "Mid-grey scratched concrete overlay gives the embossed OUT a stamped-metal/stone surface."},
+    {"layer": 5, "tex": "tex_tl_grunge_222.jpg", "blend": "OVERLAY", "disp": 3, "scale": 220, "anim": {"step": 7, "seed": 32}, "why": "Rim uses the same texture and seed as OUT so the two stay locked together."}
+   ]
+  },
+  "S4": {
+   "texture": true,
+   "why": "Dark flame scene: dust in the firelight adds atmosphere; flame video and red hand-rim assets stay clean so the light stays pure.",
+   "bg": {"tex": "tex_tl_atmosphere_129.jpg", "blend": "SCREEN", "scale": 200, "anim": {"step": 7, "seed": 41}, "why": "Bokeh dust specks on black, screened, read as particles floating in the flame light."},
+   "fg": [
+    {"layer": 7, "tex": "tex_tl_grunge_223.jpg", "blend": "MULTIPLY", "disp": 3, "scale": 200, "anim": {"step": 6, "seed": 42}, "why": "White 'never stay' gets halftone speckle knocked into it = printed-type look on dark."}
+   ]
+  },
+  "S5": {
+   "texture": true,
+   "why": "Calm off-white end card (check who's watching / Big + gloves): keep it subtle and slow so the CTA reads; small brand lines, arrow, path and camera model untouched.",
+   "bg": {"tex": "tex_tl_grunge_267.jpg", "blend": "MULTIPLY", "scale": 200, "anim": {"step": 10, "seed": 51}, "why": "Fine paper grain on the cream paper, slowest step: realistic stock, not noisy."},
+   "fg": [
+    {"layer": 20, "tex": "tex_tl_cmykdotspattern.jpg", "blend": "OVERLAY", "disp": 2, "scale": 200, "why": "Red serif 'Big' gets the CMYK dot screen, bookending S1's hero."},
+    {"layer": 19, "tex": "tex_tl_grunge_223.jpg", "blend": "MULTIPLY", "disp": 2, "scale": 200, "why": "Red 'watching' accent gets halftone speckle."},
+    {"layer": 16, "tex": "tex_tl_grunge_267.jpg", "blend": "MULTIPLY", "disp": 2, "scale": 220, "why": "'check' black type: fine grain only, keeps it crisp."},
+    {"layer": 17, "tex": "tex_tl_grunge_267.jpg", "blend": "MULTIPLY", "disp": 2, "scale": 220, "why": "'who's' matches 'check'."},
+    {"layer": 8, "tex": "tex_tl_grunge_221.jpg", "blend": "MULTIPLY", "disp": 0, "scale": 220, "why": "Glove cutout photo: light concrete tooth ties it to the paper; disp 0 so the photo is not warped."},
+    {"layer": 9, "tex": "tex_tl_grunge_221.jpg", "blend": "MULTIPLY", "disp": 0, "scale": 220, "why": "Same as glove fist."},
+    {"layer": 10, "tex": "tex_tl_grunge_221.jpg", "blend": "MULTIPLY", "disp": 0, "scale": 220, "why": "Same as glove fist."},
+    {"layer": 11, "tex": "tex_tl_grunge_221.jpg", "blend": "MULTIPLY", "disp": 0, "scale": 220, "why": "Same as glove fist."}
+   ]
+  }
+ },
+ "wanted_textures": [
+  {"kind": "Newsprint halftone line/dot screen in mono (black dots on white, ~45 deg)", "why": "A light-class mono halftone for multiply on red/black type; CMYK dots are the only true screen now and are neutral/coloured."},
+  {"kind": "Risograph grain with slight misregistration", "why": "Editorial/Vox print feel for hero type and paper bgs, finer than concrete."},
+  {"kind": "Ink-bleed / letterpress edge texture (light, fine)", "why": "Better displacement source for distressed text edges without big crumples."},
+  {"kind": "Fine film grain on mid-grey (neutral, animated sequence)", "why": "True per-frame grain for overlay on dark scenes instead of stepping a still."}
+ ]
+}
