@@ -78,22 +78,23 @@ def _rng(seed):
     return r
 
 
-def texture_layer(c, proj, file, w, h, blend, lv, t0, t1, anim=None, scale=170, name='tex', curves=None):
+def texture_layer(c, proj, file, w, h, blend, lv, t0, t1, anim=None, scale=170, name='tex', curves=None, pos=(0, 0), rot0=0):
     f = proj.still(file, w, h)
     L = c.footage(f, t0, t1, blend=blend); c.layers.pop()        # built, not yet placed
     L['name'] = name
-    base_p, base_r = [540, 960], 0
+    sx, sy = (scale, scale) if not isinstance(scale, (list, tuple)) else scale
+    base_p, base_r = [540 + pos[0], 960 + pos[1]], rot0
     if anim:
         step, r = anim.get('step', 6) / F, _rng(anim.get('seed', 1))
         k = [(t0, base_p, 'hold', base_r)]
         for n in range(1, 4):                                   # three slightly different poses
-            k.append((t0 + n * step, [540 + r() * 70, 960 + r() * 70], 'hold', base_r + r() * 8))
+            k.append((t0 + n * step, [base_p[0] + r() * 70, base_p[1] + r() * 70], 'hold', base_r + r() * 8))
         k.append((t0 + 4 * step, base_p, 'hold', base_r))       # = the first key, so the loop is seamless
-        c.transform(L, pos=K(*[(t, p, e) for t, p, e, _ in k]), anchor=[w / 2, h / 2], scale=[scale, scale], rot=K(*[(t, rr, e) for t, _, e, rr in k]))
+        c.transform(L, pos=K(*[(t, p, e) for t, p, e, _ in k]), anchor=[w / 2, h / 2], scale=[sx, sy], rot=K(*[(t, rr, e) for t, _, e, rr in k]))
         for pr in L['props'][-1]['c']:
             if pr['m'] in ('ADBE Position', 'ADBE Rotate Z'): pr['x'] = 'loopOut("cycle")'
     else:
-        c.transform(L, pos=base_p, anchor=[w / 2, h / 2], scale=[scale, scale], rot=base_r)
+        c.transform(L, pos=base_p, anchor=[w / 2, h / 2], scale=[sx, sy], rot=base_r)
     effs = []
     if stats(file)['coloured']:                                   # saturation 0: Tint maps black->black, white->white at 100 %
         effs.append(fx('ADBE Tint', 'Tint', **{'0001': [0, 0, 0, 1], '0002': [1, 1, 1, 1], '0003': 100}))
@@ -113,45 +114,99 @@ def add_effect(L, e):
 IDENT = [[0, 0], [255, 255]]
 
 
-def _controls(pid, grp, file, e, fg):
-    """one registry entry per tunable of this texture use -> (enabled, blend, levels, curves, disp, anim, scale)"""
-    cls = stats(file)['class']
-    on = PR.param(pid + '.on', True, 'Texture on', grp, 'toggle')
-    blend = PR.param(pid + '.blend', e.get('blend') or BY_CLASS[cls][0], 'Blend mode (by texture colour)', grp, 'select', choices=list(BLENDS))
-    lv = None
-    cu = PR.param(pid + '.curves', curve_default(file, cls), 'Curves (luminance)', grp, 'curves', hist=hist(file))
-    disp = PR.param(pid + '.disp', e.get('disp', 3), 'Displacement (px)', grp, 'slider', 0, 20, 0.5) if fg else 0
+def library():
+    """textures usable in a use: every tex_*.jpg|png in library/assets (Texturelabs `tex_tl_*`, the user's own `tex_user_*`, the old fixture)"""
+    return sorted(f for f in os.listdir(ASSETS) if f.startswith('tex_') and f.lower().endswith(('.jpg', '.png')) and not f.startswith('tex_crumpled'))
+
+
+def control_defs():
+    """every per-use control (key, label, type, default, lo, hi, step, choices) - the Edit Lab builds the same list for textures the user adds by hand"""
+    return [
+        dict(key='on', label='Texture on', type='toggle', default=True),
+        dict(key='file', label='Texture file (library)', type='select', choices=library(), default=None),
+        dict(key='blend', label='Blend mode (by texture colour)', type='select', choices=list(BLENDS), default=None),
+        dict(key='curves', label='Curves (luminance)', type='curves', default=None),
+        dict(key='scale', label='Size X (%)', type='slider', default=200, lo=10, hi=1000, step=5),
+        dict(key='scale_y', label='Size Y (%, 0 = same as X)', type='slider', default=0, lo=0, hi=1000, step=5),
+        dict(key='pos_x', label='Position X offset (px)', type='slider', default=0, lo=-1500, hi=1500, step=5),
+        dict(key='pos_y', label='Position Y offset (px)', type='slider', default=0, lo=-1500, hi=1500, step=5),
+        dict(key='rot', label='Rotation (deg)', type='slider', default=0, lo=-360, hi=360, step=1),
+        dict(key='disp', label='Displacement horizontal (px)', type='slider', default=3, lo=0, hi=200, step=0.5),
+        dict(key='disp_y', label='Displacement vertical (px, -1 = same as horizontal)', type='slider', default=-1, lo=-1, hi=200, step=0.5),
+        dict(key='animate', label='Animate texture (hold keys + loop)', type='toggle', default=False),
+        dict(key='step', label='Hold length (frames)', type='slider', default=6, lo=3, hi=20, step=1),
+        dict(key='seed', label='Pose seed', type='slider', default=1, lo=1, hi=99, step=1),
+    ]
+
+
+def _controls(pid, grp, e, fg):
+    """one registry entry per tunable of this texture use -> dict of resolved values"""
+    D = {d['key']: d for d in control_defs()}
     an = e.get('anim')
-    animate = PR.param(pid + '.animate', bool(an), 'Animate texture (hold keys + loop)', grp, 'toggle')
-    step = PR.param(pid + '.step', (an or {}).get('step', 6), 'Hold length (frames)', grp, 'slider', 3, 20, 1)
-    seed = PR.param(pid + '.seed', (an or {}).get('seed', 1), 'Pose seed', grp, 'slider', 1, 99, 1)
-    scale = PR.param(pid + '.scale', e.get('scale', 170), 'Texture scale (%)', grp, 'slider', 100, 400, 5)
-    return on, BLENDS[blend], lv, cu, disp, ({'step': step, 'seed': seed} if animate else None), scale
+    R = lambda k, default, **kw: PR.param(f'{pid}.{k}', default, D[k]['label'], grp, D[k]['type'], D[k].get('lo', 0), D[k].get('hi', 100), D[k].get('step', 1), **kw)
+    on = R('on', True)
+    file = R('file', e['tex'], choices=library())
+    cls = stats(file)['class']
+    blend = R('blend', e.get('blend') or BY_CLASS[cls][0], choices=list(BLENDS))
+    cu = PR.param(f'{pid}.curves', curve_default(file, cls), D['curves']['label'], grp, 'curves', hist=hist(file))
+    sc = R('scale', e.get('scale', 170)); sy = R('scale_y', 0)
+    d = dict(on=on, file=file, blend=BLENDS[blend], curves=cu, scale=(sc, sy or sc), pos=(R('pos_x', 0), R('pos_y', 0)), rot=R('rot', 0))
+    if fg:
+        dx = R('disp', e.get('disp', 3)); dy = R('disp_y', -1); d['disp'] = (dx, dx if dy < 0 else dy)
+    else: d['disp'] = (0, 0)
+    animate = R('animate', bool(an)); step = R('step', (an or {}).get('step', 6)); seed = R('seed', (an or {}).get('seed', 1))
+    d['anim'] = {'step': step, 'seed': seed} if animate else None
+    return d
+
+
+def _label(c, L): return f"{c.name} / {L['name']}" + (f" '{(L.get('text') or {}).get('text')}'" if L.get('text') else '')
+
+
+def _effective(plan, scene):
+    """Opus plan for the scene + the user's hand-added uses (params_overrides.json `__uses`: {id, scene, target: 'bg'|layer index, tex})"""
+    sp = dict(plan.get('scenes', {}).get(scene) or {}); fg = list(sp.get('fg', [])); bgs = []
+    for u in PR.OVR.get('__uses', []):
+        if u.get('scene') != scene: continue
+        e = {'tex': u['tex'], 'pid': u['id'], 'by': 'user', 'scale': 200}
+        if u['target'] == 'bg': bgs.append(e)
+        else: e['layer'] = int(u['target']); fg.append(e)
+    return sp, fg, bgs
 
 
 def apply(parts, proj, plan, only=None):
-    """plan: {"scenes": {S1: {"bg": {...}, "fg": [{"layer": i, ...}]}}}"""
+    """plan: {"scenes": {S1: {"bg": {...}, "fg": [{"layer": i, ...}]}}}; the user's hand-added uses come from params_overrides.json"""
     for c, t0, dur in parts:
-        sp = plan.get('scenes', {}).get(c.name)
-        if not sp or sp.get('texture') is False or (only and c.name not in only): continue
-        fg = sorted(sp.get('fg', []), key=lambda e: -e['layer'])     # bottom-up: earlier inserts only shift what is below
-        targets = [(c.layers[e['layer']], e) for e in fg if e.get('texture') is not False]
-        for L, e in targets:
-            file = e['tex']
-            on, blend, lv, cu, disp, anim, scale = _controls(f"{c.name}.fg{e['layer']}", f"{c.name} / {L['name']}" + (f" '{(L.get('text') or {}).get('text')}'" if L.get('text') else ''), file, e, True)
-            if not on: continue
-            T = texture_layer(c, proj, file, 1920, 1280, blend, lv, 0, dur, anim, scale, name=f"tex fg {L['name']}", curves=cu)
+        sp, fg, bgs = _effective(plan, c.name)
+        if only and c.name not in only: continue
+        if sp.get('texture') is False and not (any(e.get('by') == 'user' for e in fg) or bgs): continue
+        if sp.get('texture') is False: fg = [e for e in fg if e.get('by') == 'user']
+        fg = sorted(fg, key=lambda e: -e['layer'])           # bottom-up: earlier inserts only shift what is below
+        for e in fg:
+            if e.get('texture') is False: continue
+            L = c.layers[e['layer']]
+            k = _controls(e.get('pid') or f"{c.name}.fg{e['layer']}", _label(c, L), e, True)
+            if not k['on']: continue
+            T = texture_layer(c, proj, k['file'], 1920, 1280, k['blend'], None, 0, dur, k['anim'], k['scale'], name=f"tex fg {L['name']}", curves=k['curves'], pos=k['pos'], rot0=k['rot'])
             j = c.layers.index(L)
             T['has_track_matte'] = True; T['track_matte_type'] = aeb.MATTE_ALPHA
             insert(c, j, T)
             T['matte_layer'] = c.layers.index(L)                # L now sits one lower
-            if disp > 0:
-                add_effect(L, fx('ADBE Displacement Map', 'Displacement Map', **{'0001': c.layers.index(T) + 1, '0002': 6, '0003': disp, '0004': 6, '0005': disp}))
+            if k['disp'] != (0, 0):
+                add_effect(L, fx('ADBE Displacement Map', 'Displacement Map', **{'0001': c.layers.index(T) + 1, '0002': 6, '0003': k['disp'][0], '0004': 6, '0005': k['disp'][1]}))
         bg = sp.get('bg')
-        if bg and bg.get('texture') is not False:
-            file = bg['tex']
-            on, blend, lv, cu, _, anim, scale = _controls(f"{c.name}.bg", f"{c.name} / background", file, bg, False)
-            if on:
-                T = texture_layer(c, proj, file, 1920, 1280, blend, lv, 0, dur, anim, scale, name='tex bg', curves=cu)
-                pi = next((i for i, L in enumerate(c.layers) if L['name'] in ('paper', 'base')), len(c.layers) - 1)
-                insert(c, pi, T)
+        bl = ([bg] if bg and bg.get('texture') is not False and sp.get('texture') is not False else []) + bgs
+        for e in bl:
+            k = _controls(e.get('pid') or f"{c.name}.bg", f"{c.name} / background", e, False)
+            if not k['on']: continue
+            T = texture_layer(c, proj, k['file'], 1920, 1280, k['blend'], None, 0, dur, k['anim'], k['scale'], name='tex bg', curves=k['curves'], pos=k['pos'], rot0=k['rot'])
+            pi = next((i for i, L in enumerate(c.layers) if L['name'] in ('paper', 'base')), len(c.layers) - 1)
+            insert(c, pi, T)
+
+
+SKIP = ('film_edge', 'mark', 'camera', 'tex ')
+
+
+def targets(inv, scenes):
+    """what the Edit Lab may texture: background + every text layer and plain (non-adjustment) footage layer; {scene: [{t: 'bg'|layer index, l: label}]}"""
+    return {n: [{'t': 'bg', 'l': 'Background'}] + [{'t': L['i'], 'l': L['name'] + (f" \"{L['text'][:24]}\"" if L.get('text') else '')} for L in inv.get(n, {}).get('layers', [])
+            if (L.get('type') == 'TextLayer' or (L.get('type') == 'AVLayer' and not L.get('adj'))) and not any(s in L['name'].lower() for s in SKIP)] for n in scenes}

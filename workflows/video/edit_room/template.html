@@ -100,6 +100,7 @@ button:active{transform:scale(.94)}
 .prow{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}.prow label{font-size:12px;color:var(--muted);grid-column:1/-1}
 .prow .pr{display:flex;gap:6px;grid-column:1}.prow .pr input[type=range]{flex:1;min-width:0}.prow .pr input[type=number]{width:64px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px}
 .prow select,.prow input[type=text]{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px}.prst{background:transparent;border:0;color:var(--muted);min-width:32px;min-height:32px}
+.tlib{display:flex;flex-wrap:wrap;gap:8px}.tcard{width:92px;font-size:10px;color:var(--muted)}.tcard img{width:92px;height:70px;object-fit:cover;border-radius:6px;display:block}.tcard b{display:block;color:var(--fg,#eee);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tadd select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px;max-width:100%}.tnote{font-size:11px;color:var(--muted)}#p-tex h4{margin:14px 0 6px;font-size:13px}.tuses{display:flex;flex-direction:column;gap:8px}
 .lvbox{grid-column:1/-1}.lvrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lv{display:flex;flex-direction:column;font-size:10px;color:var(--muted)}.lv input{width:58px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px}.lvreset{margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
 .tabs{display:flex;border-bottom:1px solid var(--line);position:relative}
 .tabs button{flex:1;background:transparent;border:0;padding:12px 6px;font:600 13px var(--body);color:var(--muted);min-height:44px}
@@ -181,10 +182,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px;min-height:32px
     </div>
   </main>
   <aside class="insp">
-    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pins" type="button">Pins</button><button role="tab" aria-selected="false" data-t="words" type="button">Words</button><button role="tab" aria-selected="false" data-t="params" type="button">Params</button><button role="tab" aria-selected="false" data-t="proj" type="button">Project</button><i id="tabInk"></i></div>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pins" type="button">Pins</button><button role="tab" aria-selected="false" data-t="words" type="button">Words</button><button role="tab" aria-selected="false" data-t="params" type="button">Params</button><button role="tab" aria-selected="false" data-t="tex" type="button">Textures</button><button role="tab" aria-selected="false" data-t="proj" type="button">Project</button><i id="tabInk"></i></div>
     <section class="pane" id="p-pins"><div class="gr" id="abw" inert><div class="gi" id="abi"></div></div><div id="plist" style="display:contents"></div></section>
     <section class="pane" id="p-words" hidden></section>
-    <section class="pane" id="p-params" hidden></section>
+    <section class="pane" id="p-params" hidden></section><section class="pane" id="p-tex" hidden></section>
     <section class="pane" id="p-proj" hidden><label class="f" for="projNote">Notes for the whole reel</label><textarea id="projNote" placeholder="Pace, colours, voice-over, music…"></textarea>
       <p class="keys" style="display:block">Edits save by themselves. To hand them to Claude, tap <b>Send to Claude</b> (top right), or tell Claude in chat: <b>apply my edits</b>.</p>
       <p class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>⇧</kbd>+arrows 1 s · <kbd>[</kbd><kbd>]</kbd> scene · <kbd>P</kbd> pin mode · <kbd>G</kbd> group · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Auto/Precise/Frame · <kbd>Del</kbd> delete · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</p></section>
@@ -460,7 +461,7 @@ buildRail();tabs();paintTool();paintBanner();open(DATA.reel?'reel':DATA.scenes[0
  const t=setTimeout(()=>{$('#sync').textContent='can’t reach saved edits yet'},10000);
  db.collection('scenes').onSnapshot(snap=>{clearTimeout(t);snap.docs.forEach(d=>{const s=DATA.scenes.find(z=>z.id===d.id);if(!s||!d.exists)return;const v=d.data(),x=st[s.id];if(timers[s.id]||writing['s'+s.id]||v.by===me)return;x.status=v.status||'';x.note=v.note||'';(v.words||[]).forEach(w=>{if(w.k in x.words)x.words[w.k]=w.v});(v.chrome||[]).forEach(w=>{if(w.k in x.chrome)x.chrome[w.k]=w.v})});stats();paintRail();paintBlocks();renderWords(false);sync()},()=>{$('#sync').textContent='saved edits unavailable'});
  db.collection('pins').onSnapshot(onPins,()=>{});
- db.doc('params/main').onSnapshot(d=>{if(d.exists&&d.data().by!==me&&window.__paramsLoad)window.__paramsLoad(d.data().values||{})},()=>{});
+ db.doc('params/main').onSnapshot(d=>{if(d.exists&&d.data().by!==me&&window.__paramsLoad){if(window.__textures)window.__textures(d.data().uses);window.__paramsLoad(d.data().values||{})}},()=>{});
  DATA.scenes.forEach(x=>{if(pendSave['s'+x.id]){delete pendSave['s'+x.id];saveScene(x)}});if(pendSave.preel){delete pendSave.preel;savePins('reel')}
  db.doc('project/main').onSnapshot(d=>{if(d.exists&&document.activeElement!==pn)pn.value=d.data().note||''},()=>{});
 })();
