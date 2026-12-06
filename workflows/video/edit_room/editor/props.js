@@ -19,7 +19,13 @@ export function scrubValue(v, dxPx, fine) {
   return Array.isArray(v) ? v.map((c) => c + d) : v + d;
 }
 export const hasKeyAt = (prop, t) => !!(prop.k && prop.k.some((k) => Math.abs(k.t - t) < KEY_TOL));
-export const isColorProp = (p) => /Color/.test(p.m || '') && Array.isArray(p.v ?? (p.k && p.k[0].v)) && [3, 4].includes((p.v ?? p.k[0].v).length);
+// Incremental scrub: the value moves by the pointer's step since the last event, x10 while the modifier is on, so
+// toggling the modifier mid-drag never jumps the value.
+export const scrubStep = (cur, stepPx, fine) => scrubValue(cur, stepPx, fine);
+export const isColorProp = (p) => {
+  const c = p.v ?? p.k?.[0]?.v;
+  return /Color/.test(p.m || '') && Array.isArray(c) && [3, 4].includes(c.length) && c.every((x) => typeof x === 'number' && x >= 0 && x <= 1);
+};
 export const isTextDoc = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && typeof v.text === 'string';
 export const rgbToHex = (c) => '#' + [0, 1, 2].map((i) => Math.round(Math.min(1, Math.max(0, c[i])) * 255).toString(16).padStart(2, '0')).join('');
 export const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -41,7 +47,7 @@ function el(tag, cls, text) {
 
 // A scrubby number: label drags (1 unit/px, x10 with Shift or two fingers), tapping the label focuses the numeric input.
 function numberField(label, value, onChange) {
-  const wrap = el('label', 'pp-num');
+  const wrap = el('div', 'pp-num');
   const lab = el('span', 'pp-lab', label);
   const inp = el('input', 'pp-in');
   inp.type = 'text'; inp.inputMode = 'decimal'; inp.value = String(round(value));
@@ -52,14 +58,14 @@ function numberField(label, value, onChange) {
   lab.addEventListener('pointerdown', (e) => {
     fingers.add(e.pointerId);
     lab.setPointerCapture(e.pointerId);
-    if (!drag) drag = { id: e.pointerId, x0: e.clientX, v0: cur, moved: false };
+    if (!drag) drag = { id: e.pointerId, x0: e.clientX, last: e.clientX, moved: false };
     e.preventDefault();
   });
   lab.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x0;
     if (Math.abs(dx) > 3) drag.moved = true;
-    if (drag.moved) set(scrubValue(drag.v0, dx, e.shiftKey || fingers.size > 1));
+    if (drag.moved) { set(scrubStep(cur, e.clientX - drag.last, e.shiftKey || fingers.size > 1)); drag.last = e.clientX; }
   });
   const end = (e) => {
     fingers.delete(e.pointerId);
@@ -91,7 +97,7 @@ function leaf(prop, path, t, onOp, valueAt) {
     for (const f of FONTS.includes(doc.font) ? FONTS : [doc.font, ...FONTS]) { const o = el('option', null, f); o.value = f; sel.append(o); }
     sel.value = doc.font;
     sel.addEventListener('change', () => upd({ font: sel.value }));
-    body.append(ta, sel, numberField('size', doc.font_size, (v) => upd({ font_size: v })), numberField('tracking', doc.tracking, (v) => upd({ tracking: v })));
+    body.append(ta, sel, numberField('size', doc.font_size ?? 0, (v) => upd({ font_size: v })), numberField('tracking', doc.tracking ?? 0, (v) => upd({ tracking: v })));
   } else if (isColorProp(prop)) {
     const inp = el('input', 'pp-color'); inp.type = 'color'; inp.value = rgbToHex(v0);
     inp.addEventListener('input', () => send([...hexToRgb(inp.value), ...v0.slice(3)]));
@@ -145,6 +151,7 @@ export function renderProps(container, project, path, t, onOp, opts = {}) {
   const enL = el('label', 'pp-en'); enL.append(en, el('span', null, 'enabled'));
   const bl = el('select', 'pp-in');
   for (const [n, code] of Object.entries(BLEND)) { const o = el('option', null, n); o.value = String(code); bl.append(o); }
+  if (!Object.values(BLEND).includes(layer.blending_mode ?? BLEND.normal)) { const o = el('option', null, String(layer.blending_mode)); o.value = String(layer.blending_mode); bl.append(o); }
   bl.value = String(layer.blending_mode ?? BLEND.normal);
   bl.addEventListener('change', () => setField('blending_mode', Number(bl.value)));
   f.append(name, enL, bl);
