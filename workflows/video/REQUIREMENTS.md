@@ -114,3 +114,4 @@ These rules came from the user; dates are when each was said. Keep this file cur
 
 - **Texturing (2026-12-06):** dropped by the user ("Forget texturing"); the 12-05 method in `library/texturing.md` is archived, not to be used.
 - **Transitions execution (2026-12-06):** box cuts + heavy motion blur on all transitions, depth effect rule: `library/transitions_motion.md`.
+- **Posting slots (user 2026-12-06):** ONLY Mon 2:00 pm ET, Wed 12:30 pm ET, Thu 12:30 pm ET (Friday dropped, Thursday researched replacement). Never post any other day or time. Details + sources: `.claude/skills/postzen/SKILL.md` "When to post".

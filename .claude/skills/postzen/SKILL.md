@@ -41,16 +41,15 @@ description: Post, schedule and manage the user's social posts (Instagram @launc
 ## When to post
 1. The time the user names wins.
 2. Otherwise use `best-time` once it returns slots.
-3. Otherwise use the next free slot on the **user's fixed days: Monday, Wednesday, Friday** (user rule, 2026-12-06) and skip any slot already taken in `GET /posts`. Default times (ET, researched 2026-12-06 for the ICP: English-speaking creators across US/CA/UK/AU, so mid-day ET reaches US morning-to-afternoon and UK evening):
+3. Otherwise use the next free slot. **ONLY these three slots, never any other day or time** (user rule 2026-12-06; Friday dropped as the weakest day, replaced by Thursday, chosen by research, no need to ask). Times are ET, for the ICP (English-speaking creators across US/CA/UK/AU: mid-day ET reaches US morning-to-afternoon and UK evening). Skip any slot already taken in `GET /posts`:
    | Day | Time | Why |
    |---|---|---|
-   | Mon | **2:00 pm ET** | Sprout Social Reels window Mon 2-4 pm; Later (975k Reels) and Adobe both rank Monday best for Reels |
-   | Wed | **12:30 pm ET** | Buffer (9.6M posts) ranks Wednesday the best day, Wed noon a top slot; Sprout Wed 12-9 pm; Adobe: noon-2 pm gets the most views |
-   | Fri | **12:30 pm ET** | HubSpot: 9 am-12 pm, Friday highest engagement; weakest day in the big studies, so keep it as a midday slot, not evening |
-   - Second choice (same day): **6:00 pm ET** (Buffer: Reels do best 6-11 pm; Sprout Wed to 9 pm).
-   - Avoid weekends and US mornings before 9 am ET.
-   - **Evidence is mixed** (large studies disagree; most are not Reels-only or ICP-specific). Treat these as a starting point: once `best-time` returns data from our own posts (1 post so far), or Instagram Insights shows the account's own peaks, switch to those.
-   - Sources: [Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram/), [Later](https://later.com/blog/best-time-to-post-on-instagram/), [Sprout Social](https://sproutsocial.com/best-times-to-post/instagram-media), [Adobe](https://www.adobe.com/express/learn/blog/best-times-to-post-instagram-reels), [HubSpot](https://blog.hubspot.com/marketing/instagram-best-time-post).
+   | Mon | **2:00 pm ET** | Sprout Social: Mon 2-4 pm; Later ranks Monday best for Reels, Adobe also |
+   | Wed | **12:30 pm ET** | Buffer (9.6M posts): Wednesday best day, noon a top slot; Sprout Wed 12-9 pm; many studies rank Wed first |
+   | Thu | **12:30 pm ET** | Buffer: Wed and Thu are the two best days; Sprout: Thu 12-2 pm |
+   - No second-choice times, no Tue/Fri/weekend, no evening or morning slots. If all three slots of a week are taken, use the next week's.
+   - **Evidence is mixed** (vendor studies disagree; few are Reels-only or ICP-specific). If the user's own Instagram Insights or `best-time` later show different peaks, tell the user and let them change the slots; do not switch on your own.
+   - Sources: [Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram/), [Later](https://later.com/blog/best-time-to-post-on-instagram/), [Sprout Social](https://sproutsocial.com/insights/best-times-to-post-on-instagram/), [Adobe](https://www.adobe.com/express/learn/blog/best-times-to-post-instagram-reels), [Sendible summary of Buffer 2026](https://www.sendible.com/insights/best-time-to-upload-reels-on-instagram).
 4. Write times in ET with the right offset for the date: EST is −05:00 from early November to mid-March, EDT is −04:00.
 
 ## Reply to the user
