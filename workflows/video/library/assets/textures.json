@@ -1,0 +1,82 @@
+{
+ "tex_tl_grunge_223.jpg": {
+  "source": "https://texturelabs.org/textures/grunge_223",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "halftone speckle, white",
+  "mean": 0.968,
+  "std": 0.102,
+  "sat": 0.0,
+  "coloured": false,
+  "class": "light"
+ },
+ "tex_tl_grunge_222.jpg": {
+  "source": "https://texturelabs.org/textures/grunge_222",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "detailed scratched concrete, mid grey",
+  "mean": 0.501,
+  "std": 0.127,
+  "sat": 0.0,
+  "coloured": false,
+  "class": "neutral"
+ },
+ "tex_tl_grunge_221.jpg": {
+  "source": "https://texturelabs.org/textures/grunge_221",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "detailed concrete/plaster, light grey",
+  "mean": 0.794,
+  "std": 0.113,
+  "sat": 0.0,
+  "coloured": false,
+  "class": "light"
+ },
+ "tex_tl_grunge_267.jpg": {
+  "source": "https://texturelabs.org/textures/grunge_267",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "fine paper grain, light grey",
+  "mean": 0.711,
+  "std": 0.062,
+  "sat": 0.0,
+  "coloured": false,
+  "class": "light"
+ },
+ "tex_tl_cmykdotspattern.jpg": {
+  "source": "https://texturelabs.org/textures/cmykdotspattern",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "CMYK halftone dot pattern",
+  "mean": 0.327,
+  "std": 0.095,
+  "sat": 0.266,
+  "coloured": true,
+  "class": "neutral"
+ },
+ "tex_tl_film_185.jpg": {
+  "source": "https://texturelabs.org/textures/film_185",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "film scratches/dust on black",
+  "mean": 0.149,
+  "std": 0.056,
+  "sat": 0.0,
+  "coloured": false,
+  "class": "dark"
+ },
+ "tex_tl_grunge_289.jpg": {
+  "source": "https://texturelabs.org/textures/grunge_289",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "fine dark grain",
+  "mean": 0.112,
+  "std": 0.022,
+  "sat": 0.0,
+  "coloured": false,
+  "class": "dark"
+ },
+ "tex_tl_atmosphere_129.jpg": {
+  "source": "https://texturelabs.org/textures/atmosphere_129",
+  "licence": "Texturelabs Terms of Use: free for video/commercial use; NO redistribution (not committed to git; re-fetch from source)",
+  "desc": "bokeh dust specks on black",
+  "mean": 0.025,
+  "std": 0.023,
+  "sat": 0.358,
+  "coloured": true,
+  "class": "dark"
+ }
+}

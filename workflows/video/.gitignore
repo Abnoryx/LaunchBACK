@@ -6,3 +6,6 @@ node_modules/
 !library/previews/*.mp4
 !library/previews/*.jpg
 scratch/tmp*/
+
+# Texturelabs.org textures: licence forbids redistribution (even free) and this repo is public -> never commit them
+library/assets/tex_tl_*

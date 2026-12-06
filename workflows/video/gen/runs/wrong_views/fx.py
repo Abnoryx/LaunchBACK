@@ -4,7 +4,7 @@ never to the scene templates. Technique sources: workflows/video/study/v1..v6.md
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 from library import aeb
-import params as PR
+from gen import params as PR; PR.use(os.path.dirname(os.path.abspath(__file__)))
 from library.aeb import K, fx, gaussian, OVERLAY, SCREEN, PIN_LIGHT
 
 F = 30.0

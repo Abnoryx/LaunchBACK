@@ -5,10 +5,17 @@ levels ({ib, ga, iw, ob, ow} like AE Levels), curves ({pts: [[x, y]...]} 0-255).
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 REG = {}
-try:
-    OVR = json.load(open(os.path.join(HERE, 'params_overrides.json')))
-except (OSError, ValueError):
-    OVR = {}
+OVR = {}
+
+
+def use(run_dir):
+    """point the registry at a run folder (gen/runs/<run>): reads its params_overrides.json, dump() writes its params_schema.json"""
+    global HERE, OVR
+    HERE = run_dir
+    try:
+        OVR = json.load(open(os.path.join(HERE, 'params_overrides.json')))
+    except (OSError, ValueError):
+        OVR = {}
 
 
 def param(id, default, label, group, type='slider', lo=0, hi=100, step=1, choices=None, hist=None):

@@ -8,30 +8,36 @@ before the master comp exists, so references are bumped (bump) when a layer is i
 import json, math, os, sys
 import numpy as np
 from PIL import Image
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from library import aeb
-import params as PR
+from gen import params as PR
 from library.aeb import K, fx, P, MULTIPLY, SCREEN, OVERLAY, LIGHTEN, DARKEN, SOFT_LIGHT, HARD_LIGHT
 
 F = 30.0
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, '..', '..', '..', 'library', 'assets')
+ASSETS = os.path.join(HERE, '..', 'library', 'assets')
 BLENDS = {'MULTIPLY': MULTIPLY, 'SCREEN': SCREEN, 'OVERLAY': OVERLAY, 'LIGHTEN': LIGHTEN, 'DARKEN': DARKEN, 'SOFT_LIGHT': SOFT_LIGHT, 'HARD_LIGHT': HARD_LIGHT}
 BY_CLASS = {'dark': ('SCREEN', 'LIGHTEN'), 'light': ('MULTIPLY', 'DARKEN'), 'neutral': ('OVERLAY', 'SOFT_LIGHT', 'HARD_LIGHT')}
 
 
 def stats(file):
-    a = np.asarray(Image.open(os.path.join(ASSETS, file)).convert('L').resize((480, 320)), dtype=float) / 255
+    """class from the NEUTRALISED texture (user rule: coloured textures are desaturated first); `coloured` -> a Tint (saturation 0) effect is added"""
+    im = Image.open(os.path.join(ASSETS, file)).convert('RGB').resize((480, 320))
+    a = np.asarray(im.convert('L'), dtype=float) / 255
+    sat = float(np.asarray(im.convert('HSV'))[..., 1].mean() / 255)
     m = float(a.mean())
-    return {'mean': round(m, 3), 'std': round(float(a.std()), 3), 'class': 'dark' if m < 0.30 else 'light' if m > 0.62 else 'neutral'}
+    return {'mean': round(m, 3), 'std': round(float(a.std()), 3), 'sat': round(sat, 3), 'coloured': sat > 0.12,
+            'class': 'dark' if m < 0.30 else 'light' if m > 0.62 else 'neutral'}
 
 
-def levels_default(file, cls):
-    """neutral textures are re-centred so their mean sits on 0.5 (overlay/soft/hard light do nothing at exactly 0.5) and stretched; dark/light: contrast only"""
+def curve_default(file, cls):
+    """Curves is the ONLY strength control (user, AE Curves panel). Neutral textures: pull the mean to mid grey (overlay/soft/hard light do
+    nothing at exactly 0.5) with a gentle S; dark/light textures: identity (their blend modes already key on black/white)."""
     s = stats(file)
     if cls == 'neutral':
-        return {'ib': 20, 'iw': 235, 'ga': round(math.log(max(s['mean'], 0.05)) / math.log(0.5), 3), 'ob': 0, 'ow': 255}
-    return {'ib': 0, 'iw': 255, 'ga': 1.0, 'ob': 0, 'ow': 255}
+        m = int(round(min(0.8, max(0.2, s['mean'])) * 255))
+        return {'pts': [[0, 0], [m, 128], [255, 255]]}
+    return {'pts': [[0, 0], [255, 255]]}
 
 
 def hist(file, n=48):
@@ -40,7 +46,7 @@ def hist(file, n=48):
     return [round(x / h.max(), 3) for x in h]
 
 
-def levels_fx(lv):
+def levels_fx(lv):  # kept for old projects only; the texture pass uses Curves
     return fx('ADBE Pro Levels2', 'Levels', **{'0003': lv['ib'], '0004': lv['iw'], '0005': lv['ga'], '0006': lv['ob'], '0007': lv['ow']})
 
 
@@ -88,8 +94,10 @@ def texture_layer(c, proj, file, w, h, blend, lv, t0, t1, anim=None, scale=170, 
             if pr['m'] in ('ADBE Position', 'ADBE Rotate Z'): pr['x'] = 'loopOut("cycle")'
     else:
         c.transform(L, pos=base_p, anchor=[w / 2, h / 2], scale=[scale, scale], rot=base_r)
-    effs = [levels_fx(lv)]
-    if curves and curves.get('pts') != IDENT:
+    effs = []
+    if stats(file)['coloured']:                                   # saturation 0: Tint maps black->black, white->white at 100 %
+        effs.append(fx('ADBE Tint', 'Tint', **{'0001': [0, 0, 0, 1], '0002': [1, 1, 1, 1], '0003': 100}))
+    if curves:
         effs.append(fx('ADBE CurvesCustom', 'Curves'))
         effs[-1]['c'] = [P('Curve', 'ADBE CurvesCustom-0001', v={'_curves': 1, 'channels': {'rgb': curves['pts'], 'red': IDENT, 'green': IDENT, 'blue': IDENT}})]
     c.effects(L, *effs)
@@ -110,8 +118,8 @@ def _controls(pid, grp, file, e, fg):
     cls = stats(file)['class']
     on = PR.param(pid + '.on', True, 'Texture on', grp, 'toggle')
     blend = PR.param(pid + '.blend', e.get('blend') or BY_CLASS[cls][0], 'Blend mode (by texture colour)', grp, 'select', choices=list(BLENDS))
-    lv = PR.param(pid + '.levels', {**levels_default(file, cls), **e.get('levels', {})}, 'Levels (luminance)', grp, 'levels', hist=hist(file))
-    cu = PR.param(pid + '.curves', {'pts': IDENT}, 'Curves', grp, 'curves')
+    lv = None
+    cu = PR.param(pid + '.curves', curve_default(file, cls), 'Curves (luminance)', grp, 'curves', hist=hist(file))
     disp = PR.param(pid + '.disp', e.get('disp', 3), 'Displacement (px)', grp, 'slider', 0, 20, 0.5) if fg else 0
     an = e.get('anim')
     animate = PR.param(pid + '.animate', bool(an), 'Animate texture (hold keys + loop)', grp, 'toggle')
@@ -125,9 +133,9 @@ def apply(parts, proj, plan, only=None):
     """plan: {"scenes": {S1: {"bg": {...}, "fg": [{"layer": i, ...}]}}}"""
     for c, t0, dur in parts:
         sp = plan.get('scenes', {}).get(c.name)
-        if not sp or (only and c.name not in only): continue
+        if not sp or sp.get('texture') is False or (only and c.name not in only): continue
         fg = sorted(sp.get('fg', []), key=lambda e: -e['layer'])     # bottom-up: earlier inserts only shift what is below
-        targets = [(c.layers[e['layer']], e) for e in fg]
+        targets = [(c.layers[e['layer']], e) for e in fg if e.get('texture') is not False]
         for L, e in targets:
             file = e['tex']
             on, blend, lv, cu, disp, anim, scale = _controls(f"{c.name}.fg{e['layer']}", f"{c.name} / {L['name']}" + (f" '{(L.get('text') or {}).get('text')}'" if L.get('text') else ''), file, e, True)
@@ -140,7 +148,7 @@ def apply(parts, proj, plan, only=None):
             if disp > 0:
                 add_effect(L, fx('ADBE Displacement Map', 'Displacement Map', **{'0001': c.layers.index(T) + 1, '0002': 6, '0003': disp, '0004': 6, '0005': disp}))
         bg = sp.get('bg')
-        if bg:
+        if bg and bg.get('texture') is not False:
             file = bg['tex']
             on, blend, lv, cu, _, anim, scale = _controls(f"{c.name}.bg", f"{c.name} / background", file, bg, False)
             if on:

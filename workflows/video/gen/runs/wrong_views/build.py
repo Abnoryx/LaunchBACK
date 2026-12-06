@@ -57,7 +57,7 @@ def build(FX=(), first5=False, out_name='wv_tpl.json'):
     if first5: parts = parts[:5]; t = parts[-1][1] + parts[-1][2]
     if 'dof' in FX: FXM.scene_dof(parts)
     if 'texbg' in FX or 'texfg' in FX:
-        import tex
+        from gen import tex
         plan = json.load(open(os.path.join(HERE, 'tex_plan.json')))
         for sc in plan['scenes'].values():
             if 'texbg' not in FX: sc.pop('bg', None)
@@ -76,7 +76,7 @@ def build(FX=(), first5=False, out_name='wv_tpl.json'):
     d = json.load(open(out)); FXM.post(d, FX); FXM.raw_params(d, [c.name for c, _, _ in parts]) if os.environ.get('WV_RAW') or FX else None; n = palette_swap.apply(d)
     txt = json.dumps(d).replace('KODAK PORTRA 400', 'LAUNCH.BACK 400').replace('earnera.co', 'launch.back')   # no third-party marks
     open(out, 'w').write(txt)
-    import params; params.dump()
+    from gen import params; params.dump()
     print(out, f'{t:.2f}s', 'recoloured', n)
     if out_name != 'wv_tpl.json': return
     json.dump({'names': [c.name for c, _, _ in parts], 'starts': [round(t0, 3) for _, t0, _ in parts], 'durs': [round(d_, 3) for _, _, d_ in parts]}, open(os.path.join(HERE, 'scenes.json'), 'w'))

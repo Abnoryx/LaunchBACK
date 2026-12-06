@@ -1,5 +1,174 @@
 [
  {
+  "id": "S1.fg43.on",
+  "label": "Texture on",
+  "group": "S1 / prop",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S1.fg43.blend",
+  "label": "Blend mode (by texture colour)",
+  "group": "S1 / prop",
+  "type": "select",
+  "default": "MULTIPLY",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "MULTIPLY",
+   "SCREEN",
+   "OVERLAY",
+   "LIGHTEN",
+   "DARKEN",
+   "SOFT_LIGHT",
+   "HARD_LIGHT"
+  ],
+  "value": "MULTIPLY"
+ },
+ {
+  "id": "S1.fg43.curves",
+  "label": "Curves (luminance)",
+  "group": "S1 / prop",
+  "type": "curves",
+  "default": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  },
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003,
+   0.004,
+   0.006,
+   0.007,
+   0.012,
+   0.015,
+   0.02,
+   0.032,
+   0.035,
+   0.046,
+   0.071,
+   0.077,
+   0.098,
+   0.154,
+   0.152,
+   0.189,
+   0.277,
+   0.287,
+   0.341,
+   0.479,
+   0.467,
+   0.542,
+   0.74,
+   0.686,
+   0.762,
+   0.974,
+   0.846,
+   0.862,
+   1.0,
+   0.746,
+   0.579,
+   0.436,
+   0.104,
+   0.017
+  ],
+  "value": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  }
+ },
+ {
+  "id": "S1.fg43.disp",
+  "label": "Displacement (px)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 20,
+  "step": 0.5,
+  "value": 2
+ },
+ {
+  "id": "S1.fg43.animate",
+  "label": "Animate texture (hold keys + loop)",
+  "group": "S1 / prop",
+  "type": "toggle",
+  "default": false,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": false
+ },
+ {
+  "id": "S1.fg43.step",
+  "label": "Hold length (frames)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 6,
+  "lo": 3,
+  "hi": 20,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "S1.fg43.seed",
+  "label": "Pose seed",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 1,
+  "lo": 1,
+  "hi": 99,
+  "step": 1,
+  "value": 1
+ },
+ {
+  "id": "S1.fg43.scale",
+  "label": "Texture scale (%)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 220,
+  "lo": 100,
+  "hi": 400,
+  "step": 5,
+  "value": 220
+ },
+ {
   "id": "S1.fg10.on",
   "label": "Texture on",
   "group": "S1 / q2 'views. Zero sales.'",
@@ -15,7 +184,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S1 / q2 'views. Zero sales.'",
   "type": "select",
-  "default": "SOFT_LIGHT",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -28,84 +197,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "SOFT_LIGHT"
- },
- {
-  "id": "S1.fg10.levels",
-  "label": "Levels (luminance)",
-  "group": "S1 / q2 'views. Zero sales.'",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S1.fg10.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S1 / q2 'views. Zero sales.'",
   "type": "curves",
   "default": {
@@ -123,6 +219,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.003,
+   0.01,
+   0.025,
+   0.082,
+   0.154,
+   0.272,
+   0.542,
+   0.635,
+   0.756,
+   1.0,
+   0.817,
+   0.734,
+   0.728,
+   0.427,
+   0.3,
+   0.204,
+   0.09,
+   0.04,
+   0.018,
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
   "value": {
    "pts": [
     [
@@ -185,11 +331,11 @@
   "label": "Texture scale (%)",
   "group": "S1 / q2 'views. Zero sales.'",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S1.fg8.on",
@@ -207,7 +353,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S1 / hero 'MILLION'",
   "type": "select",
-  "default": "SOFT_LIGHT",
+  "default": "OVERLAY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -220,19 +366,28 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "SOFT_LIGHT"
+  "value": "OVERLAY"
  },
  {
-  "id": "S1.fg8.levels",
-  "label": "Levels (luminance)",
+  "id": "S1.fg8.curves",
+  "label": "Curves (luminance)",
   "group": "S1 / hero 'MILLION'",
-  "type": "levels",
+  "type": "curves",
   "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     83,
+     128
+    ],
+    [
+     255,
+     255
+    ]
+   ]
   },
   "lo": 0,
   "hi": 100,
@@ -240,38 +395,38 @@
   "hist": [
    0.0,
    0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
+   0.001,
+   0.008,
+   0.022,
+   0.049,
+   0.124,
+   0.179,
+   0.269,
+   0.466,
+   0.502,
+   0.602,
+   0.855,
+   0.802,
+   0.839,
    1.0,
-   0.864,
+   0.804,
+   0.746,
    0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
+   0.551,
+   0.457,
+   0.44,
+   0.269,
+   0.207,
+   0.174,
+   0.098,
+   0.068,
+   0.048,
+   0.026,
+   0.012,
+   0.008,
+   0.003,
+   0.001,
+   0.001,
    0.0,
    0.0,
    0.0,
@@ -288,38 +443,14 @@
    0.0
   ],
   "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S1.fg8.curves",
-  "label": "Curves",
-  "group": "S1 / hero 'MILLION'",
-  "type": "curves",
-  "default": {
    "pts": [
     [
      0,
      0
     ],
     [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
+     83,
+     128
     ],
     [
      255,
@@ -355,6 +486,164 @@
   "label": "Hold length (frames)",
   "group": "S1 / hero 'MILLION'",
   "type": "slider",
+  "default": 6,
+  "lo": 3,
+  "hi": 20,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "S1.fg8.seed",
+  "label": "Pose seed",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 12,
+  "lo": 1,
+  "hi": 99,
+  "step": 1,
+  "value": 12
+ },
+ {
+  "id": "S1.fg8.scale",
+  "label": "Texture scale (%)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 200,
+  "lo": 100,
+  "hi": 400,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S1.bg.on",
+  "label": "Texture on",
+  "group": "S1 / background",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S1.bg.blend",
+  "label": "Blend mode (by texture colour)",
+  "group": "S1 / background",
+  "type": "select",
+  "default": "MULTIPLY",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "MULTIPLY",
+   "SCREEN",
+   "OVERLAY",
+   "LIGHTEN",
+   "DARKEN",
+   "SOFT_LIGHT",
+   "HARD_LIGHT"
+  ],
+  "value": "MULTIPLY"
+ },
+ {
+  "id": "S1.bg.curves",
+  "label": "Curves (luminance)",
+  "group": "S1 / background",
+  "type": "curves",
+  "default": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  },
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "hist": [
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.001,
+   0.002,
+   0.002,
+   0.002,
+   0.003,
+   0.003,
+   0.003,
+   0.003,
+   0.004,
+   0.004,
+   0.004,
+   0.005,
+   0.005,
+   0.007,
+   0.009,
+   0.008,
+   0.01,
+   0.014,
+   0.015,
+   0.019,
+   0.033,
+   0.053,
+   1.0
+  ],
+  "value": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  }
+ },
+ {
+  "id": "S1.bg.animate",
+  "label": "Animate texture (hold keys + loop)",
+  "group": "S1 / background",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S1.bg.step",
+  "label": "Hold length (frames)",
+  "group": "S1 / background",
+  "type": "slider",
   "default": 8,
   "lo": 3,
   "hi": 20,
@@ -362,9 +651,9 @@
   "value": 8
  },
  {
-  "id": "S1.fg8.seed",
+  "id": "S1.bg.seed",
   "label": "Pose seed",
-  "group": "S1 / hero 'MILLION'",
+  "group": "S1 / background",
   "type": "slider",
   "default": 11,
   "lo": 1,
@@ -373,15 +662,15 @@
   "value": 11
  },
  {
-  "id": "S1.fg8.scale",
+  "id": "S1.bg.scale",
   "label": "Texture scale (%)",
-  "group": "S1 / hero 'MILLION'",
+  "group": "S1 / background",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "S2.fg16.on",
@@ -399,7 +688,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S2 / accent 'people'",
   "type": "select",
-  "default": "SOFT_LIGHT",
+  "default": "OVERLAY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -412,19 +701,28 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "SOFT_LIGHT"
+  "value": "OVERLAY"
  },
  {
-  "id": "S2.fg16.levels",
-  "label": "Levels (luminance)",
+  "id": "S2.fg16.curves",
+  "label": "Curves (luminance)",
   "group": "S2 / accent 'people'",
-  "type": "levels",
+  "type": "curves",
   "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     83,
+     128
+    ],
+    [
+     255,
+     255
+    ]
+   ]
   },
   "lo": 0,
   "hi": 100,
@@ -432,38 +730,38 @@
   "hist": [
    0.0,
    0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
+   0.001,
+   0.008,
+   0.022,
+   0.049,
+   0.124,
+   0.179,
+   0.269,
+   0.466,
+   0.502,
+   0.602,
+   0.855,
+   0.802,
+   0.839,
    1.0,
-   0.864,
+   0.804,
+   0.746,
    0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
+   0.551,
+   0.457,
+   0.44,
+   0.269,
+   0.207,
+   0.174,
+   0.098,
+   0.068,
+   0.048,
+   0.026,
+   0.012,
+   0.008,
+   0.003,
+   0.001,
+   0.001,
    0.0,
    0.0,
    0.0,
@@ -480,38 +778,14 @@
    0.0
   ],
   "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S2.fg16.curves",
-  "label": "Curves",
-  "group": "S2 / accent 'people'",
-  "type": "curves",
-  "default": {
    "pts": [
     [
      0,
      0
     ],
     [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
+     83,
+     128
     ],
     [
      255,
@@ -525,55 +799,55 @@
   "label": "Displacement (px)",
   "group": "S2 / accent 'people'",
   "type": "slider",
-  "default": 2,
+  "default": 3,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 2
+  "value": 3
  },
  {
   "id": "S2.fg16.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S2 / accent 'people'",
   "type": "toggle",
-  "default": false,
+  "default": true,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": false
+  "value": true
  },
  {
   "id": "S2.fg16.step",
   "label": "Hold length (frames)",
   "group": "S2 / accent 'people'",
   "type": "slider",
-  "default": 6,
+  "default": 5,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 6
+  "value": 5
  },
  {
   "id": "S2.fg16.seed",
   "label": "Pose seed",
   "group": "S2 / accent 'people'",
   "type": "slider",
-  "default": 1,
+  "default": 23,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 1
+  "value": 23
  },
  {
   "id": "S2.fg16.scale",
   "label": "Texture scale (%)",
   "group": "S2 / accent 'people'",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "S2.fg15.on",
@@ -591,7 +865,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S2 / term 'WRONG'",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -604,84 +878,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S2.fg15.levels",
-  "label": "Levels (luminance)",
-  "group": "S2 / term 'WRONG'",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S2.fg15.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S2 / term 'WRONG'",
   "type": "curves",
   "default": {
@@ -699,6 +900,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.001,
+   0.002,
+   0.002,
+   0.002,
+   0.003,
+   0.003,
+   0.003,
+   0.003,
+   0.004,
+   0.004,
+   0.004,
+   0.005,
+   0.005,
+   0.007,
+   0.009,
+   0.008,
+   0.01,
+   0.014,
+   0.015,
+   0.019,
+   0.033,
+   0.053,
+   1.0
+  ],
   "value": {
    "pts": [
     [
@@ -739,16 +990,174 @@
   "label": "Hold length (frames)",
   "group": "S2 / term 'WRONG'",
   "type": "slider",
-  "default": 8,
+  "default": 5,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 8
+  "value": 5
  },
  {
   "id": "S2.fg15.seed",
   "label": "Pose seed",
   "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 22,
+  "lo": 1,
+  "hi": 99,
+  "step": 1,
+  "value": 22
+ },
+ {
+  "id": "S2.fg15.scale",
+  "label": "Texture scale (%)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 200,
+  "lo": 100,
+  "hi": 400,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S2.bg.on",
+  "label": "Texture on",
+  "group": "S2 / background",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S2.bg.blend",
+  "label": "Blend mode (by texture colour)",
+  "group": "S2 / background",
+  "type": "select",
+  "default": "MULTIPLY",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "MULTIPLY",
+   "SCREEN",
+   "OVERLAY",
+   "LIGHTEN",
+   "DARKEN",
+   "SOFT_LIGHT",
+   "HARD_LIGHT"
+  ],
+  "value": "MULTIPLY"
+ },
+ {
+  "id": "S2.bg.curves",
+  "label": "Curves (luminance)",
+  "group": "S2 / background",
+  "type": "curves",
+  "default": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  },
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003,
+   0.004,
+   0.006,
+   0.007,
+   0.012,
+   0.015,
+   0.02,
+   0.032,
+   0.035,
+   0.046,
+   0.071,
+   0.077,
+   0.098,
+   0.154,
+   0.152,
+   0.189,
+   0.277,
+   0.287,
+   0.341,
+   0.479,
+   0.467,
+   0.542,
+   0.74,
+   0.686,
+   0.762,
+   0.974,
+   0.846,
+   0.862,
+   1.0,
+   0.746,
+   0.579,
+   0.436,
+   0.104,
+   0.017
+  ],
+  "value": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  }
+ },
+ {
+  "id": "S2.bg.animate",
+  "label": "Animate texture (hold keys + loop)",
+  "group": "S2 / background",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S2.bg.step",
+  "label": "Hold length (frames)",
+  "group": "S2 / background",
+  "type": "slider",
+  "default": 5,
+  "lo": 3,
+  "hi": 20,
+  "step": 1,
+  "value": 5
+ },
+ {
+  "id": "S2.bg.seed",
+  "label": "Pose seed",
+  "group": "S2 / background",
   "type": "slider",
   "default": 21,
   "lo": 1,
@@ -757,15 +1166,15 @@
   "value": 21
  },
  {
-  "id": "S2.fg15.scale",
+  "id": "S2.bg.scale",
   "label": "Texture scale (%)",
-  "group": "S2 / term 'WRONG'",
+  "group": "S2 / background",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S3.fg6.on",
@@ -783,7 +1192,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S3 / big 'OUT'",
   "type": "select",
-  "default": "HARD_LIGHT",
+  "default": "OVERLAY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -796,19 +1205,28 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "HARD_LIGHT"
+  "value": "OVERLAY"
  },
  {
-  "id": "S3.fg6.levels",
-  "label": "Levels (luminance)",
+  "id": "S3.fg6.curves",
+  "label": "Curves (luminance)",
   "group": "S3 / big 'OUT'",
-  "type": "levels",
+  "type": "curves",
   "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     255,
+     255
+    ]
+   ]
   },
   "lo": 0,
   "hi": 100,
@@ -821,81 +1239,57 @@
    0.0,
    0.0,
    0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
+   0.001,
+   0.001,
+   0.011,
+   0.03,
+   0.093,
+   0.244,
+   0.322,
+   0.404,
+   0.545,
+   0.505,
+   0.542,
+   0.73,
+   0.693,
+   0.773,
+   0.998,
+   0.845,
+   0.836,
    1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
+   0.801,
+   0.759,
+   0.865,
+   0.657,
+   0.608,
+   0.658,
+   0.507,
+   0.458,
+   0.48,
+   0.287,
+   0.183,
+   0.117,
+   0.043,
+   0.026,
+   0.015,
+   0.007,
+   0.004,
+   0.003,
+   0.003,
    0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
+   0.002,
+   0.001,
+   0.004
   ],
   "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S3.fg6.curves",
-  "label": "Curves",
-  "group": "S3 / big 'OUT'",
-  "type": "curves",
-  "default": {
    "pts": [
     [
      0,
      0
     ],
     [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
+     128,
+     128
     ],
     [
      255,
@@ -909,11 +1303,11 @@
   "label": "Displacement (px)",
   "group": "S3 / big 'OUT'",
   "type": "slider",
-  "default": 4,
+  "default": 3,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 4
+  "value": 3
  },
  {
   "id": "S3.fg6.animate",
@@ -931,11 +1325,11 @@
   "label": "Hold length (frames)",
   "group": "S3 / big 'OUT'",
   "type": "slider",
-  "default": 5,
+  "default": 7,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 5
+  "value": 7
  },
  {
   "id": "S3.fg6.seed",
@@ -953,11 +1347,11 @@
   "label": "Texture scale (%)",
   "group": "S3 / big 'OUT'",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S3.fg5.on",
@@ -991,16 +1385,25 @@
   "value": "OVERLAY"
  },
  {
-  "id": "S3.fg5.levels",
-  "label": "Levels (luminance)",
+  "id": "S3.fg5.curves",
+  "label": "Curves (luminance)",
   "group": "S3 / big rim 'OUT'",
-  "type": "levels",
+  "type": "curves",
   "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     255,
+     255
+    ]
+   ]
   },
   "lo": 0,
   "hi": 100,
@@ -1013,81 +1416,57 @@
    0.0,
    0.0,
    0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
+   0.001,
+   0.001,
+   0.011,
+   0.03,
+   0.093,
+   0.244,
+   0.322,
+   0.404,
+   0.545,
+   0.505,
+   0.542,
+   0.73,
+   0.693,
+   0.773,
+   0.998,
+   0.845,
+   0.836,
    1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
+   0.801,
+   0.759,
+   0.865,
+   0.657,
+   0.608,
+   0.658,
+   0.507,
+   0.458,
+   0.48,
+   0.287,
+   0.183,
+   0.117,
+   0.043,
+   0.026,
+   0.015,
+   0.007,
+   0.004,
+   0.003,
+   0.003,
    0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
+   0.002,
+   0.001,
+   0.004
   ],
   "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S3.fg5.curves",
-  "label": "Curves",
-  "group": "S3 / big rim 'OUT'",
-  "type": "curves",
-  "default": {
    "pts": [
     [
      0,
      0
     ],
     [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
+     128,
+     128
     ],
     [
      255,
@@ -1123,11 +1502,11 @@
   "label": "Hold length (frames)",
   "group": "S3 / big rim 'OUT'",
   "type": "slider",
-  "default": 5,
+  "default": 7,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 5
+  "value": 7
  },
  {
   "id": "S3.fg5.seed",
@@ -1145,203 +1524,11 @@
   "label": "Texture scale (%)",
   "group": "S3 / big rim 'OUT'",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
- },
- {
-  "id": "S3.fg1.on",
-  "label": "Texture on",
-  "group": "S3 / panel words 'then'",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S3.fg1.blend",
-  "label": "Blend mode (by texture colour)",
-  "group": "S3 / panel words 'then'",
-  "type": "select",
-  "default": "SOFT_LIGHT",
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "choices": [
-   "MULTIPLY",
-   "SCREEN",
-   "OVERLAY",
-   "LIGHTEN",
-   "DARKEN",
-   "SOFT_LIGHT",
-   "HARD_LIGHT"
-  ],
-  "value": "SOFT_LIGHT"
- },
- {
-  "id": "S3.fg1.levels",
-  "label": "Levels (luminance)",
-  "group": "S3 / panel words 'then'",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S3.fg1.curves",
-  "label": "Curves",
-  "group": "S3 / panel words 'then'",
-  "type": "curves",
-  "default": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  }
- },
- {
-  "id": "S3.fg1.disp",
-  "label": "Displacement (px)",
-  "group": "S3 / panel words 'then'",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 20,
-  "step": 0.5,
-  "value": 2
- },
- {
-  "id": "S3.fg1.animate",
-  "label": "Animate texture (hold keys + loop)",
-  "group": "S3 / panel words 'then'",
-  "type": "toggle",
-  "default": false,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": false
- },
- {
-  "id": "S3.fg1.step",
-  "label": "Hold length (frames)",
-  "group": "S3 / panel words 'then'",
-  "type": "slider",
-  "default": 6,
-  "lo": 3,
-  "hi": 20,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "S3.fg1.seed",
-  "label": "Pose seed",
-  "group": "S3 / panel words 'then'",
-  "type": "slider",
-  "default": 1,
-  "lo": 1,
-  "hi": 99,
-  "step": 1,
-  "value": 1
- },
- {
-  "id": "S3.fg1.scale",
-  "label": "Texture scale (%)",
-  "group": "S3 / panel words 'then'",
-  "type": "slider",
-  "default": 170,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S3.bg.on",
@@ -1359,7 +1546,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S3 / background",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "SCREEN",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -1372,84 +1559,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S3.bg.levels",
-  "label": "Levels (luminance)",
-  "group": "S3 / background",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "SCREEN"
  },
  {
   "id": "S3.bg.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S3 / background",
   "type": "curves",
   "default": {
@@ -1467,6 +1581,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.001,
+   0.008,
+   0.03,
+   0.219,
+   0.849,
+   1.0,
+   0.558,
+   0.307,
+   0.169,
+   0.077,
+   0.043,
+   0.034,
+   0.021,
+   0.016,
+   0.014,
+   0.01,
+   0.008,
+   0.008,
+   0.006,
+   0.005,
+   0.004,
+   0.003,
+   0.003,
+   0.002,
+   0.002,
+   0.001,
+   0.002,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
   "value": {
    "pts": [
     [
@@ -1496,11 +1660,11 @@
   "label": "Hold length (frames)",
   "group": "S3 / background",
   "type": "slider",
-  "default": 5,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 5
+  "value": 6
  },
  {
   "id": "S3.bg.seed",
@@ -1518,587 +1682,11 @@
   "label": "Texture scale (%)",
   "group": "S3 / background",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
- },
- {
-  "id": "S4.fg11.on",
-  "label": "Texture on",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S4.fg11.blend",
-  "label": "Blend mode (by texture colour)",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "select",
-  "default": "HARD_LIGHT",
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "choices": [
-   "MULTIPLY",
-   "SCREEN",
-   "OVERLAY",
-   "LIGHTEN",
-   "DARKEN",
-   "SOFT_LIGHT",
-   "HARD_LIGHT"
-  ],
-  "value": "HARD_LIGHT"
- },
- {
-  "id": "S4.fg11.levels",
-  "label": "Levels (luminance)",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S4.fg11.curves",
-  "label": "Curves",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "curves",
-  "default": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  }
- },
- {
-  "id": "S4.fg11.disp",
-  "label": "Displacement (px)",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 20,
-  "step": 0.5,
-  "value": 5
- },
- {
-  "id": "S4.fg11.animate",
-  "label": "Animate texture (hold keys + loop)",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S4.fg11.step",
-  "label": "Hold length (frames)",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 3,
-  "hi": 20,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "S4.fg11.seed",
-  "label": "Pose seed",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 43,
-  "lo": 1,
-  "hi": 99,
-  "step": 1,
-  "value": 43
- },
- {
-  "id": "S4.fg11.scale",
-  "label": "Texture scale (%)",
-  "group": "S4 / hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 170,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 170
- },
- {
-  "id": "S4.fg10.on",
-  "label": "Texture on",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S4.fg10.blend",
-  "label": "Blend mode (by texture colour)",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "select",
-  "default": "HARD_LIGHT",
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "choices": [
-   "MULTIPLY",
-   "SCREEN",
-   "OVERLAY",
-   "LIGHTEN",
-   "DARKEN",
-   "SOFT_LIGHT",
-   "HARD_LIGHT"
-  ],
-  "value": "HARD_LIGHT"
- },
- {
-  "id": "S4.fg10.levels",
-  "label": "Levels (luminance)",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S4.fg10.curves",
-  "label": "Curves",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "curves",
-  "default": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  }
- },
- {
-  "id": "S4.fg10.disp",
-  "label": "Displacement (px)",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 20,
-  "step": 0.5,
-  "value": 5
- },
- {
-  "id": "S4.fg10.animate",
-  "label": "Animate texture (hold keys + loop)",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S4.fg10.step",
-  "label": "Hold length (frames)",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 3,
-  "hi": 20,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "S4.fg10.seed",
-  "label": "Pose seed",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 43,
-  "lo": 1,
-  "hi": 99,
-  "step": 1,
-  "value": 43
- },
- {
-  "id": "S4.fg10.scale",
-  "label": "Texture scale (%)",
-  "group": "S4 / hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 170,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 170
- },
- {
-  "id": "S4.fg9.on",
-  "label": "Texture on",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S4.fg9.blend",
-  "label": "Blend mode (by texture colour)",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "select",
-  "default": "HARD_LIGHT",
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "choices": [
-   "MULTIPLY",
-   "SCREEN",
-   "OVERLAY",
-   "LIGHTEN",
-   "DARKEN",
-   "SOFT_LIGHT",
-   "HARD_LIGHT"
-  ],
-  "value": "HARD_LIGHT"
- },
- {
-  "id": "S4.fg9.levels",
-  "label": "Levels (luminance)",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S4.fg9.curves",
-  "label": "Curves",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "curves",
-  "default": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
-    ],
-    [
-     255,
-     255
-    ]
-   ]
-  }
- },
- {
-  "id": "S4.fg9.disp",
-  "label": "Displacement (px)",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 20,
-  "step": 0.5,
-  "value": 5
- },
- {
-  "id": "S4.fg9.animate",
-  "label": "Animate texture (hold keys + loop)",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "toggle",
-  "default": true,
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": true
- },
- {
-  "id": "S4.fg9.step",
-  "label": "Hold length (frames)",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 3,
-  "hi": 20,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "S4.fg9.seed",
-  "label": "Pose seed",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "slider",
-  "default": 43,
-  "lo": 1,
-  "hi": 99,
-  "step": 1,
-  "value": 43
- },
- {
-  "id": "S4.fg9.scale",
-  "label": "Texture scale (%)",
-  "group": "S4 / hand_rim_open_red.png",
-  "type": "slider",
-  "default": 170,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "S4.fg7.on",
@@ -2116,7 +1704,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S4 / big 'never   stay'",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -2129,84 +1717,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S4.fg7.levels",
-  "label": "Levels (luminance)",
-  "group": "S4 / big 'never   stay'",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S4.fg7.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S4 / big 'never   stay'",
   "type": "curves",
   "default": {
@@ -2224,6 +1739,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.001,
+   0.002,
+   0.002,
+   0.002,
+   0.003,
+   0.003,
+   0.003,
+   0.003,
+   0.004,
+   0.004,
+   0.004,
+   0.005,
+   0.005,
+   0.007,
+   0.009,
+   0.008,
+   0.01,
+   0.014,
+   0.015,
+   0.019,
+   0.033,
+   0.053,
+   1.0
+  ],
   "value": {
    "pts": [
     [
@@ -2264,11 +1829,11 @@
   "label": "Hold length (frames)",
   "group": "S4 / big 'never   stay'",
   "type": "slider",
-  "default": 5,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 5
+  "value": 6
  },
  {
   "id": "S4.fg7.seed",
@@ -2286,11 +1851,11 @@
   "label": "Texture scale (%)",
   "group": "S4 / big 'never   stay'",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "S4.bg.on",
@@ -2308,7 +1873,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S4 / background",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "SCREEN",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -2321,84 +1886,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S4.bg.levels",
-  "label": "Levels (luminance)",
-  "group": "S4 / background",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "SCREEN"
  },
  {
   "id": "S4.bg.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S4 / background",
   "type": "curves",
   "default": {
@@ -2416,6 +1908,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   1.0,
+   0.471,
+   0.178,
+   0.081,
+   0.026,
+   0.01,
+   0.006,
+   0.002,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
   "value": {
    "pts": [
     [
@@ -2445,11 +1987,11 @@
   "label": "Hold length (frames)",
   "group": "S4 / background",
   "type": "slider",
-  "default": 5,
+  "default": 7,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 5
+  "value": 7
  },
  {
   "id": "S4.bg.seed",
@@ -2467,11 +2009,11 @@
   "label": "Texture scale (%)",
   "group": "S4 / background",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "S5.fg20.on",
@@ -2489,7 +2031,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / brand 'Big'",
   "type": "select",
-  "default": "SOFT_LIGHT",
+  "default": "OVERLAY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -2502,19 +2044,28 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "SOFT_LIGHT"
+  "value": "OVERLAY"
  },
  {
-  "id": "S5.fg20.levels",
-  "label": "Levels (luminance)",
+  "id": "S5.fg20.curves",
+  "label": "Curves (luminance)",
   "group": "S5 / brand 'Big'",
-  "type": "levels",
+  "type": "curves",
   "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     83,
+     128
+    ],
+    [
+     255,
+     255
+    ]
+   ]
   },
   "lo": 0,
   "hi": 100,
@@ -2522,38 +2073,38 @@
   "hist": [
    0.0,
    0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
+   0.001,
+   0.008,
+   0.022,
+   0.049,
+   0.124,
+   0.179,
+   0.269,
+   0.466,
+   0.502,
+   0.602,
+   0.855,
+   0.802,
+   0.839,
    1.0,
-   0.864,
+   0.804,
+   0.746,
    0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
+   0.551,
+   0.457,
+   0.44,
+   0.269,
+   0.207,
+   0.174,
+   0.098,
+   0.068,
+   0.048,
+   0.026,
+   0.012,
+   0.008,
+   0.003,
+   0.001,
+   0.001,
    0.0,
    0.0,
    0.0,
@@ -2570,38 +2121,14 @@
    0.0
   ],
   "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
- },
- {
-  "id": "S5.fg20.curves",
-  "label": "Curves",
-  "group": "S5 / brand 'Big'",
-  "type": "curves",
-  "default": {
    "pts": [
     [
      0,
      0
     ],
     [
-     255,
-     255
-    ]
-   ]
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "value": {
-   "pts": [
-    [
-     0,
-     0
+     83,
+     128
     ],
     [
      255,
@@ -2615,55 +2142,55 @@
   "label": "Displacement (px)",
   "group": "S5 / brand 'Big'",
   "type": "slider",
-  "default": 3,
+  "default": 2,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 3
+  "value": 2
  },
  {
   "id": "S5.fg20.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / brand 'Big'",
   "type": "toggle",
-  "default": true,
+  "default": false,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": true
+  "value": false
  },
  {
   "id": "S5.fg20.step",
   "label": "Hold length (frames)",
   "group": "S5 / brand 'Big'",
   "type": "slider",
-  "default": 9,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 9
+  "value": 6
  },
  {
   "id": "S5.fg20.seed",
   "label": "Pose seed",
   "group": "S5 / brand 'Big'",
   "type": "slider",
-  "default": 51,
+  "default": 1,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 51
+  "value": 1
  },
  {
   "id": "S5.fg20.scale",
   "label": "Texture scale (%)",
   "group": "S5 / brand 'Big'",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "S5.fg19.on",
@@ -2681,7 +2208,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / accent 'watching'",
   "type": "select",
-  "default": "SOFT_LIGHT",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -2694,84 +2221,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "SOFT_LIGHT"
- },
- {
-  "id": "S5.fg19.levels",
-  "label": "Levels (luminance)",
-  "group": "S5 / accent 'watching'",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S5.fg19.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S5 / accent 'watching'",
   "type": "curves",
   "default": {
@@ -2789,6 +2243,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.001,
+   0.002,
+   0.002,
+   0.002,
+   0.003,
+   0.003,
+   0.003,
+   0.003,
+   0.004,
+   0.004,
+   0.004,
+   0.005,
+   0.005,
+   0.007,
+   0.009,
+   0.008,
+   0.01,
+   0.014,
+   0.015,
+   0.019,
+   0.033,
+   0.053,
+   1.0
+  ],
   "value": {
    "pts": [
     [
@@ -2851,11 +2355,349 @@
   "label": "Texture scale (%)",
   "group": "S5 / accent 'watching'",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
+ },
+ {
+  "id": "S5.fg17.on",
+  "label": "Texture on",
+  "group": "S5 / l2 'who's'",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S5.fg17.blend",
+  "label": "Blend mode (by texture colour)",
+  "group": "S5 / l2 'who's'",
+  "type": "select",
+  "default": "MULTIPLY",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "MULTIPLY",
+   "SCREEN",
+   "OVERLAY",
+   "LIGHTEN",
+   "DARKEN",
+   "SOFT_LIGHT",
+   "HARD_LIGHT"
+  ],
+  "value": "MULTIPLY"
+ },
+ {
+  "id": "S5.fg17.curves",
+  "label": "Curves (luminance)",
+  "group": "S5 / l2 'who's'",
+  "type": "curves",
+  "default": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  },
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.003,
+   0.01,
+   0.025,
+   0.082,
+   0.154,
+   0.272,
+   0.542,
+   0.635,
+   0.756,
+   1.0,
+   0.817,
+   0.734,
+   0.728,
+   0.427,
+   0.3,
+   0.204,
+   0.09,
+   0.04,
+   0.018,
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "value": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  }
+ },
+ {
+  "id": "S5.fg17.disp",
+  "label": "Displacement (px)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 20,
+  "step": 0.5,
+  "value": 2
+ },
+ {
+  "id": "S5.fg17.animate",
+  "label": "Animate texture (hold keys + loop)",
+  "group": "S5 / l2 'who's'",
+  "type": "toggle",
+  "default": false,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": false
+ },
+ {
+  "id": "S5.fg17.step",
+  "label": "Hold length (frames)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 6,
+  "lo": 3,
+  "hi": 20,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "S5.fg17.seed",
+  "label": "Pose seed",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 1,
+  "lo": 1,
+  "hi": 99,
+  "step": 1,
+  "value": 1
+ },
+ {
+  "id": "S5.fg17.scale",
+  "label": "Texture scale (%)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 220,
+  "lo": 100,
+  "hi": 400,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg16.on",
+  "label": "Texture on",
+  "group": "S5 / l1 'check'",
+  "type": "toggle",
+  "default": true,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": true
+ },
+ {
+  "id": "S5.fg16.blend",
+  "label": "Blend mode (by texture colour)",
+  "group": "S5 / l1 'check'",
+  "type": "select",
+  "default": "MULTIPLY",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "MULTIPLY",
+   "SCREEN",
+   "OVERLAY",
+   "LIGHTEN",
+   "DARKEN",
+   "SOFT_LIGHT",
+   "HARD_LIGHT"
+  ],
+  "value": "MULTIPLY"
+ },
+ {
+  "id": "S5.fg16.curves",
+  "label": "Curves (luminance)",
+  "group": "S5 / l1 'check'",
+  "type": "curves",
+  "default": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  },
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.003,
+   0.01,
+   0.025,
+   0.082,
+   0.154,
+   0.272,
+   0.542,
+   0.635,
+   0.756,
+   1.0,
+   0.817,
+   0.734,
+   0.728,
+   0.427,
+   0.3,
+   0.204,
+   0.09,
+   0.04,
+   0.018,
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "value": {
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     255,
+     255
+    ]
+   ]
+  }
+ },
+ {
+  "id": "S5.fg16.disp",
+  "label": "Displacement (px)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 20,
+  "step": 0.5,
+  "value": 2
+ },
+ {
+  "id": "S5.fg16.animate",
+  "label": "Animate texture (hold keys + loop)",
+  "group": "S5 / l1 'check'",
+  "type": "toggle",
+  "default": false,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": false
+ },
+ {
+  "id": "S5.fg16.step",
+  "label": "Hold length (frames)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 6,
+  "lo": 3,
+  "hi": 20,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "S5.fg16.seed",
+  "label": "Pose seed",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 1,
+  "lo": 1,
+  "hi": 99,
+  "step": 1,
+  "value": 1
+ },
+ {
+  "id": "S5.fg16.scale",
+  "label": "Texture scale (%)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 220,
+  "lo": 100,
+  "hi": 400,
+  "step": 5,
+  "value": 220
  },
  {
   "id": "S5.fg11.on",
@@ -2873,7 +2715,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -2886,84 +2728,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S5.fg11.levels",
-  "label": "Levels (luminance)",
-  "group": "S5 / glove_cut_open_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S5.fg11.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "curves",
   "default": {
@@ -2981,6 +2750,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003,
+   0.004,
+   0.006,
+   0.007,
+   0.012,
+   0.015,
+   0.02,
+   0.032,
+   0.035,
+   0.046,
+   0.071,
+   0.077,
+   0.098,
+   0.154,
+   0.152,
+   0.189,
+   0.277,
+   0.287,
+   0.341,
+   0.479,
+   0.467,
+   0.542,
+   0.74,
+   0.686,
+   0.762,
+   0.974,
+   0.846,
+   0.862,
+   1.0,
+   0.746,
+   0.579,
+   0.436,
+   0.104,
+   0.017
+  ],
   "value": {
    "pts": [
     [
@@ -2999,55 +2818,55 @@
   "label": "Displacement (px)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "slider",
-  "default": 4,
+  "default": 0,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 4
+  "value": 0
  },
  {
   "id": "S5.fg11.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "toggle",
-  "default": true,
+  "default": false,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": true
+  "value": false
  },
  {
   "id": "S5.fg11.step",
   "label": "Hold length (frames)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "slider",
-  "default": 9,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 9
+  "value": 6
  },
  {
   "id": "S5.fg11.seed",
   "label": "Pose seed",
   "group": "S5 / glove_cut_open_red.png",
   "type": "slider",
-  "default": 52,
+  "default": 1,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 52
+  "value": 1
  },
  {
   "id": "S5.fg11.scale",
   "label": "Texture scale (%)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S5.fg10.on",
@@ -3065,7 +2884,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -3078,84 +2897,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S5.fg10.levels",
-  "label": "Levels (luminance)",
-  "group": "S5 / glove_cut_near_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S5.fg10.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "curves",
   "default": {
@@ -3173,6 +2919,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003,
+   0.004,
+   0.006,
+   0.007,
+   0.012,
+   0.015,
+   0.02,
+   0.032,
+   0.035,
+   0.046,
+   0.071,
+   0.077,
+   0.098,
+   0.154,
+   0.152,
+   0.189,
+   0.277,
+   0.287,
+   0.341,
+   0.479,
+   0.467,
+   0.542,
+   0.74,
+   0.686,
+   0.762,
+   0.974,
+   0.846,
+   0.862,
+   1.0,
+   0.746,
+   0.579,
+   0.436,
+   0.104,
+   0.017
+  ],
   "value": {
    "pts": [
     [
@@ -3191,55 +2987,55 @@
   "label": "Displacement (px)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "slider",
-  "default": 4,
+  "default": 0,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 4
+  "value": 0
  },
  {
   "id": "S5.fg10.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "toggle",
-  "default": true,
+  "default": false,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": true
+  "value": false
  },
  {
   "id": "S5.fg10.step",
   "label": "Hold length (frames)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "slider",
-  "default": 9,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 9
+  "value": 6
  },
  {
   "id": "S5.fg10.seed",
   "label": "Pose seed",
   "group": "S5 / glove_cut_near_red.png",
   "type": "slider",
-  "default": 52,
+  "default": 1,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 52
+  "value": 1
  },
  {
   "id": "S5.fg10.scale",
   "label": "Texture scale (%)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S5.fg9.on",
@@ -3257,7 +3053,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -3270,84 +3066,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S5.fg9.levels",
-  "label": "Levels (luminance)",
-  "group": "S5 / glove_cut_half_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S5.fg9.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "curves",
   "default": {
@@ -3365,6 +3088,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003,
+   0.004,
+   0.006,
+   0.007,
+   0.012,
+   0.015,
+   0.02,
+   0.032,
+   0.035,
+   0.046,
+   0.071,
+   0.077,
+   0.098,
+   0.154,
+   0.152,
+   0.189,
+   0.277,
+   0.287,
+   0.341,
+   0.479,
+   0.467,
+   0.542,
+   0.74,
+   0.686,
+   0.762,
+   0.974,
+   0.846,
+   0.862,
+   1.0,
+   0.746,
+   0.579,
+   0.436,
+   0.104,
+   0.017
+  ],
   "value": {
    "pts": [
     [
@@ -3383,55 +3156,55 @@
   "label": "Displacement (px)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "slider",
-  "default": 4,
+  "default": 0,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 4
+  "value": 0
  },
  {
   "id": "S5.fg9.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "toggle",
-  "default": true,
+  "default": false,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": true
+  "value": false
  },
  {
   "id": "S5.fg9.step",
   "label": "Hold length (frames)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "slider",
-  "default": 9,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 9
+  "value": 6
  },
  {
   "id": "S5.fg9.seed",
   "label": "Pose seed",
   "group": "S5 / glove_cut_half_red.png",
   "type": "slider",
-  "default": 52,
+  "default": 1,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 52
+  "value": 1
  },
  {
   "id": "S5.fg9.scale",
   "label": "Texture scale (%)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S5.fg8.on",
@@ -3449,7 +3222,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "select",
-  "default": "OVERLAY",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -3462,84 +3235,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "OVERLAY"
- },
- {
-  "id": "S5.fg8.levels",
-  "label": "Levels (luminance)",
-  "group": "S5 / glove_cut_fist_red.png",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S5.fg8.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "curves",
   "default": {
@@ -3557,6 +3257,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003,
+   0.004,
+   0.006,
+   0.007,
+   0.012,
+   0.015,
+   0.02,
+   0.032,
+   0.035,
+   0.046,
+   0.071,
+   0.077,
+   0.098,
+   0.154,
+   0.152,
+   0.189,
+   0.277,
+   0.287,
+   0.341,
+   0.479,
+   0.467,
+   0.542,
+   0.74,
+   0.686,
+   0.762,
+   0.974,
+   0.846,
+   0.862,
+   1.0,
+   0.746,
+   0.579,
+   0.436,
+   0.104,
+   0.017
+  ],
   "value": {
    "pts": [
     [
@@ -3575,55 +3325,55 @@
   "label": "Displacement (px)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "slider",
-  "default": 4,
+  "default": 0,
   "lo": 0,
   "hi": 20,
   "step": 0.5,
-  "value": 4
+  "value": 0
  },
  {
   "id": "S5.fg8.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "toggle",
-  "default": true,
+  "default": false,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": true
+  "value": false
  },
  {
   "id": "S5.fg8.step",
   "label": "Hold length (frames)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "slider",
-  "default": 9,
+  "default": 6,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 9
+  "value": 6
  },
  {
   "id": "S5.fg8.seed",
   "label": "Pose seed",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "slider",
-  "default": 52,
+  "default": 1,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 52
+  "value": 1
  },
  {
   "id": "S5.fg8.scale",
   "label": "Texture scale (%)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "slider",
-  "default": 170,
+  "default": 220,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 220
  },
  {
   "id": "S5.bg.on",
@@ -3641,7 +3391,7 @@
   "label": "Blend mode (by texture colour)",
   "group": "S5 / background",
   "type": "select",
-  "default": "SOFT_LIGHT",
+  "default": "MULTIPLY",
   "lo": 0,
   "hi": 100,
   "step": 1,
@@ -3654,84 +3404,11 @@
    "SOFT_LIGHT",
    "HARD_LIGHT"
   ],
-  "value": "SOFT_LIGHT"
- },
- {
-  "id": "S5.bg.levels",
-  "label": "Levels (luminance)",
-  "group": "S5 / background",
-  "type": "levels",
-  "default": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  },
-  "lo": 0,
-  "hi": 100,
-  "step": 1,
-  "hist": [
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.004,
-   0.021,
-   0.034,
-   0.068,
-   0.184,
-   0.254,
-   0.323,
-   0.478,
-   0.475,
-   0.56,
-   0.776,
-   0.711,
-   0.779,
-   1.0,
-   0.864,
-   0.798,
-   0.788,
-   0.501,
-   0.36,
-   0.265,
-   0.116,
-   0.05,
-   0.017,
-   0.002,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "value": {
-   "ib": 20,
-   "iw": 235,
-   "ga": 1.211,
-   "ob": 0,
-   "ow": 255
-  }
+  "value": "MULTIPLY"
  },
  {
   "id": "S5.bg.curves",
-  "label": "Curves",
+  "label": "Curves (luminance)",
   "group": "S5 / background",
   "type": "curves",
   "default": {
@@ -3749,6 +3426,56 @@
   "lo": 0,
   "hi": 100,
   "step": 1,
+  "hist": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.003,
+   0.01,
+   0.025,
+   0.082,
+   0.154,
+   0.272,
+   0.542,
+   0.635,
+   0.756,
+   1.0,
+   0.817,
+   0.734,
+   0.728,
+   0.427,
+   0.3,
+   0.204,
+   0.09,
+   0.04,
+   0.018,
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
   "value": {
    "pts": [
     [
@@ -3767,44 +3494,44 @@
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / background",
   "type": "toggle",
-  "default": false,
+  "default": true,
   "lo": 0,
   "hi": 100,
   "step": 1,
-  "value": false
+  "value": true
  },
  {
   "id": "S5.bg.step",
   "label": "Hold length (frames)",
   "group": "S5 / background",
   "type": "slider",
-  "default": 6,
+  "default": 10,
   "lo": 3,
   "hi": 20,
   "step": 1,
-  "value": 6
+  "value": 10
  },
  {
   "id": "S5.bg.seed",
   "label": "Pose seed",
   "group": "S5 / background",
   "type": "slider",
-  "default": 1,
+  "default": 51,
   "lo": 1,
   "hi": 99,
   "step": 1,
-  "value": 1
+  "value": 51
  },
  {
   "id": "S5.bg.scale",
   "label": "Texture scale (%)",
   "group": "S5 / background",
   "type": "slider",
-  "default": 170,
+  "default": 200,
   "lo": 100,
   "hi": 400,
   "step": 5,
-  "value": 170
+  "value": 200
  },
  {
   "id": "vox.influence",
@@ -7393,9 +7120,9 @@
   "value": -8
  },
  {
-  "id": "raw:S1:45:Transform/Scale[0]",
+  "id": "raw:S1:46:Transform/Scale[0]",
   "label": "Transform > Scale [x]",
-  "group": "Raw / S1 / layer 45 prop",
+  "group": "Raw / S1 / layer 46 prop",
   "type": "slider",
   "default": 90,
   "lo": 0,
@@ -7404,9 +7131,9 @@
   "value": 90
  },
  {
-  "id": "raw:S1:45:Transform/Scale[1]",
+  "id": "raw:S1:46:Transform/Scale[1]",
   "label": "Transform > Scale [y]",
-  "group": "Raw / S1 / layer 45 prop",
+  "group": "Raw / S1 / layer 46 prop",
   "type": "slider",
   "default": 90,
   "lo": 0,
@@ -7415,15 +7142,70 @@
   "value": 90
  },
  {
-  "id": "raw:S1:45:Transform/Scale[2]",
+  "id": "raw:S1:46:Transform/Scale[2]",
   "label": "Transform > Scale [z]",
-  "group": "Raw / S1 / layer 45 prop",
+  "group": "Raw / S1 / layer 46 prop",
   "type": "slider",
   "default": 90,
   "lo": 0,
   "hi": 225.0,
   "step": 1,
   "value": 90
+ },
+ {
+  "id": "raw:S1:46:Effects/Displacement Map/0001",
+  "label": "Effects > Displacement Map > 0001",
+  "group": "Raw / S1 / layer 46 prop",
+  "type": "slider",
+  "default": 46,
+  "lo": 0,
+  "hi": 115.0,
+  "step": 1,
+  "value": 46
+ },
+ {
+  "id": "raw:S1:46:Effects/Displacement Map/0002",
+  "label": "Effects > Displacement Map > 0002",
+  "group": "Raw / S1 / layer 46 prop",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S1:46:Effects/Displacement Map/0003",
+  "label": "Effects > Displacement Map > 0003",
+  "group": "Raw / S1 / layer 46 prop",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S1:46:Effects/Displacement Map/0004",
+  "label": "Effects > Displacement Map > 0004",
+  "group": "Raw / S1 / layer 46 prop",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S1:46:Effects/Displacement Map/0005",
+  "label": "Effects > Displacement Map > 0005",
+  "group": "Raw / S1 / layer 46 prop",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
  },
  {
   "id": "raw:S2:0:Effects/Minimax/0001",
@@ -8156,11 +7938,11 @@
   "label": "Effects > Displacement Map > 0003",
   "group": "Raw / S2 / layer 18 accent",
   "type": "slider",
-  "default": 2,
+  "default": 3,
   "lo": 0,
-  "hi": 5.0,
+  "hi": 7.5,
   "step": 0.01,
-  "value": 2
+  "value": 3
  },
  {
   "id": "raw:S2:18:Effects/Displacement Map/0004",
@@ -8178,11 +7960,11 @@
   "label": "Effects > Displacement Map > 0005",
   "group": "Raw / S2 / layer 18 accent",
   "type": "slider",
-  "default": 2,
+  "default": 3,
   "lo": 0,
-  "hi": 5.0,
+  "hi": 7.5,
   "step": 0.01,
-  "value": 2
+  "value": 3
  },
  {
   "id": "raw:S2:19:Contents/Shape/Contents/Stroke 1/Color",
@@ -8889,9 +8671,9 @@
   "value": 100
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 3,
   "lo": 0,
@@ -8900,9 +8682,9 @@
   "value": 3
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -8911,9 +8693,9 @@
   "value": 2
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -8922,9 +8704,9 @@
   "value": 47
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -8933,9 +8715,9 @@
   "value": 100
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Properties/Opacity",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -8944,9 +8726,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Properties/Blur[0]",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Properties/Blur[0]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -8955,9 +8737,9 @@
   "value": 10
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Properties/Blur[1]",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Properties/Blur[1]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -8966,9 +8748,9 @@
   "value": 10
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Properties/Position[0]",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Properties/Position[0]",
   "label": "Text > Animators > Animator 1 > Properties > Position [x]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -8977,9 +8759,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Properties/Position[1]",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Properties/Position[1]",
   "label": "Text > Animators > Animator 1 > Properties > Position [y]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 50,
   "lo": 0,
@@ -8988,9 +8770,9 @@
   "value": 50
  },
  {
-  "id": "raw:S3:2:Text/Animators/Animator 1/Properties/Position[2]",
+  "id": "raw:S3:1:Text/Animators/Animator 1/Properties/Position[2]",
   "label": "Text > Animators > Animator 1 > Properties > Position [z]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -8999,9 +8781,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:2:Transform/Position[0]",
+  "id": "raw:S3:1:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 532,
   "lo": 0,
@@ -9010,9 +8792,9 @@
   "value": 532
  },
  {
-  "id": "raw:S3:2:Transform/Position[1]",
+  "id": "raw:S3:1:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S3 / layer 2 panel words",
+  "group": "Raw / S3 / layer 1 panel words",
   "type": "slider",
   "default": 990,
   "lo": 0,
@@ -9021,64 +8803,9 @@
   "value": 990
  },
  {
-  "id": "raw:S3:2:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S3 / layer 2 panel words",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 5.0,
-  "step": 0.01,
-  "value": 2
- },
- {
-  "id": "raw:S3:2:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S3 / layer 2 panel words",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S3:2:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S3 / layer 2 panel words",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 5.0,
-  "step": 0.01,
-  "value": 2
- },
- {
-  "id": "raw:S3:2:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S3 / layer 2 panel words",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S3:2:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S3 / layer 2 panel words",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 5.0,
-  "step": 0.01,
-  "value": 2
- },
- {
-  "id": "raw:S3:3:Effects/Linear Wipe/Wipe Angle",
+  "id": "raw:S3:2:Effects/Linear Wipe/Wipe Angle",
   "label": "Effects > Linear Wipe > Wipe Angle",
-  "group": "Raw / S3 / layer 3 panel",
+  "group": "Raw / S3 / layer 2 panel",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -9087,9 +8814,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:4:Transform/Anchor Point[0]",
+  "id": "raw:S3:3:Transform/Anchor Point[0]",
   "label": "Transform > Anchor Point [x]",
-  "group": "Raw / S3 / layer 4 a",
+  "group": "Raw / S3 / layer 3 a",
   "type": "slider",
   "default": 140.0,
   "lo": 0,
@@ -9098,9 +8825,9 @@
   "value": 140.0
  },
  {
-  "id": "raw:S3:4:Transform/Anchor Point[1]",
+  "id": "raw:S3:3:Transform/Anchor Point[1]",
   "label": "Transform > Anchor Point [y]",
-  "group": "Raw / S3 / layer 4 a",
+  "group": "Raw / S3 / layer 3 a",
   "type": "slider",
   "default": -39.199999999999996,
   "lo": -78.39999999999999,
@@ -9109,9 +8836,9 @@
   "value": -39.199999999999996
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 3,
   "lo": 0,
@@ -9120,9 +8847,9 @@
   "value": 3
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -9131,9 +8858,9 @@
   "value": 2
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -9142,9 +8869,9 @@
   "value": 47
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -9153,9 +8880,9 @@
   "value": 100
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Properties/Opacity",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -9164,9 +8891,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Properties/Blur[0]",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Properties/Blur[0]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -9175,9 +8902,9 @@
   "value": 10
  },
  {
-  "id": "raw:S3:5:Text/Animators/Animator 1/Properties/Blur[1]",
+  "id": "raw:S3:4:Text/Animators/Animator 1/Properties/Blur[1]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -9186,9 +8913,9 @@
   "value": 10
  },
  {
-  "id": "raw:S3:5:Transform/Position[0]",
+  "id": "raw:S3:4:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 419.44,
   "lo": 0,
@@ -9197,9 +8924,9 @@
   "value": 419.44
  },
  {
-  "id": "raw:S3:5:Transform/Position[1]",
+  "id": "raw:S3:4:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S3 / layer 5 b",
+  "group": "Raw / S3 / layer 4 b",
   "type": "slider",
   "default": 990,
   "lo": 0,
@@ -9208,9 +8935,9 @@
   "value": 990
  },
  {
-  "id": "raw:S3:7:Transform/Position[0]",
+  "id": "raw:S3:6:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 540,
   "lo": 0,
@@ -9219,9 +8946,9 @@
   "value": 540
  },
  {
-  "id": "raw:S3:7:Transform/Position[1]",
+  "id": "raw:S3:6:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 1080,
   "lo": 0,
@@ -9230,9 +8957,9 @@
   "value": 1080
  },
  {
-  "id": "raw:S3:7:Effects/Linear Wipe/Transition Completion",
+  "id": "raw:S3:6:Effects/Linear Wipe/Transition Completion",
   "label": "Effects > Linear Wipe > Transition Completion",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 45.0,
   "lo": 0,
@@ -9241,9 +8968,9 @@
   "value": 45.0
  },
  {
-  "id": "raw:S3:7:Effects/Linear Wipe/Wipe Angle",
+  "id": "raw:S3:6:Effects/Linear Wipe/Wipe Angle",
   "label": "Effects > Linear Wipe > Wipe Angle",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 270,
   "lo": 0,
@@ -9252,9 +8979,9 @@
   "value": 270
  },
  {
-  "id": "raw:S3:7:Effects/Linear Wipe/Feather",
+  "id": "raw:S3:6:Effects/Linear Wipe/Feather",
   "label": "Effects > Linear Wipe > Feather",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 520,
   "lo": 0,
@@ -9263,20 +8990,20 @@
   "value": 520
  },
  {
-  "id": "raw:S3:7:Effects/Displacement Map/0001",
+  "id": "raw:S3:6:Effects/Displacement Map/0001",
   "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
-  "default": 7,
+  "default": 6,
   "lo": 0,
-  "hi": 17.5,
+  "hi": 15.0,
   "step": 1,
-  "value": 7
+  "value": 6
  },
  {
-  "id": "raw:S3:7:Effects/Displacement Map/0002",
+  "id": "raw:S3:6:Effects/Displacement Map/0002",
   "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 6,
   "lo": 0,
@@ -9285,9 +9012,9 @@
   "value": 6
  },
  {
-  "id": "raw:S3:7:Effects/Displacement Map/0003",
+  "id": "raw:S3:6:Effects/Displacement Map/0003",
   "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 3,
   "lo": 0,
@@ -9296,9 +9023,9 @@
   "value": 3
  },
  {
-  "id": "raw:S3:7:Effects/Displacement Map/0004",
+  "id": "raw:S3:6:Effects/Displacement Map/0004",
   "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 6,
   "lo": 0,
@@ -9307,9 +9034,9 @@
   "value": 6
  },
  {
-  "id": "raw:S3:7:Effects/Displacement Map/0005",
+  "id": "raw:S3:6:Effects/Displacement Map/0005",
   "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S3 / layer 7 big rim",
+  "group": "Raw / S3 / layer 6 big rim",
   "type": "slider",
   "default": 3,
   "lo": 0,
@@ -9318,9 +9045,9 @@
   "value": 3
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -9329,9 +9056,9 @@
   "value": 2
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -9340,9 +9067,9 @@
   "value": 2
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -9351,9 +9078,9 @@
   "value": 47
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -9362,9 +9089,9 @@
   "value": 100
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Properties/Opacity",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -9373,9 +9100,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Properties/Position[0]",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Properties/Position[0]",
   "label": "Text > Animators > Animator 1 > Properties > Position [x]",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -9384,9 +9111,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Properties/Position[1]",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Properties/Position[1]",
   "label": "Text > Animators > Animator 1 > Properties > Position [y]",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 115,
   "lo": 0,
@@ -9395,9 +9122,9 @@
   "value": 115
  },
  {
-  "id": "raw:S3:9:Text/Animators/Animator 1/Properties/Position[2]",
+  "id": "raw:S3:8:Text/Animators/Animator 1/Properties/Position[2]",
   "label": "Text > Animators > Animator 1 > Properties > Position [z]",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -9406,9 +9133,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:9:Transform/Position[0]",
+  "id": "raw:S3:8:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 540,
   "lo": 0,
@@ -9417,9 +9144,9 @@
   "value": 540
  },
  {
-  "id": "raw:S3:9:Transform/Position[1]",
+  "id": "raw:S3:8:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 1080,
   "lo": 0,
@@ -9428,20 +9155,20 @@
   "value": 1080
  },
  {
-  "id": "raw:S3:9:Effects/Displacement Map/0001",
+  "id": "raw:S3:8:Effects/Displacement Map/0001",
   "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
-  "default": 9,
+  "default": 8,
   "lo": 0,
-  "hi": 22.5,
+  "hi": 20.0,
   "step": 1,
-  "value": 9
+  "value": 8
  },
  {
-  "id": "raw:S3:9:Effects/Displacement Map/0002",
+  "id": "raw:S3:8:Effects/Displacement Map/0002",
   "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 6,
   "lo": 0,
@@ -9450,20 +9177,20 @@
   "value": 6
  },
  {
-  "id": "raw:S3:9:Effects/Displacement Map/0003",
+  "id": "raw:S3:8:Effects/Displacement Map/0003",
   "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
-  "default": 4,
+  "default": 3,
   "lo": 0,
-  "hi": 10.0,
+  "hi": 7.5,
   "step": 0.01,
-  "value": 4
+  "value": 3
  },
  {
-  "id": "raw:S3:9:Effects/Displacement Map/0004",
+  "id": "raw:S3:8:Effects/Displacement Map/0004",
   "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
   "default": 6,
   "lo": 0,
@@ -9472,20 +9199,20 @@
   "value": 6
  },
  {
-  "id": "raw:S3:9:Effects/Displacement Map/0005",
+  "id": "raw:S3:8:Effects/Displacement Map/0005",
   "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S3 / layer 9 big",
+  "group": "Raw / S3 / layer 8 big",
   "type": "slider",
-  "default": 4,
+  "default": 3,
   "lo": 0,
-  "hi": 10.0,
+  "hi": 7.5,
   "step": 0.01,
-  "value": 4
+  "value": 3
  },
  {
-  "id": "raw:S3:10:Effects/Linear Wipe/Wipe Angle",
+  "id": "raw:S3:9:Effects/Linear Wipe/Wipe Angle",
   "label": "Effects > Linear Wipe > Wipe Angle",
-  "group": "Raw / S3 / layer 10 plate",
+  "group": "Raw / S3 / layer 9 plate",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -9494,9 +9221,9 @@
   "value": 0
  },
  {
-  "id": "raw:S3:11:Masks/Mask 1/Mask Feather[0]",
+  "id": "raw:S3:10:Masks/Mask 1/Mask Feather[0]",
   "label": "Masks > Mask 1 > Mask Feather [x]",
-  "group": "Raw / S3 / layer 11 glow",
+  "group": "Raw / S3 / layer 10 glow",
   "type": "slider",
   "default": 500,
   "lo": 0,
@@ -9505,9 +9232,9 @@
   "value": 500
  },
  {
-  "id": "raw:S3:11:Masks/Mask 1/Mask Feather[1]",
+  "id": "raw:S3:10:Masks/Mask 1/Mask Feather[1]",
   "label": "Masks > Mask 1 > Mask Feather [y]",
-  "group": "Raw / S3 / layer 11 glow",
+  "group": "Raw / S3 / layer 10 glow",
   "type": "slider",
   "default": 500,
   "lo": 0,
@@ -10121,31 +9848,75 @@
   "value": 50
  },
  {
-  "id": "raw:S4:11:Transform/Anchor Point[0]",
+  "id": "raw:S4:10:Transform/Anchor Point[0]",
   "label": "Transform > Anchor Point [x]",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
+  "group": "Raw / S4 / layer 10 hand_rim_open_red.png",
   "type": "slider",
   "default": 330,
   "lo": 0,
   "hi": 825.0,
   "step": 1,
   "value": 330
+ },
+ {
+  "id": "raw:S4:10:Transform/Anchor Point[1]",
+  "label": "Transform > Anchor Point [y]",
+  "group": "Raw / S4 / layer 10 hand_rim_open_red.png",
+  "type": "slider",
+  "default": 330,
+  "lo": 0,
+  "hi": 825.0,
+  "step": 1,
+  "value": 330
+ },
+ {
+  "id": "raw:S4:10:Transform/Position[0]",
+  "label": "Transform > Position [x]",
+  "group": "Raw / S4 / layer 10 hand_rim_open_red.png",
+  "type": "slider",
+  "default": 585,
+  "lo": 0,
+  "hi": 1462.5,
+  "step": 1,
+  "value": 585
+ },
+ {
+  "id": "raw:S4:10:Transform/Position[1]",
+  "label": "Transform > Position [y]",
+  "group": "Raw / S4 / layer 10 hand_rim_open_red.png",
+  "type": "slider",
+  "default": 1075,
+  "lo": 0,
+  "hi": 2687.5,
+  "step": 1,
+  "value": 1075
+ },
+ {
+  "id": "raw:S4:11:Transform/Anchor Point[0]",
+  "label": "Transform > Anchor Point [x]",
+  "group": "Raw / S4 / layer 11 hand_rim_mid_red.png",
+  "type": "slider",
+  "default": 316,
+  "lo": 0,
+  "hi": 790.0,
+  "step": 1,
+  "value": 316
  },
  {
   "id": "raw:S4:11:Transform/Anchor Point[1]",
   "label": "Transform > Anchor Point [y]",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
+  "group": "Raw / S4 / layer 11 hand_rim_mid_red.png",
   "type": "slider",
-  "default": 330,
+  "default": 322,
   "lo": 0,
-  "hi": 825.0,
+  "hi": 805.0,
   "step": 1,
-  "value": 330
+  "value": 322
  },
  {
   "id": "raw:S4:11:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
+  "group": "Raw / S4 / layer 11 hand_rim_mid_red.png",
   "type": "slider",
   "default": 585,
   "lo": 0,
@@ -10156,7 +9927,7 @@
  {
   "id": "raw:S4:11:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
+  "group": "Raw / S4 / layer 11 hand_rim_mid_red.png",
   "type": "slider",
   "default": 1075,
   "lo": 0,
@@ -10165,163 +9936,9 @@
   "value": 1075
  },
  {
-  "id": "raw:S4:11:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
-  "type": "slider",
-  "default": 11,
-  "lo": 0,
-  "hi": 27.5,
-  "step": 1,
-  "value": 11
- },
- {
-  "id": "raw:S4:11:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S4:11:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 12.5,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "raw:S4:11:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S4:11:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S4 / layer 11 hand_rim_open_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 12.5,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "raw:S4:13:Transform/Anchor Point[0]",
+  "id": "raw:S4:12:Transform/Anchor Point[0]",
   "label": "Transform > Anchor Point [x]",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 316,
-  "lo": 0,
-  "hi": 790.0,
-  "step": 1,
-  "value": 316
- },
- {
-  "id": "raw:S4:13:Transform/Anchor Point[1]",
-  "label": "Transform > Anchor Point [y]",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 322,
-  "lo": 0,
-  "hi": 805.0,
-  "step": 1,
-  "value": 322
- },
- {
-  "id": "raw:S4:13:Transform/Position[0]",
-  "label": "Transform > Position [x]",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 585,
-  "lo": 0,
-  "hi": 1462.5,
-  "step": 1,
-  "value": 585
- },
- {
-  "id": "raw:S4:13:Transform/Position[1]",
-  "label": "Transform > Position [y]",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 1075,
-  "lo": 0,
-  "hi": 2687.5,
-  "step": 1,
-  "value": 1075
- },
- {
-  "id": "raw:S4:13:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 13,
-  "lo": 0,
-  "hi": 32.5,
-  "step": 1,
-  "value": 13
- },
- {
-  "id": "raw:S4:13:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S4:13:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 12.5,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "raw:S4:13:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S4:13:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S4 / layer 13 hand_rim_mid_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 12.5,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "raw:S4:15:Transform/Anchor Point[0]",
-  "label": "Transform > Anchor Point [x]",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
+  "group": "Raw / S4 / layer 12 hand_rim_pinch_red.png",
   "type": "slider",
   "default": 300,
   "lo": 0,
@@ -10330,9 +9947,9 @@
   "value": 300
  },
  {
-  "id": "raw:S4:15:Transform/Anchor Point[1]",
+  "id": "raw:S4:12:Transform/Anchor Point[1]",
   "label": "Transform > Anchor Point [y]",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
+  "group": "Raw / S4 / layer 12 hand_rim_pinch_red.png",
   "type": "slider",
   "default": 330,
   "lo": 0,
@@ -10341,9 +9958,9 @@
   "value": 330
  },
  {
-  "id": "raw:S4:15:Transform/Position[0]",
+  "id": "raw:S4:12:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
+  "group": "Raw / S4 / layer 12 hand_rim_pinch_red.png",
   "type": "slider",
   "default": 585,
   "lo": 0,
@@ -10352,9 +9969,9 @@
   "value": 585
  },
  {
-  "id": "raw:S4:15:Transform/Position[1]",
+  "id": "raw:S4:12:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
+  "group": "Raw / S4 / layer 12 hand_rim_pinch_red.png",
   "type": "slider",
   "default": 1075,
   "lo": 0,
@@ -10363,64 +9980,9 @@
   "value": 1075
  },
  {
-  "id": "raw:S4:15:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 15,
-  "lo": 0,
-  "hi": 37.5,
-  "step": 1,
-  "value": 15
- },
- {
-  "id": "raw:S4:15:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S4:15:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 12.5,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "raw:S4:15:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S4:15:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S4 / layer 15 hand_rim_pinch_red.png",
-  "type": "slider",
-  "default": 5,
-  "lo": 0,
-  "hi": 12.5,
-  "step": 1,
-  "value": 5
- },
- {
-  "id": "raw:S4:16:Masks/Mask 1/Mask Feather[0]",
+  "id": "raw:S4:13:Masks/Mask 1/Mask Feather[0]",
   "label": "Masks > Mask 1 > Mask Feather [x]",
-  "group": "Raw / S4 / layer 16 glow",
+  "group": "Raw / S4 / layer 13 glow",
   "type": "slider",
   "default": 500,
   "lo": 0,
@@ -10429,9 +9991,9 @@
   "value": 500
  },
  {
-  "id": "raw:S4:16:Masks/Mask 1/Mask Feather[1]",
+  "id": "raw:S4:13:Masks/Mask 1/Mask Feather[1]",
   "label": "Masks > Mask 1 > Mask Feather [y]",
-  "group": "Raw / S4 / layer 16 glow",
+  "group": "Raw / S4 / layer 13 glow",
   "type": "slider",
   "default": 500,
   "lo": 0,
@@ -10660,61 +10222,6 @@
   "value": 19
  },
  {
-  "id": "raw:S5:9:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S5 / layer 9 glove_cut_fist_red.png",
-  "type": "slider",
-  "default": 9,
-  "lo": 0,
-  "hi": 22.5,
-  "step": 1,
-  "value": 9
- },
- {
-  "id": "raw:S5:9:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S5 / layer 9 glove_cut_fist_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:9:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S5 / layer 9 glove_cut_fist_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
- },
- {
-  "id": "raw:S5:9:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S5 / layer 9 glove_cut_fist_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:9:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S5 / layer 9 glove_cut_fist_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
- },
- {
   "id": "raw:S5:11:Transform/Position[0]",
   "label": "Transform > Position [x]",
   "group": "Raw / S5 / layer 11 glove_cut_half_red.png",
@@ -10878,61 +10385,6 @@
   "hi": 47.5,
   "step": 1,
   "value": 19
- },
- {
-  "id": "raw:S5:11:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S5 / layer 11 glove_cut_half_red.png",
-  "type": "slider",
-  "default": 11,
-  "lo": 0,
-  "hi": 27.5,
-  "step": 1,
-  "value": 11
- },
- {
-  "id": "raw:S5:11:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S5 / layer 11 glove_cut_half_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:11:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S5 / layer 11 glove_cut_half_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
- },
- {
-  "id": "raw:S5:11:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S5 / layer 11 glove_cut_half_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:11:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S5 / layer 11 glove_cut_half_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
  },
  {
   "id": "raw:S5:13:Transform/Position[0]",
@@ -11100,61 +10552,6 @@
   "value": 19
  },
  {
-  "id": "raw:S5:13:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S5 / layer 13 glove_cut_near_red.png",
-  "type": "slider",
-  "default": 13,
-  "lo": 0,
-  "hi": 32.5,
-  "step": 1,
-  "value": 13
- },
- {
-  "id": "raw:S5:13:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S5 / layer 13 glove_cut_near_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:13:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S5 / layer 13 glove_cut_near_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
- },
- {
-  "id": "raw:S5:13:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S5 / layer 13 glove_cut_near_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:13:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S5 / layer 13 glove_cut_near_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
- },
- {
   "id": "raw:S5:15:Transform/Position[0]",
   "label": "Transform > Position [x]",
   "group": "Raw / S5 / layer 15 glove_cut_open_red.png",
@@ -11274,61 +10671,6 @@
   "hi": 47.5,
   "step": 1,
   "value": 19
- },
- {
-  "id": "raw:S5:15:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S5 / layer 15 glove_cut_open_red.png",
-  "type": "slider",
-  "default": 15,
-  "lo": 0,
-  "hi": 37.5,
-  "step": 1,
-  "value": 15
- },
- {
-  "id": "raw:S5:15:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S5 / layer 15 glove_cut_open_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:15:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S5 / layer 15 glove_cut_open_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
- },
- {
-  "id": "raw:S5:15:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S5 / layer 15 glove_cut_open_red.png",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:15:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S5 / layer 15 glove_cut_open_red.png",
-  "type": "slider",
-  "default": 4,
-  "lo": 0,
-  "hi": 10.0,
-  "step": 0.01,
-  "value": 4
  },
  {
   "id": "raw:S5:16:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
@@ -11727,119 +11069,9 @@
   "value": 0
  },
  {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 3,
-  "lo": 0,
-  "hi": 7.5,
-  "step": 0.01,
-  "value": 3
- },
- {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 5.0,
-  "step": 0.01,
-  "value": 2
- },
- {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 47,
-  "lo": 0,
-  "hi": 117.5,
-  "step": 1,
-  "value": 47
- },
- {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 100,
-  "lo": 0,
-  "hi": 250.0,
-  "step": 1,
-  "value": 100
- },
- {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Properties/Opacity",
-  "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 0,
-  "lo": 0,
-  "hi": 1,
-  "step": 0.01,
-  "value": 0
- },
- {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Properties/Blur[0]",
-  "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 10,
-  "lo": 0,
-  "hi": 25.0,
-  "step": 1,
-  "value": 10
- },
- {
-  "id": "raw:S5:20:Text/Animators/Animator 1/Properties/Blur[1]",
-  "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 10,
-  "lo": 0,
-  "hi": 25.0,
-  "step": 1,
-  "value": 10
- },
- {
-  "id": "raw:S5:20:Transform/Position[0]",
-  "label": "Transform > Position [x]",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 222,
-  "lo": 0,
-  "hi": 555.0,
-  "step": 1,
-  "value": 222
- },
- {
-  "id": "raw:S5:20:Transform/Position[1]",
-  "label": "Transform > Position [y]",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 1410,
-  "lo": 0,
-  "hi": 3525.0,
-  "step": 1,
-  "value": 1410
- },
- {
-  "id": "raw:S5:20:Transform/Position[2]",
-  "label": "Transform > Position [z]",
-  "group": "Raw / S5 / layer 20 l1",
-  "type": "slider",
-  "default": 0,
-  "lo": 0,
-  "hi": 1,
-  "step": 0.01,
-  "value": 0
- },
- {
   "id": "raw:S5:21:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 3,
   "lo": 0,
@@ -11850,7 +11082,7 @@
  {
   "id": "raw:S5:21:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -11861,7 +11093,7 @@
  {
   "id": "raw:S5:21:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -11872,7 +11104,7 @@
  {
   "id": "raw:S5:21:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -11883,7 +11115,7 @@
  {
   "id": "raw:S5:21:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -11894,7 +11126,7 @@
  {
   "id": "raw:S5:21:Text/Animators/Animator 1/Properties/Blur[0]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -11905,7 +11137,7 @@
  {
   "id": "raw:S5:21:Text/Animators/Animator 1/Properties/Blur[1]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -11916,29 +11148,29 @@
  {
   "id": "raw:S5:21:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
-  "default": 555,
+  "default": 222,
   "lo": 0,
-  "hi": 1387.5,
+  "hi": 555.0,
   "step": 1,
-  "value": 555
+  "value": 222
  },
  {
   "id": "raw:S5:21:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
-  "default": 1497,
+  "default": 1410,
   "lo": 0,
-  "hi": 3742.5,
+  "hi": 3525.0,
   "step": 1,
-  "value": 1497
+  "value": 1410
  },
  {
   "id": "raw:S5:21:Transform/Position[2]",
   "label": "Transform > Position [z]",
-  "group": "Raw / S5 / layer 21 l2",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -11947,20 +11179,31 @@
   "value": 0
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S5 / layer 22 accent band",
+  "id": "raw:S5:21:Effects/Displacement Map/0001",
+  "label": "Effects > Displacement Map > 0001",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
-  "default": 3,
+  "default": 21,
   "lo": 0,
-  "hi": 7.5,
-  "step": 0.01,
-  "value": 3
+  "hi": 52.5,
+  "step": 1,
+  "value": 21
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S5 / layer 22 accent band",
+  "id": "raw:S5:21:Effects/Displacement Map/0002",
+  "label": "Effects > Displacement Map > 0002",
+  "group": "Raw / S5 / layer 21 l1",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S5:21:Effects/Displacement Map/0003",
+  "label": "Effects > Displacement Map > 0003",
+  "group": "Raw / S5 / layer 21 l1",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -11969,9 +11212,53 @@
   "value": 2
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
+  "id": "raw:S5:21:Effects/Displacement Map/0004",
+  "label": "Effects > Displacement Map > 0004",
+  "group": "Raw / S5 / layer 21 l1",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S5:21:Effects/Displacement Map/0005",
+  "label": "Effects > Displacement Map > 0005",
+  "group": "Raw / S5 / layer 21 l1",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:23:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
+  "group": "Raw / S5 / layer 23 l2",
+  "type": "slider",
+  "default": 3,
+  "lo": 0,
+  "hi": 7.5,
+  "step": 0.01,
+  "value": 3
+ },
+ {
+  "id": "raw:S5:23:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
+  "group": "Raw / S5 / layer 23 l2",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:23:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -11980,9 +11267,9 @@
   "value": 47
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
+  "id": "raw:S5:23:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -11991,9 +11278,9 @@
   "value": 100
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Properties/Opacity",
+  "id": "raw:S5:23:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12002,9 +11289,9 @@
   "value": 0
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Properties/Blur[0]",
+  "id": "raw:S5:23:Text/Animators/Animator 1/Properties/Blur[0]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -12013,9 +11300,9 @@
   "value": 10
  },
  {
-  "id": "raw:S5:22:Text/Animators/Animator 1/Properties/Blur[1]",
+  "id": "raw:S5:23:Text/Animators/Animator 1/Properties/Blur[1]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -12024,31 +11311,31 @@
   "value": 10
  },
  {
-  "id": "raw:S5:22:Transform/Position[0]",
+  "id": "raw:S5:23:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
-  "default": 477,
+  "default": 555,
   "lo": 0,
-  "hi": 1192.5,
+  "hi": 1387.5,
   "step": 1,
-  "value": 477
+  "value": 555
  },
  {
-  "id": "raw:S5:22:Transform/Position[1]",
+  "id": "raw:S5:23:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
-  "default": 1560,
+  "default": 1497,
   "lo": 0,
-  "hi": 3900.0,
+  "hi": 3742.5,
   "step": 1,
-  "value": 1560
+  "value": 1497
  },
  {
-  "id": "raw:S5:22:Transform/Position[2]",
+  "id": "raw:S5:23:Transform/Position[2]",
   "label": "Transform > Position [z]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12057,31 +11344,64 @@
   "value": 0
  },
  {
-  "id": "raw:S5:22:Masks/Mask 1/Mask Feather[0]",
-  "label": "Masks > Mask 1 > Mask Feather [x]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "id": "raw:S5:23:Effects/Displacement Map/0001",
+  "label": "Effects > Displacement Map > 0001",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
-  "default": 37.85123966942149,
+  "default": 23,
   "lo": 0,
-  "hi": 94.62809917355372,
+  "hi": 57.5,
   "step": 1,
-  "value": 37.85123966942149
+  "value": 23
  },
  {
-  "id": "raw:S5:22:Masks/Mask 1/Mask Feather[1]",
-  "label": "Masks > Mask 1 > Mask Feather [y]",
-  "group": "Raw / S5 / layer 22 accent band",
+  "id": "raw:S5:23:Effects/Displacement Map/0002",
+  "label": "Effects > Displacement Map > 0002",
+  "group": "Raw / S5 / layer 23 l2",
   "type": "slider",
-  "default": 37.85123966942149,
+  "default": 6,
   "lo": 0,
-  "hi": 94.62809917355372,
+  "hi": 15.0,
   "step": 1,
-  "value": 37.85123966942149
+  "value": 6
+ },
+ {
+  "id": "raw:S5:23:Effects/Displacement Map/0003",
+  "label": "Effects > Displacement Map > 0003",
+  "group": "Raw / S5 / layer 23 l2",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:23:Effects/Displacement Map/0004",
+  "label": "Effects > Displacement Map > 0004",
+  "group": "Raw / S5 / layer 23 l2",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S5:23:Effects/Displacement Map/0005",
+  "label": "Effects > Displacement Map > 0005",
+  "group": "Raw / S5 / layer 23 l2",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
  },
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 3,
   "lo": 0,
@@ -12092,7 +11412,7 @@
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -12103,7 +11423,7 @@
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -12114,7 +11434,7 @@
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -12125,7 +11445,7 @@
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12136,7 +11456,7 @@
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Properties/Blur[0]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -12147,7 +11467,7 @@
  {
   "id": "raw:S5:24:Text/Animators/Animator 1/Properties/Blur[1]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -12158,7 +11478,7 @@
  {
   "id": "raw:S5:24:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 477,
   "lo": 0,
@@ -12169,7 +11489,7 @@
  {
   "id": "raw:S5:24:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 1560,
   "lo": 0,
@@ -12180,7 +11500,7 @@
  {
   "id": "raw:S5:24:Transform/Position[2]",
   "label": "Transform > Position [z]",
-  "group": "Raw / S5 / layer 24 accent",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12189,75 +11509,42 @@
   "value": 0
  },
  {
-  "id": "raw:S5:24:Effects/Displacement Map/0001",
-  "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S5 / layer 24 accent",
+  "id": "raw:S5:24:Masks/Mask 1/Mask Feather[0]",
+  "label": "Masks > Mask 1 > Mask Feather [x]",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
-  "default": 24,
+  "default": 37.85123966942149,
   "lo": 0,
-  "hi": 60.0,
+  "hi": 94.62809917355372,
   "step": 1,
-  "value": 24
+  "value": 37.85123966942149
  },
  {
-  "id": "raw:S5:24:Effects/Displacement Map/0002",
-  "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S5 / layer 24 accent",
+  "id": "raw:S5:24:Masks/Mask 1/Mask Feather[1]",
+  "label": "Masks > Mask 1 > Mask Feather [y]",
+  "group": "Raw / S5 / layer 24 accent band",
   "type": "slider",
-  "default": 6,
+  "default": 37.85123966942149,
   "lo": 0,
-  "hi": 15.0,
+  "hi": 94.62809917355372,
   "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:24:Effects/Displacement Map/0003",
-  "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S5 / layer 24 accent",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 5.0,
-  "step": 0.01,
-  "value": 2
- },
- {
-  "id": "raw:S5:24:Effects/Displacement Map/0004",
-  "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S5 / layer 24 accent",
-  "type": "slider",
-  "default": 6,
-  "lo": 0,
-  "hi": 15.0,
-  "step": 1,
-  "value": 6
- },
- {
-  "id": "raw:S5:24:Effects/Displacement Map/0005",
-  "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S5 / layer 24 accent",
-  "type": "slider",
-  "default": 2,
-  "lo": 0,
-  "hi": 5.0,
-  "step": 0.01,
-  "value": 2
+  "value": 37.85123966942149
  },
  {
   "id": "raw:S5:26:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
-  "default": 2,
+  "default": 3,
   "lo": 0,
-  "hi": 5.0,
+  "hi": 7.5,
   "step": 0.01,
-  "value": 2
+  "value": 3
  },
  {
   "id": "raw:S5:26:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 2,
   "lo": 0,
@@ -12268,7 +11555,7 @@
  {
   "id": "raw:S5:26:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 47,
   "lo": 0,
@@ -12279,7 +11566,7 @@
  {
   "id": "raw:S5:26:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 100,
   "lo": 0,
@@ -12288,31 +11575,9 @@
   "value": 100
  },
  {
-  "id": "raw:S5:26:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Randomize Order",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Randomize Order",
-  "group": "Raw / S5 / layer 26 brand",
-  "type": "slider",
-  "default": 1,
-  "lo": 0,
-  "hi": 2.5,
-  "step": 0.01,
-  "value": 1
- },
- {
-  "id": "raw:S5:26:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Random Seed",
-  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Random Seed",
-  "group": "Raw / S5 / layer 26 brand",
-  "type": "slider",
-  "default": 7,
-  "lo": 0,
-  "hi": 17.5,
-  "step": 1,
-  "value": 7
- },
- {
   "id": "raw:S5:26:Text/Animators/Animator 1/Properties/Opacity",
   "label": "Text > Animators > Animator 1 > Properties > Opacity",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12323,7 +11588,7 @@
  {
   "id": "raw:S5:26:Text/Animators/Animator 1/Properties/Blur[0]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -12334,7 +11599,7 @@
  {
   "id": "raw:S5:26:Text/Animators/Animator 1/Properties/Blur[1]",
   "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 10,
   "lo": 0,
@@ -12345,29 +11610,29 @@
  {
   "id": "raw:S5:26:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
-  "default": 93,
+  "default": 477,
   "lo": 0,
-  "hi": 232.5,
+  "hi": 1192.5,
   "step": 1,
-  "value": 93
+  "value": 477
  },
  {
   "id": "raw:S5:26:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
-  "default": 1088,
+  "default": 1560,
   "lo": 0,
-  "hi": 2720.0,
+  "hi": 3900.0,
   "step": 1,
-  "value": 1088
+  "value": 1560
  },
  {
   "id": "raw:S5:26:Transform/Position[2]",
   "label": "Transform > Position [z]",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12378,7 +11643,7 @@
  {
   "id": "raw:S5:26:Effects/Displacement Map/0001",
   "label": "Effects > Displacement Map > 0001",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 26,
   "lo": 0,
@@ -12389,7 +11654,7 @@
  {
   "id": "raw:S5:26:Effects/Displacement Map/0002",
   "label": "Effects > Displacement Map > 0002",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 6,
   "lo": 0,
@@ -12400,18 +11665,18 @@
  {
   "id": "raw:S5:26:Effects/Displacement Map/0003",
   "label": "Effects > Displacement Map > 0003",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
-  "default": 3,
+  "default": 2,
   "lo": 0,
-  "hi": 7.5,
+  "hi": 5.0,
   "step": 0.01,
-  "value": 3
+  "value": 2
  },
  {
   "id": "raw:S5:26:Effects/Displacement Map/0004",
   "label": "Effects > Displacement Map > 0004",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
   "default": 6,
   "lo": 0,
@@ -12422,18 +11687,205 @@
  {
   "id": "raw:S5:26:Effects/Displacement Map/0005",
   "label": "Effects > Displacement Map > 0005",
-  "group": "Raw / S5 / layer 26 brand",
+  "group": "Raw / S5 / layer 26 accent",
   "type": "slider",
-  "default": 3,
+  "default": 2,
   "lo": 0,
-  "hi": 7.5,
+  "hi": 5.0,
   "step": 0.01,
-  "value": 3
+  "value": 2
  },
  {
-  "id": "raw:S5:27:Contents/Shape/Contents/Stroke 1/Color",
+  "id": "raw:S5:28:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Shape",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Shape",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease High",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease High",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 47,
+  "lo": 0,
+  "hi": 117.5,
+  "step": 1,
+  "value": 47
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Ease Low",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Ease Low",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 100,
+  "lo": 0,
+  "hi": 250.0,
+  "step": 1,
+  "value": 100
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Randomize Order",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Randomize Order",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 1,
+  "lo": 0,
+  "hi": 2.5,
+  "step": 0.01,
+  "value": 1
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Random Seed",
+  "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Random Seed",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 7,
+  "lo": 0,
+  "hi": 17.5,
+  "step": 1,
+  "value": 7
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Properties/Opacity",
+  "label": "Text > Animators > Animator 1 > Properties > Opacity",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1,
+  "step": 0.01,
+  "value": 0
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Properties/Blur[0]",
+  "label": "Text > Animators > Animator 1 > Properties > Blur [x]",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 10,
+  "lo": 0,
+  "hi": 25.0,
+  "step": 1,
+  "value": 10
+ },
+ {
+  "id": "raw:S5:28:Text/Animators/Animator 1/Properties/Blur[1]",
+  "label": "Text > Animators > Animator 1 > Properties > Blur [y]",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 10,
+  "lo": 0,
+  "hi": 25.0,
+  "step": 1,
+  "value": 10
+ },
+ {
+  "id": "raw:S5:28:Transform/Position[0]",
+  "label": "Transform > Position [x]",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 93,
+  "lo": 0,
+  "hi": 232.5,
+  "step": 1,
+  "value": 93
+ },
+ {
+  "id": "raw:S5:28:Transform/Position[1]",
+  "label": "Transform > Position [y]",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 1088,
+  "lo": 0,
+  "hi": 2720.0,
+  "step": 1,
+  "value": 1088
+ },
+ {
+  "id": "raw:S5:28:Transform/Position[2]",
+  "label": "Transform > Position [z]",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1,
+  "step": 0.01,
+  "value": 0
+ },
+ {
+  "id": "raw:S5:28:Effects/Displacement Map/0001",
+  "label": "Effects > Displacement Map > 0001",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 28,
+  "lo": 0,
+  "hi": 70.0,
+  "step": 1,
+  "value": 28
+ },
+ {
+  "id": "raw:S5:28:Effects/Displacement Map/0002",
+  "label": "Effects > Displacement Map > 0002",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S5:28:Effects/Displacement Map/0003",
+  "label": "Effects > Displacement Map > 0003",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:28:Effects/Displacement Map/0004",
+  "label": "Effects > Displacement Map > 0004",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 6,
+  "lo": 0,
+  "hi": 15.0,
+  "step": 1,
+  "value": 6
+ },
+ {
+  "id": "raw:S5:28:Effects/Displacement Map/0005",
+  "label": "Effects > Displacement Map > 0005",
+  "group": "Raw / S5 / layer 28 brand",
+  "type": "slider",
+  "default": 2,
+  "lo": 0,
+  "hi": 5.0,
+  "step": 0.01,
+  "value": 2
+ },
+ {
+  "id": "raw:S5:29:Contents/Shape/Contents/Stroke 1/Color",
   "label": "Contents > Shape > Contents > Stroke 1 > Color",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "color",
   "default": "#868686",
   "lo": 0,
@@ -12442,9 +11894,9 @@
   "value": "#868686"
  },
  {
-  "id": "raw:S5:27:Contents/Shape/Contents/Stroke 1/Stroke Width",
+  "id": "raw:S5:29:Contents/Shape/Contents/Stroke 1/Stroke Width",
   "label": "Contents > Shape > Contents > Stroke 1 > Stroke Width",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "slider",
   "default": 8,
   "lo": 0,
@@ -12453,9 +11905,9 @@
   "value": 8
  },
  {
-  "id": "raw:S5:27:Transform/Anchor Point[0]",
+  "id": "raw:S5:29:Transform/Anchor Point[0]",
   "label": "Transform > Anchor Point [x]",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12464,9 +11916,9 @@
   "value": 0
  },
  {
-  "id": "raw:S5:27:Transform/Anchor Point[1]",
+  "id": "raw:S5:29:Transform/Anchor Point[1]",
   "label": "Transform > Anchor Point [y]",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12475,9 +11927,9 @@
   "value": 0
  },
  {
-  "id": "raw:S5:27:Transform/Position[0]",
+  "id": "raw:S5:29:Transform/Position[0]",
   "label": "Transform > Position [x]",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12486,9 +11938,9 @@
   "value": 0
  },
  {
-  "id": "raw:S5:27:Transform/Position[1]",
+  "id": "raw:S5:29:Transform/Position[1]",
   "label": "Transform > Position [y]",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "slider",
   "default": 0,
   "lo": 0,
@@ -12497,9 +11949,9 @@
   "value": 0
  },
  {
-  "id": "raw:S5:27:Transform/Position[2]",
+  "id": "raw:S5:29:Transform/Position[2]",
   "label": "Transform > Position [z]",
-  "group": "Raw / S5 / layer 27 path",
+  "group": "Raw / S5 / layer 29 path",
   "type": "slider",
   "default": 0,
   "lo": 0,
