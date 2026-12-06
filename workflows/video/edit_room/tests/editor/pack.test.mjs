@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
-import { mapUrl } from '../../editor/viewer.js';
+import { mapUrl, mapPcm } from '../../editor/viewer.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const VIDEO = join(here, '../../..');   // workflows/video
@@ -15,6 +15,9 @@ const tmp = mkdtempSync(join(tmpdir(), 'pack-test-'));
 const PACK = join(tmp, 'pack');
 const FOOT = join(tmp, 'footage');
 const PROJ = join(tmp, 'project.json');
+const LUTS = join(tmp, 'luts.json');
+const LUT = { '9|9': { n: 2, data: [0, 0, 0, 255, 255, 255] } };   // keyed to no layer: must travel, must not change the frame
+const LOOK = ['--luts', LUTS, '--blurk', '1.5'];
 
 // the fixture, with the Sub comp's solid swapped for a still image so the pack has a real asset to record, and the
 // full-frame red solid hidden so the comparison sees the text and the precomp
@@ -26,7 +29,8 @@ before(() => {
   p.comps.find((c) => c.name === 'Sub').layers[0].src_id = 1004;
   p.comps.find((c) => c.name === 'Main').layers.find((L) => L.name === 'red').enabled = false;   // it covers the whole frame
   writeFileSync(PROJ, JSON.stringify(p));
-  execFileSync('node', [RENDER, '--project', PROJ, '--footage', FOOT, '--comp', 'Main', '--samples', '1', '--pack', PACK, '--preview', '540', '--cache', join(tmp, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
+  writeFileSync(LUTS, JSON.stringify(LUT));
+  execFileSync('node', [RENDER, '--project', PROJ, '--footage', FOOT, '--comp', 'Main', '--samples', '1', ...LOOK, '--pack', PACK, '--preview', '540', '--cache', join(tmp, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
 });
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
@@ -39,6 +43,8 @@ test('pack writes a manifest with fonts and every still asset, all files present
   for (const k of ['/', '/project.json', '/config.json']) assert.equal(man[k], undefined);
   for (const v of Object.values(man)) assert.ok(existsSync(join(PACK, v)), v);
   assert.ok(existsSync(join(PACK, 'fonts.css')));
+  assert.deepEqual(JSON.parse(readFileSync(join(PACK, 'config.json'), 'utf8')), { blurK: 1.5, modelOpts: {}, luts: LUT });
+  assert.match(man['/asset/grad.png'], /^files\/[0-9a-f]{40}\.png$/);
 });
 
 test('mapUrl: exact hit, nearest recorded /vid frame on a miss, null otherwise', () => {
@@ -50,27 +56,37 @@ test('mapUrl: exact hit, nearest recorded /vid frame on a miss, null otherwise',
   assert.equal(mapUrl(man, '/asset/missing.png'), null);
 });
 
+test('mapPcm sends the engine\'s /pcm/ URL through the pack, keeping misses as they were', () => {
+  const man = { '/pcm/x.wav': 'files/p.f32' };
+  const toUrl = (u) => (mapUrl(man, u) ? 'B/' + mapUrl(man, u) : null);
+  const eng = { audSpectSource: (c, e) => (e ? { L: 1, url: '/pcm/' + e } : null) };
+  mapPcm(eng, toUrl);
+  assert.deepEqual(eng.audSpectSource(null, 'x.wav'), { L: 1, url: 'B/files/p.f32' });
+  assert.deepEqual(eng.audSpectSource(null, 'y.wav'), { L: 1, url: '/pcm/y.wav' });
+  assert.equal(eng.audSpectSource(null, null), null);
+});
+
 test('viewer renders the packed project like render.mjs (SSIM >= 0.98); unpacked /vid time still loads', async (t) => {
   // reference frame at t=1 from the normal render path
   const ref = join(tmp, 'ref');
-  execFileSync('node', [RENDER, '--project', PROJ, '--footage', FOOT, '--comp', 'Main', '--from', '1', '--to', '1.02', '--frames-dir', ref, '--cache', join(tmp, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
+  execFileSync('node', [RENDER, '--project', PROJ, '--footage', FOOT, '--comp', 'Main', '--from', '1', '--to', '1.02', ...LOOK, '--frames-dir', ref, '--cache', join(tmp, 'cache')], { cwd: VIDEO, stdio: 'pipe' });
   // a fake recorded video frame, to ask the viewer for a time the pack never saw
   const man = JSON.parse(readFileSync(join(PACK, 'manifest.json'), 'utf8'));
   copyFileSync(join(FOOT, 'grad.png'), join(PACK, 'files', 'fakevid.png'));
   man['/vid/77/1000.jpg?name=clip.mp4'] = 'files/fakevid.png';
   const nm = pathToFileURL(join(VIDEO, 'node_modules')).href;
-  const html = `<!doctype html><html><body><canvas id="c"></canvas>
+  const config = readFileSync(join(PACK, 'config.json'), 'utf8');
+  const html = `<!doctype html><html><head><style>body{margin:0}#c{display:block;width:270px;height:480px}</style></head><body><canvas id="c"></canvas>
 <script type="importmap">{"imports":{"three":"${nm}/three/build/three.module.js","three/addons/":"${nm}/three/examples/jsm/"}}</script>
 <script type="module">
-import { Engine } from '${pathToFileURL(join(VIDEO, 'engine/engine.js')).href}';
+import { Engine, setBlurK } from '${pathToFileURL(join(VIDEO, 'engine/engine.js')).href}';
 import { createViewer } from '${pathToFileURL(join(VIDEO, 'edit_room/editor/viewer.js')).href}';
 const project = ${readFileSync(PROJ, 'utf8')};
-const v = await createViewer(document.getElementById('c'), project, ${JSON.stringify(man)}, '${pathToFileURL(PACK).href}/', { Engine, comp: 'Main' });
+const v = await createViewer(document.getElementById('c'), project, ${JSON.stringify(man)}, '${pathToFileURL(PACK).href}/', { Engine, comp: 'Main', config: ${config}, setBlurK: (k) => { window.blurK = k; setBlurK(k); } });
 await v.renderAt(1, 'full');
-const cv = document.getElementById('c'), c2 = new OffscreenCanvas(cv.width, cv.height).getContext('2d');
-c2.setTransform(1, 0, 0, -1, 0, cv.height); c2.drawImage(cv, 0, 0);
-const blob = await c2.canvas.convertToBlob({ type: 'image/png' });
-window.png = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(blob); });
+window.look = { luts: v.engine.luts, blurK: window.blurK };
+window.shown = true;
+await new Promise((r) => (window.shot = r));   // the test screenshots the canvas as displayed, then resumes
 const im = await v.engine.loadImage(v.engine.videoFrameUrl({ id: 77, file: 'C:/x/clip.mp4', frame_rate: 30, duration: 5, loop: 1 }, 1.37));
 window.vid = { ok: !!im, w: im && im.width, warned: [...v.engine.warned] };
 const times = [], f0 = v.engine.frame.bind(v.engine);
@@ -89,13 +105,19 @@ window.done = true;
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if ((m.type() === 'warning' || m.type() === 'error') && !m.text().includes('GL Driver Message')) errors.push(m.text()); });   // driver perf notes are noise
     await page.goto(pathToFileURL(page_).href);
+    await page.waitForFunction('window.shown === true', null, { timeout: 120000 });
+    const mine = join(tmp, 'viewer.png');
+    await page.locator('#c').screenshot({ path: mine });   // as displayed: the viewer's CSS flip included
+    await page.evaluate(() => window.shot());
     await page.waitForFunction('window.done === true', null, { timeout: 120000 });
     assert.deepEqual(errors, []);
+    assert.deepEqual(await page.evaluate(() => window.look), { luts: LUT, blurK: 1.5 });
+    // upright: the gradient runs orange (top) to blue (bottom), as in the render.mjs frame
+    const rb = execFileSync('python3', ['-I', '-c', 'import sys;from PIL import Image;a=Image.open(sys.argv[1]).convert("RGB");w,h=a.size;p=lambda y:a.getpixel((w//2,y));t,b=p(h//4),p(3*h//4);print(int(t[0]>t[2] and b[2]>b[0]))', mine], { encoding: 'utf8' }).trim();
+    assert.equal(rb, '1', 'canvas is shown upright');
     const cmp = join(tmp, 'cmp');
     mkdirSync(cmp);
     copyFileSync(join(ref, 'f00030.png'), join(cmp, 'f00000.png'));
-    const mine = join(tmp, 'viewer.png');
-    writeFileSync(mine, Buffer.from(await page.evaluate(() => window.png), 'base64'));
     const out = execFileSync('python3', [join(VIDEO, 'engine/ssim.py'), cmp, mine, '30'], { encoding: 'utf8' });
     const s = +out.match(/mean ssim ([\d.]+)/)[1];
     t.diagnostic('ssim ' + s);

@@ -1,7 +1,8 @@
 // Render a comp from a dumped .aep project with the WebGL engine in headless Chromium.
 // usage: node render.mjs --project dump.json --footage <dir> --comp "name" --from 8.5 --to 13.6 --out out.mp4 [--samples 8] [--fps N] [--frames-dir dir]
 //   [--pack dir]: also record every served file to dir/files/<sha1(url)><ext> + dir/manifest.json {url path+query: file}
-//   and dir/fonts.css (page.html's @font-face rules pointing at the packed fonts), for the Edit Lab viewer
+//   dir/fonts.css (page.html's @font-face rules pointing at the packed fonts) and dir/config.json {blurK, modelOpts, luts},
+//   for the Edit Lab viewer
 import fs from 'fs';
 import path from 'path';
 import { spawn, execFileSync } from 'child_process';
@@ -35,6 +36,7 @@ const page = await browser.newPage();
 page.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') console.error('[page]', m.text()); });
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
 const packDir = args.pack, manifest = {};
+const look = { blurK: args.blurk ? +args.blurk : undefined, modelOpts: args.modelopts ? JSON.parse(fs.readFileSync(args.modelopts)) : {}, luts: args.luts ? JSON.parse(fs.readFileSync(args.luts)) : {} };
 if (packDir) fs.mkdirSync(path.join(packDir, 'files'), { recursive: true });
 await page.route('http://engine.local/**', async (route) => {
   const u = new URL(route.request().url());
@@ -44,15 +46,18 @@ await page.route('http://engine.local/**', async (route) => {
     route.fulfill = async (o) => {
       await fulfill(o);
       if (o.status && o.status !== 200) return;
-      const name = 'files/' + createHash('sha1').update(key).digest('hex') + path.extname(u.pathname).toLowerCase();
-      if (o.path) fs.copyFileSync(o.path, path.join(packDir, name)); else fs.writeFileSync(path.join(packDir, name), o.body);
-      manifest[key] = name;
+      try {   // extension of what was served (a rasterised .psd is a .png; cached video frames have none: use the type)
+        const ext = path.extname(o.path || '').toLowerCase() || Object.entries(MIME).find(([, t]) => t === o.contentType)?.[0] || path.extname(u.pathname).toLowerCase();
+        const name = 'files/' + createHash('sha1').update(key).digest('hex') + ext;
+        if (o.path) fs.copyFileSync(o.path, path.join(packDir, name)); else fs.writeFileSync(path.join(packDir, name), o.body);
+        manifest[key] = name;
+      } catch (e) { console.error('pack', key, e.message); }
     };
   }
   try {
     if (p === '/') return route.fulfill({ path: path.join(HERE, 'page.html') });
     if (p === '/project.json') return route.fulfill({ body: JSON.stringify(project), contentType: 'application/json' });
-    if (p === '/config.json') return route.fulfill({ body: JSON.stringify({ comp: args.comp, samples, supersample: preview ? 1 : undefined, blurK: args.blurk ? +args.blurk : undefined, modelOpts: args.modelopts ? JSON.parse(fs.readFileSync(args.modelopts)) : {}, luts: args.luts ? JSON.parse(fs.readFileSync(args.luts)) : {} }), contentType: 'application/json' });
+    if (p === '/config.json') return route.fulfill({ body: JSON.stringify({ comp: args.comp, samples, supersample: preview ? 1 : undefined, ...look }), contentType: 'application/json' });
     if (p.startsWith('/engine/')) return route.fulfill({ path: path.join(HERE, p.slice(8)), contentType: MIME[path.extname(p)] });
     if (p.startsWith('/nm/')) return route.fulfill({ path: path.join(HERE, '..', 'node_modules', p.slice(4)), contentType: MIME[path.extname(p)] || undefined });
     if (p.startsWith('/file/')) return route.fulfill({ path: p.slice(5) });
@@ -149,6 +154,7 @@ if (ff) { ff.stdin.end(); await new Promise((r) => ff.on('close', r)); }
 console.log('warnings:', JSON.stringify(await page.evaluate(() => window.engineWarnings())));
 if (packDir) {
   fs.writeFileSync(path.join(packDir, 'manifest.json'), JSON.stringify(manifest));
+  fs.writeFileSync(path.join(packDir, 'config.json'), JSON.stringify(look));   // the viewer's {blurK, modelOpts, luts}
   const faces = fs.readFileSync(path.join(HERE, 'page.html'), 'utf8').match(/@font-face\{[^}]*\}/g)
     .filter((r) => manifest[r.match(/url\(([^)]+)\)/)[1]]).map((r) => r.replace(/url\(([^)]+)\)/, (_, k) => `url(${manifest[k]})`));
   fs.writeFileSync(path.join(packDir, 'fonts.css'), faces.join('\n') + '\n');

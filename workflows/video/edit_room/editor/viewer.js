@@ -1,7 +1,11 @@
 // Live viewer: runs the engine on a canvas from an asset pack (engine/render.mjs --pack).
-// createViewer(canvas, project, manifest, base, {Engine, comp}): Engine is the class from engine/engine.js (passed in so
-// this file does not depend on where the engine is published); comp = comp name (default: the first comp).
-// base = URL of the pack folder, ending in '/'; it holds manifest files and fonts.css.
+// createViewer(canvas, project, manifest, base, {Engine, setBlurK, comp, config}): Engine and setBlurK come from
+// engine/engine.js (passed in so this file does not depend on where the engine is published); comp = comp name (default:
+// the first comp); config = the pack's config.json {blurK, modelOpts, luts}, applied on every (re)load like page.html.
+// base = URL of the pack folder, ending in '/'; it holds the manifest's files and fonts.css.
+// Orientation: the engine leaves the frame bottom-up in the canvas (GL order), so createViewer sets
+// canvas.style.transform = 'scaleY(-1)'. As displayed, the canvas is upright: comp pixel (x, y), y down, maps straight
+// to the element's box (x * clientWidth / comp.w, y * clientHeight / comp.h), so hit-testing needs no flip.
 
 // URL the engine asked for -> pack file (relative to base) | null. A video frame time that was never packed (e.g. a
 // sub-frame motion-blur sample) falls back to the nearest recorded time of the same footage.
@@ -28,6 +32,12 @@ export function mapUrl(manifest, url) {
 const assetPath = (f) => (f.file ? '/asset/' + encodeURIComponent(f.file.split(/[\\/]/).pop()) : null);
 const videoPath = (f, t) => (f.file ? `/vid/${f.id}/${Math.max(0, Math.round((((tt) => (f.frame_rate > 0 ? Math.floor(tt * f.frame_rate + 1e-4) / f.frame_rate - 0.001 : tt))((f.loop > 1 && f.duration) ? (t < f.duration * f.loop ? t % (f.duration - 0.05) : t) : t)) * 1000))}.jpg?name=${encodeURIComponent(f.file.split(/[\\/]/).pop())}` : null);
 
+// Audio Spectrum: the engine fetches '/pcm/<file>' itself (not through assetUrl); send that URL through the pack too
+export function mapPcm(eng, toUrl) {
+  const src = eng.audSpectSource.bind(eng);
+  eng.audSpectSource = (comp, e) => { const s = src(comp, e); return s && { ...s, url: toUrl(s.url) || s.url }; };
+}
+
 async function loadFonts(base) {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
@@ -35,16 +45,21 @@ async function loadFonts(base) {
   await new Promise((res) => { link.onload = link.onerror = res; document.head.appendChild(link); });
 }
 
-export async function createViewer(canvas, project, manifest, base, { Engine, comp: compName } = {}) {
+export async function createViewer(canvas, project, manifest, base, { Engine, setBlurK, comp: compName, config = {} } = {}) {
   const toUrl = (p) => { const f = p && mapUrl(manifest, p); return f ? base + f : null; };
   const engOpts = { assetUrl: (f) => toUrl(assetPath(f)), videoFrameUrl: (f, t) => toUrl(videoPath(f, t)) };
   await loadFonts(base);
+  canvas.style.transform = 'scaleY(-1)';
   let eng, comp;
   const load = async (pj) => {
     const images = eng?.images;
     comp = compName ? pj.comps.find((c) => c.name === compName) : pj.comps[0];
     canvas.width = comp.w; canvas.height = comp.h;
+    if (config.blurK && setBlurK) setBlurK(config.blurK);
     eng = new Engine(pj, engOpts);
+    eng.modelOpts = config.modelOpts || {};
+    eng.luts = config.luts || {};
+    mapPcm(eng, toUrl);
     await eng.init(canvas);
     if (images) eng.images = images;
   };
