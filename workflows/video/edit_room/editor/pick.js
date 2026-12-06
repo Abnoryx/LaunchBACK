@@ -22,7 +22,8 @@ function solve2(m, v) {
   return [(m[5] * v[0] - m[4] * v[1]) / det, (m[0] * v[1] - m[1] * v[0]) / det, 0];
 }
 
-// renderComp's draw order (bottom first): its layer filter, then runs of 3D layers depth-sorted the same way
+// renderComp's draw order (bottom first): its layer filter, then runs of 3D layers depth-sorted the same way.
+// Mirrors engine/engine.js renderComp (~lines 1070-1107: layer filter, 3D run z/normal and cmp); keep in step with it.
 function drawOrder(engine, comp, t, cache, cam) {
   const items = [];
   for (const L of [...comp.layers].sort((a, b) => b.i - a.i)) {
@@ -83,6 +84,7 @@ export function layerQuads(engine, comp, t) {
     const r = rectOf(engine, comp, L, t);
     if (!r) continue;
     const w = engine.worldOf(comp, L, t, cache);
+    if (w.op <= 0.001) continue;   // drawLayer skips fully faded layers
     const corners = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]];
     if (w.is3D) {
       const cs = corners.map(([x, y]) => xf(cam.view, xf(w.m, [x, y, 0, 1])));
@@ -110,12 +112,13 @@ export function pick(quads, x, y) {
   return null;
 }
 
-// A prop's keyframed value at t without its expression (the value an edit changes). Uses the engine's interpolation,
+// A prop's keyframed value at t without its expression (the value an edit changes). The match name m is kept: keyValue
+// uses it for spatial (Position) paths and Orientation slerp. Uses the engine's interpolation,
 // reached through its expression context (effectValue evaluates a prop at engine._t) so this file imports no engine code.
 function valueAt(engine, comp, L, p, t) {
   if (!p.k) return p.v;
   const saveT = engine._t; engine._t = t;
-  try { return engine.ctxFor(comp, { ...L, props: [{ m: 'ADBE Effect Parade', c: [{ n: 'v', c: [{ k: p.k, v: p.v }] }] }] }).effectValue('v'); }
+  try { return engine.ctxFor(comp, { ...L, props: [{ m: 'ADBE Effect Parade', c: [{ n: 'v', c: [{ m: p.m, k: p.k, v: p.v }] }] }] }).effectValue('v'); }
   finally { engine._t = saveT; }
 }
 

@@ -95,6 +95,26 @@ test('dragToOps: pinch scales by scale and adds rot degrees', () => {
   assert.deepEqual(dragToOps(new Engine(p), comp, comp.layers[2], 0.5, { kind: 'pinch', dx: 0, dy: 0, scale: 2, rot: 0 }), []);
 });
 
+test('dragToOps: a spatially curved Position starts from the engine\'s value on the curve; a tiny drag moves a tiny bit', () => {
+  const p = nodeStage(), comp = p.comps[0], cube = comp.layers[3];
+  const ease = { in: 6613, out: 6613, ie: [[0, 33.333]], oe: [[0, 33.333]] };
+  cube.props[0].c[0] = { n: 'Position', m: 'ADBE Position', k: [{ t: 0, v: [540, 960, 1500], out_st: [0, 400, 0], ...ease }, { t: 1, v: [640, 960, 1500], in_st: [0, 400, 0], ...ease }] };
+  const eng = new Engine(p);
+  const pos = eng.transformOf(comp, cube, 0.5).m.slice(12, 15).map((v, k) => v + [540, 960, 0][k]);   // + default anchor (no scale/rotation): the engine's position at t
+  assert.ok(pos[1] > 1100, 'the path bows down: ' + pos);
+  const { ops, d } = moved(p, 3, drag(0.5, 0));
+  ops[0].v.forEach((v, k) => near(v, pos[k] + [1, 0, 0][k], 1e-6, 'base value + the drag (0.5 px at depth 3000 = 1 unit)'));
+  near(d[0], 0.5, 0.01, 'dx'); near(d[1], 0, 0.01, 'dy');
+});
+
+test('layerQuads: a fully faded layer is not drawn, so it does not swallow the tap', () => {
+  const p = nodeStage(), comp = p.comps[0];
+  comp.layers[0].props[0].c.push(prop('Opacity', 'ADBE Opacity', 0));
+  const qs = layerQuads(new Engine(p), comp, 0.5);
+  assert.deepEqual(qs.map((q) => q.i), [2, 3]);
+  assert.equal(pick(qs, 540, 960), 2);
+});
+
 // Text bounds come from the engine's own text layout, which needs a canvas: run in Chromium.
 test('browser: tap picks the parented text; a +50 px drag moves it +50 px on screen', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'pick-test-'));

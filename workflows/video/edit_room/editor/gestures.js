@@ -72,6 +72,7 @@ export function attachGestures(el, h) {
     pointermove: (e) => m.move(pt(e), e.timeStamp),
     pointerup: (e) => m.up(pt(e), e.timeStamp),
     pointercancel: (e) => m.cancel(pt(e), e.timeStamp),
+    lostpointercapture: (e) => m.cancel(pt(e), e.timeStamp),   // after pointerup this is a no-op (pointer already gone)
   };
   for (const [k, f] of Object.entries(on)) el.addEventListener(k, f);
   return () => { for (const [k, f] of Object.entries(on)) el.removeEventListener(k, f); };
