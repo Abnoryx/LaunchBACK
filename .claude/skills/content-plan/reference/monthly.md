@@ -2,30 +2,40 @@
 
 File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, type, working idea, CTA, proof source, status.
 
-## Default weekday roles (from `research.md`)
-| Slot | Stage | Type | Why |
-|---|---|---|---|
-| Mon 2:00 pm | MOFU | **Carousel** (frameworks, teardowns, checklists) | saves; fast to make, so it relieves reel throughput |
-| Wed 12:30 pm | TOFU | **Reel** | reach + sends to non-followers |
-| Thu 12:30 pm | BOFU (most weeks), TOFU (1 week per cycle) | **Reel**; carousel if it's a checklist ("who we build with") | converts followers to DMs |
+## Hard rules
+- **At least 80% reels** (user, 2026-12-06). Carousels are capped: 14 slots = 2, 12 slots = 2, 10 slots = 2 (count after skipping optional rows; recheck 80%).
+- Slots only Mon 2:00 pm / Wed 12:30 pm / Thu 12:30 pm ET.
+- Every row has a stage tag. A cycle with no MOFU or no BOFU row has a gap: fix it.
 
-- Target mix per cycle: about 40-45% TOFU, 35% MOFU, 20-25% BOFU. Per week: 2 reels + 1 carousel.
-- Move toward BOFU only as followers and DMs grow. A cold account needs reach and proof first.
-- Tag every row with its stage. A cycle with no BOFU or no MOFU row has a gap: fix it.
-- Optional rows (holidays: weak days): mark "optional", skip if the asset isn't ready.
+## Default weekday roles (hypotheses, see `research.md` audit)
+| Slot | Stage | Type |
+|---|---|---|
+| Mon 2:00 pm | MOFU | Reel. Carousel on at most 2 Mondays per cycle (framework or checklist that reads better as slides) |
+| Wed 12:30 pm | TOFU | Reel |
+| Thu 12:30 pm | BOFU (most weeks), TOFU (1 week per cycle) | Reel |
+
+- Starting stage mix: about 40-45% TOFU, 35% MOFU, 20-25% BOFU. This is an assumption, not a proven ratio. The one supported principle: hard promotion underperforms, so BOFU posts teach the process, they don't hard-sell.
+- Move toward BOFU only as followers and DMs grow.
+- Optional rows (holidays: weak days): mark "optional", skip if the asset isn't ready, then recheck the 80%.
+
+## Capacity check (do it before locking a cycle)
+- Reels = `/gen` builds. A template group rests 7 days (`python3 -m gen.usage`), so N reels a week needs N groups. Groups seen on 6 Dec: gen, sells, hormozi (psych/stop to be restored). More EarnEdits sets are on the way.
+- Cycle 1 needs 8 new reel builds (about 2 a week); cycle 2 needs 12 (3 a week = every slot). If the groups can't cover it, say so before the cycle starts, don't downgrade to carousels silently.
+- Variety risk: only 3 groups means 3 looks; the house style layer holds them together.
 
 ## Type rules
-- **Reel:** built with `/gen` (about 30-45 s, one template group, 7-day group rest). Plan at most 2 reel builds a week.
-- **Carousel:** PostZen `postType: "carousel"`, 2-10 images. Make 6-8 slides in Canva with the brand kit (red #E10600, handle launch.back). Slide 1 = the hook (9 words or fewer), last slide = the CTA. Export PNG at 1080x1350 (4:5; my assumption, not sourced). Real comment screenshots: blur handles, log the source URL.
-- **Not in the schedule (needs the user's OK):** Stories. The slot rule allows only 3 slots, and Stories aren't covered by it.
-- **Trial reels:** PostZen supports `trialParams` for reels on public accounts. Eligibility is unclear (200 vs 1,000 followers). Check before using.
+- **Reel:** about 30-45 s, one template group, built with `/gen`. Real screenshots go in as assets (comment proof: blur handles, log the URL).
+- **Carousel (rare):** PostZen `postType: "carousel"`, 2-10 images. 6-8 slides in Canva with the brand kit (red #E10600, handle launch.back). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
+- **Not in the schedule (needs the user's OK):** Stories.
+- **Trial reels:** PostZen `trialParams` on public accounts. Eligibility unclear (200 vs 1,000 followers). Check before using.
 
 ## Building the next cycle
-1. Read last cycle's Review table: sends/reach, saves, follows, DMs per stage and per type.
-2. Keep the weekday roles. Change the stage mix or type only if two or more posts of that kind gave the same signal. Say what changed and why.
-3. Fill working ideas from the strategy doc's idea bank and the last briefs. Leave blank rows blank; the weekly brief fills them.
-4. Check the slots in `GET /posts`; skip taken ones.
+1. Read last cycle's Review table and the Experiment log in `research.md`.
+2. Keep the roles. Change the stage mix, a hook formula or a type only if the data says so (rule in the audit). Say what changed and why.
+3. Check the 80% reels rule and the capacity check.
+4. Fill working ideas from the strategy doc's idea bank and the last briefs. Leave blank rows blank.
+5. Check the slots in `GET /posts`; skip taken ones.
 
 ## Review (fill each Monday)
-| Date | Stage | Type | Reach | Non-follower % | Sends | Saves | Follows | DMs "BUILD" | Note |
-Source: Instagram Insights or the PostZen/vidIQ analytics tools (check the credit cost first). No numeric targets in cycle 1; set them from the baseline at the end of it.
+| Date | Stage | Type | Reach | Non-follower % | Skip rate | Avg watch time / length | Sends | Saves | Follows | DMs "BUILD" | Note |
+Source: Instagram Insights, or the PostZen/vidIQ analytics tools (check the credit cost first). No numeric targets in cycle 1; compare each post to the account's own median.
