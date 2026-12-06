@@ -2,7 +2,7 @@
 (()=>{const P=DATA.params||[];const TX=DATA.tex||{lib:[],defs:[],targets:{},scenes:[]};let USES=[];if(!P.length){const t=document.querySelector('[data-t="params"]');if(t)t.style.display='none';return}
 const pane=document.getElementById('p-params'),V={},base={};P.forEach(p=>{V[p.id]=JSON.parse(JSON.stringify(p.value));base[p.id]=JSON.stringify(p.default)});
 let timer=null;const myId=()=>{try{return me}catch(e){return 'params'}};
-const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(typeof db!=='undefined'&&db){const ch={};P.forEach(p=>{if(JSON.stringify(V[p.id])!==base[p.id])ch[p.id]=V[p.id]});db.doc('params/main').set({by:myId(),values:ch,uses:USES,at:new Date().toISOString()})}},600);cnt()};
+const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(typeof db!=='undefined'&&db){const ch={};P.forEach(p=>{if(JSON.stringify(V[p.id])!==base[p.id])ch[p.id]=V[p.id]});db.doc('params/main').set({by:myId(),values:ch,uses:USES,at:new Date().toISOString()})}},600);cnt();(window.__previews||[]).forEach(f=>f())};
 const cnt=()=>{const n=P.filter(p=>JSON.stringify(V[p.id])!==base[p.id]).length;const e=document.getElementById('pcount');if(e)e.textContent=n+' changed'};
 const el=(t,a,c)=>{const e=document.createElement(t);if(a)Object.assign(e,a);(c||[]).forEach(x=>e.append(x));return e};
 const ctl={
@@ -48,7 +48,7 @@ const libBy={};const addLib=l=>{libBy[l.f]=l};TX.lib.forEach(addLib);
 const lib=el('div',{className:'tlib'});const refreshLib=()=>{lib.textContent='';Object.values(libBy).forEach(l=>lib.append(el('div',{className:'tcard',title:l.f+' ('+l.c+')'},[el('img',{src:l.th,alt:l.n}),el('b',{textContent:l.n}),el('i',{textContent:l.c})])))};refreshLib();
 const up=el('input',{type:'file',accept:'image/*'});up.onchange=()=>{const f=up.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   const id=f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,32),file='tex_user_'+id+'.jpg';const th=document.createElement('canvas');th.width=140;th.height=Math.round(140*c.height/c.width);th.getContext('2d').drawImage(c,0,0,th.width,th.height);
-  addLib({f:file,n:'mine '+id,c:'new',th:th.toDataURL('image/jpeg',.7)});refreshLib();fillPick();
+  addLib({f:file,n:'mine '+id,c:'new',th:th.toDataURL('image/jpeg',.7),big:c.toDataURL('image/jpeg',.8)});refreshLib();fillPick();
   if(typeof db!=='undefined'&&db)db.doc('texlib/'+id).set({file,name:f.name,data:c.toDataURL('image/jpeg',.82),by:myId(),at:new Date().toISOString()});
   note.textContent=f.name+' added as '+file+' (run gen/tex_sync.py to pull it into the repo library before rendering)'};im.src=URL.createObjectURL(f)};
 const note=el('p',{className:'tnote'});
@@ -67,6 +67,27 @@ const add=el('button',{type:'button',textContent:'+ Add texture',className:'lvre
 tp.append(el('h4',{textContent:'Texture library'}),lib,el('label',{className:'tnote',textContent:'Upload your own: '},[up]),note,el('h4',{textContent:'Add a texture'}),el('div',{className:'tadd'},[selS,selT,selX,add]),el('h4',{textContent:'Textures you added (full controls)'}),list,el('p',{className:'tnote',textContent:'Textures Opus placed are in the Params tab (search "tex" or the scene name) and have the same controls, including swapping the file or switching them off.'}));
 USES.forEach(u=>addUse(u));
 const prevLoad=window.__paramsLoad;window.__textures=us=>{(us||[]).forEach(u=>{if(!USES.some(x=>x.id===u.id)){USES.push(u);addUse(u)}})};
-if(typeof db!=='undefined'&&db&&db.collection)try{db.collection('texlib').onSnapshot(s=>{s.docs.forEach(d=>{const x=d.data();if(x&&x.file&&!libBy[x.file]){addLib({f:x.file,n:'mine '+d.id,c:'new',th:x.data});refreshLib();fillPick()}})},()=>{})}catch(e){}
+if(typeof db!=='undefined'&&db&&db.collection)try{db.collection('texlib').onSnapshot(s=>{s.docs.forEach(d=>{const x=d.data();if(x&&x.file&&!libBy[x.file]){addLib({f:x.file,n:'mine '+d.id,c:'new',th:x.data,big:x.data});refreshLib();fillPick()}})},()=>{})}catch(e){}
+
+/* ---- live preview: plates (background / content / per-layer mattes, rendered by gen/lab_plates.py) + the textures composited in the browser with canvas blend modes ---- */
+const PL=TX.plates&&TX.plates.scenes?TX.plates:null,BL={MULTIPLY:'multiply',SCREEN:'screen',OVERLAY:'overlay',LIGHTEN:'lighten',DARKEN:'darken',SOFT_LIGHT:'soft-light',HARD_LIGHT:'hard-light'};
+const imgs={},loadImg=src=>imgs[src]||(imgs[src]=new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+const lut=pts=>{const q=[...pts].sort((a,b)=>a[0]-b[0]),L=new Uint8ClampedArray(256);for(let x=0;x<256;x++){let i=0;while(i<q.length-2&&x>q[i+1][0])i++;const a=q[i],b=q[i+1],f=b[0]===a[0]?0:(x-a[0])/(b[0]-a[0]);L[x]=Math.max(0,Math.min(255,a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,f))))}return L};
+const texCache={};const tex=(file,pts)=>{const k=file+JSON.stringify(pts);if(texCache[k])return texCache[k];const l=libBy[file];if(!l)return null;return texCache[k]=loadImg(l.big||l.th).then(im=>{if(!im)return null;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),u=lut(pts),a=d.data;for(let i=0;i<a.length;i+=4){const y=u[Math.round(.299*a[i]+.587*a[i+1]+.114*a[i+2])];a[i]=a[i+1]=a[i+2]=y}g.putImageData(d,0,0);return c})};
+const useList=()=>{const out=[],seen={};P.forEach(p=>{const m=/^(S\d+)\.(bg|fg\d+|u\d+)\.file$/.exec(p.id);if(!m||seen[p.id])return;seen[p.id]=1;const pre=p.id.slice(0,-5),g=k=>V[pre+'.'+k];let target=m[2]==='bg'?'bg':m[2][0]==='f'?+m[2].slice(2):(USES.find(u=>u.id===pre)||{}).target;if(target===undefined)return;
+ out.push({scene:m[1],target,on:g('on')!==false,file:g('file'),blend:g('blend'),curves:(g('curves')||{pts:[[0,0],[255,255]]}).pts,sx:g('scale'),sy:g('scale_y')||g('scale'),px:g('pos_x')||0,py:g('pos_y')||0,rot:g('rot')||0})});return out};
+window.__useList=useList;window.__tex=tex;window.__libBy=libBy;const makePreview=host=>{const sS=el('select'),sF=el('select');(PL?Object.keys(PL.scenes):[]).forEach(s=>sS.append(el('option',{value:s,textContent:s})));[['settled','settled frame'],['last','last frame (exit whip)']].forEach(([v,l])=>sF.append(el('option',{value:v,textContent:l})));
+ const cv=el('canvas',{width:360,height:640});cv.style.cssText='width:min(270px,70vw);aspect-ratio:9/16;border-radius:8px;background:#111;display:block';const nt=el('p',{className:'tnote',textContent:'Live preview: textures composited over the rendered layers as you edit. Displacement, hold-key animation, motion blur and the effects passes show only in the real render.'});
+ const draw=async()=>{if(!PL||!sS.value)return;const sc=PL.scenes[sS.value][sF.value],A=await loadImg(sc.url||('plates/'+sc.file));if(!A)return;const W=PL.w,H=PL.h,tl=sc.tiles,at=i=>{const k=tl.indexOf(i);return [(k%sc.cols)*W,Math.floor(k/sc.cols)*H]};
+  const out=cv.getContext('2d');out.globalCompositeOperation='source-over';out.clearRect(0,0,W,H);const sub=(c,i)=>{const [x,y]=at(i);c.drawImage(A,x,y,W,H,0,0,W,H)};
+  const lay=async u=>{const t=await tex(u.file,u.curves);if(!t)return null;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),k=W/1080;g.translate(W/2+u.px*k,H/2+u.py*k);g.rotate(u.rot*Math.PI/180);g.scale(1920/t.width*u.sx/100*k,1280/t.height*u.sy/100*k);g.drawImage(t,-t.width/2,-t.height/2);return c};
+  const us=useList().filter(u=>u.scene===sS.value&&u.on);sub(out,'bg');
+  for(const u of us.filter(u=>u.target==='bg')){const c=await lay(u);if(!c)continue;out.globalCompositeOperation=BL[u.blend]||'multiply';out.drawImage(c,0,0);out.globalCompositeOperation='source-over'}
+  const ct=document.createElement('canvas');ct.width=W;ct.height=H;sub(ct.getContext('2d'),'content');out.drawImage(ct,0,0);
+  for(const u of us.filter(u=>u.target!=='bg'&&tl.includes(u.target))){const c=await lay(u);if(!c)continue;const m=document.createElement('canvas');m.width=W;m.height=H;sub(m.getContext('2d'),u.target);const g=c.getContext('2d');g.globalCompositeOperation='destination-in';g.drawImage(m,0,0);out.globalCompositeOperation=BL[u.blend]||'multiply';out.drawImage(c,0,0);out.globalCompositeOperation='source-over'}};
+ let raf=0;const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>draw().catch(e=>console.error('preview '+e)))};sS.onchange=sF.onchange=go;(window.__previews=window.__previews||[]).push(go);
+ host.prepend(el('div',{className:'pvbox'},[el('div',{className:'tadd'},[el('b',{textContent:'Live preview'}),sS,sF]),cv,nt]));go()};
+if(PL){makePreview(tp);makePreview(pane)}
+
 }
 })();

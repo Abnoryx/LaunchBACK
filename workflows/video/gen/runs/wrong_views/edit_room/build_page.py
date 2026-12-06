@@ -11,14 +11,17 @@ for i, (name, st, du) in enumerate(zip(sc['names'], sc['starts'], sc['durs'])):
     scenes.append({'id': f's{i + 1:02d}', 'n': f'{i + 1:02d}', 'sec': round(du, 2), 'clip': clips.get(name, ''), 'words': words, 'chrome': []})
 sys.path.insert(0, VID)
 from gen import tex
-def _thumb(f):
-    im = Image.open(os.path.join(VID, 'library', 'assets', f)).convert('RGB'); im.thumbnail((140, 140)); b = io.BytesIO(); im.save(b, 'JPEG', quality=70)
+def _thumb(f, px=140, q=70):
+    im = Image.open(os.path.join(VID, 'library', 'assets', f)).convert('RGB'); im.thumbnail((px, px)); b = io.BytesIO(); im.save(b, 'JPEG', quality=q)
     return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-SKIP = ('film_edge', 'mark', 'camera', 'tex ')
-targets = {n: [{'t': 'bg', 'l': 'Background'}] + [{'t': L['i'], 'l': (f"{L['name']}" + (f" \"{L['text'][:24]}\"" if L.get('text') else ''))} for L in inv.get(n, {}).get('layers', [])
-           if not L.get('adj') and L.get('type') == 'AVLayer' and not any(s in L['name'].lower() for s in SKIP) or L.get('type') == 'TextLayer'] for n in sc['names'][:5]}
-TEX = {'lib': [dict(f=f, n=f.replace('tex_tl_', '').replace('tex_user_', 'mine ').replace('.jpg', '').replace('.png', ''), c=tex.stats(f)['class'], th=_thumb(f)) for f in tex.library()],
-       'defs': tex.control_defs(), 'targets': targets, 'scenes': sc['names'][:5]}
+targets = tex.targets(inv, sc['names'][:5])
+pj = os.path.join(HERE, 'plates', 'plates.json'); PLATES = json.load(open(pj)) if os.path.exists(pj) else None
+if PLATES:
+    uj = os.path.join(HERE, 'plates', 'urls.json'); U = json.load(open(uj)) if os.path.exists(uj) else {}
+    for s, fr in PLATES['scenes'].items():
+        for k, v in fr.items(): v['url'] = U.get(v['file'], 'plates/' + v['file'])
+TEX = {'lib': [dict(f=f, n=f.replace('tex_tl_', '').replace('tex_user_', 'mine ').replace('.jpg', '').replace('.png', ''), c=tex.stats(f)['class'], th=_thumb(f), big=_thumb(f, 1280, 74)) for f in tex.library()],
+       'defs': tex.control_defs(), 'targets': targets, 'scenes': sc['names'][:5], 'plates': PLATES}
 room = {'title': 'wrong_views Edit Lab', 'run': 'wrong_views', 'sub': 'wrong_views', 'reel': clips.get('reel', ''), 'cuts': sc['starts'][1:], 'scenes': scenes,
         'params': json.load(open(os.path.join(RUN, 'params_schema.json'))), 'tex': TEX}
 json.dump(room, open(os.path.join(RUN, 'room.json'), 'w'), ensure_ascii=False)

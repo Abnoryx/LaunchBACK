@@ -116,7 +116,7 @@ IDENT = [[0, 0], [255, 255]]
 
 def library():
     """textures usable in a use: every tex_*.jpg|png in library/assets (Texturelabs `tex_tl_*`, the user's own `tex_user_*`, the old fixture)"""
-    return sorted(f for f in os.listdir(ASSETS) if f.startswith('tex_') and f.lower().endswith(('.jpg', '.png')))
+    return sorted(f for f in os.listdir(ASSETS) if f.startswith('tex_') and f.lower().endswith(('.jpg', '.png')) and not f.startswith('tex_crumpled'))
 
 
 def control_defs():
@@ -201,3 +201,12 @@ def apply(parts, proj, plan, only=None):
             T = texture_layer(c, proj, k['file'], 1920, 1280, k['blend'], None, 0, dur, k['anim'], k['scale'], name='tex bg', curves=k['curves'], pos=k['pos'], rot0=k['rot'])
             pi = next((i for i, L in enumerate(c.layers) if L['name'] in ('paper', 'base')), len(c.layers) - 1)
             insert(c, pi, T)
+
+
+SKIP = ('film_edge', 'mark', 'camera', 'tex ')
+
+
+def targets(inv, scenes):
+    """what the Edit Lab may texture: background + every text layer and plain (non-adjustment) footage layer; {scene: [{t: 'bg'|layer index, l: label}]}"""
+    return {n: [{'t': 'bg', 'l': 'Background'}] + [{'t': L['i'], 'l': L['name'] + (f" \"{L['text'][:24]}\"" if L.get('text') else '')} for L in inv.get(n, {}).get('layers', [])
+            if (L.get('type') == 'TextLayer' or (L.get('type') == 'AVLayer' and not L.get('adj'))) and not any(s in L['name'].lower() for s in SKIP)] for n in scenes}

@@ -13,7 +13,7 @@ async function open(b,vp,cfg){const pg=await b.newPage({viewport:vp});pg.errs=[]
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const pg=await open(b,{width:1280,height:900});
  await pg.click('[data-t=tex]');await pg.waitForTimeout(300);
  ok(await pg.locator('#p-tex .tcard').count()>=8,'library cards: '+await pg.locator('#p-tex .tcard').count());
- const sels=pg.locator('#p-tex .tadd select');await sels.nth(0).selectOption('S2');await pg.waitForTimeout(100);
+ const sels=pg.locator('#p-tex .tadd:has(button) select');await sels.nth(0).selectOption('S2');await pg.waitForTimeout(100);
  const opts=await sels.nth(1).locator('option').allTextContents();ok(opts[0]==='Background'&&opts.length>3,'targets listed for S2: '+opts.length);
  await sels.nth(1).selectOption({index:2});await sels.nth(2).selectOption({index:1});
  await pg.click('#p-tex >> text=+ Add texture');await pg.waitForTimeout(900);
