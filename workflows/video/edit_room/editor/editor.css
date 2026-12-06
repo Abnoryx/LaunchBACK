@@ -1,0 +1,19 @@
+/* Editor panels. Tokens come from the Edit Lab theme (template.html :root); --key is the keyframe diamond. */
+:root{--key:#ffb020}
+.pp{display:flex;flex-direction:column;gap:8px;padding:8px;color:var(--fg)}
+.pp-layer,.pp-body{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pp-in,.pp-text,.pp-expr,.pp-color{min-height:44px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:0 10px;color:var(--fg)}
+.pp-text,.pp-expr{width:100%;padding:8px}
+.pp-expr{font-family:ui-monospace,Menlo,monospace;min-height:88px}
+.pp-color{width:64px;padding:2px}
+.pp-en{display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px}
+.pp-check{width:28px;height:28px}
+.pp-group{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px 8px;display:flex;flex-direction:column;gap:8px}
+.pp-group>.pp-sum{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted)}
+.pp-row{display:flex;flex-direction:column;gap:8px}
+.pp-head{display:flex;align-items:center;gap:8px;min-height:24px}
+.pp-key{color:var(--key)}
+.pp-name{color:var(--muted)}
+.pp-num{display:flex;align-items:center;gap:8px;min-height:44px}
+.pp-lab{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);touch-action:none;user-select:none;cursor:ew-resize}
+.pp-num .pp-in{width:88px}
