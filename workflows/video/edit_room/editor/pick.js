@@ -115,7 +115,7 @@ export function pick(quads, x, y) {
 // A prop's keyframed value at t without its expression (the value an edit changes). The match name m is kept: keyValue
 // uses it for spatial (Position) paths and Orientation slerp. Uses the engine's interpolation,
 // reached through its expression context (effectValue evaluates a prop at engine._t) so this file imports no engine code.
-function valueAt(engine, comp, L, p, t) {
+export function valueAt(engine, comp, L, p, t) {
   if (!p.k) return p.v;
   const saveT = engine._t; engine._t = t;
   try { return engine.ctxFor(comp, { ...L, props: [{ m: 'ADBE Effect Parade', c: [{ n: 'v', c: [{ m: p.m, k: p.k, v: p.v }] }] }] }).effectValue('v'); }

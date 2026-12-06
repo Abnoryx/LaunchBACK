@@ -55,6 +55,19 @@ test('rapid setAt on one path merges into one undo step', () => {
   } finally { mock.timers.reset(); }
 });
 
+test('a gesture that interleaves setAt on several paths keeps one undo step per path', () => {
+  mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  try {
+    const p = load(); const orig = J(p);
+    const h = new History(p, 'b1', () => {});
+    for (let i = 1; i <= 5; i++) { h.do(posOp([i, i, 0], 0)); h.do(posOp([i, -i, 0], 1)); mock.timers.tick(50); }
+    assert.equal(h.snapshot().ops.length, 2);
+    assert.deepEqual(h.snapshot().ops.map((o) => o.v), [[5, 5, 0], [5, -5, 0]]);
+    h.undo(); h.undo();
+    assert.equal(J(p), orig);
+  } finally { mock.timers.reset(); }
+});
+
 test('setAt does not merge across paths or after the window', () => {
   mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   try {

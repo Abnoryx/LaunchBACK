@@ -44,3 +44,9 @@ The full checklist is in `workflows/video/edit_room/README.md`. This is the shor
 - Textures tab: library (Texturelabs + your uploads), add/swap/remove a texture on the background or any text/asset layer; each use has 14 controls (size X/Y, position, rotation, displacement H/V, blend, Curves, animation).
 - Live preview: tap a scene in the rail; the textures are composited over the playing video from the packed plate clips (`gen/lab_plates.py`, see `library/texturing.md`). Re-run `lab_plates.py` after the build changes, upload `plates/*.mp4` as artifact assets, put their urls in `plates/urls.json`, rebuild the page.
 - Displacement and motion blur show only in the real render.
+
+## Edit mode (2026-12-06, phase 1)
+- Live engine editor behind the lab's **Edit** button: select/drag/pinch layers, Layers (eye toggle), Props (scrub, type, colour, text, blend, expressions), undo/redo, play/step/timecode. Edits save to db `edit/ops` `{by, base, ops, cursor, at}` (base = SHA-1 of the shipped project.json).
+- Ship: `render.mjs --pack <dir>` for the edited comp (same look flags as the final render), then `python3 edit_room/build_editor.py room.json project.json <pack> <out> [--comp C]`, test with `node edit_room/tests/editor_page.cjs <tmp>/index.html` + run.cjs twice, publish the whole `<out>` folder (publish_files, mode replace, same run URL, `{db:{}, assets:{}, comments:{}}`).
+- Apply: `edit/ops` -> `ops.json` -> `node edit_room/apply_edits.mjs project.json ops.json edited.json` -> render -> republish. Old-build ops the user kept are in `edit/stale`.
+- Full steps: `workflows/video/edit_room/README.md` "Edit mode".

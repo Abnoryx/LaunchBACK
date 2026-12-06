@@ -51,3 +51,6 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 - Method/rules: `library/texturing.md`. wrong_views plan: `gen/runs/wrong_views/tex_plan.json`; before/after sheets sent, **awaiting the user's approval before any render**.
 - Lab (https://claude.ai/artifact/2fVvU6L9ufHJUHT9nbxpDL, v4): Textures tab (library, upload, add/swap/remove, 14 controls per use) + live animated preview over the playing video (tap a scene in the rail; "Textures on/off" chip). Plates: `python3 gen/lab_plates.py gen/runs/wrong_views` (~15 min, gitignored mp4s; restore by re-running), upload mp4s as artifact assets, put urls in `edit_room/plates/urls.json`, rebuild with `edit_room/build_page.py`, republish. Displacement/motion blur render-only.
 - Still unbuilt in the lab: keyframe/expression editor, effect stack, per-channel Curves graph, presets; reel (full) has no overlay.
+
+## Mobile motion editor (2026-12-06)
+- Edit mode phase 1 is built (`edit_room/editor/`, `edit_room/build_editor.py`, README "Edit mode"); tests: `node --test 'edit_room/tests/editor/*.test.mjs'`, `node edit_room/tests/editor_page.cjs <tmp>/index.html`. Next: publish the wrong_views lab with Edit mode (comp WV), user checks fps/feel on the phone, end-to-end SSIM check; then phase 2 (Timeline). Plan: `docs/superpowers/plans/2026-12-06-mobile-motion-editor.md`.

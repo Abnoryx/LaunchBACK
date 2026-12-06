@@ -1,5 +1,6 @@
 <title>LaunchBack Edit Room</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script type="importmap">{"imports":{"three":"./nm/three/build/three.module.js","three/addons/":"./nm/three/examples/jsm/"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* An editing bay: scene rail | viewer | inspector, transport + timeline under the viewer. Motion = one spring (2% overshoot) on everything that moves; shapes morph (size, radius), they never pop. */
@@ -162,15 +163,15 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px;min-height:32px
  .ab{box-shadow:0 8px 16px #0008;padding:8px 12px;gap:6px}.ab .mode,.ab label.f,.ab textarea{display:none}.ab button{min-height:40px}
 }
 .push{border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 12px var(--body);padding:6px 14px;min-height:36px;white-space:nowrap;transition:transform .45s var(--spring),background-color .3s,color .3s,padding .45s var(--spring),opacity .3s}
-.push[disabled]{opacity:.35;cursor:default}.push.busy{padding:6px 22px;background:var(--panel2);color:var(--muted)}.push.sent{background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);padding:6px 20px}
+.push.alt{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}.push[disabled]{opacity:.35;cursor:default}.push.busy{padding:6px 22px;background:var(--panel2);color:var(--muted)}.push.sent{background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);padding:6px 20px}
 #typDone{display:none;position:fixed;right:12px;top:calc(var(--top,44px) + 8px);z-index:60}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--fg)}60%{box-shadow:0 0 0 6px transparent}}textarea.pulse{animation:pulse 1.3s var(--spring) 2}
-@media (max-width:900px){.deck{transition:height .5s var(--spring)}body.typing{--deck:0px}body.typing .deck{overflow:hidden}body.typing #typDone{display:block}.top .push{padding:5px 11px}}
+@media (max-width:900px){.top{gap:8px}.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis}#edit{padding:5px 12px}.deck{transition:height .5s var(--spring)}body.typing{--deck:0px}body.typing .deck{overflow:hidden}body.typing #typDone{display:block}.top .push{padding:5px 11px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
 <div class="app" id="app">
   <header class="top"><h1 id="ttl">Edit Room<small id="sub"></small></h1><span class="sp"></span>
-    <span class="pill k hide"><b id="nKeep">0</b> keep</span><span class="pill c hide"><b id="nChg">0</b> change</span><span class="pill"><b id="nPin">0</b> pins</span><span class="pill hide"><b id="nWords">0</b> lines</span><span id="sync">loading…</span><button class="push" id="push" type="button" disabled title="Send your edits to Claude">Send to Claude</button></header><button class="push" id="typDone" type="button">Done</button>
+    <span class="pill k hide"><b id="nKeep">0</b> keep</span><span class="pill c hide"><b id="nChg">0</b> change</span><span class="pill"><b id="nPin">0</b> pins</span><span class="pill hide"><b id="nWords">0</b> lines</span><span id="sync">loading…</span><button class="push alt" id="edit" type="button" hidden title="Edit layers, keyframes and properties live">Edit</button><button class="push" id="push" type="button" disabled title="Send your edits to Claude">Send to Claude</button></header><button class="push" id="typDone" type="button">Done</button>
   <nav class="rail" id="rail" aria-label="Scenes"></nav>
   <main class="deck">
     <div class="view"><div class="stage" id="stage" data-p="play"><video id="vid" playsinline preload="metadata" muted poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></video><div class="ld"><i></i></div><div class="pbig"><span class="pi"><i></i><i></i></span></div><div class="ov pinning" id="ov"></div>
@@ -452,6 +453,8 @@ $('#typDone').onclick=()=>{if(document.activeElement&&document.activeElement.blu
    btn.classList.remove('busy');btn.classList.add('sent');btn.textContent='Sent ✓';hint('Sent. Claude will reply in the comments');setTimeout(()=>{btn.classList.remove('sent');btn.textContent=label},3500)}
   catch(e){btn.classList.remove('busy');btn.textContent=label;hint(e&&e.code==='consent_required'?'Not sent: allow comments for this page, then try again':'Could not send. Tell Claude in chat: apply my edits')}};
 })();
+/* ---- Edit mode (build_editor.py ships it): the live editor loads on first tap ---- */
+if(DATA.editor){const eb=$('#edit');eb.hidden=false;eb.onclick=async()=>{if(eb.classList.contains('busy'))return;eb.classList.add('busy');vid.pause();try{const m=await import('./editor/main.js');await m.openEditor({run:DATA.run||'lab',comp:DATA.editor.comp})}catch(e){hint('Could not open Edit mode')}eb.classList.remove('busy')}}
 /* ---- project note + boot ---- */
 const pn=$('#projNote');let pt;pn.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(()=>{if(db)db.doc('project/main').set({note:pn.value,at:new Date().toISOString()}).then(done,fail)},700);sync('saving')});
 new ResizeObserver(()=>place()).observe(stage);
