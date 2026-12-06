@@ -46,7 +46,7 @@ async function loadFonts(base) {
 }
 
 export async function createViewer(canvas, project, manifest, base, { Engine, setBlurK, comp: compName, config = {} } = {}) {
-  const toUrl = (p) => { const f = p && mapUrl(manifest, p); return f ? base + f : null; };
+  const toUrl = (p) => { const f = p && mapUrl(manifest, p); return f ? (/^(\/|https?:)/.test(f) ? f : base + f) : null; };
   const engOpts = { assetUrl: (f) => toUrl(assetPath(f)), videoFrameUrl: (f, t) => toUrl(videoPath(f, t)) };
   await loadFonts(base);
   canvas.style.transform = 'scaleY(-1)';
