@@ -98,3 +98,25 @@ test('save is called once, debounced, after a burst', () => {
     assert.deepEqual(calls[0], { base: 'b1', ops: [posOp([4, 0, 0])], cursor: 1 });
   } finally { mock.timers.reset(); }
 });
+
+test('rapid setAt on one path at different t stays two entries and restores both keys', () => {
+  mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  try {
+    const p = load();
+    const h = new History(p, 'b1', () => {});
+    const at = (t, v) => ({ op: 'setAt', path: { comp: 1, layer: 1, prop: POS }, t, v });
+    h.do(at(0.25, [1, 1, 0])); mock.timers.tick(50); h.do(at(0.75, [2, 2, 0]));
+    assert.equal(h.snapshot().ops.length, 2);
+    const p2 = load();
+    History.restore(p2, JSON.parse(JSON.stringify(h.snapshot())), 'b1', () => {});
+    assert.equal(J(p2), J(p));
+  } finally { mock.timers.reset(); }
+});
+
+test('restore with a throwing op returns stale and leaves project untouched', () => {
+  const p = load(); const orig = J(p);
+  const bad = { op: 'setField', path: { comp: 99, layer: 0 }, field: 'enabled', v: false };
+  const saved = { base: 'b1', ops: [fieldOp(false), bad], cursor: 2 };
+  assert.deepEqual(History.restore(p, saved, 'b1', () => {}), { stale: true });
+  assert.equal(J(p), orig);
+});

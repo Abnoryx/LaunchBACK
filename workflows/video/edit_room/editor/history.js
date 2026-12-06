@@ -23,7 +23,7 @@ export class History {
   do(op) {
     this.entries.length = this.cursor; // drop redo tail
     const now = Date.now();
-    const k = op.op === 'setAt' ? key(op.path) : null;
+    const k = op.op === 'setAt' ? key([op.path, op.t]) : null;
     const last = this._lastDo;
     if (k && last && last.key === k && now - last.at <= MERGE_WINDOW_MS && this.cursor > 0) {
       applyOp(this.project, op);
@@ -64,6 +64,10 @@ export class History {
 
   static restore(project, saved, base, save) {
     if (!saved || saved.base !== base) return { stale: true };
+    try { // dry run on a clone so a bad saved op cannot half-mutate the project
+      const probe = structuredClone(project);
+      saved.ops.slice(0, saved.cursor).forEach((op) => applyOp(probe, op));
+    } catch { return { stale: true }; }
     const h = new History(project, base, save);
     saved.ops.forEach((op, i) => {
       h.entries.push({ op, inv: i < saved.cursor ? applyOp(project, op) : null });
