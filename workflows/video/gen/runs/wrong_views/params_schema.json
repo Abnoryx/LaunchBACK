@@ -1,5 +1,27 @@
 [
  {
+  "id": "dof.aperture",
+  "label": "DOF aperture (bigger = blurrier)",
+  "group": "Depth of field",
+  "type": "slider",
+  "default": 90,
+  "lo": 0,
+  "hi": 400,
+  "step": 5,
+  "value": 90
+ },
+ {
+  "id": "dof.level",
+  "label": "DOF blur level %",
+  "group": "Depth of field",
+  "type": "slider",
+  "default": 100,
+  "lo": 0,
+  "hi": 300,
+  "step": 5,
+  "value": 100
+ },
+ {
   "id": "S1.fg43.on",
   "label": "Texture on",
   "group": "S1 / prop",
@@ -9,6 +31,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S1.fg43.file",
+  "label": "Texture file (library)",
+  "group": "S1 / prop",
+  "type": "select",
+  "default": "tex_tl_grunge_221.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_221.jpg"
  },
  {
   "id": "S1.fg43.blend",
@@ -114,15 +158,81 @@
   }
  },
  {
+  "id": "S1.fg43.scale",
+  "label": "Size X (%)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S1.fg43.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg43.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg43.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg43.rot",
+  "label": "Rotation (deg)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S1.fg43.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S1 / prop",
   "type": "slider",
   "default": 2,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 2
+ },
+ {
+  "id": "S1.fg43.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S1 / prop",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S1.fg43.animate",
@@ -158,17 +268,6 @@
   "value": 1
  },
  {
-  "id": "S1.fg43.scale",
-  "label": "Texture scale (%)",
-  "group": "S1 / prop",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S1.fg10.on",
   "label": "Texture on",
   "group": "S1 / q2 'views. Zero sales.'",
@@ -178,6 +277,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S1.fg10.file",
+  "label": "Texture file (library)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "select",
+  "default": "tex_tl_grunge_267.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_267.jpg"
  },
  {
   "id": "S1.fg10.blend",
@@ -283,15 +404,81 @@
   }
  },
  {
+  "id": "S1.fg10.scale",
+  "label": "Size X (%)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S1.fg10.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg10.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg10.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg10.rot",
+  "label": "Rotation (deg)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S1.fg10.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S1 / q2 'views. Zero sales.'",
   "type": "slider",
   "default": 2,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 2
+ },
+ {
+  "id": "S1.fg10.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S1 / q2 'views. Zero sales.'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S1.fg10.animate",
@@ -327,17 +514,6 @@
   "value": 1
  },
  {
-  "id": "S1.fg10.scale",
-  "label": "Texture scale (%)",
-  "group": "S1 / q2 'views. Zero sales.'",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S1.fg8.on",
   "label": "Texture on",
   "group": "S1 / hero 'MILLION'",
@@ -347,6 +523,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S1.fg8.file",
+  "label": "Texture file (library)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "select",
+  "default": "tex_tl_cmykdotspattern.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_cmykdotspattern.jpg"
  },
  {
   "id": "S1.fg8.blend",
@@ -460,15 +658,81 @@
   }
  },
  {
+  "id": "S1.fg8.scale",
+  "label": "Size X (%)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S1.fg8.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg8.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg8.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.fg8.rot",
+  "label": "Rotation (deg)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S1.fg8.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S1 / hero 'MILLION'",
   "type": "slider",
   "default": 3,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 3
+ },
+ {
+  "id": "S1.fg8.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S1 / hero 'MILLION'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S1.fg8.animate",
@@ -504,17 +768,6 @@
   "value": 12
  },
  {
-  "id": "S1.fg8.scale",
-  "label": "Texture scale (%)",
-  "group": "S1 / hero 'MILLION'",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S1.bg.on",
   "label": "Texture on",
   "group": "S1 / background",
@@ -524,6 +777,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S1.bg.file",
+  "label": "Texture file (library)",
+  "group": "S1 / background",
+  "type": "select",
+  "default": "tex_tl_grunge_223.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_223.jpg"
  },
  {
   "id": "S1.bg.blend",
@@ -629,6 +904,61 @@
   }
  },
  {
+  "id": "S1.bg.scale",
+  "label": "Size X (%)",
+  "group": "S1 / background",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S1.bg.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S1 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.bg.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S1 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.bg.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S1 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S1.bg.rot",
+  "label": "Rotation (deg)",
+  "group": "S1 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S1.bg.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S1 / background",
@@ -662,17 +992,6 @@
   "value": 11
  },
  {
-  "id": "S1.bg.scale",
-  "label": "Texture scale (%)",
-  "group": "S1 / background",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S2.fg16.on",
   "label": "Texture on",
   "group": "S2 / accent 'people'",
@@ -682,6 +1001,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S2.fg16.file",
+  "label": "Texture file (library)",
+  "group": "S2 / accent 'people'",
+  "type": "select",
+  "default": "tex_tl_cmykdotspattern.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_cmykdotspattern.jpg"
  },
  {
   "id": "S2.fg16.blend",
@@ -795,15 +1136,81 @@
   }
  },
  {
+  "id": "S2.fg16.scale",
+  "label": "Size X (%)",
+  "group": "S2 / accent 'people'",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S2.fg16.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S2 / accent 'people'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.fg16.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S2 / accent 'people'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.fg16.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S2 / accent 'people'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.fg16.rot",
+  "label": "Rotation (deg)",
+  "group": "S2 / accent 'people'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S2.fg16.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S2 / accent 'people'",
   "type": "slider",
   "default": 3,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 3
+ },
+ {
+  "id": "S2.fg16.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S2 / accent 'people'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S2.fg16.animate",
@@ -839,17 +1246,6 @@
   "value": 23
  },
  {
-  "id": "S2.fg16.scale",
-  "label": "Texture scale (%)",
-  "group": "S2 / accent 'people'",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S2.fg15.on",
   "label": "Texture on",
   "group": "S2 / term 'WRONG'",
@@ -859,6 +1255,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S2.fg15.file",
+  "label": "Texture file (library)",
+  "group": "S2 / term 'WRONG'",
+  "type": "select",
+  "default": "tex_tl_grunge_223.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_223.jpg"
  },
  {
   "id": "S2.fg15.blend",
@@ -964,15 +1382,81 @@
   }
  },
  {
+  "id": "S2.fg15.scale",
+  "label": "Size X (%)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S2.fg15.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.fg15.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.fg15.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.fg15.rot",
+  "label": "Rotation (deg)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S2.fg15.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S2 / term 'WRONG'",
   "type": "slider",
   "default": 3,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 3
+ },
+ {
+  "id": "S2.fg15.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S2 / term 'WRONG'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S2.fg15.animate",
@@ -1008,17 +1492,6 @@
   "value": 22
  },
  {
-  "id": "S2.fg15.scale",
-  "label": "Texture scale (%)",
-  "group": "S2 / term 'WRONG'",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S2.bg.on",
   "label": "Texture on",
   "group": "S2 / background",
@@ -1028,6 +1501,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S2.bg.file",
+  "label": "Texture file (library)",
+  "group": "S2 / background",
+  "type": "select",
+  "default": "tex_tl_grunge_221.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_221.jpg"
  },
  {
   "id": "S2.bg.blend",
@@ -1133,6 +1628,61 @@
   }
  },
  {
+  "id": "S2.bg.scale",
+  "label": "Size X (%)",
+  "group": "S2 / background",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S2.bg.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S2 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.bg.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S2 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.bg.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S2 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S2.bg.rot",
+  "label": "Rotation (deg)",
+  "group": "S2 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S2.bg.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S2 / background",
@@ -1166,17 +1716,6 @@
   "value": 21
  },
  {
-  "id": "S2.bg.scale",
-  "label": "Texture scale (%)",
-  "group": "S2 / background",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S3.fg6.on",
   "label": "Texture on",
   "group": "S3 / big 'OUT'",
@@ -1186,6 +1725,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S3.fg6.file",
+  "label": "Texture file (library)",
+  "group": "S3 / big 'OUT'",
+  "type": "select",
+  "default": "tex_tl_grunge_222.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_222.jpg"
  },
  {
   "id": "S3.fg6.blend",
@@ -1299,15 +1860,81 @@
   }
  },
  {
+  "id": "S3.fg6.scale",
+  "label": "Size X (%)",
+  "group": "S3 / big 'OUT'",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S3.fg6.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S3 / big 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.fg6.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S3 / big 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.fg6.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S3 / big 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.fg6.rot",
+  "label": "Rotation (deg)",
+  "group": "S3 / big 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S3.fg6.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S3 / big 'OUT'",
   "type": "slider",
   "default": 3,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 3
+ },
+ {
+  "id": "S3.fg6.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S3 / big 'OUT'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S3.fg6.animate",
@@ -1343,17 +1970,6 @@
   "value": 32
  },
  {
-  "id": "S3.fg6.scale",
-  "label": "Texture scale (%)",
-  "group": "S3 / big 'OUT'",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S3.fg5.on",
   "label": "Texture on",
   "group": "S3 / big rim 'OUT'",
@@ -1363,6 +1979,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S3.fg5.file",
+  "label": "Texture file (library)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "select",
+  "default": "tex_tl_grunge_222.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_222.jpg"
  },
  {
   "id": "S3.fg5.blend",
@@ -1476,15 +2114,81 @@
   }
  },
  {
+  "id": "S3.fg5.scale",
+  "label": "Size X (%)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S3.fg5.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.fg5.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.fg5.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.fg5.rot",
+  "label": "Rotation (deg)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S3.fg5.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S3 / big rim 'OUT'",
   "type": "slider",
   "default": 3,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 3
+ },
+ {
+  "id": "S3.fg5.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S3 / big rim 'OUT'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S3.fg5.animate",
@@ -1520,17 +2224,6 @@
   "value": 32
  },
  {
-  "id": "S3.fg5.scale",
-  "label": "Texture scale (%)",
-  "group": "S3 / big rim 'OUT'",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S3.bg.on",
   "label": "Texture on",
   "group": "S3 / background",
@@ -1540,6 +2233,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S3.bg.file",
+  "label": "Texture file (library)",
+  "group": "S3 / background",
+  "type": "select",
+  "default": "tex_tl_film_185.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_film_185.jpg"
  },
  {
   "id": "S3.bg.blend",
@@ -1645,6 +2360,61 @@
   }
  },
  {
+  "id": "S3.bg.scale",
+  "label": "Size X (%)",
+  "group": "S3 / background",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S3.bg.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S3 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.bg.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S3 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.bg.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S3 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S3.bg.rot",
+  "label": "Rotation (deg)",
+  "group": "S3 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S3.bg.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S3 / background",
@@ -1678,17 +2448,6 @@
   "value": 31
  },
  {
-  "id": "S3.bg.scale",
-  "label": "Texture scale (%)",
-  "group": "S3 / background",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S4.fg7.on",
   "label": "Texture on",
   "group": "S4 / big 'never   stay'",
@@ -1698,6 +2457,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S4.fg7.file",
+  "label": "Texture file (library)",
+  "group": "S4 / big 'never   stay'",
+  "type": "select",
+  "default": "tex_tl_grunge_223.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_223.jpg"
  },
  {
   "id": "S4.fg7.blend",
@@ -1803,15 +2584,81 @@
   }
  },
  {
+  "id": "S4.fg7.scale",
+  "label": "Size X (%)",
+  "group": "S4 / big 'never   stay'",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S4.fg7.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S4 / big 'never   stay'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S4.fg7.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S4 / big 'never   stay'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S4.fg7.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S4 / big 'never   stay'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S4.fg7.rot",
+  "label": "Rotation (deg)",
+  "group": "S4 / big 'never   stay'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S4.fg7.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S4 / big 'never   stay'",
   "type": "slider",
   "default": 3,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 3
+ },
+ {
+  "id": "S4.fg7.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S4 / big 'never   stay'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S4.fg7.animate",
@@ -1847,17 +2694,6 @@
   "value": 42
  },
  {
-  "id": "S4.fg7.scale",
-  "label": "Texture scale (%)",
-  "group": "S4 / big 'never   stay'",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S4.bg.on",
   "label": "Texture on",
   "group": "S4 / background",
@@ -1867,6 +2703,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S4.bg.file",
+  "label": "Texture file (library)",
+  "group": "S4 / background",
+  "type": "select",
+  "default": "tex_tl_atmosphere_129.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_atmosphere_129.jpg"
  },
  {
   "id": "S4.bg.blend",
@@ -1972,6 +2830,61 @@
   }
  },
  {
+  "id": "S4.bg.scale",
+  "label": "Size X (%)",
+  "group": "S4 / background",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S4.bg.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S4 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S4.bg.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S4 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S4.bg.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S4 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S4.bg.rot",
+  "label": "Rotation (deg)",
+  "group": "S4 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S4.bg.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S4 / background",
@@ -2005,17 +2918,6 @@
   "value": 41
  },
  {
-  "id": "S4.bg.scale",
-  "label": "Texture scale (%)",
-  "group": "S4 / background",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S5.fg20.on",
   "label": "Texture on",
   "group": "S5 / brand 'Big'",
@@ -2025,6 +2927,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg20.file",
+  "label": "Texture file (library)",
+  "group": "S5 / brand 'Big'",
+  "type": "select",
+  "default": "tex_tl_cmykdotspattern.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_cmykdotspattern.jpg"
  },
  {
   "id": "S5.fg20.blend",
@@ -2138,15 +3062,81 @@
   }
  },
  {
+  "id": "S5.fg20.scale",
+  "label": "Size X (%)",
+  "group": "S5 / brand 'Big'",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S5.fg20.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S5 / brand 'Big'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg20.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / brand 'Big'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg20.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / brand 'Big'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg20.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / brand 'Big'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S5.fg20.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S5 / brand 'Big'",
   "type": "slider",
   "default": 2,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 2
+ },
+ {
+  "id": "S5.fg20.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / brand 'Big'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg20.animate",
@@ -2182,17 +3172,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg20.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / brand 'Big'",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S5.fg19.on",
   "label": "Texture on",
   "group": "S5 / accent 'watching'",
@@ -2202,6 +3181,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg19.file",
+  "label": "Texture file (library)",
+  "group": "S5 / accent 'watching'",
+  "type": "select",
+  "default": "tex_tl_grunge_223.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_223.jpg"
  },
  {
   "id": "S5.fg19.blend",
@@ -2307,15 +3308,81 @@
   }
  },
  {
+  "id": "S5.fg19.scale",
+  "label": "Size X (%)",
+  "group": "S5 / accent 'watching'",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S5.fg19.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S5 / accent 'watching'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg19.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / accent 'watching'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg19.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / accent 'watching'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg19.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / accent 'watching'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S5.fg19.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S5 / accent 'watching'",
   "type": "slider",
   "default": 2,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 2
+ },
+ {
+  "id": "S5.fg19.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / accent 'watching'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg19.animate",
@@ -2351,17 +3418,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg19.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / accent 'watching'",
-  "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
- },
- {
   "id": "S5.fg17.on",
   "label": "Texture on",
   "group": "S5 / l2 'who's'",
@@ -2371,6 +3427,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg17.file",
+  "label": "Texture file (library)",
+  "group": "S5 / l2 'who's'",
+  "type": "select",
+  "default": "tex_tl_grunge_267.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_267.jpg"
  },
  {
   "id": "S5.fg17.blend",
@@ -2476,15 +3554,81 @@
   }
  },
  {
+  "id": "S5.fg17.scale",
+  "label": "Size X (%)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg17.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg17.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg17.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg17.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S5.fg17.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S5 / l2 'who's'",
   "type": "slider",
   "default": 2,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 2
+ },
+ {
+  "id": "S5.fg17.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / l2 'who's'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg17.animate",
@@ -2520,17 +3664,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg17.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / l2 'who's'",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S5.fg16.on",
   "label": "Texture on",
   "group": "S5 / l1 'check'",
@@ -2540,6 +3673,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg16.file",
+  "label": "Texture file (library)",
+  "group": "S5 / l1 'check'",
+  "type": "select",
+  "default": "tex_tl_grunge_267.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_267.jpg"
  },
  {
   "id": "S5.fg16.blend",
@@ -2645,15 +3800,81 @@
   }
  },
  {
+  "id": "S5.fg16.scale",
+  "label": "Size X (%)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg16.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg16.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg16.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg16.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S5.fg16.disp",
-  "label": "Displacement (px)",
+  "label": "Displacement horizontal (px)",
   "group": "S5 / l1 'check'",
   "type": "slider",
   "default": 2,
   "lo": 0,
-  "hi": 20,
+  "hi": 200,
   "step": 0.5,
   "value": 2
+ },
+ {
+  "id": "S5.fg16.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / l1 'check'",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg16.animate",
@@ -2689,17 +3910,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg16.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / l1 'check'",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S5.fg11.on",
   "label": "Texture on",
   "group": "S5 / glove_cut_open_red.png",
@@ -2709,6 +3919,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg11.file",
+  "label": "Texture file (library)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "select",
+  "default": "tex_tl_grunge_221.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_221.jpg"
  },
  {
   "id": "S5.fg11.blend",
@@ -2814,15 +4046,81 @@
   }
  },
  {
-  "id": "S5.fg11.disp",
-  "label": "Displacement (px)",
+  "id": "S5.fg11.scale",
+  "label": "Size X (%)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg11.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
   "group": "S5 / glove_cut_open_red.png",
   "type": "slider",
   "default": 0,
   "lo": 0,
-  "hi": 20,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg11.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg11.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg11.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
+  "id": "S5.fg11.disp",
+  "label": "Displacement horizontal (px)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 200,
   "step": 0.5,
   "value": 0
+ },
+ {
+  "id": "S5.fg11.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / glove_cut_open_red.png",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg11.animate",
@@ -2858,17 +4156,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg11.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / glove_cut_open_red.png",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S5.fg10.on",
   "label": "Texture on",
   "group": "S5 / glove_cut_near_red.png",
@@ -2878,6 +4165,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg10.file",
+  "label": "Texture file (library)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "select",
+  "default": "tex_tl_grunge_221.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_221.jpg"
  },
  {
   "id": "S5.fg10.blend",
@@ -2983,15 +4292,81 @@
   }
  },
  {
-  "id": "S5.fg10.disp",
-  "label": "Displacement (px)",
+  "id": "S5.fg10.scale",
+  "label": "Size X (%)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg10.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
   "group": "S5 / glove_cut_near_red.png",
   "type": "slider",
   "default": 0,
   "lo": 0,
-  "hi": 20,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg10.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg10.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg10.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
+  "id": "S5.fg10.disp",
+  "label": "Displacement horizontal (px)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 200,
   "step": 0.5,
   "value": 0
+ },
+ {
+  "id": "S5.fg10.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / glove_cut_near_red.png",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg10.animate",
@@ -3027,17 +4402,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg10.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / glove_cut_near_red.png",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S5.fg9.on",
   "label": "Texture on",
   "group": "S5 / glove_cut_half_red.png",
@@ -3047,6 +4411,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg9.file",
+  "label": "Texture file (library)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "select",
+  "default": "tex_tl_grunge_221.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_221.jpg"
  },
  {
   "id": "S5.fg9.blend",
@@ -3152,15 +4538,81 @@
   }
  },
  {
-  "id": "S5.fg9.disp",
-  "label": "Displacement (px)",
+  "id": "S5.fg9.scale",
+  "label": "Size X (%)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg9.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
   "group": "S5 / glove_cut_half_red.png",
   "type": "slider",
   "default": 0,
   "lo": 0,
-  "hi": 20,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg9.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg9.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg9.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
+  "id": "S5.fg9.disp",
+  "label": "Displacement horizontal (px)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 200,
   "step": 0.5,
   "value": 0
+ },
+ {
+  "id": "S5.fg9.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / glove_cut_half_red.png",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg9.animate",
@@ -3196,17 +4648,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg9.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / glove_cut_half_red.png",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S5.fg8.on",
   "label": "Texture on",
   "group": "S5 / glove_cut_fist_red.png",
@@ -3216,6 +4657,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.fg8.file",
+  "label": "Texture file (library)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "select",
+  "default": "tex_tl_grunge_221.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_221.jpg"
  },
  {
   "id": "S5.fg8.blend",
@@ -3321,15 +4784,81 @@
   }
  },
  {
-  "id": "S5.fg8.disp",
-  "label": "Displacement (px)",
+  "id": "S5.fg8.scale",
+  "label": "Size X (%)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "slider",
+  "default": 220,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 220
+ },
+ {
+  "id": "S5.fg8.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
   "group": "S5 / glove_cut_fist_red.png",
   "type": "slider",
   "default": 0,
   "lo": 0,
-  "hi": 20,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg8.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg8.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.fg8.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
+  "id": "S5.fg8.disp",
+  "label": "Displacement horizontal (px)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 200,
   "step": 0.5,
   "value": 0
+ },
+ {
+  "id": "S5.fg8.disp_y",
+  "label": "Displacement vertical (px, -1 = same as horizontal)",
+  "group": "S5 / glove_cut_fist_red.png",
+  "type": "slider",
+  "default": -1,
+  "lo": -1,
+  "hi": 200,
+  "step": 0.5,
+  "value": -1
  },
  {
   "id": "S5.fg8.animate",
@@ -3365,17 +4894,6 @@
   "value": 1
  },
  {
-  "id": "S5.fg8.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / glove_cut_fist_red.png",
-  "type": "slider",
-  "default": 220,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 220
- },
- {
   "id": "S5.bg.on",
   "label": "Texture on",
   "group": "S5 / background",
@@ -3385,6 +4903,28 @@
   "hi": 100,
   "step": 1,
   "value": true
+ },
+ {
+  "id": "S5.bg.file",
+  "label": "Texture file (library)",
+  "group": "S5 / background",
+  "type": "select",
+  "default": "tex_tl_grunge_267.jpg",
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "choices": [
+   "tex_crumpled_paper.png",
+   "tex_tl_atmosphere_129.jpg",
+   "tex_tl_cmykdotspattern.jpg",
+   "tex_tl_film_185.jpg",
+   "tex_tl_grunge_221.jpg",
+   "tex_tl_grunge_222.jpg",
+   "tex_tl_grunge_223.jpg",
+   "tex_tl_grunge_267.jpg",
+   "tex_tl_grunge_289.jpg"
+  ],
+  "value": "tex_tl_grunge_267.jpg"
  },
  {
   "id": "S5.bg.blend",
@@ -3490,6 +5030,61 @@
   }
  },
  {
+  "id": "S5.bg.scale",
+  "label": "Size X (%)",
+  "group": "S5 / background",
+  "type": "slider",
+  "default": 200,
+  "lo": 10,
+  "hi": 1000,
+  "step": 5,
+  "value": 200
+ },
+ {
+  "id": "S5.bg.scale_y",
+  "label": "Size Y (%, 0 = same as X)",
+  "group": "S5 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": 0,
+  "hi": 1000,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.bg.pos_x",
+  "label": "Position X offset (px)",
+  "group": "S5 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.bg.pos_y",
+  "label": "Position Y offset (px)",
+  "group": "S5 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -1500,
+  "hi": 1500,
+  "step": 5,
+  "value": 0
+ },
+ {
+  "id": "S5.bg.rot",
+  "label": "Rotation (deg)",
+  "group": "S5 / background",
+  "type": "slider",
+  "default": 0,
+  "lo": -360,
+  "hi": 360,
+  "step": 1,
+  "value": 0
+ },
+ {
   "id": "S5.bg.animate",
   "label": "Animate texture (hold keys + loop)",
   "group": "S5 / background",
@@ -3523,15 +5118,70 @@
   "value": 51
  },
  {
-  "id": "S5.bg.scale",
-  "label": "Texture scale (%)",
-  "group": "S5 / background",
+  "id": "dolly.distance",
+  "label": "Dolly-back start distance (px, closer = bigger)",
+  "group": "Camera dolly (video 6)",
   "type": "slider",
-  "default": 200,
-  "lo": 100,
-  "hi": 400,
-  "step": 5,
-  "value": 200
+  "default": 450,
+  "lo": 0,
+  "hi": 1000,
+  "step": 10,
+  "value": 450
+ },
+ {
+  "id": "dolly.duration",
+  "label": "Dolly-back duration (s)",
+  "group": "Camera dolly (video 6)",
+  "type": "slider",
+  "default": 0.6,
+  "lo": 0.2,
+  "hi": 2.0,
+  "step": 0.05,
+  "value": 0.6
+ },
+ {
+  "id": "radial.amount",
+  "label": "Radial blur peak at each cut",
+  "group": "Radial blur / cut zoom",
+  "type": "slider",
+  "default": 24,
+  "lo": 0,
+  "hi": 100,
+  "step": 1,
+  "value": 24
+ },
+ {
+  "id": "radial.lead",
+  "label": "Ramp-in before the cut (s)",
+  "group": "Radial blur / cut zoom",
+  "type": "slider",
+  "default": 0.12,
+  "lo": 0.02,
+  "hi": 0.6,
+  "step": 0.01,
+  "value": 0.12
+ },
+ {
+  "id": "radial.tail",
+  "label": "Ramp-out after the cut (s)",
+  "group": "Radial blur / cut zoom",
+  "type": "slider",
+  "default": 0.3,
+  "lo": 0.05,
+  "hi": 1.0,
+  "step": 0.01,
+  "value": 0.3
+ },
+ {
+  "id": "radial.quality",
+  "label": "Radial blur samples",
+  "group": "Radial blur / cut zoom",
+  "type": "slider",
+  "default": 48,
+  "lo": 8,
+  "hi": 64,
+  "step": 1,
+  "value": 48
  },
  {
   "id": "vox.influence",
@@ -3587,6 +5237,39 @@
   "hi": 20,
   "step": 0.5,
   "value": 4
+ },
+ {
+  "id": "dolly.focuspull",
+  "label": "Entry focus-pull blur",
+  "group": "Camera dolly (video 6)",
+  "type": "slider",
+  "default": 14,
+  "lo": 0,
+  "hi": 60,
+  "step": 1,
+  "value": 14
+ },
+ {
+  "id": "dolly.focustime",
+  "label": "Focus-pull time (s)",
+  "group": "Camera dolly (video 6)",
+  "type": "slider",
+  "default": 0.4,
+  "lo": 0.1,
+  "hi": 1.5,
+  "step": 0.05,
+  "value": 0.4
+ },
+ {
+  "id": "mblur.shutter",
+  "label": "Shutter angle (deg)",
+  "group": "Motion blur",
+  "type": "slider",
+  "default": 360,
+  "lo": 0,
+  "hi": 720,
+  "step": 10,
+  "value": 360
  },
  {
   "id": "raw:S1:0:Effects/Minimax/0001",
@@ -3708,6 +5391,39 @@
   "hi": 2.0,
   "step": 0.01,
   "value": 0.8
+ },
+ {
+  "id": "raw:S1:6:Camera Options/Depth of Field",
+  "label": "Camera Options > Depth of Field",
+  "group": "Raw / S1 / layer 6 camera",
+  "type": "slider",
+  "default": 1,
+  "lo": 0,
+  "hi": 2.5,
+  "step": 0.01,
+  "value": 1
+ },
+ {
+  "id": "raw:S1:6:Camera Options/Aperture",
+  "label": "Camera Options > Aperture",
+  "group": "Raw / S1 / layer 6 camera",
+  "type": "slider",
+  "default": 90,
+  "lo": 0,
+  "hi": 225.0,
+  "step": 1,
+  "value": 90
+ },
+ {
+  "id": "raw:S1:6:Camera Options/Blur Level",
+  "label": "Camera Options > Blur Level",
+  "group": "Raw / S1 / layer 6 camera",
+  "type": "slider",
+  "default": 100,
+  "lo": 0,
+  "hi": 250.0,
+  "step": 1,
+  "value": 100
  },
  {
   "id": "raw:S1:7:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
@@ -7527,6 +9243,39 @@
   "value": 1640
  },
  {
+  "id": "raw:S2:13:Camera Options/Depth of Field",
+  "label": "Camera Options > Depth of Field",
+  "group": "Raw / S2 / layer 13 camera",
+  "type": "slider",
+  "default": 1,
+  "lo": 0,
+  "hi": 2.5,
+  "step": 0.01,
+  "value": 1
+ },
+ {
+  "id": "raw:S2:13:Camera Options/Aperture",
+  "label": "Camera Options > Aperture",
+  "group": "Raw / S2 / layer 13 camera",
+  "type": "slider",
+  "default": 90,
+  "lo": 0,
+  "hi": 225.0,
+  "step": 1,
+  "value": 90
+ },
+ {
+  "id": "raw:S2:13:Camera Options/Blur Level",
+  "label": "Camera Options > Blur Level",
+  "group": "Raw / S2 / layer 13 camera",
+  "type": "slider",
+  "default": 100,
+  "lo": 0,
+  "hi": 250.0,
+  "step": 1,
+  "value": 100
+ },
+ {
   "id": "raw:S2:14:Text/Animators/Animator 1/Selectors/Range Selector 1/Advanced/Based On",
   "label": "Text > Animators > Animator 1 > Selectors > Range Selector 1 > Advanced > Based On",
   "group": "Raw / S2 / layer 14 kicker",
@@ -9276,6 +11025,39 @@
   "value": 18
  },
  {
+  "id": "raw:S4:4:Camera Options/Depth of Field",
+  "label": "Camera Options > Depth of Field",
+  "group": "Raw / S4 / layer 4 camera",
+  "type": "slider",
+  "default": 1,
+  "lo": 0,
+  "hi": 2.5,
+  "step": 0.01,
+  "value": 1
+ },
+ {
+  "id": "raw:S4:4:Camera Options/Aperture",
+  "label": "Camera Options > Aperture",
+  "group": "Raw / S4 / layer 4 camera",
+  "type": "slider",
+  "default": 90,
+  "lo": 0,
+  "hi": 225.0,
+  "step": 1,
+  "value": 90
+ },
+ {
+  "id": "raw:S4:4:Camera Options/Blur Level",
+  "label": "Camera Options > Blur Level",
+  "group": "Raw / S4 / layer 4 camera",
+  "type": "slider",
+  "default": 100,
+  "lo": 0,
+  "hi": 250.0,
+  "step": 1,
+  "value": 100
+ },
+ {
   "id": "raw:S4:5:Transform/Position[0]",
   "label": "Transform > Position [x]",
   "group": "Raw / S4 / layer 5 flame_loop.mp4",
@@ -10099,6 +11881,39 @@
   "hi": 4375.0,
   "step": 1,
   "value": 1750
+ },
+ {
+  "id": "raw:S5:7:Camera Options/Depth of Field",
+  "label": "Camera Options > Depth of Field",
+  "group": "Raw / S5 / layer 7 camera",
+  "type": "slider",
+  "default": 1,
+  "lo": 0,
+  "hi": 2.5,
+  "step": 0.01,
+  "value": 1
+ },
+ {
+  "id": "raw:S5:7:Camera Options/Aperture",
+  "label": "Camera Options > Aperture",
+  "group": "Raw / S5 / layer 7 camera",
+  "type": "slider",
+  "default": 90,
+  "lo": 0,
+  "hi": 225.0,
+  "step": 1,
+  "value": 90
+ },
+ {
+  "id": "raw:S5:7:Camera Options/Blur Level",
+  "label": "Camera Options > Blur Level",
+  "group": "Raw / S5 / layer 7 camera",
+  "type": "slider",
+  "default": 100,
+  "lo": 0,
+  "hi": 250.0,
+  "step": 1,
+  "value": 100
  },
  {
   "id": "raw:S5:9:Transform/Scale[0]",

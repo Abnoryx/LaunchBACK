@@ -1,8 +1,8 @@
 /* Params tab: one control per DATA.params entry (slider, toggle, select, color, text, ease, levels, curves). Values autosave to db doc params/main ({by, values, at}); apply_params.py turns them into gen/runs/<run>/params_overrides.json */
-(()=>{const P=DATA.params||[];if(!P.length){const t=document.querySelector('[data-t="params"]');if(t)t.style.display='none';return}
+(()=>{const P=DATA.params||[];const TX=DATA.tex||{lib:[],defs:[],targets:{},scenes:[]};let USES=[];if(!P.length){const t=document.querySelector('[data-t="params"]');if(t)t.style.display='none';return}
 const pane=document.getElementById('p-params'),V={},base={};P.forEach(p=>{V[p.id]=JSON.parse(JSON.stringify(p.value));base[p.id]=JSON.stringify(p.default)});
 let timer=null;const myId=()=>{try{return me}catch(e){return 'params'}};
-const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(typeof db!=='undefined'&&db){const ch={};P.forEach(p=>{if(JSON.stringify(V[p.id])!==base[p.id])ch[p.id]=V[p.id]});db.doc('params/main').set({by:myId(),values:ch,at:new Date().toISOString()})}},600);cnt()};
+const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(typeof db!=='undefined'&&db){const ch={};P.forEach(p=>{if(JSON.stringify(V[p.id])!==base[p.id])ch[p.id]=V[p.id]});db.doc('params/main').set({by:myId(),values:ch,uses:USES,at:new Date().toISOString()})}},600);cnt()};
 const cnt=()=>{const n=P.filter(p=>JSON.stringify(V[p.id])!==base[p.id]).length;const e=document.getElementById('pcount');if(e)e.textContent=n+' changed'};
 const el=(t,a,c)=>{const e=document.createElement(t);if(a)Object.assign(e,a);(c||[]).forEach(x=>e.append(x));return e};
 const ctl={
@@ -41,4 +41,32 @@ const mk=p=>{const row=el('div',{className:'prow'},[el('label',{textContent:p.la
 q.oninput=()=>{const s=q.value.toLowerCase();body.querySelectorAll('.prow').forEach(r=>r.style.display=r.dataset.s.includes(s)?'':'none');body.querySelectorAll('details').forEach(d=>{d.open=!!s&&[...d.querySelectorAll('.prow')].some(r=>r.style.display!=='none')})};
 pane.append(head,body);cnt();
 window.__paramsLoad=vals=>{let ch=false;for(const k in vals)if(k in V&&JSON.stringify(V[k])!==JSON.stringify(vals[k])){V[k]=vals[k];ch=true}if(ch){body.textContent='';Object.keys(groups).forEach(gn=>{const d=el('details',{className:'pg'},[el('summary',{textContent:gn+' ('+groups[gn].length+')'})]);groups[gn].forEach(p=>d.append(mk(p)));body.append(d)});cnt()}};
+
+/* ---- Textures tab: library + add a texture to any background / text / asset, with every control of a texture use ---- */
+const tp=document.getElementById('p-tex');if(tp){
+const libBy={};const addLib=l=>{libBy[l.f]=l};TX.lib.forEach(addLib);
+const lib=el('div',{className:'tlib'});const refreshLib=()=>{lib.textContent='';Object.values(libBy).forEach(l=>lib.append(el('div',{className:'tcard',title:l.f+' ('+l.c+')'},[el('img',{src:l.th,alt:l.n}),el('b',{textContent:l.n}),el('i',{textContent:l.c})])))};refreshLib();
+const up=el('input',{type:'file',accept:'image/*'});up.onchange=()=>{const f=up.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const id=f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,32),file='tex_user_'+id+'.jpg';const th=document.createElement('canvas');th.width=140;th.height=Math.round(140*c.height/c.width);th.getContext('2d').drawImage(c,0,0,th.width,th.height);
+  addLib({f:file,n:'mine '+id,c:'new',th:th.toDataURL('image/jpeg',.7)});refreshLib();fillPick();
+  if(typeof db!=='undefined'&&db)db.doc('texlib/'+id).set({file,name:f.name,data:c.toDataURL('image/jpeg',.82),by:myId(),at:new Date().toISOString()});
+  note.textContent=f.name+' added as '+file+' (run gen/tex_sync.py to pull it into the repo library before rendering)'};im.src=URL.createObjectURL(f)};
+const note=el('p',{className:'tnote'});
+const selS=el('select'),selT=el('select'),selX=el('select');TX.scenes.forEach(s=>selS.append(el('option',{value:s,textContent:s})));
+const fillT=()=>{selT.textContent='';(TX.targets[selS.value]||[]).forEach(o=>selT.append(el('option',{value:o.t,textContent:o.l})))};selS.onchange=fillT;fillT();
+const fillPick=()=>{const v=selX.value;selX.textContent='';Object.values(libBy).forEach(l=>selX.append(el('option',{value:l.f,textContent:l.n+' ('+l.c+')'})));if(v)selX.value=v};fillPick();
+const list=el('div',{className:'tuses'});
+const addUse=(u,fresh)=>{ // defaults come from DATA.tex.defs (the same list tex.py registers for Opus's uses)
+ const lb=libBy[u.tex]||{c:'neutral'};TX.defs.forEach(d=>{const id=u.id+'.'+d.key;if(P.some(p=>p.id===id))return;
+  const dv=d.key==='file'?u.tex:d.key==='blend'?({dark:'SCREEN',light:'MULTIPLY'}[lb.c]||'OVERLAY'):d.key==='curves'?{pts:[[0,0],[255,255]]}:d.key==='scale'?200:d.default;
+  const q={id,label:d.label,group:'Added: '+u.id,type:d.type,default:dv,value:dv,lo:d.lo,hi:d.hi,step:d.step,choices:d.key==='file'?Object.keys(libBy):d.choices};P.push(q);V[id]=JSON.parse(JSON.stringify(dv));base[id]=JSON.stringify(dv)});
+ const box=el('details',{className:'pg',open:!!fresh},[el('summary',{textContent:u.id+' - '+u.scene+' / '+(TX.targets[u.scene]||[]).find(o=>String(o.t)===String(u.target))?.l+' / '+u.tex})]);
+ TX.defs.forEach(d=>box.append(mk(P.find(p=>p.id===u.id+'.'+d.key))));
+ const del=el('button',{type:'button',textContent:'remove this texture',className:'lvreset'});del.onclick=()=>{USES=USES.filter(x=>x.id!==u.id);box.remove();P.splice(0,P.length,...P.filter(p=>!p.id.startsWith(u.id+'.')));for(const k in V)if(k.startsWith(u.id+'.')){delete V[k];delete base[k]}save()};box.append(del);list.append(box)};
+const add=el('button',{type:'button',textContent:'+ Add texture',className:'lvreset'});add.onclick=()=>{let k=1;while(USES.some(x=>x.id===selS.value+'.u'+k))k++;const u={id:selS.value+'.u'+k,scene:selS.value,target:selT.value==='bg'?'bg':+selT.value,tex:selX.value};USES.push(u);addUse(u,true);save()};
+tp.append(el('h4',{textContent:'Texture library'}),lib,el('label',{className:'tnote',textContent:'Upload your own: '},[up]),note,el('h4',{textContent:'Add a texture'}),el('div',{className:'tadd'},[selS,selT,selX,add]),el('h4',{textContent:'Textures you added (full controls)'}),list,el('p',{className:'tnote',textContent:'Textures Opus placed are in the Params tab (search "tex" or the scene name) and have the same controls, including swapping the file or switching them off.'}));
+USES.forEach(u=>addUse(u));
+const prevLoad=window.__paramsLoad;window.__textures=us=>{(us||[]).forEach(u=>{if(!USES.some(x=>x.id===u.id)){USES.push(u);addUse(u)}})};
+if(typeof db!=='undefined'&&db&&db.collection)try{db.collection('texlib').onSnapshot(s=>{s.docs.forEach(d=>{const x=d.data();if(x&&x.file&&!libBy[x.file]){addLib({f:x.file,n:'mine '+d.id,c:'new',th:x.data});refreshLib();fillPick()}})},()=>{})}catch(e){}
+}
 })();
