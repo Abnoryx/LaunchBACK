@@ -39,3 +39,8 @@ The full checklist is in `workflows/video/edit_room/README.md`. This is the shor
 - **Frame:** the whole frame (zoom, colour, pacing).
 - Pins can be grouped into one change (A, B…) with a shared note.
 - A pin within 0.3 s of a cut offers: end of scene N, start of N+1, or the transition.
+
+## Textures in the lab (2026-12-06)
+- Textures tab: library (Texturelabs + your uploads), add/swap/remove a texture on the background or any text/asset layer; each use has 14 controls (size X/Y, position, rotation, displacement H/V, blend, Curves, animation).
+- Live preview: tap a scene in the rail; the textures are composited over the playing video from the packed plate clips (`gen/lab_plates.py`, see `library/texturing.md`). Re-run `lab_plates.py` after the build changes, upload `plates/*.mp4` as artifact assets, put their urls in `plates/urls.json`, rebuild the page.
+- Displacement and motion blur show only in the real render.

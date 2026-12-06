@@ -33,6 +33,7 @@ button:active{transform:scale(.94)}
 .ri[aria-current="true"]{border-color:var(--accent);border-radius:12px}
 .ri .th{position:relative;border-radius:5px;overflow:hidden;background:#000;aspect-ratio:9/16}
 .ri video,.ri .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ri.pk video{width:200%;max-width:none;object-fit:fill}   /* packed preview clips: untextured frame | label map, show the left half */
 .ri video{opacity:0;filter:blur(8px);transition:opacity .5s var(--out),filter .5s var(--out)}.ri.ready video{opacity:1;filter:none}
 .ri .ph{display:grid;place-items:center;color:var(--muted);font-size:11px}
 .ri .sk,.ld i{display:block;background:#fff;animation:shape 1.7s var(--spring) infinite}.ri .sk{position:absolute;left:50%;top:50%;margin:-7px 0 0 -7px;width:14px;height:14px;opacity:.9;transition:opacity .3s;animation-name:shape14}
@@ -241,7 +242,7 @@ function buildRail(){const r=$('#rail');const mk=(key,label,sub,clip,cls)=>{cons
   const th=el('div',{class:'th'});if(clip){const v=el('video',{muted:'',playsinline:'',preload:'metadata',poster:TRANSP});v.muted=true;th.append(v,el('i',{class:'sk'}));tq.push({b:b,v:v,u:clip+'#t=0.1'})}else{th.append(el('div',{class:'ph',text:cls==='reel'?'Whole reel':'no preview'}));b.classList.add('ready')}
   b.append(th);if(key!=='reel')b.append(el('i',{class:'dot'}));b.append(el('span',{class:'pc',hidden:''}),el('div',{class:'lb'},[el('b',{text:label}),el('span',{text:sub})]));b.onclick=()=>open(key);railEls[key]=b;r.append(b)};
  mk('reel','Reel',total()?fmt(total()).slice(0,-3)+'s':'','','reel');
- DATA.scenes.forEach(s=>mk(s.id,'S'+s.n,s.sec.toFixed(1)+'s',s.clip))}
+ DATA.scenes.forEach(s=>mk(s.id,'S'+s.n,s.sec.toFixed(1)+'s',s.clip,s.packed?'pk':''))}
 function paintRail(){for(const key in railEls){const b=railEls[key];b.setAttribute('aria-current',String(key===S.key));const pc=b.querySelector('.pc'),n=pins[key].length;pc.hidden=!n;if(+pc.dataset.n!==n){pc.dataset.n=n;pc.textContent=n;if(n)retrig(pc,'pop')}const d=b.querySelector('.dot');if(d)d.className='dot '+(st[key].status||'')}}
 /* ---- opening a clip ---- */
 let pend=null;
