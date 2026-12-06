@@ -1,6 +1,6 @@
 # Weekly brief (vidIQ-researched ideas)
 
-When: Friday, for the NEXT week. Also pre-brief next week's reel slots (a reel needs about 7+ days; a carousel about 3).
+When: Friday, for the NEXT week. Also pre-brief next week's reel slots (a reel needs about 7+ days; a carousel about 3). Reels are 80%+ of the plan, so most weeks need 2-3 reel pre-briefs.
 File: `content/weeks/<ISO-week>.md` (e.g. `2026-W50.md`).
 
 ## Steps
