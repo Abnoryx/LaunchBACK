@@ -1,5 +1,5 @@
 """Which reel (group of scenes) each /gen run used, and when. Rule (user, 2026-11-28): never build two reels in a row from the same source reel's shots;
-a reel is available again after `group.cooldown_days` (7) days. The planner (gen.groups) skips blocked reels unless forced with --ignore-cooldown.
+a reel is available again after `group.cooldown_days` (30) days. The planner (gen.groups) skips blocked reels unless forced with --ignore-cooldown.
 usage: python3 -m gen.usage            show the ledger and what is blocked now
        python3 -m gen.usage record <group> <run> [YYYY-MM-DD]     (call once the run's reel is delivered / approved)"""
 import datetime, json, os, sys

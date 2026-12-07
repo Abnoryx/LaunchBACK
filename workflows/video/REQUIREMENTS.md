@@ -51,7 +51,8 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - Cut unused scenes from the end, never pad (11-28).
   - Drop a scene only when sure, and say which and why (12-01).
   - One filler scene is allowed only for a real gap.
-- **No same group twice in a row:** a group rests 7 days after use (11-28; kept 12-05). Ledger: `gen.usage`.
+- **No same group twice in a row:** a group rests **30 days** after use (11-28; 7 days until 12-07, then 30 days: user "it's gonna be too soon"). Ledger: `gen.usage`.
+- **Script fits the template (12-07):** write the VO script to the chosen template group's own scene count and timing (one line per scene, sized to each scene's length) BEFORE the user records. A take recorded for another group's timing is re-recorded, not forced. Reason: sync.
 - **One ease:** `gen/config.json` `ease`, currently `quad_out` (11-24). The user never asked to remove it (12-05).
 - **Texturing: DROPPED (user 2026-12-06 "Forget texturing").** No texture work, plans, sheets or lab features unless the user re-opens it. `library/texturing.md` is archived only.
 - **Transitions:** only the user's reel DVR92iPjRIw (11-24): swipe, mask zoom, shape reveal, momentum match cut, shape morph, difference glitch (at most once), and hard cut.
@@ -69,6 +70,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - **Spend:**
   - Higgsfield: ~0.75 credits per image and ~35 per 5 s video, hard cap 100 per project. Quote the total first.
   - If Higgsfield is out, give detailed copy-paste prompts instead (12-02).
+  - **Order (12-07, user: "I never said to do that"):** 1) search online properly for an existing asset (free platforms, free licence) 2) ONLY if none exists, generate it with Higgsfield. Code-drawn stand-ins (PIL cards, plain backgrounds) are NOT the default; use them only for plain fills (flat backgrounds) or when both fail, and say so.
 - **GPU work goes to Kaggle** (11-21). Tell the user when a job starts running, and if it is queued for more than 20 min (11-22).
   - Small re-renders (≤6 scenes, 540p) and long queues use the local CPU.
   - Use `--max-wait` to stop waiting and collect later.

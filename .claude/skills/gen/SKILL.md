@@ -15,7 +15,7 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
   - Cut scenes from the end once the VO is over; never pad with made-up captions (11-28).
   - Drop an original scene only when you're sure our story doesn't need it, and say which and why (12-01).
   - Cut a creator's own end CTA or ad.
-- **Cooldown:** a group used by a run rests for 7 days (`gen.usage`). Keep that rule; the user will buy more template sets.
+- **Cooldown:** a group used by a run rests for 30 days (`gen.usage`). Keep that rule; the user will buy more template sets.
   - If every group is resting, `gen.groups` stops. Then ask the user: wait, rescene a new reel, or reuse one (`--group G --ignore-cooldown`).
 - **One ease:** every bezier becomes `gen/config.json` `ease` (`quad_out`). The user never said "no quad_out".
 - Texturing is DROPPED (user 2026-12-06): do no texture work.
