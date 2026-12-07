@@ -5,6 +5,11 @@
    "date": "2026-12-07",
    "note": "I never approved the idea wtf",
    "change": "Asked hook choice on a 'suggested' bank idea as if it were approved; now running the outlier search and showing a top 5 for the user to pick. Rule: a suggested/recommended idea still needs an explicit yes before any hook, script or group step."
+  },
+  {
+   "date": "2026-12-07",
+   "note": "Make sure the voice over fits the reel perfectly so it syncs proper",
+   "change": "Script written one line per sells scene, each line within its scene's time at 2.45 w/s; simulated placement against scene_starts.json: worst lag 0.11 s, VO ends 45.37 s of 45.43 s; 94 words (vidIQ measured)"
   }
  ],
  "status": "draft",
