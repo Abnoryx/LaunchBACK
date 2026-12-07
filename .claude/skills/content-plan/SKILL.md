@@ -24,3 +24,8 @@ Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-con
 | 3 | Build: reel via `/gen`; the rare carousel via Canva (see `monthly.md`) | files in the run folder | per `/gen` |
 | 4 | Post via the postzen skill | PostZen id in `posted.md` | yes before posting |
 | 5 | Monday review: metrics into the cycle file | "Review" table | no |
+
+## Automation
+- **Friday scheduled task** `trig_012WRkFFPSZA7Bux4rjjWVUC` ("Friday content brief"): Fri 3:41 pm IST (next run Fri 11 Dec). Starts a fresh session, writes the brief + idea pool, pushes to `main`, sends a push notification, and stops. It never posts, schedules or builds.
+- **Known limit (11 Dec onward):** the task was created without the vidIQ connector (the org blocks connectors on this tool), so fired sessions can't call vidIQ. They fall back to a bank-only brief and say so. Fix: re-create the task in the claude.ai routines UI with vidIQ attached.
+- Monthly cycle: still run by hand (`/content-plan`).
