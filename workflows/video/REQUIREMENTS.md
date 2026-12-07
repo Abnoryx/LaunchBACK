@@ -92,6 +92,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 ## Review and posting
 - **Edit Lab:** on every version EXCEPT the final full-res (11-26; scope 12-05). One lab per run, at the same URL.
 - **Selects:** send `selects.mp4` before the build sign-off (11-28).
+- **Plan first** (12-07): `/gen` reads the content plan (slot, funnel stage, type, idea, CTA, proof rule) before making anything, and the script follows the stage's rules. Details: `.claude/skills/gen/SKILL.md` step P.
 - **/gen first-try flow** (12-01): brief, vidIQ top 5 ideas, the user picks, template, script fitted to slots, approval, VO, build, `gen.qc` PASS, Edit Lab, post after a yes.
 - **Posting:**
   - Never publish, schedule, change or delete without the user's ask in that turn.

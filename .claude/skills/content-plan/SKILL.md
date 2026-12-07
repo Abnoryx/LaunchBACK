@@ -21,7 +21,7 @@ Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-con
 |---|---|---|---|
 | 1 | Cycle: copy last `content/calendar/cycle-NN_*.md`, apply `monthly.md`, use last cycle's review | `content/calendar/cycle-NN_<start>.md` | yes: approve cycle |
 | 2 | Weekly brief (Fri, for next week + pre-brief next week's reel slots): `weekly.md` | `content/weeks/<ISO-week>.md` | yes: pick ideas |
-| 3 | Build: reel via `/gen`; the rare carousel via Canva (see `monthly.md`) | files in the run folder | per `/gen` |
+| 3 | Build: reel via `/gen` (its step P reads this plan first); the rare carousel via Canva (see `monthly.md`) | files in the run folder | per `/gen` |
 | 4 | Post via the postzen skill | PostZen id in `posted.md` | yes before posting |
 | 5 | Monday review: metrics into the cycle file | "Review" table | no |
 
