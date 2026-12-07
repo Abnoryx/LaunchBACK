@@ -40,7 +40,8 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 `/tmp/engine-cache` caches stills by basename (`still_<name>.png`) and video footage by id (`v<id>_<ms>`, `all_v<id>`). After swapping an image, delete those for the swapped ids or the old image renders.
 
 ## Open items
-- Every local template set (gen, hormozi, sells) has a reel posting 7-10 Dec. New EarnEdits sets are needed before more reels, or reels will repeat.
+- Every set in `/home/user/tpl/lib` (gen, hormozi, sells) has a reel posting 7-10 Dec.
+- **Unused set: "Stop Trying to Please Everyone"** (`tpl/zips/Stop-Trying-to-Please-Everyone.zip`, reel `tpl/reels/stop_ig.mp4`, analysis `tpl/an/stop`, `extract/runs/stop`). It was rescened 22 Nov (Route A steps 1-5 and 7, see `extract/LEARNINGS.md`) but has **no `tpl/lib/stop` folder**, so /gen can't see it. Its message (broad messages disappear, pick a niche) fits the user's niche idea (bank I-035). Recommended next step: finish the Stop templates into `tpl/lib/stop` with /rescene, then rebuild course_outline (or I-035) on it, keeping the VO and sync.
 - `zz_site_test`: a throw-away template, to delete through the library site (`/site`, Vercel) as its first test.
 - Delete test copies `sellsb` and `psychnew` from `/home/user/tpl/lib` if present (/gen picks up every folder there).
 - Logo PNGs (`library/assets/logo/*.png`) are missing, so there's no logo sting. Ask the user to re-send them.
