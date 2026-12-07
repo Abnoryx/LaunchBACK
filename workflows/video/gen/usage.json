@@ -13,5 +13,10 @@
   "group": "hormozi",
   "run": "monkey_jar",
   "date": "2026-12-01"
+ },
+ {
+  "group": "psych",
+  "run": "wrong_views",
+  "date": "2026-12-07"
  }
 ]

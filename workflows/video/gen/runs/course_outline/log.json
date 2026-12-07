@@ -7,5 +7,31 @@
    "change": "Asked hook choice on a 'suggested' bank idea as if it were approved; now running the outlier search and showing a top 5 for the user to pick. Rule: a suggested/recommended idea still needs an explicit yes before any hook, script or group step."
   }
  ],
- "status": "draft"
+ "status": "draft",
+ "picked": [
+  "sells/s01",
+  "sells/s02",
+  "sells/s03",
+  "sells/s04",
+  "sells/s05",
+  "sells/s06",
+  "sells/s07",
+  "sells/s08",
+  "sells/s09",
+  "sells/s10",
+  "sells/s11",
+  "sells/s12",
+  "sells/s13",
+  "sells/s14",
+  "sells/s15",
+  "sells/s16",
+  "sells/s17",
+  "sells/s18",
+  "sells/s19",
+  "sells/s20",
+  "sells/s21",
+  "sells/s22",
+  "sells/s23"
+ ],
+ "assets": []
 }
