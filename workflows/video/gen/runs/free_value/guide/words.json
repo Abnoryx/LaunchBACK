@@ -1,0 +1,427 @@
+[
+ {
+  "word": "Free",
+  "start": 0.1,
+  "end": 0.26
+ },
+ {
+  "word": "value",
+  "start": 0.38,
+  "end": 0.84
+ },
+ {
+  "word": "built",
+  "start": 1.04,
+  "end": 1.26
+ },
+ {
+  "word": "your",
+  "start": 1.34,
+  "end": 1.42
+ },
+ {
+  "word": "audience.",
+  "start": 1.5,
+  "end": 1.94
+ },
+ {
+  "word": "It",
+  "start": 2.46,
+  "end": 2.54
+ },
+ {
+  "word": "won't",
+  "start": 2.6,
+  "end": 2.76
+ },
+ {
+  "word": "pay",
+  "start": 2.82,
+  "end": 3.02
+ },
+ {
+  "word": "you.",
+  "start": 3.1,
+  "end": 3.22
+ },
+ {
+  "word": "Here's",
+  "start": 3.8,
+  "end": 4.019
+ },
+ {
+  "word": "why.",
+  "start": 4.08,
+  "end": 4.32
+ },
+ {
+  "word": "You",
+  "start": 5.2,
+  "end": 5.28
+ },
+ {
+  "word": "teach",
+  "start": 5.32,
+  "end": 5.48
+ },
+ {
+  "word": "a",
+  "start": 5.52,
+  "end": 5.58
+ },
+ {
+  "word": "skill",
+  "start": 5.64,
+  "end": 5.86
+ },
+ {
+  "word": "for",
+  "start": 5.92,
+  "end": 6.04
+ },
+ {
+  "word": "free.",
+  "start": 6.1,
+  "end": 6.4
+ },
+ {
+  "word": "People",
+  "start": 6.9,
+  "end": 7.1
+ },
+ {
+  "word": "save",
+  "start": 7.24,
+  "end": 7.48
+ },
+ {
+  "word": "it,",
+  "start": 7.52,
+  "end": 7.6
+ },
+ {
+  "word": "share",
+  "start": 7.9,
+  "end": 8.14
+ },
+ {
+  "word": "it,",
+  "start": 8.18,
+  "end": 8.28
+ },
+ {
+  "word": "then",
+  "start": 8.52,
+  "end": 8.66
+ },
+ {
+  "word": "ask,",
+  "start": 8.76,
+  "end": 9.04
+ },
+ {
+  "word": "\"Can",
+  "start": 9.5,
+  "end": 9.64
+ },
+ {
+  "word": "you",
+  "start": 9.68,
+  "end": 9.76
+ },
+ {
+  "word": "teach",
+  "start": 9.82,
+  "end": 10.04
+ },
+ {
+  "word": "this?\"",
+  "start": 10.1,
+  "end": 10.36
+ },
+ {
+  "word": "A",
+  "start": 10.94,
+  "end": 11.02
+ },
+ {
+  "word": "real",
+  "start": 11.1,
+  "end": 11.36
+ },
+ {
+  "word": "question.",
+  "start": 11.42,
+  "end": 11.92
+ },
+ {
+  "word": "That's",
+  "start": 13.14,
+  "end": 13.38
+ },
+ {
+  "word": "trust.",
+  "start": 13.44,
+  "end": 13.84
+ },
+ {
+  "word": "The",
+  "start": 14.42,
+  "end": 14.54
+ },
+ {
+  "word": "hardest",
+  "start": 14.64,
+  "end": 15.02
+ },
+ {
+  "word": "part",
+  "start": 15.06,
+  "end": 15.24
+ },
+ {
+  "word": "to",
+  "start": 15.28,
+  "end": 15.38
+ },
+ {
+  "word": "build.",
+  "start": 15.42,
+  "end": 15.7
+ },
+ {
+  "word": "You",
+  "start": 16.48,
+  "end": 16.6
+ },
+ {
+  "word": "have",
+  "start": 16.68,
+  "end": 16.84
+ },
+ {
+  "word": "it.",
+  "start": 16.88,
+  "end": 17.04
+ },
+ {
+  "word": "But",
+  "start": 17.76,
+  "end": 17.92
+ },
+ {
+  "word": "free",
+  "start": 18.0,
+  "end": 18.18
+ },
+ {
+  "word": "posts",
+  "start": 18.32,
+  "end": 18.76
+ },
+ {
+  "word": "give",
+  "start": 18.82,
+  "end": 19.06
+ },
+ {
+  "word": "one",
+  "start": 19.18,
+  "end": 19.4
+ },
+ {
+  "word": "tip",
+  "start": 19.54,
+  "end": 19.7
+ },
+ {
+  "word": "at",
+  "start": 19.74,
+  "end": 19.8
+ },
+ {
+  "word": "a",
+  "start": 19.84,
+  "end": 19.88
+ },
+ {
+  "word": "time.",
+  "start": 19.96,
+  "end": 20.34
+ },
+ {
+  "word": "They",
+  "start": 21.2,
+  "end": 21.34
+ },
+ {
+  "word": "want",
+  "start": 21.38,
+  "end": 21.56
+ },
+ {
+  "word": "the",
+  "start": 21.6,
+  "end": 21.7
+ },
+ {
+  "word": "whole",
+  "start": 21.78,
+  "end": 22.02
+ },
+ {
+  "word": "path.",
+  "start": 22.16,
+  "end": 22.58
+ },
+ {
+  "word": "That's",
+  "start": 23.34,
+  "end": 23.84
+ },
+ {
+  "word": "a",
+  "start": 23.9,
+  "end": 23.96
+ },
+ {
+  "word": "product.",
+  "start": 24.02,
+  "end": 24.5
+ },
+ {
+  "word": "So",
+  "start": 25.48,
+  "end": 25.6
+ },
+ {
+  "word": "keep",
+  "start": 25.66,
+  "end": 25.82
+ },
+ {
+  "word": "posting",
+  "start": 25.88,
+  "end": 26.24
+ },
+ {
+  "word": "free",
+  "start": 26.34,
+  "end": 26.5
+ },
+ {
+  "word": "value.",
+  "start": 26.56,
+  "end": 26.98
+ },
+ {
+  "word": "It",
+  "start": 27.32,
+  "end": 27.38
+ },
+ {
+  "word": "earns",
+  "start": 27.42,
+  "end": 27.64
+ },
+ {
+  "word": "their",
+  "start": 27.68,
+  "end": 27.82
+ },
+ {
+  "word": "trust.",
+  "start": 27.88,
+  "end": 28.28
+ },
+ {
+  "word": "Give",
+  "start": 28.76,
+  "end": 28.9
+ },
+ {
+  "word": "the",
+  "start": 28.92,
+  "end": 29.0
+ },
+ {
+  "word": "trust",
+  "start": 29.04,
+  "end": 29.32
+ },
+ {
+  "word": "a",
+  "start": 29.36,
+  "end": 29.4
+ },
+ {
+  "word": "home.",
+  "start": 29.46,
+  "end": 29.78
+ },
+ {
+  "word": "Free",
+  "start": 30.98,
+  "end": 31.14
+ },
+ {
+  "word": "value",
+  "start": 31.24,
+  "end": 31.6
+ },
+ {
+  "word": "built",
+  "start": 31.72,
+  "end": 31.92
+ },
+ {
+  "word": "your",
+  "start": 31.96,
+  "end": 32.06
+ },
+ {
+  "word": "audience.",
+  "start": 32.119,
+  "end": 32.56
+ },
+ {
+  "word": "Now",
+  "start": 33.02,
+  "end": 33.16
+ },
+ {
+  "word": "use",
+  "start": 33.36,
+  "end": 33.54
+ },
+ {
+  "word": "it.",
+  "start": 33.6,
+  "end": 33.74
+ },
+ {
+  "word": "Send",
+  "start": 34.44,
+  "end": 34.62
+ },
+ {
+  "word": "this",
+  "start": 34.66,
+  "end": 34.82
+ },
+ {
+  "word": "to",
+  "start": 34.88,
+  "end": 34.96
+ },
+ {
+  "word": "a",
+  "start": 35.02,
+  "end": 35.06
+ },
+ {
+  "word": "creator.",
+  "start": 35.12,
+  "end": 35.54
+ }
+]

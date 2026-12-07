@@ -34,3 +34,12 @@
 - 2026-12-07 course_outline: "Re-render showed the old images after a fit change" -> engine/render.mjs caches stills in /tmp/engine-cache by BASENAME: delete still_<name> (or use a new file name) whenever a swapped image is regenerated
 - 2026-12-07 course_outline: "Swapped images in VIDEO slots still showed the old footage" -> engine caches video frames as /tmp/engine-cache/v<footageId>_<ms> (+ all_v<id>): clear those for every swapped id before a re-render; two scenes that put different images in one id must render with the cache cleared between them
 - 2026-12-07 course_outline: "User: 'this was used in the 40 hours reel why didn't you tell me'. course_outline reused all 23 sells scenes that forty_hours_sells posts Wed 9 Dec, one week before Wed 16 Dec; I never flagged it." -> At step C, compare the picked group's scenes with every reel posted or scheduled in the last 14 days and tell the user before building if they repeat.
+- 2026-12-07 free_value: "User: 'rest times one month, too soon' + 'script should always match the one we're generating for sync' (= script fits the template's scenes) + 'search assets online first, Higgsfield only if none, not code-based'." -> Cooldown 30 days (config + REQUIREMENTS + SKILL); rule 'script fits template' saved; assets order saved. free_value: Stop group, script written to its 17 scenes; free sources (Openverse 504, Commons 429, Pexels 403, Unsplash API 401) failed, so Higgsfield made 2 stills + music.
+
+## 2026-12-07 free_value (Stop group, first use)
+- rescene_batch.py had a syntax error (the harvest call sat inside a comment): fixed. Stop templates built with `--until 7` (no stage-8 render).
+- Engine gap: camera depth of field (Blur Level 100) blurs Stop s01 far more than the posted reel; hook words unreadable. Run override `DOF` sets Blur Level 35. Fix in the engine (DOF strength vs AE) and drop the override.
+- Difference-style blend on white text over a warm photo turns the words blue (s08): `BLEND` override to normal.
+- A slot mapped to a blank (' ') can leave a scene's opening empty (s12 'Get to know'): map every big kinetic word to real words.
+- Free asset sources from this container: Openverse 504, Wikimedia API 429 after a few calls, Pexels 403, Unsplash API 401, freemusicarchive/ccmixter/incompetech unreachable. images.unsplash.com direct URLs work if you already know the photo id.
+- ElevenLabs on the free plan can't use Jack John over the API but premade voices work: a guide VO (Liam) lets the reel ship complete and gives the user timing to record over.

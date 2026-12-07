@@ -70,7 +70,7 @@ if stage(3, 'coverage', COV): sh(sys.executable, '-m', 'extract.aep_coverage', D
 # 4 cuts from the reel (route B)
 if stage(4, 'route B cuts', f'{VID}/extract/runs/{N}/measure.json'): sh(sys.executable, '-m', 'extract.run', a.reel, N, '--no-text')
 # 5 harvest
-if stage(5, 'harvest', f'{LIB}/assets'):   # assets/ (not manifest.json): the Kaggle backup keeps the manifest but not the assets sh(sys.executable, '-m', 'extract.aep_harvest', DUMP, proj_dir, N)
+if stage(5, 'harvest', f'{LIB}/assets'): sh(sys.executable, '-m', 'extract.aep_harvest', DUMP, proj_dir, N)   # assets/ (not manifest.json): the Kaggle backup keeps the manifest but not the assets
 # 6 shots
 SHOTS = f'{LIB}/shots.json'
 if stage(6, 'shots', SHOTS):

@@ -1,0 +1,228 @@
+{
+ "group": "stop",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "stop/s01",
+   "seconds": 3.13,
+   "original": [
+    "NO \nONE \nREALLY \nCARE .",
+    "Window",
+    "Don\u2019t really\ncare",
+    "Switch",
+    "No one really cares",
+    "Everyone",
+    "When you try\nto please",
+    "Search",
+    "That\u2019s",
+    "exactly",
+    "what",
+    "happens",
+    "in",
+    "business."
+   ],
+   "text": "Free value built your audience. It won't pay you. You teach a skill. Every week"
+  },
+  {
+   "scene": "stop/s02",
+   "seconds": 2.73,
+   "original": [
+    "Search",
+    "That\u2019s",
+    "exactly",
+    "what",
+    "happens",
+    "in",
+    "business."
+   ],
+   "text": "you post the answer for free."
+  },
+  {
+   "scene": "stop/s03",
+   "seconds": 4.7,
+   "original": [
+    "Search",
+    "That\u2019s",
+    "exactly",
+    "what",
+    "happens",
+    "in",
+    "business.",
+    ", you\u2019re actually speaking to no one.",
+    "If you\u2019re speaking to everyone"
+   ],
+   "text": "People save it, share it, and comment \"can"
+  },
+  {
+   "scene": "stop/s04",
+   "seconds": 2.57,
+   "original": [
+    "They buy",
+    ".",
+    "Solutions",
+    ",",
+    "don\u2019t",
+    "buy",
+    "generic",
+    "People",
+    ", you\u2019re actually speaking to no one.",
+    "If you\u2019re speaking to everyone"
+   ],
+   "text": "you teach this?\" That comment is trust. And trust is the hardest"
+  },
+  {
+   "scene": "stop/s05",
+   "seconds": 0.47,
+   "original": [
+    "They buy"
+   ],
+   "text": "part to build."
+  },
+  {
+   "scene": "stop/s06",
+   "seconds": 2.37,
+   "original": [
+    "on a niche",
+    "that feels just for them",
+    "Something"
+   ],
+   "text": "You already have it."
+  },
+  {
+   "scene": "stop/s07",
+   "seconds": 1.4,
+   "original": [
+    "audience",
+    "on a niche",
+    "FOCUSING",
+    "that feels just for them",
+    "Something"
+   ],
+   "text": "But free posts can't hold"
+  },
+  {
+   "scene": "stop/s08",
+   "seconds": 1.73,
+   "original": [
+    "stronger",
+    "message",
+    "doesn\u2019t make your",
+    "audience",
+    "smaller",
+    "on a niche",
+    "FOCUSING"
+   ],
+   "text": "a full path. They give one"
+  },
+  {
+   "scene": "stop/s09",
+   "seconds": 2.03,
+   "original": [
+    "stronger",
+    "message",
+    "it makes your",
+    ".",
+    "for the wrong ones",
+    "instead of noise",
+    "Right people",
+    "trust with",
+    "you build"
+   ],
+   "text": "tip at a time, and your audience wants the whole thing,"
+  },
+  {
+   "scene": "stop/s10",
+   "seconds": 3.7,
+   "original": [
+    "everyone",
+    "So, stop try to reach",
+    ".",
+    "for the wrong ones",
+    "instead of noise",
+    "Right people",
+    "trust with",
+    "you build"
+   ],
+   "text": "in order. That's what a product is: the path, not more tips."
+  },
+  {
+   "scene": "stop/s11",
+   "seconds": 2.27,
+   "original": [
+    "everyone",
+    "So, stop try to reach"
+   ],
+   "text": "Keep"
+  },
+  {
+   "scene": "stop/s12",
+   "seconds": 2.57,
+   "original": [
+    "Speak Their Language",
+    "Your",
+    "Audience",
+    "Get to know"
+   ],
+   "text": "the free value. It earns the trust."
+  },
+  {
+   "scene": "stop/s13",
+   "seconds": 1.3,
+   "original": [
+    "earnera.co",
+    "Solve their pr   blem",
+    "Speak Their Language",
+    "Your",
+    "Audience",
+    "Get to know"
+   ],
+   "text": "Then give the trust somewhere to go."
+  },
+  {
+   "scene": "stop/s14",
+   "seconds": 1.33,
+   "original": [
+    "earnera.co",
+    "Else",
+    "better than anyone",
+    "Solve their pr   blem"
+   ],
+   "text": "Free value built your audience."
+  },
+  {
+   "scene": "stop/s15",
+   "seconds": 1.77,
+   "original": [
+    "please everyone .",
+    "trying to",
+    "because"
+   ],
+   "text": "Send"
+  },
+  {
+   "scene": "stop/s16",
+   "seconds": 1.73,
+   "original": [
+    "successful",
+    "doesn\u2019t \nmake \nyou",
+    "please everyone .",
+    "trying to",
+    "because"
+   ],
+   "text": "this to a creator who needs"
+  },
+  {
+   "scene": "stop/s17",
+   "seconds": 1.7,
+   "original": [
+    "earnera.co",
+    "forgettable",
+    "YOU",
+    "it makes",
+    "EARNERA"
+   ],
+   "text": "to hear it."
+  }
+ ]
+}
