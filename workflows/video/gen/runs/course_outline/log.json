@@ -1,0 +1,11 @@
+{
+ "run": "course_outline",
+ "notes": [
+  {
+   "date": "2026-12-07",
+   "note": "I never approved the idea wtf",
+   "change": "Asked hook choice on a 'suggested' bank idea as if it were approved; now running the outlier search and showing a top 5 for the user to pick. Rule: a suggested/recommended idea still needs an explicit yes before any hook, script or group step."
+  }
+ ],
+ "status": "draft"
+}
