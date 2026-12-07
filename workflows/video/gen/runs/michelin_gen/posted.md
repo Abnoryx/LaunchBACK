@@ -1,3 +1,4 @@
 # Posted / scheduled (PostZen, Instagram @launch.back)
 - 2026-11-28: Reel `michelin_gen_r3_1080p.mp4` scheduled for **Mon 2026-11-30 14:00 UTC** (9 AM New York, 2 PM London, 7:30 PM India). PostZen post id `m1799vz771ges3j96fc2g4q5m18k3zzv`, status scheduled. Audience: English-speaking micro creators. Caption ends with "(Some visuals are AI-generated.)". Known open items at scheduling time: S07 B-roll is AI, S14 caption clipped at the edges, reel is silent.
 - 2026-12-06: swapped the video on post m17403r668tv3r4jxkekq1r63s8k606x (Mon 7 Dec 23:00 UTC) to michelin_newvoice_1080p.mp4 (user's new take over the recovered original music/SFX); caption, first comment, time unchanged. User: "Yes next".
+- 2026-12-07: moved post m17403r668tv3r4jxkekq1r63s8k606x to Mon 7 Dec 2:00 pm ET (19:00 UTC; was 6 pm ET, off-slot). User: "Yes move it".
