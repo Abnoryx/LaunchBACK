@@ -15,6 +15,11 @@
    "date": "2026-12-07",
    "note": "Alignment: ElevenLabs quota 0 on the first account; user saved another account's key",
    "change": "Aligned 94/94 words (loss 0.41); vo_plan put every line on its scene start (<=0.08 s); joined 2 mid-sentence splits so no pause inside a sentence, keyed on the scene's on-screen word"
+  },
+  {
+   "date": "2026-12-07",
+   "note": "r1 own review (frame strip): s06 lines read bottom-up; s13-s15 words on top of a white card/doc (s15 words vanished); s19 'a home.' missing; s21 stray '1'",
+   "change": "Mapped s06 slots by on-screen order (frames, not the string list); photo slots that carry words get the dimmed/dark-top fit again; per-scene override OVR for a string shared across scenes ('1'); re-rendered 06,13-16,19,21 on CPU"
   }
  ],
  "status": "draft",

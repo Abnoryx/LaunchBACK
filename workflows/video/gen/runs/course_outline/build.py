@@ -27,10 +27,10 @@ RED = os.path.join(W, 'red'); os.makedirs(RED, exist_ok=True)
 # stretched', 'logo too big, gets cut off'). photos -> cover crop; documents -> contain on white; cutouts/logos -> contain on transparent at FILL.
 FIT = {'1914': ('contain', 0.55), '1969': ('contain', 0.55), '544': ('contain', 0.7), '2385': ('contain', 0.7), '534': ('contain', 0.7), '532': ('contain', 0.7),
        '530': ('contain', 0.7), '536': ('contain', 0.7), '538': ('contain', 0.7), '542': ('contain', 0.7), '1429': ('contain', 0.85), '1409': ('contain', 0.95),
-       '959': ('darkdoc', 0.92), '1692': ('doc', 0.92), '1686': ('doc', 0.92), '1696': ('doc', 0.92), '805': ('doc', 0.95), '1694': ('contain', 0.9), '1656': ('contain', 0.9),
-       '1663': ('doc', 0.95), '1690': ('doc', 0.95), '1674': ('doc', 0.95)}
-DIM = {}   # r2 user: 'shit layout', white words lost on the window
-FIT_N = {}   # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
+       '959': ('darkdoc', 0.92), '1692': ('doc', 0.92), '1686': ('doc', 0.92), '1696': ('doc', 0.92), '805': ('doc', 0.95), '1694': ('cover', 1), '1656': ('cover', 1),
+       '1663': ('bottom', 1), '1690': ('bottom', 1), '1674': ('cover', 1)}   # photo slots: words sit ON them -> dimmed / dark top (r1: words lost on the white card)
+DIM = {k: (0.3, 0.6) for k in ('1674', '1656', '1694')}   # r2 user: 'shit layout', white words lost on the window
+FIT_N = {(15, '1674'): ('bottom', 1)}   # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
 def fitted(fid, src, w, h, n=0):
     mode, k = FIT_N.get((n, fid)) or FIT.get(fid, ('cover', 1)); o = os.path.join(RED, f'fit_{fid}' + (f'_s{n}' if (n, fid) in FIT_N else '') + '.png')
     if os.path.exists(o): return o
@@ -156,6 +156,7 @@ SIZE = {(n, 'scene 13/9'): 300 for n in (15, 16)}   # r2 'JUST' ran into the pho
 NUDGE = {(n, 'scene 13', 15): 220 for n in (15, 16)}   # ...and the clock photo beside it moves right, like 'WHOLE' it may crop at the edge
 ZOOM = {15: ('8th reel', 27, 1.065)}   # r3: the still clock photo sat dead once the words landed (orig footage keeps moving) -> slow push-in
 OFF = {10: [('scene 10', 2)]}   # r1 pin: the light-blue highlight on 'pitching' became a random red box
+OVR = {(21, '1'): ' '}   # per-scene: '1' is the '1 tip' in s11 but the template's '1 thing' in s21
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}; TPLTEXT = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     n = int(re.search(r'shot_(\d+)', f).group(1)); full = json.load(open(f)); t = full['template']; texts = {}; TPLTEXT[n] = t['params']['texts']
@@ -163,7 +164,8 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     box = {f"{c['name']}/{l['i']}" for c in full['comps'] for l in c['layers'] if (l.get('text') or {}).get('box_text')}
     for x in t['params']['texts']:
         k = x['text'].strip()
-        if k in slots: texts[x['id']] = x['text'].replace(k, slots[k])
+        if (n, k) in OVR: texts[x['id']] = x['text'].replace(k, OVR[(n, k)])
+        elif k in slots: texts[x['id']] = x['text'].replace(k, slots[k])
         elif any(len(q) > 30 and k.startswith(q[:30]) for q in slots): texts[x['id']] = slots[next(q for q in slots if len(q) > 30 and k.startswith(q[:30]))]   # long fine print, other line breaks
         else: texts[x['id']] = ' '; unmapped.setdefault(n, set()).add(k[:40])
         # a word wider than the one it replaces runs into the photo / off frame: shrink it to the original's width (paragraph boxes wrap)
