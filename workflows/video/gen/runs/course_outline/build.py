@@ -15,22 +15,24 @@ EXTRA = '--samples 1 --preview 540' if OUT == 'preview' else '--samples 4'
 MARK = os.path.join(A, 'launchback_mark.png')
 # third-party people, books, logos, film stills, platform UI -> our assets in the same animated slots (never blank)
 PATH = os.path.join(A, 'co_path_card.png'); OUTLINE = os.path.join(A, 'co_outline_doc.png'); COMMENTS = os.path.join(A, 'co_comments_doc.png')
+PAPER = os.path.join(A, 'co_paper_bg.png'); DARK = os.path.join(A, 'co_dark_bg.png')
 # third-party people, books, logos, film stills, platform UI -> our props in the same animated slots (never blank)
 SWAP = {'1429': PATH, '1409': PATH,                                  # Seth Godin photo + his book -> our 'the path' product card
-        '1663': OUTLINE, '1690': OUTLINE, '1674': OUTLINE,          # Moneyball film stills -> course outline (example)
+        '1663': PAPER, '1690': DARK, '1674': PAPER,                  # Moneyball film stills -> plain backgrounds (the words sit on them)
         '805': COMMENTS,                                            # vimeo player screenshot -> comments (example)
         '544': MARK, '534': MARK, '532': MARK, '530': MARK, '536': MARK, '538': MARK, '542': MARK, '2385': MARK,
         '1914': MARK, '1969': MARK,
-        '959': COMMENTS, '1692': OUTLINE, '1686': COMMENTS, '1696': OUTLINE, '1694': PATH, '1656': PATH}
+        '959': COMMENTS, '1692': OUTLINE, '1686': COMMENTS, '1696': OUTLINE, '1694': PATH, '1656': PAPER}
+SWAP_N = {(15, '1674'): DARK}   # s15 has white words: dark background
 RED = os.path.join(W, 'red'); os.makedirs(RED, exist_ok=True)
 # Fit every swap to the ORIGINAL footage's width x height, so the slot's scale doesn't stretch or oversize it (user pins r1: 'text looks
 # stretched', 'logo too big, gets cut off'). photos -> cover crop; documents -> contain on white; cutouts/logos -> contain on transparent at FILL.
 FIT = {'1914': ('contain', 0.55), '1969': ('contain', 0.55), '544': ('contain', 0.7), '2385': ('contain', 0.7), '534': ('contain', 0.7), '532': ('contain', 0.7),
        '530': ('contain', 0.7), '536': ('contain', 0.7), '538': ('contain', 0.7), '542': ('contain', 0.7), '1429': ('contain', 0.85), '1409': ('contain', 0.95),
        '959': ('darkdoc', 0.92), '1692': ('doc', 0.92), '1686': ('doc', 0.92), '1696': ('doc', 0.92), '805': ('doc', 0.95), '1694': ('cover', 1), '1656': ('cover', 1),
-       '1663': ('bottom', 1), '1690': ('bottom', 1), '1674': ('cover', 1)}   # photo slots: words sit ON them -> dimmed / dark top (r1: words lost on the white card)
-DIM = {k: (0.3, 0.6) for k in ('1674', '1656', '1694')}   # r2 user: 'shit layout', white words lost on the window
-FIT_N = {(15, '1674'): ('bottom', 1)}   # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
+       '1663': ('cover', 1), '1690': ('cover', 1), '1674': ('cover', 1)}   # photo slots: words sit ON them -> dimmed / dark top (r1: words lost on the white card)
+DIM = {}   # r2 user: 'shit layout', white words lost on the window
+FIT_N = {(15, '1674'): ('cover', 1)}   # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
 def fitted(fid, src, w, h, n=0):
     mode, k = FIT_N.get((n, fid)) or FIT.get(fid, ('cover', 1)); o = os.path.join(RED, f'fit_{fid}' + (f'_s{n}' if (n, fid) in FIT_N else '') + '.png')
     if os.path.exists(o): return o
@@ -178,7 +180,8 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     foot = {}
     for x in t['params']['footage']:
         fid = str(x['id']); pth = os.path.join(TPL, 'assets', x['name'])
-        if fid in SWAP: foot[fid] = fitted(fid, SWAP[fid], *dims[fid], n=n) if dims.get(fid, (None,))[0] else SWAP[fid]
+        if fid in SWAP:
+            src = SWAP_N.get((n, fid), SWAP[fid]); foot[fid] = fitted(fid, src, *dims[fid], n=n) if dims.get(fid, (None,))[0] else src
         elif fid == '745': foot[fid] = red_gif(fid, pth)
         elif re.search(r'earnera|spotify|google|gemini|gmail|seth', x['name'], re.I): foot[fid] = fitted(fid, MARK, *dims[fid]) if dims.get(fid, (None,))[0] else MARK
         elif fid == '689':   # 'Emerald depth' palette screenshot: dark greens the hue test misses -> forced red copy

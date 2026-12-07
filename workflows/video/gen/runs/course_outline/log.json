@@ -20,6 +20,21 @@
    "date": "2026-12-07",
    "note": "r1 own review (frame strip): s06 lines read bottom-up; s13-s15 words on top of a white card/doc (s15 words vanished); s19 'a home.' missing; s21 stray '1'",
    "change": "Mapped s06 slots by on-screen order (frames, not the string list); photo slots that carry words get the dimmed/dark-top fit again; per-scene override OVR for a string shared across scenes ('1'); re-rendered 06,13-16,19,21 on CPU"
+  },
+  {
+   "date": "2026-12-07",
+   "note": "Re-render showed the old images after a fit change",
+   "change": "engine/render.mjs caches stills in /tmp/engine-cache by BASENAME: delete still_<name> (or use a new file name) whenever a swapped image is regenerated"
+  },
+  {
+   "date": "2026-12-07",
+   "note": "Swapped images in VIDEO slots still showed the old footage",
+   "change": "engine caches video frames as /tmp/engine-cache/v<footageId>_<ms> (+ all_v<id>): clear those for every swapped id before a re-render; two scenes that put different images in one id must render with the cache cleared between them"
+  },
+  {
+   "date": "2026-12-07",
+   "note": "User: 'this was used in the 40 hours reel why didn't you tell me'. course_outline reused all 23 sells scenes that forty_hours_sells posts Wed 9 Dec, one week before Wed 16 Dec; I never flagged it.",
+   "change": "At step C, compare the picked group's scenes with every reel posted or scheduled in the last 14 days and tell the user before building if they repeat."
   }
  ],
  "status": "draft",
