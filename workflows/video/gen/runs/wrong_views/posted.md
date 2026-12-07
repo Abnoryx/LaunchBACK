@@ -1,1 +1,2 @@
 - 2026-12-06: scheduled Instagram reel @launch.back for Mon 2026-12-14 14:00 ET (19:00 UTC). PostZen post m174hbgc0m7yzrh2tdtnv2mnf98kkftg, status scheduled. File renders/wrong_views_final_1080p.mp4, caption.md + first comment. User: "Yes go on"
+- 2026-12-07: swapped the video on post m174hbgc0m7yzrh2tdtnv2mnf98kkftg (Mon 14 Dec 19:00 UTC) to wrong_views_newvoice_1080p.mp4 (new VO take); caption, first comment, time unchanged. User: "Yea".
