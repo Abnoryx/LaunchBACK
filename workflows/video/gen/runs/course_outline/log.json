@@ -10,6 +10,11 @@
    "date": "2026-12-07",
    "note": "Make sure the voice over fits the reel perfectly so it syncs proper",
    "change": "Script written one line per sells scene, each line within its scene's time at 2.45 w/s; simulated placement against scene_starts.json: worst lag 0.11 s, VO ends 45.37 s of 45.43 s; 94 words (vidIQ measured)"
+  },
+  {
+   "date": "2026-12-07",
+   "note": "Alignment: ElevenLabs quota 0 on the first account; user saved another account's key",
+   "change": "Aligned 94/94 words (loss 0.41); vo_plan put every line on its scene start (<=0.08 s); joined 2 mid-sentence splits so no pause inside a sentence, keyed on the scene's on-screen word"
   }
  ],
  "status": "draft",
