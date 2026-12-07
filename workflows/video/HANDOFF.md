@@ -1,4 +1,4 @@
-# Handoff: current state only (updated Sat 5 Dec 2026)
+# Handoff: current state only (updated Mon 7 Dec 2026)
 
 Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git log and `gen/LEARNINGS.md`, not here.
 
@@ -22,6 +22,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 ## Runs
 | Run | Group | State | Next |
 |---|---|---|---|
+| **course_outline** | sells | I-023 "Free value built your audience. It won't pay you." for **Wed 16 Dec 12:30 pm**. Script, user VO take (`vo_user.mp3`), `words.json`, `placement.json`, `vo_placed.wav` (45.4 s, synced per scene) done. r1 540p silent rendered on CPU (`cpu/`, not in git). **BLOCKED: it reuses all 23 sells scenes that forty_hours_sells posts Wed 9 Dec. User was not told; they're angry.** | User picks: (1) new EarnEdits set, rebuild visuals on it (script/VO/sync carry over) (recommended), (2) gen or hormozi set, (3) restyle sells hard, (4) move to later slot. Open r1 bugs if sells is kept: s13 "want" white on paper (fix: red bg via SWAP_N/FIT_N (13,'1656')), s19 "a home." twice (OVR (19,'that Genuinely,'):' '), s22 shows TRUST not "Use it." (OVR TR->USE, ST->IT., U->' '). Then SFX (need zip), music, master, qc, Edit Lab. Ignore Kaggle job render-course-outline (old build). |
 | wrong_views | psych | Script v2/v3, 3 takes, placements 1–4, mixes exist; quad_out restored 5 Dec | User picks a take, then align, place, render, qc, Edit Lab |
 | forty_hours_sells | sells | Shipped (9 Dec) | Caption v2 yes/no |
 | monkey_jar | hormozi | Shipped (11 Dec) | none |
@@ -35,7 +36,11 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 - **Higgsfield:** low credits. Use copy-paste prompts.
 - **Kaggle:** T4 queue can run 30 min to 2 h. Use local CPU for small re-renders.
 
+## Engine cache gotcha (7 Dec)
+`/tmp/engine-cache` caches stills by basename (`still_<name>.png`) and video footage by id (`v<id>_<ms>`, `all_v<id>`). After swapping an image, delete those for the swapped ids or the old image renders.
+
 ## Open items
+- Every local template set (gen, hormozi, sells) has a reel posting 7-10 Dec. New EarnEdits sets are needed before more reels, or reels will repeat.
 - `zz_site_test`: a throw-away template, to delete through the library site (`/site`, Vercel) as its first test.
 - Delete test copies `sellsb` and `psychnew` from `/home/user/tpl/lib` if present (/gen picks up every folder there).
 - Logo PNGs (`library/assets/logo/*.png`) are missing, so there's no logo sting. Ask the user to re-send them.

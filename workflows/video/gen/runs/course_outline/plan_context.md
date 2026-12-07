@@ -42,3 +42,6 @@ Options shown to the user: I-017, I-006, I-018, I-008, I-019. Idea NOT approved 
 3 searches with weekly.md filters (IG, en, followersMax 120k, sort outlier_score, 6 each), 15 credits, 80 left.
 Ignored: Hindi (@technical_suru, @m_grow.official), make-money bait (@build_withdave, @poojaiswal11, @trenlines), brand-deal/UGC off-ICP.
 Pool: bank I-020..I-034 (5 per stage). Recommended for Wed 16: I-020. Idea NOT approved yet.
+
+## Status (Mon 7 Dec)
+User picked I-023 (bank). Built on sells; blocked because forty_hours_sells (Wed 9 Dec) uses the same 23 scenes. See HANDOFF.md.
