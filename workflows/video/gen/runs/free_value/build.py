@@ -16,21 +16,21 @@ MARK = os.path.join(A, 'launchback_mark.png')
 # third-party people, books, logos, film stills, platform UI -> our assets in the same animated slots (never blank)
 PATH = os.path.join(A, 'co_path_card.png'); OUTLINE = os.path.join(A, 'co_outline_doc.png'); COMMENTS = os.path.join(A, 'co_comments_doc.png')
 PAPER = os.path.join(A, 'co_paper_bg.png'); DARK = os.path.join(A, 'co_dark_bg.png')
-DESERT = os.path.join(A, 'fv_desert.png'); STUDIO = os.path.join(A, 'fv_studio.png')   # Higgsfield (12-07): free sources unreachable/rate-limited
-AV1 = f'{TPL}/assets/ChatGPT Image Nov 9, 2025, 09_53_30 AM.png'; AV2 = f'{TPL}/assets/ChatGPT Image Nov 9, 2025, 09_53_56 AM.png'   # template's own generated avatars
+DESERT = os.path.join(A, 'fv_desert_px.png'); CLOSE = os.path.join(A, 'fv_desert_close_px.png'); STUDIO = os.path.join(A, 'fv_desk_px.png')   # r2 pin: real free Pexels frames, not AI (credits: library/assets/fv_px_CREDITS.md)
+AV1 = os.path.join(A, 'fv_face_w_px.png'); AV2 = os.path.join(A, 'fv_face_m_px.png')   # r2 pin 'real free images not ai slop': Pexels portraits replace the template's ChatGPT avatars
 SWAP = {'77': MARK, '283': MARK, '2208': MARK, '2846': MARK, '2842': MARK, '2840': MARK, '2844': MARK,   # earnera + google logos -> our mark
         '803': COMMENTS, '895': OUTLINE,                                     # earnera IG page / website -> comments (example) / outline doc
         '942': DESERT, '2219': STUDIO,                                       # Breaking Bad / 500 Days of Summer clips -> our stills
         '59': AV1, '2728': AV2, '67': AV1, '51': AV2, '55': AV1,             # Pinterest portraits (real people) -> generated avatars
         '735': AV1, '2860': AV2, '727': AV1, '711': AV2, '707': AV1, '723': AV2, '719': AV1, '731': AV2, '702': AV1, '715': AV2}
-SWAP_N = {}
+SWAP_N = {(8, '942'): CLOSE}   # r2 pin 'weird hard cut': the template clip cuts close (s08) -> wide (s09); one still in both looked like a jump
 RED = os.path.join(W, 'red'); os.makedirs(RED, exist_ok=True)
 # Fit every swap to the ORIGINAL footage's width x height, so the slot's scale doesn't stretch or oversize it (user pins r1: 'text looks
 # stretched', 'logo too big, gets cut off'). photos -> cover crop; documents -> contain on white; cutouts/logos -> contain on transparent at FILL.
 FIT = {'77': ('contain', 0.6), '283': ('contain', 0.6), '2208': ('contain', 0.7), '2846': ('contain', 0.8), '2842': ('contain', 0.8), '2840': ('contain', 0.8),
        '2844': ('contain', 0.8), '803': ('doc', 0.95), '895': ('doc', 0.95), '942': ('cover', 1), '2219': ('cover', 1)}
 DIM = {}   # r2 user: 'shit layout', white words lost on the window
-FIT_N = {}   # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
+FIT_N = {(8, '942'): ('cover', 1)}   # own fit_942_s8.png for the close still; # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
 def fitted(fid, src, w, h, n=0):
     mode, k = FIT_N.get((n, fid)) or FIT.get(fid, ('cover', 1)); o = os.path.join(RED, f'fit_{fid}' + (f'_s{n}' if (n, fid) in FIT_N else '') + '.png')
     if os.path.exists(o): return o
@@ -153,7 +153,8 @@ NUDGE = {}   # ...and the clock photo beside it moves right, like 'WHOLE' it may
 ZOOM = {8: [('7th reel', 44, 1.08)], 9: [('7th reel', 43, 1.08)], 15: [('7th reel', 24, 1.08)], 16: [('7th reel', 23, 1.08)]}   # stills standing in for moving clips -> slow push-in (qc: frozen picture)   # r3: the still clock photo sat dead once the words landed (orig footage keeps moving) -> slow push-in
 OFF = {}   # r1 pin: the light-blue highlight on 'pitching' became a random red box
 OVR = {}
-DOF = {(1, 'scene 4'): 35}   # r1: our camera depth of field blurs s01 far more than the posted reel (hook words unreadable); engine gap, logged
+YOFF = {(3, 'scene 3', li): 466 for li in (11, 12, 31, 33, 34, 35)}   # r2 pin 'text hard to see, off from the image block': our engine draws s03's voice-note bar (text, mic, arrow, grid) at mid-frame; the posted reel has it at 74% height (engine gap, logged)
+DOF = {(1, 'scene 4'): 35, (3, 'scene 3'): 35}   # r1: our camera depth of field blurs s01 far more than the posted reel (hook words unreadable); engine gap, logged
 BLEND = {(n, '7th reel', 40): 5212 for n in (8, 9)}   # 'doesn't make your' uses a difference-style blend: white over our warm desert photo turned blue -> normal (white)   # per-scene: '1' is the '1 tip' in s11 but the template's '1 thing' in s21
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}; TPLTEXT = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
@@ -198,6 +199,9 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     pd = json.load(open(out)); fit_holders(pd, n, texts)
     for (nn, cn, li), dx in NUDGE.items():
         if nn == n: _addx(_tr(next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li), 'ADBE Position'), dx)
+    for (nn, cn, li), dy in YOFF.items():
+        if nn == n:
+            for q in (lambda p: p['k'] if p.get('k') else [p])(_tr(next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li), 'ADBE Position')): q['v'] = [q['v'][0], q['v'][1] + dy] + list(q['v'][2:])
     for cn, li, f in ZOOM.get(n, []):
         L = next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li); sc = _tr(L, 'ADBE Scale')
         if 'v' not in sc: print(f'  s{n:02d} zoom skipped: layer {li} scale is keyframed'); continue

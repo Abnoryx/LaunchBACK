@@ -43,3 +43,9 @@
 - A slot mapped to a blank (' ') can leave a scene's opening empty (s12 'Get to know'): map every big kinetic word to real words.
 - Free asset sources from this container: Openverse 504, Wikimedia API 429 after a few calls, Pexels 403, Unsplash API 401, freemusicarchive/ccmixter/incompetech unreachable. images.unsplash.com direct URLs work if you already know the photo id.
 - ElevenLabs on the free plan can't use Jack John over the API but premade voices work: a guide VO (Liam) lets the reel ship complete and gives the user timing to record over.
+
+## 2026-12-08 free_value r1 pins (user, Edit Lab)
+- **"Use real free images, not AI slop."** The Higgsfield desert/studio stills and the template's ChatGPT avatars read as AI. Free stock DOES work from the cloud box: `vidiq_find_broll` (Pexels clips, 1 credit) finds them; videos.pexels.com is blocked by the proxy, so import the mp4 with Higgsfield `media_import_url` (free) and download its cloudfront copy, then grab a frame. Credits in `library/assets/fv_px_CREDITS.md`. Try this route BEFORE generating anything.
+- **"Weird hard cut" s08->s09:** the template's 942 slot is a VIDEO that itself cuts close (s08) -> wide (s09). One still in both scenes looks like a jump cut. Check `footage` dims/type: a video slot shared by 2 scenes needs 2 stills (SWAP_N + FIT_N for a distinct fit file).
+- **s03 voice-note bar:** our engine draws it (text, mic icon, arrow, grid) at mid-frame with heavy DOF blur even on the untouched template; posted reel has it at 74% height. Patched with YOFF +466 and DOF 35. Engine gap (camera parented to nulls with anchor 50,50 + text layers unparented): fix in the engine, then drop the patch.
+- Warm-grade pale stock photos (gamma 1.6, RGB x [1.05, .72, .42]) so white template text still reads, like the template's own warm film stills.
