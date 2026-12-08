@@ -23,14 +23,14 @@ SWAP = {'77': MARK, '283': MARK, '2208': MARK, '2846': MARK, '2842': MARK, '2840
         '942': DESERT, '2219': STUDIO,                                       # Breaking Bad / 500 Days of Summer clips -> our stills
         '59': AV1, '2728': AV2, '67': AV1, '51': AV2, '55': AV1,             # Pinterest portraits (real people) -> generated avatars
         '735': AV1, '2860': AV2, '727': AV1, '711': AV2, '707': AV1, '723': AV2, '719': AV1, '731': AV2, '702': AV1, '715': AV2}
-SWAP_N = {(8, '942'): CLOSE}   # r2 pin 'weird hard cut': the template clip cuts close (s08) -> wide (s09); one still in both looked like a jump
+SWAP_N = {(8, '942'): CLOSE, (16, '2219'): os.path.join(A, 'fv_desk_close_px.png')}   # r2 user 'Now use it weird cut in from the picture': s15->s16 is a cut inside one clip; same still twice read as a jump -> tighter crop of the desk photo   # r2 pin 'weird hard cut': the template clip cuts close (s08) -> wide (s09); one still in both looked like a jump
 RED = os.path.join(W, 'red'); os.makedirs(RED, exist_ok=True)
 # Fit every swap to the ORIGINAL footage's width x height, so the slot's scale doesn't stretch or oversize it (user pins r1: 'text looks
 # stretched', 'logo too big, gets cut off'). photos -> cover crop; documents -> contain on white; cutouts/logos -> contain on transparent at FILL.
 FIT = {'77': ('contain', 0.6), '283': ('contain', 0.6), '2208': ('contain', 0.7), '2846': ('contain', 0.8), '2842': ('contain', 0.8), '2840': ('contain', 0.8),
        '2844': ('contain', 0.8), '803': ('doc', 0.95), '895': ('doc', 0.95), '942': ('cover', 1), '2219': ('cover', 1)}
 DIM = {}   # r2 user: 'shit layout', white words lost on the window
-FIT_N = {(8, '942'): ('cover', 1)}   # own fit_942_s8.png for the close still; # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
+FIT_N = {(8, '942'): ('cover', 1), (16, '2219'): ('cover', 1)}   # own fit_942_s8.png for the close still; # s15's background is the 1674 slot (s16 uses it as a small framed photo: keeps cover)
 def fitted(fid, src, w, h, n=0):
     mode, k = FIT_N.get((n, fid)) or FIT.get(fid, ('cover', 1)); o = os.path.join(RED, f'fit_{fid}' + (f'_s{n}' if (n, fid) in FIT_N else '') + '.png')
     if os.path.exists(o): return o
@@ -148,14 +148,52 @@ def fit_holders(pd, n, texts):
                 if l.get('parent') == h['rects'][0] and l['i'] not in h['rects']: _addx(_tr(l, 'ADBE Position'), -d / 2)
         for i, s in h.get('push', []): _addx(_tr(L[i], 'ADBE Position'), d * s)
         print(f'  s{n:02d} holder {h["rects"]} {"+" if d >= 0 else ""}{d:.0f}px')
+def flow_rows(pd, n, texts):
+    for cn, ids in ROWS.get(n, []):
+        c = next(c for c in pd['comps'] if c['name'] == cn); L = {l['i']: l for l in c['layers']}
+        def span(i, txt, size):   # (left, width) of a word relative to its x, at its layer scale
+            d = L[i]['text']; w = textfit.width(d['font'], size, txt) * _vals(_tr(L[i], 'ADBE Scale'))[-1][0] / 100
+            j = d['justification']; return (-w if j == 7414 else -w / 2 if j == 7415 else 0), w
+        orig = {i: next(x for x in TPLTEXT[n] if x['id'] == f'{cn}/{i}') for i in ids}
+        new = {i: texts.get(f'{cn}/{i}') for i in ids}; new = {i: v if isinstance(v, dict) else {'text': v} for i, v in new.items()}
+        kids = {i for i in ids[1:] if L[i].get('parent') == ids[0]}; xs = {i: _vals(_tr(L[i], 'ADBE Position'))[-1][0] for i in ids}
+        ab = {i: xs[i] + (xs[ids[0]] if i in kids else 0) for i in ids}   # row x of each word (children: parent x + local x)
+        ol = {i: ab[i] + span(i, orig[i]['text'].strip(), orig[i]['size'])[0] for i in ids}; ow = {i: span(i, orig[i]['text'].strip(), orig[i]['size'])[1] for i in ids}
+        keep = [i for i in ids if new[i]['text'].strip()]
+        gaps = {}; prev = None
+        for i in ids:   # gap before each kept word = gap after the last word/blank before it (a dropped comma keeps only the space after it)
+            if prev is not None: g = ol[i] - (ol[prev] + ow[prev])
+            if i in keep and prev is not None: gaps[i] = g
+            prev = i
+        nl, nw = {}, {}; x = 0
+        for k, i in enumerate(keep):
+            sz = new[i].get('size', orig[i]['size']); off, w = span(i, new[i]['text'].strip(), sz)
+            x += gaps.get(i, 0) if k else 0; nl[i] = x; nw[i] = w; x += w
+        oc = (ol[ids[0]] + ol[ids[-1]] + ow[ids[-1]]) / 2; nc = x / 2; sh = oc - nc
+        nab = {i: nl[i] + sh - span(i, new[i]['text'].strip(), new[i].get('size', orig[i]['size']))[0] for i in keep}
+        if ids[0] in keep: _addx(_tr(L[ids[0]], 'ADBE Position'), nab[ids[0]] - ab[ids[0]])
+        p0 = nab.get(ids[0], ab[ids[0]])
+        for i in keep:
+            if i == ids[0]: continue
+            dx = (nab[i] - p0) - xs[i] if i in kids else nab[i] - ab[i]
+            _addx(_tr(L[i], 'ADBE Position'), dx)
+        print(f'  s{n:02d} row {cn} {ids}: ' + ' '.join(f'{new[i]["text"].strip()}@{nab[i]:.0f}' for i in keep))
 SIZE = {}   # r2 'JUST' ran into the photo (3D camera: font size alone can't predict it)
-NUDGE = {}   # ...and the clock photo beside it moves right, like 'WHOLE' it may crop at the edge
+NUDGE = {(n, '7th reel', 30): 180 for n in (13, 14)}   # r2: the mark stood in the 'o' gap of 'pr   blem'; on 'Give the trust' it sat on the 'u' -> after the last word   # ...and the clock photo beside it moves right, like 'WHOLE' it may crop at the edge
 ZOOM = {8: [('7th reel', 44, 1.08)], 9: [('7th reel', 43, 1.08)], 15: [('7th reel', 24, 1.08)], 16: [('7th reel', 23, 1.08)]}   # stills standing in for moving clips -> slow push-in (qc: frozen picture)   # r3: the still clock photo sat dead once the words landed (orig footage keeps moving) -> slow push-in
 OFF = {3: [('scene 3', 25), ('scene 3', 28)]}   # r2 pin: big photo card our engine shows right behind s03's moved voice-note bar (the posted reel has a clean dark grid there); # r1 pin: the light-blue highlight on 'pitching' became a random red box
-OVR = {}
+OVR = {(n, k): v for n in (8, 9) for k, v in (('it makes your', ' '), ('message', 'one tip'), ('stronger', 'at a time.'), ('smaller', ' '))}   # r2 user 's08/s09 off': 'one tip' showed early (cut off) in s08 and 'at a' became the big highlight -> big red 'one tip', white 'at a time.'
+OVR[(16, 'doesn’t \nmake \nyou')] = 'now'   # r2 user 'Now use it has a weird cut in': the faint stack said 'now use it' and then 'use it.' landed on top of it
 YOFF = {(3, 'scene 3', li): 466 for li in (11, 12, 31, 33, 34, 35)}   # r2 pin 'text hard to see, off from the image block': our engine draws s03's voice-note bar (text, mic, arrow, grid) at mid-frame; the posted reel has it at 74% height (engine gap, logged)
 DOF = {(1, 'scene 4'): 35, (3, 'scene 3'): 35}   # r1: our camera depth of field blurs s01 far more than the posted reel (hook words unreadable); engine gap, logged
-BLEND = {(n, '7th reel', 40): 5212 for n in (8, 9)}   # 'doesn't make your' uses a difference-style blend: white over our warm desert photo turned blue -> normal (white)   # per-scene: '1' is the '1 tip' in s11 but the template's '1 thing' in s21
+BLEND = {(n, '7th reel', 40): 5212 for n in (8, 9)}
+BLEND.update({(8, '7th reel', 41): 5212, (8, '7th reel', 42): 5212})   # r2 user 's08 is off': the vertical 'give' used an overlay-style blend that vanished on our bright desert still
+# r2 user 'weird spacing between a lot of words': word-per-layer rows keep the template's x per word, so shorter words left holes.
+# ROWS: layers laid out one after the other on a line (left to right); each is re-placed after the previous word's new width with the
+# template's own gap, and the row stays centred where it was. Blank words (' ') drop out with their gap. Children of the first id: local x.
+ROWS = {n: [('scene 2', r) for r in ([23, 24, 25, 26, 27, 28], [33, 34, 35, 36, 37, 38], [43, 44, 45, 46, 47, 48])] for n in (1, 2, 3)}
+ROWS[3] = ROWS[3] + [('scene 3', [12, 11])]; ROWS[4] = [('scene 3', [12, 11]), ('7th reel', [65, 61, 62, 63, 64])]
+ROWS[17] = [('7th reel', [11, 7]), ('7th reel', [5, 3])]   # 'doesn't make your' uses a difference-style blend: white over our warm desert photo turned blue -> normal (white)   # per-scene: '1' is the '1 tip' in s11 but the template's '1 thing' in s21
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}; TPLTEXT = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     n = int(re.search(r'shot_(\d+)', f).group(1)); full = json.load(open(f)); t = full['template']; texts = {}; TPLTEXT[n] = t['params']['texts']
@@ -196,7 +234,7 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     out = os.path.join(W, f'proj_{n:02d}.json')
     r = subprocess.run([sys.executable, '-m', 'extract.aep_template', 'apply', f, pj, out], cwd=VID, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr)
-    pd = json.load(open(out)); fit_holders(pd, n, texts)
+    pd = json.load(open(out)); fit_holders(pd, n, texts); flow_rows(pd, n, texts)
     for (nn, cn, li), dx in NUDGE.items():
         if nn == n: _addx(_tr(next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li), 'ADBE Position'), dx)
     for (nn, cn, li), dy in YOFF.items():

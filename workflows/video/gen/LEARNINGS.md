@@ -50,3 +50,11 @@
 - **s03 voice-note bar:** our engine draws it (text, mic icon, arrow, grid) at mid-frame with heavy DOF blur even on the untouched template; posted reel has it at 74% height. Patched with YOFF +466 and DOF 35. Engine gap (camera parented to nulls with anchor 50,50 + text layers unparented): fix in the engine, then drop the patch.
 - Warm-grade pale stock photos (gamma 1.6, RGB x [1.05, .72, .42]) so white template text still reads, like the template's own warm film stills.
 - **Engine cache keys VIDEO slots by footage id only** (v<id>_<ms>): two scenes that swap the same video id to different stills (SWAP_N) get the first scene's frames. Render such scenes one after the other with `rm -rf /tmp/engine-cache/*v<id>*` between them (free_value s08/s09, slot 942). Engine fix: key the cache by source path.
+
+## 2026-12-08 free_value r2 notes (user, "watch it at 30fps")
+- **"Weird spacing between a lot of words":** word-per-layer rows (Stop s02 'That's exactly what happens in business.', s04 'People don't buy generic', s03 two-part line, s17) keep each word's template x; shorter words leave holes. fit_graph only finds flows inside holders, and these rows have none. build.py `ROWS` + `flow_rows()` re-places each word after the previous one's measured width with the template gap and keeps the row centred; blank words drop out. Make this the default for every word row (move into aep_template apply).
+- **Repeated phrase:** a template tail that echoes a NEW phrase (s12 'Get to know Your Audience' -> 'Speak Their Language' grid) repeats when the slot gets words from the same line ('their trust' -> 'Earn Their Trust'). Map it to new words or trim the tail and shift the audio (free_value: s12 ends at 28.5, everything after moves 35 frames earlier).
+- **Overlay-style blends** (5226/5227) on text vanish over a bright still: 'give' in s08 was invisible. Check every text layer's blend over the new photo, not only difference.
+- **A word that animates in before its VO line** reads as a glitch ('one tip' at the s08 'smaller' slot): blank slots whose line is said in the next scene.
+- **Stacked faint word + big word** (s16 'doesn't make you' / 'successful'): don't put the same words in both ('now use it' + 'use it.').
+- s15->s16 is another cut inside one clip (slot 2219): needs its own still (tighter crop of the same photo works).
