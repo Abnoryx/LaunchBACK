@@ -269,6 +269,6 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
     greens_to_red(pd['comps']); greens_to_red([f.get('color') for f in pd['footage'] if f.get('color')])
     open(out, 'w').write(json.dumps(pd).replace('KODAK PORTRA 400', 'LAUNCH.BACK 400'))
     a, b = t['window']; entries.append(dict(project=out, comp=t['root'], **{'from': a, 'to': b}, label=f'{n:02d}', footage=['stop', 'red'],
-                                            extra=EXTRA + (' --luts footage/red/luts_red.json' if LUTS else '')))
+                                            extra=EXTRA + (' --luts footage/red/luts_red.json' if LUTS else '') + (f' --cache /tmp/engine-cache-{n:02d}' if OUT == 'final' else '')))
 json.dump(dict(footage={'stop': f'{TPL}/assets', 'red': RED}, entries=entries, fps=30), open(os.path.join(W, 'manifest.json'), 'w'), indent=1)
 print(len(entries), 'scenes', round(sum(e['to'] - e['from'] for e in entries), 1), 's; blanked (unlisted):', {k: sorted(v) for k, v in unmapped.items()})
