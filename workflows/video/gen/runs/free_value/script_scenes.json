@@ -5,15 +5,15 @@
  },
  {
   "scene": "02",
-  "line": "[beat] It won't pay you. Here's why."
+  "line": "[beat] Sorry, it won't pay you. Here's why."
  },
  {
   "scene": "03",
-  "line": "You teach a skill for free. People save it, share it, then ask,"
+  "line": "You teach a skill for free. People save it, share it, then ask for more."
  },
  {
   "scene": "04",
-  "line": "[quoting a follower] \"Can you teach this?\" A real question."
+  "line": "[quoting a follower] \"Can you teach this?\""
  },
  {
   "scene": "05",
@@ -21,15 +21,15 @@
  },
  {
   "scene": "06",
-  "line": "trust. The hardest part to build."
+  "line": "trust, the hard part."
  },
  {
   "scene": "07",
-  "line": "[confident] You have it."
+  "line": "[confident] You already have it in every DM,"
  },
  {
   "scene": "08",
-  "line": "But free posts give"
+  "line": "but free posts give"
  },
  {
   "scene": "09",
@@ -37,7 +37,7 @@
  },
  {
   "scene": "10",
-  "line": "[slower] They want the whole path. That's a product."
+  "line": "[slower] They want the whole path. That's what a product is, not more tips."
  },
  {
   "scene": "11",
@@ -45,7 +45,7 @@
  },
  {
   "scene": "12",
-  "line": "It earns their trust."
+  "line": "It earns the trust."
  },
  {
   "scene": "13",
@@ -61,10 +61,10 @@
  },
  {
   "scene": "16",
-  "line": "Now use it."
+  "line": "Use it."
  },
  {
   "scene": "17",
-  "line": "[friendly] Send this to a creator."
+  "line": "[friendly] Send this to a creator who needs it."
  }
 ]

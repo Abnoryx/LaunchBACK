@@ -38,7 +38,7 @@ One-line concept; visual spine = 2 recurring props + 1 motif (LaunchBack arrow),
    - The take is cut only where it already breathes.
    - Then run `python3 gen/vo_place.py <vo> placement.json vo_placed.wav <dur>`.
    - Video timing never changes: no time-warp. No pauses inside a sentence. No word-sized chops. Sentence gaps stay around 1 s.
-2. **SFX:** use the user's EarnEdits pack (`earnedits-sfx-pack.zip`). Unzip it into the run's `sfx_pack/` and never commit it.
+2. **SFX:** the user's EarnEdits pack is in git at `workflows/video/library/sfx/EarnEdits-SFX Pack/` (user, 8 Dec: saved so no chat asks for the zip again). In the cue sheet set `"dir": "../../../library/sfx"` and `f` as `EarnEdits-SFX Pack/<folder>/<file>.mp3`. Never ask for the zip.
    - Write the cue sheet `sfx_cues.json`, then run `python3 gen/sfx_mix.py sfx_cues.json vo_placed.wav mix.wav <dur>`.
    - Whooshes land on cuts (`peak:true`). Hits go on slams. Clicks or marimba go on reveals. Ticks go under clocks.
    - Levels: −14 to −26 dB.
