@@ -158,7 +158,7 @@ def flow_rows(pd, n, texts):
         new = {i: texts.get(f'{cn}/{i}') for i in ids}; new = {i: v if isinstance(v, dict) else {'text': v} for i, v in new.items()}
         kids = {i for i in ids[1:] if L[i].get('parent') == ids[0]}; xs = {i: _vals(_tr(L[i], 'ADBE Position'))[-1][0] for i in ids}
         ab = {i: xs[i] + (xs[ids[0]] if i in kids else 0) for i in ids}   # row x of each word (children: parent x + local x)
-        ol = {i: ab[i] + span(i, orig[i]['text'].strip(), orig[i]['size'])[0] for i in ids}; ow = {i: span(i, orig[i]['text'].strip(), orig[i]['size'])[1] for i in ids}
+        ol = {i: ab[i] + span(i, orig[i]['text'], orig[i]['size'])[0] for i in ids}; ow = {i: span(i, orig[i]['text'], orig[i]['size'])[1] for i in ids}
         keep = [i for i in ids if new[i]['text'].strip()]
         gaps = {}; prev = None
         for i in ids:   # gap before each kept word = gap after the last word/blank before it (a dropped comma keeps only the space after it)
@@ -167,10 +167,10 @@ def flow_rows(pd, n, texts):
             prev = i
         nl, nw = {}, {}; x = 0
         for k, i in enumerate(keep):
-            sz = new[i].get('size', orig[i]['size']); off, w = span(i, new[i]['text'].strip(), sz)
+            sz = new[i].get('size', orig[i]['size']); off, w = span(i, new[i]['text'].rstrip(), sz)
             x += gaps.get(i, 0) if k else 0; nl[i] = x; nw[i] = w; x += w
         oc = (ol[ids[0]] + ol[ids[-1]] + ow[ids[-1]]) / 2; nc = x / 2; sh = oc - nc
-        nab = {i: nl[i] + sh - span(i, new[i]['text'].strip(), new[i].get('size', orig[i]['size']))[0] for i in keep}
+        nab = {i: nl[i] + sh - span(i, new[i]['text'].rstrip(), new[i].get('size', orig[i]['size']))[0] for i in keep}
         if ids[0] in keep: _addx(_tr(L[ids[0]], 'ADBE Position'), nab[ids[0]] - ab[ids[0]])
         p0 = nab.get(ids[0], ab[ids[0]])
         for i in keep:
@@ -210,6 +210,7 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
         held = next((h for h in HOLDERS.get(n, []) if x['id'].split('/')[0] == h['comp'] and int(x['id'].split('/')[1]) in h['texts']), None)
         if held: sz = x['size'] * held.get('k', {}).get(int(x['id'].split('/')[1]), 1)   # its pill is resized to it instead
         elif x['id'] in box: sz = x['size']
+        elif any(x['id'] == f'{cn}/{i}' for cn, ids in ROWS.get(n, []) for i in ids): sz = x['size']   # row words keep their size: flow_rows makes room
         else: sz = textfit.fit(x['font'], x['size'], x['text'], texts[x['id']])
         if sz != x['size']: texts[x['id']] = {'text': texts[x['id']], 'size': sz}
     foot = {}
