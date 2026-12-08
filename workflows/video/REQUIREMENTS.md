@@ -33,6 +33,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - Other creators' reels are reference only: measure them, never copy their pixels.
 
 ## Building (/rescene and /gen)
+- **Final renders run twice (12-08):** start the full-res render on Kaggle AND on local CPU at the same time, as a backup (user: 'you have to run on kaggle as well as cpu for backup'). Ship whichever finishes first complete.
 - **Template-first:** each scene is built once as a parameterised template, proven against the reel, then reused.
 - **Library of everything:** shots, transitions, camera moves, type, fonts, palettes, eases, finishes, assets, SFX, music.
   - It grows only after the user approves a full-res final, or says "save it" (11-22).

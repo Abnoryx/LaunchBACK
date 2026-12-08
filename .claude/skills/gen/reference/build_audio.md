@@ -26,6 +26,7 @@ One-line concept; visual spine = 2 recurring props + 1 motif (LaunchBack arrow),
 | Up to 6 scenes, 540p | local CPU (~15 min) | `python3 -m extract.rescene_batch … --local --only …`, or the engine directly |
 | Preview v1/v2 | Kaggle | `python3 -m kgl.render <project> <out.mp4> <comp> --extra "--samples 1 --preview 540" --shots shots.json [--only s01,s06] --name render-<run> [--max-wait 20]` |
 | Final | Kaggle | `python3 -m kgl.render_multi` (set `KGL_NAME=render-<run>`; ~1.5 h for 17 scenes) |
+| Final backup (ALWAYS, same time) | local CPU | `python3 gen/runs/michelin_gen/render_local.py <run>/work/manifest.json <run>/cpu_final 2 <scenes>`; scenes that share a video slot id (SWAP_N) last, one at a time. Use whichever finishes first and is complete. User rule 2026-12-08: 'run on Kaggle as well as CPU for backup'. |
 
 - `--max-wait N`: when the queue runs past N minutes, stop waiting and collect later with `python3 -m kgl.fetch <name> <out>`.
 - Give each run its own `--name` so parallel chats never overwrite each other.
