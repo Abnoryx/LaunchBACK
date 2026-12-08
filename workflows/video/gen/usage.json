@@ -18,5 +18,10 @@
   "group": "psych",
   "run": "wrong_views",
   "date": "2026-12-07"
+ },
+ {
+  "group": "stop",
+  "run": "free_value",
+  "date": "2026-12-08"
  }
 ]

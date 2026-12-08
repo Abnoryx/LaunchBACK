@@ -18,11 +18,12 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 | Wed 9 Dec 12:30 pm | forty_hours_sells | m178be6ha1rk7ptc7dw0xhzqjx8k7cc8 | scheduled. **Caption v2** (`gen/runs/forty_hours_sells/caption.md`) is waiting for the user's yes before the PATCH |
 | Fri 11 Dec 12:30 pm | monkey_jar | m170rct3rfhgp5qx7r9m7cv2e98khp6r | scheduled |
 | Mon 14 Dec 2:00 pm | wrong_views (final 1080p) | m174hbgc0m7yzrh2tdtnv2mnf98kkftg | scheduled (user: "Yes go on", 6 Dec) |
+| Wed 16 Dec 12:30 pm | free_value (final 1080p, CPU render) | m172rnzcngtcdqz9darhrq15518kpdt8 | scheduled (user: "Yes", 8 Dec) |
 
 ## Runs
 | Run | Group | State | Next |
 |---|---|---|---|
-| **free_value** | stop | I-023 for **Wed 16 Dec 12:30 pm**. **r3 done Tue 8 Dec** (user r2 notes): word-row reflow (`ROWS`/`flow_rows` in build.py, row words pinned to template size), s08 'give' visible (blend) + s08 early 'one tip' blanked, s09 'one tip / at a time.', s12 trimmed to 41 frames (repeated 'Earn Their Trust' tail cut; VO/SFX/scene starts after it -36 frames, r2 copies `*_r2.json`), s16 'now / use it.' on its own crop `fv_desk_close_px.png`, s13/14 mark moved after 'trust'. 36.3 s. gen.qc **PASS** vs a reference with the same cut (scratchpad ref_r3.mp4: original minus frames 854-889). `free_value_r3_540p.mp4` + `cpu/` (12.mp4 = trimmed, 12_full.mp4 = full) not in git. Edit Lab v4: https://claude.ai/artifact/VZMs4WSXGLBq2Szs51FnzY | User: review r3 in the Edit Lab. Then full-res render (keep the s12 41-frame trim), approval of reel + caption, PostZen schedule Wed 16 Dec 12:30 pm ET, `gen.usage record stop free_value`. Known: s03 big blurred photo top-right late in the scene (engine gap). |
+| **free_value** | stop | **Scheduled Wed 16 Dec 12:30 pm ET** (post m172rnzcngtcdqz9darhrq15518kpdt8, see `posted.md`). Final 1080p rendered on local CPU (`cpu_final/`, s12 trimmed to 41 frames; Kaggle job render-free-value sat queued 6 h+). gen.qc --final PASS. Usage recorded. Not in git: renders. | none (posted reel in PostZen) |
 | course_outline | sells | **Dropped 7 Dec**: reused the sells scenes of forty_hours_sells. Superseded by free_value. Ignore Kaggle job render-course-outline. | none |
 | wrong_views | psych | Script v2/v3, 3 takes, placements 1–4, mixes exist; quad_out restored 5 Dec | User picks a take, then align, place, render, qc, Edit Lab |
 | forty_hours_sells | sells | Shipped (9 Dec) | Caption v2 yes/no |
