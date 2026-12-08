@@ -151,7 +151,7 @@ def fit_holders(pd, n, texts):
 SIZE = {}   # r2 'JUST' ran into the photo (3D camera: font size alone can't predict it)
 NUDGE = {}   # ...and the clock photo beside it moves right, like 'WHOLE' it may crop at the edge
 ZOOM = {8: [('7th reel', 44, 1.08)], 9: [('7th reel', 43, 1.08)], 15: [('7th reel', 24, 1.08)], 16: [('7th reel', 23, 1.08)]}   # stills standing in for moving clips -> slow push-in (qc: frozen picture)   # r3: the still clock photo sat dead once the words landed (orig footage keeps moving) -> slow push-in
-OFF = {}   # r1 pin: the light-blue highlight on 'pitching' became a random red box
+OFF = {3: [('scene 3', 25), ('scene 3', 28)]}   # r2 pin: big photo card our engine shows right behind s03's moved voice-note bar (the posted reel has a clean dark grid there); # r1 pin: the light-blue highlight on 'pitching' became a random red box
 OVR = {}
 YOFF = {(3, 'scene 3', li): 466 for li in (11, 12, 31, 33, 34, 35)}   # r2 pin 'text hard to see, off from the image block': our engine draws s03's voice-note bar (text, mic, arrow, grid) at mid-frame; the posted reel has it at 74% height (engine gap, logged)
 DOF = {(1, 'scene 4'): 35, (3, 'scene 3'): 35}   # r1: our camera depth of field blurs s01 far more than the posted reel (hook words unreadable); engine gap, logged
