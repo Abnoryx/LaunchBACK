@@ -168,7 +168,7 @@ def flow_rows(pd, n, texts):
         nl, nw = {}, {}; x = 0
         for k, i in enumerate(keep):
             sz = new[i].get('size', orig[i]['size']); off, w = span(i, new[i]['text'].rstrip(), sz)
-            x += gaps.get(i, 0) if k else 0; nl[i] = x; nw[i] = w; x += w
+            x += max(gaps.get(i, 0), 0.25 * sz * _vals(_tr(L[i], 'ADBE Scale'))[-1][0] / 100) if k else 0; nl[i] = x; nw[i] = w; x += w   # at least a space between words
         oc = (ol[ids[0]] + ol[ids[-1]] + ow[ids[-1]]) / 2; nc = x / 2; sh = oc - nc
         nab = {i: nl[i] + sh - span(i, new[i]['text'].rstrip(), new[i].get('size', orig[i]['size']))[0] for i in keep}
         if ids[0] in keep: _addx(_tr(L[ids[0]], 'ADBE Position'), nab[ids[0]] - ab[ids[0]])
@@ -210,7 +210,7 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_*.json')):
         held = next((h for h in HOLDERS.get(n, []) if x['id'].split('/')[0] == h['comp'] and int(x['id'].split('/')[1]) in h['texts']), None)
         if held: sz = x['size'] * held.get('k', {}).get(int(x['id'].split('/')[1]), 1)   # its pill is resized to it instead
         elif x['id'] in box: sz = x['size']
-        elif any(x['id'] == f'{cn}/{i}' for cn, ids in ROWS.get(n, []) for i in ids): sz = x['size']   # row words keep their size: flow_rows makes room
+        elif any(x['id'] == f'{cn}/{i}' for cn, ids in ROWS.get(n, []) for i in ids): texts[x['id']] = {'text': texts[x['id']], 'size': x['size']}; continue   # row words keep their size (explicit, or apply's own fit shrinks them): flow_rows makes room
         else: sz = textfit.fit(x['font'], x['size'], x['text'], texts[x['id']])
         if sz != x['size']: texts[x['id']] = {'text': texts[x['id']], 'size': sz}
     foot = {}
