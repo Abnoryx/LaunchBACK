@@ -14,6 +14,13 @@ One-line concept; visual spine = 2 recurring props + 1 motif (LaunchBack arrow),
   - `"fit": false` is for comparison only.
   - Run-level `HOLDERS` lists are no longer needed.
 - **3D-camera scenes:** font size doesn't predict screen width, so check stills and size by hand.
+- **Word rows are NOT auto-fit** (one text layer per word, e.g. Stop s02/s04): shorter words leave holes, and apply's copy-fit shrinks longer ones. List them in the run's `ROWS` and use `flow_rows()` (see `gen/runs/free_value/build.py`): words pinned to the template size, re-spaced with the template gap (min one space), row kept centred.
+- **Script checks per scene (user r2 notes, free_value):**
+  - A template tail that echoes a NEW phrase must not repeat our last line ('their trust' then an 'Earn Their Trust' grid). Map it to new words, or trim the tail and shift audio.
+  - No word animates in before its VO line (blank that slot in the earlier scene).
+  - A faint stacked word + a big word must not say the same thing ('now use it' + 'use it.').
+- **Blend modes on text:** overlay/soft-light styles (5226/5227) vanish over a bright photo, difference turns white blue. Check every text layer's blend over the new image; set normal (5212) when it disappears.
+- **A video slot shared by 2 scenes** (one clip cut close→wide in the template) needs 2 different stills (`SWAP_N`), or the cut reads as a jump. A tighter crop of the same photo works.
 - **White words on a bright photo:** dim the photo, or move it low so the words sit on the dark top.
 - Render every scene over its FULL window, in the original order, with no extra effects and no texture or blend passes.
 - **A still standing in for moving footage** gets a slow push-in so the shot never freezes.
@@ -30,6 +37,9 @@ One-line concept; visual spine = 2 recurring props + 1 motif (LaunchBack arrow),
 
 - `--max-wait N`: when the queue runs past N minutes, stop waiting and collect later with `python3 -m kgl.fetch <name> <out>`.
 - Give each run its own `--name` so parallel chats never overwrite each other.
+- **Finals:** give every scene its own engine cache (`--cache /tmp/engine-cache-NN`; the cache keys video slots by footage id). Run CPU detached (`setsid nohup … &`): container restarts kill it and leave half-written mp4s. **ffprobe every scene (1080x1920, expected frames) before stitching**; re-render the broken ones.
+- Background waits stop at 2 h; the Kaggle job keeps going: collect with `kgl.fetch`. Kaggle has sat queued 6 h+, so the CPU backup often ships.
+- **Trimmed a scene?** Trim the same frames in the final, shift VO/SFX/scene starts after the cut, shift `qc_allow.json` windows, and run `gen.qc` against a reference with the same frames cut.
 - **Stitch:** `stitch.py <dir> <out> 1080:1920`. Its default is 540:960, so always pass the size. Then ffprobe it before calling it 1080p.
 - **Encode finals** with `-movflags +faststart` and BT.709 colour tags.
 

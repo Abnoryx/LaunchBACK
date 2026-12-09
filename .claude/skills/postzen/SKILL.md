@@ -29,11 +29,12 @@ description: Post, schedule and manage the user's social posts (Instagram @launc
 
 ## Caption (every post; written with vidIQ)
 - **Who it's for:** read `icp.md` first. In short: English-speaking creators with 20k–100k followers who teach a skill, get "can you teach this?" comments, and have nothing to sell yet.
+- vidIQ has no caption tool: use its research (outliers, script tools) as context and write from it; say so in caption.md.
 - **Write it with vidIQ** (`mcp__vidIQ__*`). Give it as much context as you can: the full VO, the brief, the ICP, the account (new, few followers), the goal (comments from the ICP), the format, and outlier examples. If vidIQ has no credits, say so, draft from the playbook, and redo it when credits refill.
 - **Shape:**
   - Line 1: the hook, under ~125 chars, in the ICP's words.
   - Body: tightened script lines, then one line that names the ICP's situation.
-  - CTA: a comment keyword ("Comment SHOW").
+  - CTA: a comment keyword ("Comment SHOW"). Pattern that shipped: `Comment PATH and we'll show you how to …`; it replaces a 'send this to a creator' line.
   - 3–5 niche hashtags at the end, never more (`gen.qc` fails on 6 or more). Nothing generic (#reels, #fyp).
   - At most 1–2 emojis.
 - **File:** `gen/runs/<run>/caption.md`, with sections `## Caption` and `## First comment`. Show the user both as ONE copy-paste block.
