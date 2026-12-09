@@ -9,6 +9,7 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 - `reference/build_audio.md`: build, render, VO, SFX, music, master.
 - `reference/assets.md`: real vs generated assets, Higgsfield.
 - `reference/edit_lab.md`: the review page and applying edits.
+- `reference/preflight.md`: the 2-5 pass frame check before the first 540p render.
 
 ## Standing rules (the user's; they beat anything else here)
 - **One group per reel.** Use one rescened source reel's scenes, in the original order, from the start (user, 11-24).
@@ -21,6 +22,7 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 - Texturing is DROPPED (user 2026-12-06): do no texture work.
 - Every transition = box cut + heavy motion blur, and scenes get the depth effect (3D camera dolly + per-depth DOF): `workflows/video/library/transitions_motion.md`.
 - **Transitions:** keep the original handoffs. A new one may come only from `library/transitions/DVR92iPjRIw/`.
+- **Preflight (user, 2026-12-09):** before the FIRST 540p render, check 2-5 times frame by frame at 30 fps until nothing is inconsistent (`reference/preflight.md`). Minimum 2 passes; the last one must need no fix. After pass 5 with findings, stop and ask.
 - **Spend:** the user signs off on the group and the selects before any build or credit spend.
 - **Approvals:** idea, script, then posting. Everything else runs on its own and must pass `gen.qc` before the user sees it.
 - **Assets:** real screenshots and footage first, generated last (`reference/assets.md`).
@@ -41,7 +43,8 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 | C | Group + slots | `python3 -m gen.groups <script or idea> --out <run>/plan.json`, then `python3 -m gen.score <run>/plan.json`, then `python3 -m gen.slots <group> <first>-<last> <run>`. This gives `slots_brief.md`, `slots.json` and `scene_starts.json`. Then `python3 -m gen.selects <run>/plan.json` makes `selects.mp4`. | **yes: send selects.mp4 + scene table** |
 | C2 | Script | Run `vidiq_before_scripts_outlines_and_edits` with the context pack, `slots_brief.md` and the duration. Write one line per scene that uses its slots, at about 2.45 words/s. Check it with `vidiq_before_stating_script_length`. Save `script.txt` and `script_scenes.json`, and fill `slots.json`. Pass `plan_context.md` with the context pack. The script's CTA is the plan row's CTA (DM BUILD on BOFU). Draft the caption and first comment in the same pass (see the postzen skill). | **yes: script in a code block** with v4 [directions] inline. Ask: "record it, or generate with Jack John?" |
 | D | Voice | Run `gen.voice` or `gen.voice align` (see `build_audio.md`). | user's take, if they record |
-| E | Build + audio | Build each scene, then render, `gen.vo_plan`, `vo_place`, `sfx_mix`, `gen.master`, and mux (see `build_audio.md`). | no |
+| E0 | Preflight | After the build, before any 540p: proxy render (270 px, 30 fps, same flags), `python3 -m gen.preflight <proxy> --ref <original> --out <run>/preflight/pass_N`, then the eye pass on its sheets. Fix, repeat. 2-5 passes; stop at the first pass ≥ 2 that needed no fix (`reference/preflight.md`). | only if pass 5 still fails |
+| E | Build + audio | Build each scene, run E0, then render, `gen.vo_plan`, `vo_place`, `sfx_mix`, `gen.master`, and mux (see `build_audio.md`). | no |
 | F | Gate | Run `python3 -m gen.qc <reel> --run <run> --ref <original> --vo placement.json --words words.json --script script_scenes.json --caption caption.md` (add `--final` for the 1080p). It must say PASS. A flag that is template design goes in `qc_allow.json` with its reason. Then look at a frame strip per scene against its line. | no |
 | G | Send | Send the reel with `SendUserFile` (display render), plus the Edit Lab link on every version except the final full-res. | **yes: notes, or approve** |
 | H | Learn + post | See below. Post only on the user's yes, through the postzen skill. | **yes before posting** |
@@ -68,6 +71,7 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 | Higgsfield unavailable | Give the user copy-paste prompts (see `assets.md`). |
 | Kaggle queue over 20 min | Use `--max-wait` and collect later with `kgl.fetch`. Small re-renders (≤6 scenes, 540p) go on local CPU. |
 | Every group resting | `gen.groups` stops. Ask the user (see the cooldown rule above). |
+| Preflight still failing after pass 5 | No 540p. Send `flags.jpg` and `preflight/log.md`, say what's left, ask. |
 | `gen.qc` FAIL | Fix it and re-run. Never send a FAIL. Allow-list only template design, with a reason. |
 | Alignment loss is high | The take doesn't match the script. Say which lines differ. |
 | A note contradicts a rule | Ask once, quoting both, then record the answer with `gen.learn note`. |

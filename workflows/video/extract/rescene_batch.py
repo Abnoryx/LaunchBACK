@@ -2,7 +2,8 @@
 usage: python3 -m extract.rescene_batch <zip> <reel.mp4> <name> [--root COMP] [--stage N] [--baseline lib/sells/parity/final.md]
 Every stage skips if its output exists, except with --stage N (N > 1): then stages >= N run again even if their output exists
 (stage 8 re-renders every scene, or only --only's scenes). --only/--reuse need --local. Report: /home/user/tpl/lib/<name>/batch_report.md
-Stages: 1 unzip, 2 dump, 3 coverage, 4 route-B cuts, 5 harvest, 6 shots, 7 templates, 8 render 540p (Kaggle), 9 score+report."""
+Stages: 1 unzip, 2 dump, 3 coverage, 4 route-B cuts, 5 harvest, 6 shots, 7 templates, 8 render 540p (Kaggle), 9 score+report.
+--proxy --local --stage 8: a preflight pass (270 px proxy + gen.preflight vs the reel), run 2-5 times before the first 540p."""
 import argparse, glob, json, os, re, subprocess, sys, shutil
 import numpy as np
 
@@ -15,6 +16,7 @@ ap.add_argument('--local', action='store_true', help='render stage 8 on this CPU
 ap.add_argument('--full', action='store_true', help='with --local: full resolution (1080x1920, no --preview), for the final render')
 ap.add_argument('--only', help='render only these scenes (e.g. s03,s04); the rest come from --reuse')
 ap.add_argument('--reuse', help='folder of earlier scene mp4s (e.g. <lib>/batch/r1) to copy for scenes not in --only')
+ap.add_argument('--proxy', action='store_true', help='with --local: preflight pass. Render 270 px wide (same samples/fps as the 540p) into batch/proxy, run gen.preflight against the reel, stop (user 2026-12-09: 2-5 clean passes before the first 540p)')
 ap.add_argument('--until', type=int, default=99, help='stop after this stage (e.g. 7 = templates only, no render)')
 ap.add_argument('--tag', default='', help='suffix for the batch output folder/report, so a local run and a Kaggle run can coexist (e.g. _local)')
 a = ap.parse_args()
@@ -97,7 +99,8 @@ if not os.path.exists(PAR) and 'shots' in sj:   # scenes = project shot boundari
         if len(r.stdout) and np.frombuffer(r.stdout, np.uint8).mean() > 127: paper.append(nm)
     json.dump(dict(cuts=cuts, names=names, fps=sj.get('fps', 30), paper=paper), open(PAR, 'w'))
 # 8 render 540p
-OUT = f'{BATCH}/r1'; STITCH = f'{OUT}/{N}_540p.mp4'
+OUT = f'{BATCH}/proxy' if a.proxy else f'{BATCH}/r1'; STITCH = f'{OUT}/{N}_270p.mp4' if a.proxy else f'{OUT}/{N}_540p.mp4'
+PREVIEW = '270' if a.proxy else '540'
 FOOT = f'{LIB}/assets'
 def render_local():
     """CPU render, 3 scenes at a time (4 cores), then stitch. ~2 s/frame at 540p per process."""
@@ -117,7 +120,7 @@ def render_local():
             return lab, False
         if os.path.exists(o) and not want and a.stage <= 1: return lab, True   # cached; --stage 8 or --only re-renders
         cmd = ['node', 'render.mjs', '--project', DUMP, '--footage', foot, '--comp', root, '--from', f'{cuts_[i] / fps_:.4f}',
-               '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', *([] if a.full else ['--preview', '540']), '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
+               '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', *([] if a.full else ['--preview', PREVIEW]), '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
         if os.path.exists(luts): cmd += ['--luts', luts]
         r = subprocess.run(cmd, cwd=f'{VID}/engine', capture_output=True, text=True)
         ok = r.returncode == 0 and os.path.exists(o)
@@ -133,10 +136,16 @@ def render_local():
 if stage(8, 'render 540p', STITCH) and a.local:
     os.makedirs(OUT, exist_ok=True); render_local()
 elif stage(8, 'render 540p', STITCH):
+    if a.proxy: sys.exit('--proxy needs --local')
     if a.only or a.full: sys.exit('--only/--reuse/--full need --local (the Kaggle path renders every scene at 540p)')
     os.makedirs(OUT, exist_ok=True)
     extra = '--samples 1 --preview 540' + (f' --luts footage/luts.json' if os.path.exists(f'{FOOT}/luts.json') else '')
     sh(sys.executable, '-m', 'kgl.render', DUMP, STITCH, root, '--shots', PAR, '--footage', FOOT, '--extra', extra)
+if a.proxy:   # preflight pass: check the proxy frame by frame against the reel, then stop (no 540p, no score)
+    k = 1
+    while os.path.exists(f'{BATCH}/preflight/pass_{k}'): k += 1
+    r = subprocess.run([sys.executable, '-m', 'gen.preflight', STITCH, '--ref', a.reel, '--out', f'{BATCH}/preflight/pass_{k}'], cwd=VID)
+    sys.exit(r.returncode)
 # 9 score + report
 if a.stage <= 9 <= a.until:
     FR =f'{BATCH}/frames'; shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)

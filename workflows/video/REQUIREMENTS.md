@@ -44,6 +44,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - Round 1 at 540p, plus my own review fixes.
   - Round 2 at 540p re-renders only the changed scenes and takes the user's notes plus my fixes.
   - The final is full-res, at 1080x1920. Check it with ffprobe.
+- **Preflight before the first 540p (12-09):** check 2-5 times frame by frame at 30 fps until there are no visual inconsistencies (user: 'at least 2 to 5 times until it looks perfect at 30 fps ... before the first 540p render'). Minimum 2 passes; the last must need no fix; after 5 with findings, stop and ask. Tool `gen.preflight`, loop `.claude/skills/gen/reference/preflight.md`.
 - **Check twice before showing** (Michelin v0):
   - Do two passes: a frame strip every ~3 frames, plus every cut at full rate.
   - Look for: text readable and on screen, props right, transitions clean, nothing that pops in or sits still where the original moves.

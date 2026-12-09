@@ -8,6 +8,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 - `route_a.md`: the manual .aep steps, render rounds, motion check and library registration.
 - `route_b.md`: video only.
 - `content_fit.md`: how templates take any words.
+- `../gen/reference/preflight.md`: the 2-5 pass frame check before the first 540p render.
 
 ## Pick the route
 | Input | Route | When |
@@ -21,6 +22,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 - **Batch for round 1 only** (11-29). Every later edit is judged and fixed by hand, with the motion and transition check.
   - Use an Opus advisor through the Agent tool (`model: opus`) for the judging. The batch may re-run `--stage 8` only to re-render after an engine fix.
 - **Render rounds** (11-22):
+  - Before round 1: the preflight loop (user, 2026-12-09). Check 2-5 times frame by frame at 30 fps until nothing is inconsistent. Minimum 2 passes; the last one must need no fix. After pass 5 with findings, stop and ask.
   - Round 1 at 540p, scene by scene.
   - Round 2 re-renders only changed scenes (`--only`) and includes the user's notes plus my own review fixes.
   - The final is full-res. Never go full-res before the final.
@@ -35,13 +37,15 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 |---|---|---|
 | 1 | Inputs | Only the zip (`/home/user/tpl/zips`, or `python3 -m extract.aep_fetch "<zip name>"`) and the reel mp4. A "from scratch" run reads no old dumps, scores or notes. If `/home/user/tpl` is missing, run `python3 -m kgl.tpl_backup restore`. MEGA is blocked here; a Kaggle job can fetch it (`kgl/jobs/mega_fetch.py`, only with the user's OK). |
 | 2 | Check the root | Read the root comp's layers first. A root that is one rendered video plus SFX (Hormozi's sound comp) is not a rescene: pick the comp that BUILDS the picture with `--root`. |
-| 3 | Run | `setsid nohup python3 -m extract.rescene_batch <zip> <reel> <name> [--root C] [--local] [--tag _v2] > /tmp/<name>.log 2>&1 < /dev/null & disown`, then watch it with Monitor. A plain `&` dies when the call returns. |
+| 3 | Run | `setsid nohup python3 -m extract.rescene_batch <zip> <reel> <name> --until 7 [--root C] [--local] [--tag _v2] > /tmp/<name>.log 2>&1 < /dev/null & disown`, then watch it with Monitor. A plain `&` dies when the call returns. |
+| 3b | Preflight | The batch must run with `--until 7` first (no render). Then pass N: `python3 -m extract.rescene_batch <zip> <reel> <name> --stage 8 --local --proxy [--only …]`. It renders a 270 px proxy at 30 fps, runs `gen.preflight` against the reel, and writes `batch/preflight/pass_N/`. Eye pass on `cuts.jpg`, `strip_*.jpg`, `flags.jpg`; fix in the engine; repeat. 2-5 passes; stop at the first pass ≥ 2 that needed no fix. Then `--stage 8` for the real 540p. Details: `../gen/reference/preflight.md`. |
 | 4 | Report | Read only `/home/user/tpl/lib/<name>/batch_report.md`. It has SSIM vs the 0.80 paper / 0.70 dark bar, STATIC, and TOO STILL / TOO BUSY. Send the 540p mp4 and the weakest scenes' sheets (`SendUserFile`). Don't view strips scene by scene. |
 | 5 | Fix failures | For scenes under the bar or flagged: check `coverage.json` for unsupported effects, fix the engine, log it, then re-render with `--stage 8 --local --only s03,s04 --reuse <lib>/batch/r1`. |
 | 6 | Library | On approval: `python3 -m extract.library_publish <name> "<Title>" --batch batch<tag> --round "<what>"`. Then delete test copies (e.g. `sellsb`, `psychnew`) from `/home/user/tpl/lib`, because /gen picks up every folder there. |
 | 7 | Improve | Every run, append a dated entry to `extract/BATCH_LEARNINGS.md` and ship one backlog fix. Re-test it with `--stage 9` (free), then commit and push. |
 
 **Flags:**
+- `--proxy` (with `--local`): a preflight pass (see 3b).
 - `--stage N` re-runs stages N and later, even if their output exists.
 - `--until N` stops after stage N (7 = templates only).
 - `--only` and `--reuse` need `--local`.
@@ -57,6 +61,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 ## When things go wrong
 | Situation | Do this |
 |---|---|
+| Preflight still failing after pass 5 | No 540p. Send `flags.jpg` and `batch/preflight/log.md`, say what's left, ask. |
 | `/home/user/tpl` missing | Run `kgl.tpl_backup restore`. `backup` refuses in a container that didn't restore. |
 | A scene scores ~0.98 against itself | The wrong root (a rendered video). Re-run with `--root`. |
 | The reel doesn't match the project | Make a contact sheet of the reel next to the project's own render. The file name can belong to another project. |
