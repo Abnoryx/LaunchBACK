@@ -94,6 +94,7 @@ def sheet(rows, path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mp4'); ap.add_argument('--out', required=True); ap.add_argument('--ref'); ap.add_argument('--allow')
+    ap.add_argument('--changed', help='frame ranges re-rendered this pass, e.g. 94-166,300-410: strips cover only these (unchanged scenes passed an earlier eye pass); cuts and flags always cover the whole reel')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     FAIL, WARN = [], []
     allow = [(x['from'], x['to'], x['why']) for x in json.load(open(a.allow))] if a.allow and os.path.exists(a.allow) else []
@@ -153,7 +154,8 @@ def main():
         rows.append([thumb(C, c + k, f'{c + k}{" CUT" if k == 0 else ""}', k == 0) for k in range(-3, 4)])
         if RC is not None: rows.append([thumb(RC, c + k, f'orig {c + k}') for k in range(-3, 4)])
     sheet(rows, f'{a.out}/cuts.jpg')
-    idx = list(range(0, len(C), 3))
+    keep = [tuple(map(int, x.split('-'))) for x in a.changed.split(',')] if a.changed else [(0, len(C) - 1)]
+    idx = [i for i in range(0, len(C), 3) if any(x <= i <= y for x, y in keep)]
     for n, k in enumerate(range(0, len(idx), 40)):
         chunk = idx[k:k + 40]; sheet([[thumb(C, i, str(i)) for i in chunk[j:j + 10]] for j in range(0, len(chunk), 10)], f'{a.out}/strip_{n:02d}.jpg')
     sheet([[thumb(C, f + k, f'{f + k} {kind if k == 0 else ""}', k == 0) for k in range(-2, 3)] for f, kind in sorted(set(flagged))], f'{a.out}/flags.jpg')
@@ -161,7 +163,7 @@ def main():
     ok = not FAIL
     rep = [f'# Preflight {"PASS" if ok else "FAIL"}', f'{a.mp4}: {len(G)} frames, {len(oc)} cuts' + (f' (original {len(cut_frames(rd))})' if a.ref else ''), '']
     rep += [f'- FAIL {x}' for x in FAIL] + [f'- warn {x}' for x in WARN]
-    rep += ['', 'Eye pass still required: cuts.jpg (every cut at full rate), strip_*.jpg (every 3rd frame), flags.jpg.']
+    rep += ['', 'Eye pass still required: cuts.jpg (every cut at full rate), strip_*.jpg (every 3rd frame' + (f', changed frames {a.changed} only' if a.changed else '') + '), flags.jpg.']
     open(f'{a.out}/report.md', 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep))
     sys.exit(0 if ok else 1)
 

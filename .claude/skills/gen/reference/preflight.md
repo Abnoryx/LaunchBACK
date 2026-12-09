@@ -9,7 +9,15 @@ User rule (2026-12-09): check at least 2 and at most 5 times, frame by frame at 
 2. **Automatic check:** `python3 -m gen.preflight <proxy.mp4> --ref <original> --out <run>/preflight/pass_N --allow <run>/qc_allow.json`.
    - The ref is the original on the same timeline: the posted reel for `/rescene`; `work/qc_ref.mp4` (built by `gen.qc`) or the group's previews for `/gen`.
    - Exit 1 = FAIL. Report: `pass_N/report.md`.
+   - Middle passes add `--changed <first>-<last>,…` (the frame ranges of the scenes re-rendered this pass), so the strips cover only those. The `/rescene` `--proxy --only` run adds it for you.
 3. **Eye pass (always, even when step 2 says PASS):** open `cuts.jpg`, every `strip_NN.jpg` and `flags.jpg` with Read. Look for the list below.
+   - Which strips to read (user 2026-12-09: save usage without losing quality):
+     | Pass | Strips (every 3rd frame) | Cuts + flags |
+     |---|---|---|
+     | 1 | whole reel | whole reel |
+     | Middle passes | only the scenes changed this pass (`--changed`) | whole reel |
+     | Last pass (needed no fix) | whole reel, no `--changed` | whole reel |
+   - So every frame gets at least 2 full looks: one after its last change, and one on the last pass. Cut frames and flagged frames are checked on every pass.
 4. **Log it:** add a line to `<run>/preflight/log.md`: pass N, auto result, what the eye pass found, and what was fixed.
 5. **Fix** each finding at its source (template params or engine; engine gaps go in `extract/LEARNINGS.md`). Then run the next pass on the changed scenes.
 
@@ -49,4 +57,5 @@ Without `--ref` every finding is a warning (the checker can't tell design from b
 ## Why 30 fps frame by frame
 - Every flagged class above lasts 1-2 frames (33-66 ms). A 3-frame strip misses them; this check reads every frame for flash, hitch and judder, and shows every cut at full rate.
 - Pro QC suites check the same classes: Netflix's QC sheet lists duplicate and dropped frames, frame-edge errors and animation errors; `mpdecimate`-style duplicate detection needs relative thresholds because small props move little.
+- Usage: about 10 sheet images per full pass for a 30 s reel (roughly 20k tokens, estimated); a middle pass reads only its changed scenes' strips.
 - Cost: on the local CPU a 270 px proxy is only ~17 % faster than 540p (measured 9 Dec: 60 frames took 130 s vs 156 s). The loop stays cheap because passes 2+ re-render only changed scenes.

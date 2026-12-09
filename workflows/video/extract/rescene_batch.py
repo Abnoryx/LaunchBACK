@@ -144,7 +144,9 @@ elif stage(8, 'render 540p', STITCH):
 if a.proxy:   # preflight pass: check the proxy frame by frame against the reel, then stop (no 540p, no score)
     k = 1
     while os.path.exists(f'{BATCH}/preflight/pass_{k}'): k += 1
-    r = subprocess.run([sys.executable, '-m', 'gen.preflight', STITCH, '--ref', a.reel, '--out', f'{BATCH}/preflight/pass_{k}'], cwd=VID)
+    pj = json.load(open(PAR)); ch = []   # --only: strips cover just the re-rendered scenes (cuts + flags stay whole-reel)
+    if a.only: ch = ['--changed', ','.join(f"{pj['cuts'][i]}-{pj['cuts'][i + 1] - 1}" for i, nm in enumerate(pj['names']) if nm.split(' ')[0] in a.only.split(','))]
+    r = subprocess.run([sys.executable, '-m', 'gen.preflight', STITCH, '--ref', a.reel, '--out', f'{BATCH}/preflight/pass_{k}', *ch], cwd=VID)
     sys.exit(r.returncode)
 # 9 score + report
 if a.stage <= 9 <= a.until:
