@@ -13,3 +13,6 @@ library/assets/tex_user_*
 gen/runs/*/layer_pack/
 gen/runs/*/work/final.log
 gen/runs/*/cpu_final/
+extract/runs/*/*.npy
+extract/runs/*/*.wav
+extract/runs/*/storyboard.jpg
