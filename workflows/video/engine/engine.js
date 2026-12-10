@@ -246,7 +246,7 @@ export class Engine {
     if (depth > 12) return;
     if (!opts.tw) for (const L of comp.layers) {
       if (L.adjustment_layer && this.active(L, t) && findM(L, 'ADBE Effect Parade')?.c?.some((e) => e.m === 'S_TimeWarpRGB' && !e.off)) {
-        await this.prepare(comp, t + 1 / comp.fps, depth, { tw: 1 }); await this.prepare(comp, t - 1 / comp.fps, depth, { tw: 1 });
+        await this.prepare(comp, Math.min(t + 1 / comp.fps, L.out_point - 1e-4), depth, { tw: 1 }); await this.prepare(comp, Math.max(t - 1 / comp.fps, L.in_point), depth, { tw: 1 });
         break;
       }
     }
@@ -527,7 +527,7 @@ export class Engine {
       if (/Gaussian Blur|Camera Lens Blur/.test(e.m)) pad = Math.max(pad, PM('0001', 0) * 1.5);
       else if (e.m === 'ADBE Box Blur2') pad = Math.max(pad, PM('0001', 0) * 2);
       else if (e.m === 'ADBE Drop Shadow') pad = Math.max(pad, PM('0004', 5) + PM('0005', 0) * 1.2);
-      else if (e.m === 'PEDG') pad = Math.max(pad, 160);
+      else if (e.m === 'PEDG' || e.m === 'PEDG2') pad = Math.max(pad, 160);
       else if (e.m === 'ADBE Scatter') pad = Math.max(pad, PM('0001', 0) / 5);
       else if (e.m === 'ADBE Wave Warp') pad = Math.max(pad, PM('0002', 10) * 1.2);
     }
@@ -577,8 +577,10 @@ export class Engine {
         case 'ADBE Tint': swap(g.color(cur, 2, { uA: PM('0001', [0, 0, 0, 1]), uB: PM('0002', [1, 1, 1, 1]), uK: PM('0003', 100) / 100 })); break;
         case 'ADBE Exposure2': swap(g.color(cur, 3, { uA: [PM('0003', 0), PM('0004', 0), PM('0005', 1), 0] })); break;
         case 'ADBE Invert': swap(g.color(cur, 6)); break;
+        case 'ADBE Tritone': swap(g.color(cur, 20, { uA: PM('0001', [1, 1, 1, 1]), uB: PM('0002', [0.5, 0.5, 0.5, 1]), uC: PM('0003', [0, 0, 0, 1]), uK: 1 - PM('0004', 0) / 100 })); break;
+        case 'ADBE Venetian Blinds': swap(g.color(cur, 21, { uA: [0, 0, PM('0002', 0), 0], uK: PM('0001', 0) / 100, uB: [Math.max(PM('0003', 10), 1) * sx, PM('0004', 0) * sx, 0, 0] })); break;
         case 'CC Threshold': swap(g.color(cur, 5, { uK: PM('0001', 0.5) > 1 ? PM('0001', 127) / 255 : PM('0001', 0.5) })); break;
-        case 'ADBE Gaussian Blur 2': case 'ADBE Gaussian Blur': {
+        case 'ADBE Gaussian Blur 2': case 'ADBE Gaussian Blur': case 'ADBE Fast Blur': { // Fast Blur (Legacy): same Blurriness/Dimensions slots
           const b = PM('0001', 0) * sx * BLUR_K, dim = PM('0002', 1);
           if (b > 0.3) swap(g.blur(cur, dim === 3 ? 0 : b, dim === 2 ? 0 : b));
           break;
@@ -597,7 +599,7 @@ export class Engine {
           g.release(bl); swap(out);
           break;
         }
-        case 'PEDG': { // Deep Glow approximation: multi-radius bloom added on top
+        case 'PEDG': case 'PEDG2': { // Deep Glow (1 and 2, same Radius/Exposure names) approximation: multi-radius bloom added on top
           const exp = P('Exposure', 0.5), rad = (P('Radius', 100)) * sx;
           let acc = g.target(cur.w, cur.h); g.copy(cur, acc);
           for (let k = 0; k < 5; k++) {
@@ -712,7 +714,9 @@ export class Engine {
         case 'S_TimeWarpRGB': if (isAdjustment && this._adj?.L === L) { // temporal: R from t+1 frame, B from t-1 frame
           const { comp: ac } = this._adj, dt = 1 / ac.fps, saveT = this._t, saveAdj = this._adj;
           this._adj = null;
-          const A = this.renderComp(ac, t + dt, { tc: t + dt, onlyBelow: L.i }), B = this.renderComp(ac, t - dt, { tc: t - dt, onlyBelow: L.i });
+          // clamp to the layer's own span: on its first/last frame there is no neighbour (was: blue from before the comp = 0 -> a yellow frame, noupfront s05 f108)
+          const tA = Math.min(t + dt, L.out_point - 1e-4), tB = Math.max(t - dt, L.in_point);
+          const A = this.renderComp(ac, tA, { tc: tA, onlyBelow: L.i }), B = this.renderComp(ac, tB, { tc: tB, onlyBelow: L.i });
           this._adj = saveAdj; this._t = saveT;
           const o = g.target(cur.w, cur.h);
           g.run('rgbtime', o, {}, { uTex: cur, uA: A, uB: B });

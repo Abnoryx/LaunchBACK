@@ -178,14 +178,18 @@ const SHADERS = {
       m = uMax==1 ? max(m,c) : min(m,c); } o = m; }`,
   // colour ops on premultiplied input
   color: `${FS_HEAD}
-  uniform int uOp; uniform vec4 uA, uB; uniform float uK; uniform sampler2D uLut;
+  uniform int uOp; uniform vec4 uA, uB, uC; uniform float uK; uniform sampler2D uLut;
   void main(){ vec4 c = texture(uTex, vUV); float a = c.a; vec3 rgb = a > 0.0 ? c.rgb/a : vec3(0.0);
     if (uOp == 1) rgb = mix(rgb, uA.rgb, uK);                                     // fill
     else if (uOp == 2) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = mix(rgb, mix(uA.rgb, uB.rgb, l), uK); } // tint
     else if (uOp == 3) { rgb = pow(max(rgb*exp2(uA.x) + uA.y, 0.0), vec3(1.0/max(uA.z,0.01))); }               // exposure
     else if (uOp == 4) { rgb = vec3(texture(uLut, vec2(rgb.r,.5)).r, texture(uLut, vec2(rgb.g,.5)).g, texture(uLut, vec2(rgb.b,.5)).b); } // curves
     else if (uOp == 5) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = vec3(step(uK, l)); }                 // threshold
-    else if (uOp == 6) { rgb = 1.0 - rgb; }                                                                       // invert
+    else if (uOp == 6) { rgb = 1.0 - rgb; }
+    else if (uOp == 20) { float l = clamp(dot(rgb, vec3(.2126,.7152,.0722)),0.0,1.0); vec3 t = l < 0.5 ? mix(uC.rgb, uB.rgb, l*2.0) : mix(uB.rgb, uA.rgb, l*2.0-1.0); rgb = mix(rgb, t, uK); } // tritone: uC shadows, uB midtones, uA highlights
+    else if (uOp == 21) { // venetian blinds: stripes of width uB.x px across direction uA.z deg; uK = completion 0..1 (share of each stripe hidden), uB.y = feather px
+      vec2 p = vUV*uRes; float an = radians(uA.z); vec2 d = vec2(sin(an), -cos(an)); float u = fract(dot(p, d) / max(uB.x, 1e-3));
+      float f = uB.y / max(uB.x, 1e-3); a *= uK <= 0.0 ? 1.0 : uK >= 1.0 ? 0.0 : smoothstep(uK - f*0.5, uK + f*0.5 + 1e-4, u); }                                                                       // invert
     else if (uOp == 7) { vec2 p = vUV*uRes; vec2 d = uB.xy-uA.xy; float f = clamp(dot(p-uA.xy,d)/max(dot(d,d),1e-3),0.0,1.0); rgb *= mix(mix(vec3(uA.z), vec3(uA.w), f), vec3(1.0), 1.0-uK); } // gradient multiply: start value uA.z -> end value uA.w (S_Gradient, Combine=Multiply)
     else if (uOp == 8) { vec2 p = vUV*uRes - uA.xy; float x = dot(p,p)/(uA.z*uA.z); rgb *= mix(1.0, 1.0/((1.0+x)*(1.0+x)), uA.w); } // vignette: cos^4 law, uA = centre px, focal px, amount
     else if (uOp == 9) { // dot halftone (AM, 45 deg): uK = cell px, uA = ink, uB = paper
@@ -431,7 +435,7 @@ export class GL {
   }
   color(src, op, u = {}, lut = null) {
     const t = this.target(src.w, src.h);
-    this.run('color', t, { uOp: op, uA: [0, 0, 0, 0], uB: [0, 0, 0, 0], uK: 1, ...u }, { uTex: src, uLut: lut });
+    this.run('color', t, { uOp: op, uA: [0, 0, 0, 0], uB: [0, 0, 0, 0], uC: [0, 0, 0, 0], uK: 1, ...u }, { uTex: src, uLut: lut });
     return t;
   }
   lut3dTex(lut, n) { // lut: flat [r,g,b]*n^3 in 0..255, index ((b*n)+g)*n+r

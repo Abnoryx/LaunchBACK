@@ -192,3 +192,10 @@ Rules here override defaults in the code until they are folded into it.
   Keylight screen colour. Inner Glow therefore darkened instead of glowing. Fixed; style blur now per kind (shadows and
   outer glow sigma = Size, inner glow/shadow 0.4 x Size), fitted on gen s01/s02/s18.
 - Muxing audio with -shortest cut 4 video frames (audio a hair shorter than 753 frames): mux with -t <video duration>.
+
+## 2026-12-10 noupfront (No Upfront Payment = No Project)
+- **25 fps sets:** `gen.preflight` hard-coded 30 fps (file FAIL, times off by 1.2x). It now uses the original's own fps; every native frame is still checked.
+- **Fonts:** Roboto (400-900, italics) and Shadows Into Light added from @fontsource (exact faces). Arial-Bold -> Arimo (metric twin, a stand-in). Benzin-ExtraBold still missing (commercial).
+- **New effects:** ADBE Tritone (colour op 20), Deep Glow 2 `PEDG2` (same Radius/Exposure as PEDG), Fast Blur (Legacy) = Gaussian, Venetian Blinds (op 21). Colour op 10 is CC Light Sweep: check `grep -o "uOp == [0-9]*" gl.js` before picking a number.
+- **S_TimeWarpRGB:** neighbour frames now clamp to the adjustment layer's span. On a comp's first frame, blue came from before the comp (= 0), giving a one-frame yellow flash.
+- **Project vs posted reel:** s10 of this set was edited after the .aep was saved (green bg, smoke, barcode, cut 4 f later). Check the .aep's own values before "fixing" a mismatch.

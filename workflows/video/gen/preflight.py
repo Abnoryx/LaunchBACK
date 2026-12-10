@@ -2,7 +2,7 @@
 usage: python3 -m gen.preflight <proxy.mp4> --out <run>/preflight/pass_N [--ref <original, same timeline>] [--allow <run>/qc_allow.json]
 Proxy = the planned 540p render's exact flags (same --samples, blur, fps 30) but --preview 270: every frame, a quarter of the pixels.
 Checks (each vs the original, so the template's own design never fails):
-  file    exactly 30 fps constant, same frame count as the original
+  file    constant fps equal to the original's (30 without --ref), same frame count as the original
   flash   one-frame glitch: frame i differs from both neighbours, which match each other
   hitch   a duplicated frame inside motion (stutter): i == i-1 while i-2 -> i-1 and i -> i+1 both move
   pop     something appears in one frame that the original animates in (gen.qc pop_frames)
@@ -102,12 +102,13 @@ def main():
 
     def flag(kind, f, msg):
         why = allowed(f) or (None if a.ref else 'no --ref, may be template design')
-        (WARN if why else FAIL).append(f'{kind}: frame {f} ({f / 30:.2f} s) {msg}' + (f' [allowed: {why}]' if why else ''))
+        (WARN if why else FAIL).append(f'{kind}: frame {f} ({f / FPS:.2f} s) {msg}' + (f' [allowed: {why}]' if why else ''))
         if not why: flagged.append((f, kind))
     flagged = []
 
     r, avg = probe(a.mp4)
-    if abs(r - 30) > 0.01 or abs(avg - 30) > 0.05: FAIL.append(f'file: {r:.3f} fps (avg {avg:.3f}); must be constant 30')
+    FPS = probe(a.ref)[0] if a.ref else 30   # the original's own rate (EarnEdits sets can be 25 fps): every native frame is checked, none invented
+    if abs(r - FPS) > 0.01 or abs(avg - FPS) > 0.05: FAIL.append(f'file: {r:.3f} fps (avg {avg:.3f}); must be constant {FPS:g} (the original\'s rate)')
     G, C = frames(a.mp4, AW, AH, True), frames(a.mp4, TW, TH, False); d = diffs(G)
     RG = RC = rd = None
     if a.ref:
@@ -121,28 +122,28 @@ def main():
     rhitch = hitch_frames(rd) if a.ref else []
     for run in runs([f for f in hitch_frames(d) if not near(f, rhitch, 1)]):
         if len(run) == 1: flag('hitch', run[0], 'duplicate frame inside motion (stutter)'); continue
-        span = run[-1] - run[0] + 2; fps_eff = 30 * (span - len(run)) / span
+        span = run[-1] - run[0] + 2; fps_eff = FPS * (span - len(run)) / span
         msg = f'to {run[-1]}: {len(run)} duplicate frames, moves at ~{fps_eff:.0f} fps (low-fps footage or animated on twos = judder)'
         if a.ref: flag('judder', run[0], msg + '; the original is smooth here')
-        else: WARN.append(f'judder: frame {run[0]} ({run[0] / 30:.2f} s) {msg}; template design? compare with the original')
+        else: WARN.append(f'judder: frame {run[0]} ({run[0] / FPS:.2f} s) {msg}; template design? compare with the original')
     if a.ref:
         rp = pop_frames(a.ref, cuts=True)
         for f in pop_frames(a.mp4):
             if not near(f, rp, 3): flag('pop', f, 'something pops in; the original animates it')
         bl, fr = events(a.mp4); rbl, rfr = events(a.ref)
         for s, e in bl:
-            if not any(x < e and s < y for x, y in rbl): flag('black', int(s * 30), f'black to {e:.2f} s, not in the original')
+            if not any(x < e and s < y for x, y in rbl): flag('black', int(s * FPS), f'black to {e:.2f} s, not in the original')
         for s in fr:
-            if not near(s, rfr, 0.5) and not near(round(s * 30), oflash, 2): flag('freeze', int(s * 30), 'picture freezes; the original keeps moving')
+            if not near(s, rfr, 0.5) and not near(round(s * FPS), oflash, 2): flag('freeze', int(s * FPS), 'picture freezes; the original keeps moving')
         oc, rc = cut_frames(d), cut_frames(rd)
         for c in rc:
             if not near(c, oc, 1): flag('cuts', c, 'original cuts here; ours does not (or is off by 2+ frames)')
         for c in oc:
             if not near(c, rc, 1) and not near(c, oflash, 1): flag('cuts', c, 'extra cut / jump the original does not have')
-        n = min(len(d), len(rd)) // 30
+        n = int(min(len(d), len(rd)) // FPS)
         for s in range(n):
-            ours, ref = d[s * 30:(s + 1) * 30].mean(), rd[s * 30:(s + 1) * 30].mean()
-            if ref > 2 and ours < 0.4 * ref and not allowed(s * 30): WARN.append(f'still: second {s} has {ours / ref:.0%} of the original\'s motion')
+            ours, ref = d[int(s * FPS):int((s + 1) * FPS)].mean(), rd[int(s * FPS):int((s + 1) * FPS)].mean()
+            if ref > 2 and ours < 0.4 * ref and not allowed(int(s * FPS)): WARN.append(f'still: second {s} has {ours / ref:.0%} of the original\'s motion')
     else:
         WARN.append('no --ref: pops, cuts, freezes and motion are not compared to the original')
     for e in edge_bands(C): WARN.append(f'edge: steady band on the {e} edge (scaling or crop seam?)')
