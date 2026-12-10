@@ -35,6 +35,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 ## Batch flow
 | # | Step | Detail |
 |---|---|---|
+| 0 | Source | No context given = the next set in the user's Google Drive (one folder per set, white = not done). Download via `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`, integrity-test the zip. When round-1 templates are built, colour the folder red (`folderColorRgb` `#fb4c2f`). |
 | 1 | Inputs | Only the zip (`/home/user/tpl/zips`, or `python3 -m extract.aep_fetch "<zip name>"`) and the reel mp4. A "from scratch" run reads no old dumps, scores or notes. If `/home/user/tpl` is missing, run `python3 -m kgl.tpl_backup restore`. MEGA is blocked here; a Kaggle job can fetch it (`kgl/jobs/mega_fetch.py`, only with the user's OK). |
 | 2 | Check the root | Read the root comp's layers first. A root that is one rendered video plus SFX (Hormozi's sound comp) is not a rescene: pick the comp that BUILDS the picture with `--root`. |
 | 3 | Run | `setsid nohup python3 -m extract.rescene_batch <zip> <reel> <name> --until 7 [--root C] [--local] [--tag _v2] > /tmp/<name>.log 2>&1 < /dev/null & disown`, then watch it with Monitor. A plain `&` dies when the call returns. |
