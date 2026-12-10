@@ -152,7 +152,7 @@ if a.proxy:   # preflight pass: check the proxy frame by frame against the reel,
 if a.stage <= 9 <= a.until:
     FR =f'{BATCH}/frames'; shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
     sh('ffmpeg', '-v', 'error', '-i', STITCH, '-vf', 'scale=360:640', '-start_number', '0', f'{FR}/f%05d.png')
-    sh(sys.executable, '-I', f'{VID}/engine/parity.py', FR, a.reel, '30', f'{BATCH}', 'batch', PAR)
+    sh(sys.executable, '-I', f'{VID}/engine/parity.py', FR, a.reel, str(json.load(open(PAR)).get('fps', 30)), f'{BATCH}', 'batch', PAR)
     # motion check: per scene, share of frame pairs that change at all
     from PIL import Image
     pj = json.load(open(PAR)); cuts, names = pj['cuts'], pj['names']
