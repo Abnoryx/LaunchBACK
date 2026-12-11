@@ -41,6 +41,7 @@ export let BLUR_K = 0.5;
 export const setBlurK = (k) => { BLUR_K = k; };
 const DOF_MAX = 400;   // comp px
 export let DOF_K = 0.1;   // fitted 2026-12-11 on brands s03 + s08 vs the reel: blur radius = DOF_K * aperture * |d - focus| / d * blurLevel * zoom / focus (screen px; thin-lens magnification)
+export let ENV_K = 20;   // Environment Light intensity (AE %/100) -> three.js environmentIntensity; fitted on brands s01 phone vs the reel (UnderWater_C_4K.hdr)
 export const setDofK = (k) => { DOF_K = k; };
 const findM = (node, m) => (node?.c || node?.props || []).find((c) => c.m === m);
 const isEnabled = (L) => L.enabled === true;
@@ -276,7 +277,7 @@ export class Engine {
       if (sub) { await this.prepare(sub, lt, depth + 1); continue; }
       const f = this.footage.get(L.src_id);
       if (!f || f.source_type === 'SolidSource' || /\.(mp3|wav|aac|m4a|aif+)$/i.test(f.file || f.name)) continue;
-      if (/\.glb$/i.test(f.file || '')) { await this.loadModel(f); continue; }
+      if (/\.glb$/i.test(f.file || '')) { await this.loadModel(f); const e = this.envLight(comp); if (e) await this.models.loadEnv(e.url); continue; }
       if (f.is_still || !f.duration) { const u = this.assetUrl(f); if (u) await this.loadImage(u); }
       else { const u = this.videoFrameUrl(f, lt); if (u) await this.loadImage(u); }
     }
@@ -1148,7 +1149,15 @@ export class Engine {
         } break;
         case 'ADBE Noise Alpha2': case 'ADBE Optics Compensation': break;
         // identity at the values these projects use, or a <=5 px shift: deliberately a no-op
-        case 'ADBE Easy Levels2': break;
+        case 'ADBE Easy Levels2': { // e.levels = the Histogram arb: 5 groups (RGB, R, G, B, A) x (in black, in white, gamma, out black, out white), 0..1
+          const lv = e.levels; if (!lv || lv.length < 25) break;
+          const G = (i) => lv.slice(i * 5, i * 5 + 5), id = (q) => q[0] === 0 && q[1] === 1 && q[2] === 1 && q[3] === 0 && q[4] === 1;
+          const pass = (r, gg, b, al) => swap(g.color(cur, 14, { uA: [r[0], gg[0], b[0], al[0]], uB: [r[1], gg[1], b[1], al[1]], uC: [r[2], gg[2], b[2], al[2]], uD: [r[3], gg[3], b[3], al[3]], uE: [r[4], gg[4], b[4], al[4]] }));
+          const I = [0, 1, 1, 0, 1], M = G(0);
+          if (!id(M)) pass(M, M, M, I);
+          if (![1, 2, 3, 4].every((i) => id(G(i)))) pass(G(1), G(2), G(3), G(4));
+          break;
+        }
         case 'ADBE Displacement Map': { // map = the referenced layer's source picture stretched to this layer (luminance, 0.5 = no shift);
           // Max Horizontal/Vertical Displacement are in px; with no map layer it stays a no-op (older projects)
           const map = this.layerSourceImage(comp, PM('0001', 0), t);
@@ -1445,6 +1454,18 @@ export class Engine {
     }
   }
 
+  // An enabled Environment Light lights 3D models with its source image: the comp's (usually disabled) .hdr layer.
+  envLight(comp) {
+    if (comp._env !== undefined) return comp._env;
+    const light = comp.layers.find((x) => x.type === 'LightLayer' && x.enabled !== false && /environment/i.test(x.name));
+    const src = light && comp.layers.find((x) => /\.(hdr|exr)$/i.test(this.footage.get(x.src_id)?.file || ''));
+    if (!src) return (comp._env = null);
+    const lo = light.props?.find((p) => p.m === 'ADBE Light Options Group')?.c || [], tr = light.props?.find((p) => p.m === 'ADBE Transform Group')?.c || [];
+    const v = (arr, m, d) => arr.find((p) => p.m === m)?.v ?? d, rad = Math.PI / 180;
+    return (comp._env = { url: this.assetUrl(this.footage.get(src.src_id)), intensity: v(lo, 'ADBE Light Intensity', 100) / 100,
+      rot: [-v(tr, 'ADBE Rotate X', 0) * rad, -v(tr, 'ADBE Rotate Y', 0) * rad, 0] });
+  }
+
   drawModel(comp, L, t, out, cam, m, op) {
     const g = this.g;
     const f = this.footage.get(L.src_id);
@@ -1453,7 +1474,8 @@ export class Engine {
     // the model renderer always looks from AE's default camera; re-express the layer in the active camera's frame
     // (default camera = T(W/2, H/2, -zoom)) so models follow camera moves like every other 3D layer
     const mc = mm(T(comp.w / 2, comp.h / 2, -cam.zoom), mm(cam.view, m));
-    const cv = this.models.render(this.assetUrl(f), mc, cam.zoom, comp.w, comp.h, L.model_env ?? this.modelOpts?.[`comp:${comp.name}`]?.env ?? 2.2, t - (L.start_time || 0), this.modelOpts?.[`comp:${comp.name}`]?.scale ?? 1);  // model_env: per-layer light level
+    const e = this.envLight(comp), eTex = e && this.models.envs.get(e.url);
+    const cv = this.models.render(this.assetUrl(f), mc, cam.zoom, comp.w, comp.h, L.model_env ?? this.modelOpts?.[`comp:${comp.name}`]?.env ?? (eTex ? ENV_K * e.intensity : 2.2), t - (L.start_time || 0), this.modelOpts?.[`comp:${comp.name}`]?.scale ?? 1, eTex, eTex ? e.rot : null);  // model_env: per-layer light level
     if (!cv) return;
     const tex = g.texFromImage(cv);
     let tg = g.target(comp.w, comp.h); g.copy(tex, tg); g.deleteTex(tex);

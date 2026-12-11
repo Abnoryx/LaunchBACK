@@ -178,8 +178,11 @@ const SHADERS = {
       m = uMax==1 ? max(m,c) : min(m,c); } o = m; }`,
   // colour ops on premultiplied input
   color: `${FS_HEAD}
-  uniform int uOp; uniform vec4 uA, uB, uC, uD; uniform float uK; uniform sampler2D uLut;
+  uniform int uOp; uniform vec4 uA, uB, uC, uD, uE; uniform float uK; uniform sampler2D uLut;
   void main(){ vec4 c = texture(uTex, vUV); float a = c.a; vec3 rgb = a > 0.0 ? c.rgb/a : vec3(0.0);
+    if (uOp == 14) { // Levels per channel (r,g,b,a): uA input black, uB input white, uC gamma, uD output black, uE output white
+      vec4 x = vec4(rgb, a); vec4 v = pow(clamp((x - uA)/max(uB - uA, vec4(1e-5)), 0.0, 1.0), 1.0/max(uC, vec4(1e-3))); x = uD + v*(uE - uD);
+      rgb = x.rgb; a = clamp(x.a, 0.0, 1.0); }
     if (uOp == 1) rgb = mix(rgb, uA.rgb, uK);                                     // fill
     else if (uOp == 2) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = mix(rgb, mix(uA.rgb, uB.rgb, l), uK); } // tint
     else if (uOp == 3) { rgb = pow(max(rgb*exp2(uA.x) + uA.y, 0.0), vec3(1.0/max(uA.z,0.01))); }               // exposure

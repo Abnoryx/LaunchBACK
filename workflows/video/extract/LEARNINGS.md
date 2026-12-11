@@ -256,3 +256,19 @@ Rules here override defaults in the code until they are folded into it.
 - **DOF aperture cap**: AE's camera blur grows far less than linearly with Aperture. s03 (ap 21) fits; s08 (ap 161) needed about 1/4 of the linear blur. The effective aperture is capped at 40 (fits both); re-fit when a third DOF reel is checked.
 - **Levels values are not in the dump**: every `ADBE Easy Levels2` reads as identity with `syn: True`, because py_aep reports the params unmodified and the Histogram arb (0002) has an empty cdat. The real per-channel levels sit somewhere py_aep doesn't decode. This is the likely cause of the s02 nebula (3× too bright) and the s17 grunge speckle (screen-blended grunge.jpg with its Levels lost). Backlog: decode the Levels blob from the raw .aep.
 - **Auto-check false positives confirmed by frame diff**: 730 (the clip's own cut, same brightness curve as the reel), 142 (the reel cuts there too), and the s02 pops.
+
+## 2026-12-11 brands s01 water plate + Environment Light
+- **The user rejected the procedural s01 water** ("absolutely shit"). It was replaced with a generated plate. Nano Banana 3 made the image from reel frames 3 and 84, with the text removed. MAGI-2 animated it: 4 s, image-to-video, 10 credits; Seedance 2.5 would have cost 35. The plate is `s01_plate_magi.mp4` in the tpl assets, and the patch is `tpl/lib/brands/notes/s01_plate_patch.py`.
+  - The patch turns off sky, sky 2, the blue solid, the fractal, the Ball Action specks (now baked into the plate) and the Curves layer (the plate is already graded).
+  - It also turns off the bubble clip, which renders too dark; this looks like the Levels gap again.
+- **Copying a layer as a template carries its masks.** The bubble layer's feathered mask gave the new plate a transparent vignette. Drop `ADBE Mask Parade` and `ADBE Layer Styles` when cloning a layer.
+- **Environment Light (engine)**: an enabled `Environment Light` in a model comp now lights glTF models with the comp's `.hdr` layer.
+  - Pipeline: RGBELoader, then PMREM. Intensity = AE % / 100 × `ENV_K` (20). The light's X/Y rotation rotates the environment.
+  - Before this, the iPhone was lit by the neutral room env, so it looked space-black. It fell visibly from the top of the frame, while the reel's teal-white phone is camouflaged against the surface until the cut. The user reported this as "the slide in isn't paced properly".
+  - `render.mjs` now serves `.hdr` raw.
+- **Levels decoded (fixes the pass-4 gap)**:
+  - **Where the values are**: `ADBE Easy Levels2` keeps its real values in the Histogram param's `aRbp` chunk. Layout: an 8-byte header (`000f10a7 00000001`), then 25 big-endian floats = (RGB, R, G, B, A) × (in black, in white, gamma, out black, out white), all 0..1. py_aep reports the sliders as unmodified defaults.
+  - **Dump**: `aep_dump.levels_arb` stores them as `levels` on the effect.
+  - **Engine**: the engine treated Levels as a no-op. It now applies them with colour op 14, one pass for the master RGB group and one for the per-channel groups.
+  - **Brands results**: the s02 nebula is now black like the reel; the s17 grunge speckle is gone (grunge in 121-208, out 0-189); the s01 bubble clip no longer darkens the frame, so it's back on.
+  - **Rule**: every older dump with Levels needs a re-dump, or a re-inject from the .aep, to pick this up.
