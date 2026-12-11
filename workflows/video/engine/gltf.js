@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 export const U = 508;
 export const ANCHOR_RAW = 552960; // AE stores model anchors as px * 552960 / U
@@ -22,7 +23,8 @@ export class ModelRenderer {
     this.r.setClearColor(0x000000, 0);
     this.scene = new THREE.Scene();
     const pm = new THREE.PMREMGenerator(this.r);
-    this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.pm = pm; this.envs = new Map();
+    this.room = this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 2.2; // calibrated: phone back panel ~#9D9D9D after the scene's Tint/Curves
     this.models = new Map();
     this.loader = new GLTFLoader();
@@ -51,6 +53,16 @@ export class ModelRenderer {
     return holder;
   }
 
+  // An Environment Light's source image (.hdr) as the image-based light, prefiltered once per file.
+  async loadEnv(url) {
+    if (this.envs.has(url)) return this.envs.get(url);
+    const hdr = await new RGBELoader().loadAsync(url);
+    hdr.mapping = THREE.EquirectangularReflectionMapping;
+    const tex = this.pm.fromEquirectangular(hdr).texture; hdr.dispose();
+    this.envs.set(url, tex);
+    return tex;
+  }
+
   // Put an image on the material named `Material.001` (the iPhone screen), with planar UVs over its bounds.
   async applyScreen(root, url, materialName = 'Material.001') {
     const tex = await new THREE.TextureLoader().loadAsync(url);
@@ -76,10 +88,12 @@ export class ModelRenderer {
 
   // aeWorld: column-major 4x4 AE world matrix of the model layer (comp space, px). zoom: comp camera zoom.
   // camView: optional AE camera view matrix (comp space) when the model comp has a camera.
-  render(url, aeWorld, zoom = 1500, compW = this.w, compH = this.h, env = 2.2, time = 0, k = 1) {   // k: per-model size factor (modelopts scale)
+  render(url, aeWorld, zoom = 1500, compW = this.w, compH = this.h, env = 2.2, time = 0, k = 1, envTex = null, envRot = null) {   // k: per-model size factor (modelopts scale); envTex: Environment Light image
     const holder = this.models.get(url);
     if (!holder) return null;
     this.scene.environmentIntensity = env;
+    this.scene.environment = envTex || this.room;
+    if (envRot) this.scene.environmentRotation.set(envRot[0], envRot[1], envRot[2]); else this.scene.environmentRotation.set(0, 0, 0);
     for (const m of this.models.values()) m.visible = false;
     holder.visible = true;
     if (holder.userData.mixer) holder.userData.mixer.setTime(Math.max(0, time));

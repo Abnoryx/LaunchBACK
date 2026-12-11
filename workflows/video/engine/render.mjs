@@ -47,6 +47,7 @@ await page.route('http://engine.local/**', async (route) => {
       const ext = path.extname(f).toLowerCase();
       if (['.png', '.jpg', '.jpeg', '.gif', '.webp'].includes(ext)) return route.fulfill({ path: f, contentType: MIME[ext] });
       if (ext === '.glb') return route.fulfill({ path: f, contentType: 'model/gltf-binary' });
+      if (ext === '.hdr') return route.fulfill({ path: f, contentType: 'application/octet-stream' });   // Environment Light source, read as float by RGBELoader
       // psd/ai/other stills: rasterise once via ImageMagick
       const out = path.join(cacheDir, 'still_' + path.basename(f) + '.png');
       // .ai/.pdf/.eps go straight to ghostscript's alpha device (ImageMagick's default gs device is opaque: black boxes)
