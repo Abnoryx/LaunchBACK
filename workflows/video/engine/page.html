@@ -25,6 +25,8 @@
 @font-face{font-family:"Kokila Real";src:url(/file/home/user/tpl/fonts/kokila.ttf)}
 @font-face{font-family:"GFS Didot";src:url(/file/home/user/tpl/fonts/didot/didot-similar/GFS_Didot/GFSDidot-Regular.ttf)}
 @font-face{font-family:"Patrick Hand";src:url(/nm/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)}
+@font-face{font-family:"Luckiest Guy";src:url(/nm/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Mea Culpa";src:url(/nm/@fontsource/mea-culpa/files/mea-culpa-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Sacramento";src:url(/nm/@fontsource/sacramento/files/sacramento-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Roboto";src:url(/nm/@fontsource/roboto/files/roboto-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
 @font-face{font-family:"Roboto";src:url(/nm/@fontsource/roboto/files/roboto-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
@@ -41,11 +43,12 @@
 body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
 <script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
 <script type="module">
-import { Engine, setBlurK } from '/engine/engine.js';
+import { Engine, setBlurK, setDofK } from '/engine/engine.js';
 const project = await (await fetch('/project.json')).json();
 const cfg = await (await fetch('/config.json')).json();
 const cv = document.getElementById('c');
 if (cfg.blurK) setBlurK(cfg.blurK);
+if (cfg.dofK) setDofK(cfg.dofK);
 let comp = project.comps.find((c) => c.name === cfg.comp);
 cv.width = comp.w; cv.height = comp.h;
 const engOpts = {

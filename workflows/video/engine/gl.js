@@ -198,8 +198,9 @@ const SHADERS = {
       vec2 cp = transpose(R)*cell; vec4 s = texture(uTex, cp/uRes); float l = s.a > 0.0 ? dot(s.rgb/s.a, vec3(.2126,.7152,.0722)) : 1.0;
       float r = uK*0.5*1.414*sqrt(clamp(1.0-l,0.0,1.0)); float d = length(q-cell);
       float ink = 1.0 - smoothstep(r-0.75, r+0.75, d); rgb = mix(uB.rgb, uA.rgb, ink); }
-    else if (uOp == 11) { // Extract luma key: uA = (black, white, black soft, white soft)
-      float l = dot(rgb, vec3(.2126,.7152,.0722));
+    else if (uOp == 11) { // Extract key: uA = (black, white, black soft, white soft), uB.x = channel (1 luma, 2 R, 3 G, 4 B, 5 alpha)
+      int ch = int(uB.x + 0.5);
+      float l = ch == 2 ? rgb.r : ch == 3 ? rgb.g : ch == 4 ? rgb.b : ch == 5 ? a : dot(rgb, vec3(.2126,.7152,.0722));
       float k = smoothstep(uA.x - uA.z, uA.x + uA.z, l) * (1.0 - smoothstep(uA.y - uA.w, uA.y + uA.w, l));
       a *= k; }
     else if (uOp == 12) { // linear wipe: uA = (cx, cy, angle deg, half-extent), uK = completion 0..1, uB.x = feather px

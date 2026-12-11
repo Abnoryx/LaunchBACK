@@ -39,6 +39,9 @@ function inv(m) {
 // AE Gaussian 'Blurriness' -> sigma (px). Calibrated against renders; see golden-shot notes.
 export let BLUR_K = 0.5;
 export const setBlurK = (k) => { BLUR_K = k; };
+const DOF_MAX = 400;   // comp px
+export let DOF_K = 0.3;   // fitted 2026-12-11 on brands s03 vs the reel (screen-space CoC); camera DOF blur radius = DOF_K * aperture * |d - focus| / d * blurLevel (comp px)
+export const setDofK = (k) => { DOF_K = k; };
 const findM = (node, m) => (node?.c || node?.props || []).find((c) => c.m === m);
 const isEnabled = (L) => L.enabled === true;
 
@@ -77,7 +80,7 @@ export class Engine {
     canvas.addEventListener?.('webglcontextlost', () => { window.__glLost = true; });
     this.g = new GL(canvas);
     this.g.keep = [...new Set(this.p.comps.map((c) => c.w + 'x' + c.h))].map((k) => k.split('x').map(Number));
-    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light'])
+    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light', 'Luckiest Guy', 'Mea Culpa'])
     { let n = 0; for (const w of [100, 300, 400, 500, 600, 700, 800, 900]) for (const st of ['', 'italic ']) n += (await document.fonts.load(`${st}${w} 40px "${f}"`).catch(() => [])).length;
       if (!n) this.warn('font did not load: ' + f); }
   }
@@ -765,9 +768,9 @@ export class Engine {
           swap(o);
           break;
         }
-        case 'ADBE Extract': { // luma key: below black point -> transparent (softness ramps)
+        case 'ADBE Extract': { // key on Channel (1 luma, 2 R, 3 G, 4 B, 5 alpha): outside black..white -> transparent (softness ramps)
           const bp = PM('0003', 0) / 255, wp = PM('0004', 255) / 255, bs = PM('0005', 0) / 255, ws = PM('0006', 0) / 255;
-          swap(g.color(cur, 11, { uA: [bp, wp, Math.max(bs, 1e-3), Math.max(ws, 1e-3)] }));
+          swap(g.color(cur, 11, { uA: [bp, wp, Math.max(bs, 1e-3), Math.max(ws, 1e-3)], uB: [PM('0002', 1), 0, 0, 0] }));
           break;
         }
         case 'ADBE Simple Choker': {
@@ -1235,7 +1238,8 @@ export class Engine {
     }
     // per-depth depth of field: camera DOF on -> blur radius (comp px) from the layer's distance to the focus plane (study/v6.md)
     const dofR = is3D ? this.dofRadius(cam, m, t) : 0;
-    const pad = Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0])), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0]))));
+    const pad = Math.min(Math.max(0, (8192 - Math.max(tg.w, tg.h)) >> 1),   // never past a GL texture limit (zero-size FBO = black frame)
+      Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0])), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0])))));
     if (pad > 0) {
       const sx = tg.w / (ct.rect[2] - ct.rect[0]);
       const big = g.target(tg.w + 2 * pad, tg.h + 2 * pad); g.clear(big);
@@ -1288,14 +1292,19 @@ export class Engine {
     g.release(tg); if (matte) g.release(matte);
   }
 
-  // blur sigma in comp px for a 3D layer at world matrix m: aperture*|d-focus|/d*blurLevel*0.5 (0 when the camera's DOF is off)
+  // DOF blur sigma in LAYER px for a 3D layer at world matrix m (screen sigma = DOF_K*aperture*|d-focus|/d*blurLevel; 0 when DOF is off)
   dofRadius(cam, m, t) {
     const co = cam.dof; if (!co) return 0;
     const on = findM(co, 'ADBE Camera Depth of Field'); if (!on || !evalProp(on, t)) return 0;
     const pv = (mn, d) => { const p = findM(co, mn); return p ? evalProp(p, t) : d; };
     const focus = pv('ADBE Camera Focus Distance', cam.zoom), ap = pv('ADBE Camera Aperture', 185), lvl = pv('ADBE Camera Blur Level', 100) / 100;
     const d = xf(cam.view, xf(m, [0, 0, 0, 1]))[2];
-    return d > 1 ? 0.5 * ap * Math.abs(d - focus) / d * lvl : 0;
+    if (d <= 1) return 0;
+    // AE's circle of confusion is in SCREEN px; the blur runs on the layer texture before projection, so divide by the
+    // layer's on-screen magnification (zoom / d * world scale), else near layers blur far too much and far ones too little
+    const sc = Math.hypot(...xf(m, [1, 0, 0, 0]).slice(0, 3)) || 1;
+    // capped: a layer brushing past the camera (d -> 0) would ask for a blur buffer larger than any GL texture and black the frame
+    return Math.min(DOF_MAX, DOF_K * ap * Math.abs(d - focus) / d * lvl) * d / (cam.zoom * sc);
   }
 
   // the mask used by "Path Options > Path" (1-based mask index), or null

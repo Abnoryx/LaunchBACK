@@ -12,6 +12,8 @@ const FONT_MAP = [
   // Google fonts (OFL/Apache): the exact faces, from @fontsource
   [/^Roboto-(\w+?)(Italic)?$/, (m) => ({ family: 'Roboto', weight: W[m[1]] ?? 400 })],
   [/^ShadowsIntoLight/, () => ({ family: 'Shadows Into Light', weight: 400 })],
+  [/^LuckiestGuy/, () => ({ family: 'Luckiest Guy', weight: 400 })],
+  [/^MeaCulpa/, () => ({ family: 'Mea Culpa', weight: 400 })],
   // Arial: Arimo is metric-compatible (same advances), a stand-in, not the real file
   [/^Arial-BoldMT|^Arial-Bold/, () => ({ family: 'Arimo', weight: 700 })],
   [/^KokilaReal/, () => ({ family: 'Kokila Real', weight: 400, embolden: 0.018, tracking: 0.025 })],  // Regular cut: controlled embolden instead of the browser's smudgy fake bold
