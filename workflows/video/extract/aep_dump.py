@@ -41,12 +41,31 @@ def ease(e):
     return [[R(x.speed), R(x.influence)] for x in (e or [])]
 
 
+def levels_arb(p):
+    # Levels (Individual Controls) keeps its real values in the Histogram param's aRbp chunk (py_aep reports the
+    # sliders as unmodified defaults): 8-byte header, then 25 BE floats = (RGB, R, G, B, A) x (in black, in white,
+    # gamma, out black, out white), 0..1
+    import struct
+    stack = [get(p, '_tdgp')]
+    while stack:
+        ch = stack.pop()
+        if ch is None: continue
+        if getattr(ch, 'chunk_type', None) == 'aRbp':
+            b = ch.tobytes()
+            if len(b) >= 108: return [round(x, 6) for x in struct.unpack('>25f', b[8:108])]
+        stack.extend(getattr(ch, 'chunks', None) or [])
+    return None
+
+
 def prop(p):
     d = {'n': get(p, 'name'), 'm': p.match_name}
     if isinstance(p, py_aep.PropertyGroup):
         kids = [k for k in (prop(c) for c in (get(p, 'properties') or [])) if k]
         if not kids and not get(p, 'is_mask'): return None   # empty groups were never in the format
         d['c'] = kids
+        if p.match_name == 'ADBE Easy Levels2':
+            lv = levels_arb(p)
+            if lv: d['levels'] = lv
         if get(p, 'is_mask'):
             mm = get(p, 'mask_mode'); d['mode'] = val(mm) if mm is not None else None
             if get(p, 'inverted'): d['inv'] = True

@@ -266,3 +266,9 @@ Rules here override defaults in the code until they are folded into it.
   - Pipeline: RGBELoader, then PMREM. Intensity = AE % / 100 × `ENV_K` (20). The light's X/Y rotation rotates the environment.
   - Before this, the iPhone was lit by the neutral room env, so it looked space-black. It fell visibly from the top of the frame, while the reel's teal-white phone is camouflaged against the surface until the cut. The user reported this as "the slide in isn't paced properly".
   - `render.mjs` now serves `.hdr` raw.
+- **Levels decoded (fixes the pass-4 gap)**:
+  - **Where the values are**: `ADBE Easy Levels2` keeps its real values in the Histogram param's `aRbp` chunk. Layout: an 8-byte header (`000f10a7 00000001`), then 25 big-endian floats = (RGB, R, G, B, A) × (in black, in white, gamma, out black, out white), all 0..1. py_aep reports the sliders as unmodified defaults.
+  - **Dump**: `aep_dump.levels_arb` stores them as `levels` on the effect.
+  - **Engine**: the engine treated Levels as a no-op. It now applies them with colour op 14, one pass for the master RGB group and one for the per-channel groups.
+  - **Brands results**: the s02 nebula is now black like the reel; the s17 grunge speckle is gone (grunge in 121-208, out 0-189); the s01 bubble clip no longer darkens the frame, so it's back on.
+  - **Rule**: every older dump with Levels needs a re-dump, or a re-inject from the .aep, to pick this up.

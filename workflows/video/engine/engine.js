@@ -1149,7 +1149,15 @@ export class Engine {
         } break;
         case 'ADBE Noise Alpha2': case 'ADBE Optics Compensation': break;
         // identity at the values these projects use, or a <=5 px shift: deliberately a no-op
-        case 'ADBE Easy Levels2': break;
+        case 'ADBE Easy Levels2': { // e.levels = the Histogram arb: 5 groups (RGB, R, G, B, A) x (in black, in white, gamma, out black, out white), 0..1
+          const lv = e.levels; if (!lv || lv.length < 25) break;
+          const G = (i) => lv.slice(i * 5, i * 5 + 5), id = (q) => q[0] === 0 && q[1] === 1 && q[2] === 1 && q[3] === 0 && q[4] === 1;
+          const pass = (r, gg, b, al) => swap(g.color(cur, 14, { uA: [r[0], gg[0], b[0], al[0]], uB: [r[1], gg[1], b[1], al[1]], uC: [r[2], gg[2], b[2], al[2]], uD: [r[3], gg[3], b[3], al[3]], uE: [r[4], gg[4], b[4], al[4]] }));
+          const I = [0, 1, 1, 0, 1], M = G(0);
+          if (!id(M)) pass(M, M, M, I);
+          if (![1, 2, 3, 4].every((i) => id(G(i)))) pass(G(1), G(2), G(3), G(4));
+          break;
+        }
         case 'ADBE Displacement Map': { // map = the referenced layer's source picture stretched to this layer (luminance, 0.5 = no shift);
           // Max Horizontal/Vertical Displacement are in px; with no map layer it stays a no-op (older projects)
           const map = this.layerSourceImage(comp, PM('0001', 0), t);
