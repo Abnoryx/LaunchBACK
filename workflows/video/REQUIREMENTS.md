@@ -46,6 +46,8 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - Round 2 at 540p re-renders only the changed scenes and takes the user's notes plus my fixes.
   - The final is full-res, at 1080x1920. Check it with ffprobe.
 - **Preflight before the first 540p (12-09):** check 2-5 times frame by frame at 30 fps until there are no visual inconsistencies (user: 'at least 2 to 5 times until it looks perfect at 30 fps ... before the first 540p render'). Minimum 2 passes; the last must need no fix; after 5 with findings, stop and ask. Tool `gen.preflight`, loop `.claude/skills/gen/reference/preflight.md`.
+  - **Opus no-change = go (12-11, replaces 'minimum 2' when it applies):** if the Opus advisor judges ANY pass (pass 1 included) perfect with no changes needed, skip further passes and go straight to the 540p (user: 'If any of the preflight gets a perfect no changes remark by opus just go straight to the 540p'). Otherwise the 2-5 loop above holds.
+- **Autopilot (12-11):** when the user says 'autopilot', run the agreed steps end to end without check-ins; stop only at the rules' own stop points (pass 5 with findings, approvals, posting).
 - **Check twice before showing** (Michelin v0):
   - Do two passes: a frame strip every ~3 frames, plus every cut at full rate.
   - Look for: text readable and on screen, props right, transitions clean, nothing that pops in or sits still where the original moves.
