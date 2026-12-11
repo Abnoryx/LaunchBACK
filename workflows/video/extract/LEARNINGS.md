@@ -200,3 +200,13 @@ Rules here override defaults in the code until they are folded into it.
 - **S_TimeWarpRGB:** neighbour frames now clamp to the adjustment layer's span. On a comp's first frame, blue came from before the comp (= 0), giving a one-frame yellow flash.
 - **Project vs posted reel:** s10 of this set was edited after the .aep was saved (green bg, smoke, barcode, cut 4 f later). Check the .aep's own values before "fixing" a mismatch.
 - 2026-12-10 noupfront (cont.): preflight pass 2 clean after the pass-1 fixes; its pops (f85, 391-401, 453-460, 505) are the original's own glitch/circle transitions. Stage 9 passed a hard-coded 30 to parity.py; it now passes the project fps from parity_shots.json. A container restart mid-pass kills the scene render (mp4 without moov): re-render that scene in --from/--to chunks in parallel and concat.
+- 2026-12-11 noupfront "make it exact" pass (user ask):
+  - BCC Halftone: Color Scheme 2 (colour inks) at HT Scale 5 averages back to the source colour; only scheme 1 (B&W) gets the grey screen. Seen: red/green "BIG", green neon outlines.
+  - New effects: APC Shatter (glass, inverse-mapped pieces from Force 1, viscosity decay; held before the layer in-point), S_QuadTone (4-colour luma map, op 22), CC Spotlight (cone From->To, ambient 0.18, gel ignored), S_Rays (zoom-blur streaks; Rays Length 0 = off), BCC Cast Shadow (silhouette projected from the built-in light onto the shadow plane z, softened, behind).
+  - 3D models: AE size depends on the file; U=508 fits the earlier iPhone, iphone_16_plus.glb needs scale 0.1. Per-project lib/<name>/modelopts.json is now passed by the batch (--modelopts).
+  - Fonts preload list must include every family the project maps to (Roboto, Shadows Into Light were missing -> first frame of each render in serif).
+  - Black runs inside one chunk (f424-426, f645-658) were one-off render failures under memory pressure; render.mjs now aborts on webglcontextlost. Run at most 3 renders at once on this box, no extra test renders in parallel.
+  - Harvest manifest said "speed line loop" was in assets but the file was gone; check manifest vs disk (size) before a render.
+  - Root "Turbulent Noise" at Brightness -427 / Contrast 0, blend 6 is NOT Soft Light (the reel is not squared); keep it a no-op.
+  - 8 motion-blur samples changed almost nothing visible at 540p and cost 7x; keep 1 for 540p.
+  - Posted reel != project here: tree (s01-s02), smiling masks (s05, zip has a plain mask PNG), credits block + barcode + side text + smoke (s08-s10), green s10 background (project Fill is near-white). Not fixable from the .aep.

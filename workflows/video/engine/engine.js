@@ -812,6 +812,12 @@ export class Engine {
             uSoft: Math.min(1, PM('0005', 0.5)), uI: PM('0007', 100) / 100 * 1.6, uAmb: 0.18, uCol: PM('0006', [1, 1, 1, 1]) }, { uTex: cur });
           swap(o); break;
         }
+        case 'BCC3Twirl': case 'BCC Twirl': {   // Radius read as % of half the comp width, strength ~4x the Angle in degrees (fit by eye to noupfront f176-188)
+          const R = PM('3615', 0) / 100 * (comp.w / 2) * sx;
+          if (R > 0.5) { const c = PM('3612', [comp.w / 2, comp.h / 2]), o = g.target(cur.w, cur.h);
+            g.run('twirl', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uR: R, uA: PM('3617', 0) * 4 * D2R, uSoft: PM('3620', 0) / 100 }, { uTex: cur }); swap(o); }
+          break;
+        }
         case 'S_Rays': {   // light rays: zoom-blur streaks from Center XY, added over the source (Rays Length 0 = no rays)
           const len = PM('0051', 0), c = PM('0050', [540, 960]);
           if (len > 0.001) {

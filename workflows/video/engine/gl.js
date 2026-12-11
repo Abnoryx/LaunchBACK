@@ -298,6 +298,11 @@ const SHADERS = {
       float ang = degrees(acos(clamp(dot(normalize(d), ax), -1.0, 1.0)));
       float lit = 1.0 - smoothstep(uCone * (1.0 - uSoft), uCone * (1.0 + 0.25 * uSoft), ang);
       vec3 k = vec3(uAmb) + uCol.rgb * uI * lit; o = vec4(c.rgb * k, c.a); }`,
+  // BCC Twirl: rotate by uA*(1-r/R)^2 inside radius uR around uC, soft outer edge
+  twirl: `${FS_HEAD} uniform vec2 uC; uniform float uR, uA, uSoft; void main(){ vec2 d = vUV*uRes - uC; float r = length(d);
+    float f = clamp(1.0 - r / max(uR, 1e-3), 0.0, 1.0); f = f * f * smoothstep(0.0, max(uSoft, 1e-3), f + 1e-4);
+    float a = uA * f, cs = cos(a), sn = sin(a); vec2 q = uC + vec2(cs*d.x - sn*d.y, sn*d.x + cs*d.y);
+    o = texture(uTex, clamp(q / uRes, vec2(0.0), vec2(1.0))); }`,
   rgbtime: `${FS_HEAD} uniform sampler2D uA, uB; void main(){ vec4 c = texture(uTex, vUV), a = texture(uA, vUV), b = texture(uB, vUV);
     o = vec4(a.r, c.g, b.b, max(c.a, max(a.a, b.a))); }`,
   rgbsplit: `${FS_HEAD} uniform vec2 uOff; void main(){ vec4 c = texture(uTex, vUV); float r = texture(uTex, vUV + uOff/uRes).r; float b = texture(uTex, vUV - uOff/uRes).b; o = vec4(r, c.g, b, c.a); }`,

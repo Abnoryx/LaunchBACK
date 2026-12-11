@@ -44,6 +44,8 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git 
 ## Open items
 - Every set in `/home/user/tpl/lib` (gen, hormozi, sells) has a reel posting 7-10 Dec.
 - Stop set is now in `/home/user/tpl/lib/stop` (17 shots; rebuild: `python3 -m extract.rescene_batch <zip> <reel> stop --local --until 7`, bought, not in git). Used by free_value.
+- noupfront ("No Upfront Payment = No Project", Drive folder red): `/home/user/tpl/lib/noupfront` (10 scenes, 25 fps, not in git). Round 1 540p done; user asked 2026-12-11 to make it look exactly like the posted reel -> engine fixes (see extract/LEARNINGS 12-11), r2 re-render in `batch/r2/parts` (chunks of 25 frames, `chunk2.sh`-style: resumable). Not fixable from the .aep: tree, smiling masks, credits/barcode/smoke, green s10 bg, Benzin-ExtraBold (paid font). Not built yet: Puppet, Digital Glitch comp effects, Smart Bounce / Mister Horse expressions. Not published to the library (needs the user's OK). Model scale in `lib/noupfront/modelopts.json`.
+- biz ("Your Business Doesn't Need You"): Drive zip is corrupt (48/108 files); user must re-upload. Incomplete `/home/user/tpl/lib/biz` exists: delete before /gen if still incomplete.
 - `zz_site_test`: a throw-away template, to delete through the library site (`/site`, Vercel) as its first test.
 - Delete test copies `sellsb` and `psychnew` from `/home/user/tpl/lib` if present (/gen picks up every folder there).
 - Logo PNGs (`library/assets/logo/*.png`) are missing, so there's no logo sting. Ask the user to re-send them.
