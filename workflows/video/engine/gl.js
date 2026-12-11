@@ -178,7 +178,7 @@ const SHADERS = {
       m = uMax==1 ? max(m,c) : min(m,c); } o = m; }`,
   // colour ops on premultiplied input
   color: `${FS_HEAD}
-  uniform int uOp; uniform vec4 uA, uB, uC; uniform float uK; uniform sampler2D uLut;
+  uniform int uOp; uniform vec4 uA, uB, uC, uD; uniform float uK; uniform sampler2D uLut;
   void main(){ vec4 c = texture(uTex, vUV); float a = c.a; vec3 rgb = a > 0.0 ? c.rgb/a : vec3(0.0);
     if (uOp == 1) rgb = mix(rgb, uA.rgb, uK);                                     // fill
     else if (uOp == 2) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = mix(rgb, mix(uA.rgb, uB.rgb, l), uK); } // tint
@@ -186,6 +186,7 @@ const SHADERS = {
     else if (uOp == 4) { rgb = vec3(texture(uLut, vec2(rgb.r,.5)).r, texture(uLut, vec2(rgb.g,.5)).g, texture(uLut, vec2(rgb.b,.5)).b); } // curves
     else if (uOp == 5) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = vec3(step(uK, l)); }                 // threshold
     else if (uOp == 6) { rgb = 1.0 - rgb; }
+    else if (uOp == 22) { float l = clamp(dot(rgb, vec3(.2126,.7152,.0722)),0.0,1.0); vec3 t = l < uD.x ? mix(uA.rgb, uB.rgb, smoothstep(0.0, uD.x, l)) : l < uD.y ? mix(uB.rgb, uC.rgb, smoothstep(uD.x, uD.y, l)) : mix(uC.rgb, vec3(uA.w, uB.w, uC.w), smoothstep(uD.y, 1.0, l)); rgb = mix(rgb, t, uK); } // S_QuadTone: Color0..2 in uA..uC (rgb), Color3 packed in their .w, breakpoints in uD.xy
     else if (uOp == 20) { float l = clamp(dot(rgb, vec3(.2126,.7152,.0722)),0.0,1.0); vec3 t = l < 0.5 ? mix(uC.rgb, uB.rgb, l*2.0) : mix(uB.rgb, uA.rgb, l*2.0-1.0); rgb = mix(rgb, t, uK); } // tritone: uC shadows, uB midtones, uA highlights
     else if (uOp == 21) { // venetian blinds: stripes of width uB.x px across direction uA.z deg; uK = completion 0..1 (share of each stripe hidden), uB.y = feather px
       vec2 p = vUV*uRes; float an = radians(uA.z); vec2 d = vec2(sin(an), -cos(an)); float u = fract(dot(p, d) / max(uB.x, 1e-3));
@@ -273,6 +274,30 @@ const SHADERS = {
     vec2 d = vec2(sin(an), -cos(an)), n = vec2(cos(an), sin(an));
     float off = uH * sin(6.2831853 * dot(p, d) / max(uW, 1.0) + uPh);
     o = texture(uTex, (p - n*off)/uRes); }`,
+  // AE Shatter (glass pattern, Force 1 at the origin), inverse-mapped: each pixel tests the pieces that can land on it
+  shatter: `${FS_HEAD} uniform vec2 uO; uniform float uRing, uSec, uR, uAmt, uShrink;
+    float h(vec2 k){ return fract(sin(dot(k, vec2(127.1, 311.7))) * 43758.5453); }
+    void main(){ vec2 Q = vUV*uRes - uO; float rq = length(Q), aq = atan(Q.y, Q.x);
+      float iq = floor(rq / uRing), jq = floor((aq + 3.14159265) / 6.2831853 * uSec);
+      o = vec4(0.0);
+      for (int di = 0; di <= 4; di++) for (int dj = -1; dj <= 1; dj++) {
+        float i = iq - float(di); if (i < 0.0) continue;
+        float j = mod(jq + float(dj), uSec); vec2 k = vec2(i, j);
+        float rc = (i + 0.5) * uRing, ac = (j + 0.5) / uSec * 6.2831853 - 3.14159265;
+        vec2 C = rc * vec2(cos(ac), sin(ac));
+        float f = clamp(1.0 - rc / uR, 0.0, 1.0); f *= f;
+        float s = 1.0 + uAmt * f * (0.7 + 0.6 * h(k)), m = max(1.0 - uShrink * f * (0.6 + 0.8 * h(k + 7.0)), 0.05);
+        vec2 P = C + (Q - C * s) / m;            // back to where this point sat on the unbroken layer
+        float rp = length(P), ap = atan(P.y, P.x);
+        float ir = floor(rp / uRing), jr = mod(floor((ap + 3.14159265) / 6.2831853 * uSec), uSec);
+        if (ir == i && jr == j) { vec2 uv = (P + uO) / uRes; if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThanEqual(uv, vec2(1.0)))) o = texture(uTex, uv); }
+      } }`,
+  // CC Spotlight: a cone from uF toward uT (layer px); outside the cone only uAmb of the light remains
+  spot: `${FS_HEAD} uniform vec2 uF, uT; uniform float uCone, uSoft, uI, uAmb; uniform vec4 uCol;
+    void main(){ vec4 c = texture(uTex, vUV); vec2 d = vUV*uRes - uF, ax = normalize(uT - uF);
+      float ang = degrees(acos(clamp(dot(normalize(d), ax), -1.0, 1.0)));
+      float lit = 1.0 - smoothstep(uCone * (1.0 - uSoft), uCone * (1.0 + 0.25 * uSoft), ang);
+      vec3 k = vec3(uAmb) + uCol.rgb * uI * lit; o = vec4(c.rgb * k, c.a); }`,
   rgbtime: `${FS_HEAD} uniform sampler2D uA, uB; void main(){ vec4 c = texture(uTex, vUV), a = texture(uA, vUV), b = texture(uB, vUV);
     o = vec4(a.r, c.g, b.b, max(c.a, max(a.a, b.a))); }`,
   rgbsplit: `${FS_HEAD} uniform vec2 uOff; void main(){ vec4 c = texture(uTex, vUV); float r = texture(uTex, vUV + uOff/uRes).r; float b = texture(uTex, vUV - uOff/uRes).b; o = vec4(r, c.g, b, c.a); }`,
@@ -435,7 +460,7 @@ export class GL {
   }
   color(src, op, u = {}, lut = null) {
     const t = this.target(src.w, src.h);
-    this.run('color', t, { uOp: op, uA: [0, 0, 0, 0], uB: [0, 0, 0, 0], uC: [0, 0, 0, 0], uK: 1, ...u }, { uTex: src, uLut: lut });
+    this.run('color', t, { uOp: op, uA: [0, 0, 0, 0], uB: [0, 0, 0, 0], uC: [0, 0, 0, 0], uD: [0, 0, 0, 0], uK: 1, ...u }, { uTex: src, uLut: lut });
     return t;
   }
   lut3dTex(lut, n) { // lut: flat [r,g,b]*n^3 in 0..255, index ((b*n)+g)*n+r

@@ -122,6 +122,7 @@ def render_local():
         cmd = ['node', 'render.mjs', '--project', DUMP, '--footage', foot, '--comp', root, '--from', f'{cuts_[i] / fps_:.4f}',
                '--to', f'{cuts_[i + 1] / fps_:.4f}', '--fps', str(fps_), '--samples', '1', *([] if a.full else ['--preview', PREVIEW]), '--cache', f'/tmp/ec-{N}-{i % 3}', '--out', o]
         if os.path.exists(luts): cmd += ['--luts', luts]
+        if os.path.exists(f'{LIB}/modelopts.json'): cmd += ['--modelopts', f'{LIB}/modelopts.json']   # per-project 3D model size/light (e.g. noupfront iPhone scale 0.1)
         r = subprocess.run(cmd, cwd=f'{VID}/engine', capture_output=True, text=True)
         ok = r.returncode == 0 and os.path.exists(o)
         print(lab, 'ok' if ok else 'FAILED ' + r.stderr[-300:], flush=True); return lab, ok

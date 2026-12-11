@@ -74,9 +74,10 @@ export class Engine {
 
   async init(canvas) {
     this.canvas = canvas;
+    canvas.addEventListener?.('webglcontextlost', () => { window.__glLost = true; });
     this.g = new GL(canvas);
     this.g.keep = [...new Set(this.p.comps.map((c) => c.w + 'x' + c.h))].map((k) => k.split('x').map(Number));
-    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single'])
+    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light'])
     { let n = 0; for (const w of [100, 300, 400, 500, 600, 700, 800, 900]) for (const st of ['', 'italic ']) n += (await document.fonts.load(`${st}${w} 40px "${f}"`).catch(() => [])).length;
       if (!n) this.warn('font did not load: ' + f); }
   }
@@ -528,6 +529,8 @@ export class Engine {
       else if (e.m === 'ADBE Box Blur2') pad = Math.max(pad, PM('0001', 0) * 2);
       else if (e.m === 'ADBE Drop Shadow') pad = Math.max(pad, PM('0004', 5) + PM('0005', 0) * 1.2);
       else if (e.m === 'PEDG' || e.m === 'PEDG2') pad = Math.max(pad, 160);
+      else if (e.m === 'S_Rays') pad = Math.max(pad, PM('0051', 0) * 900);   // rays reach past the glyphs
+      else if (e.m === 'BCC Cast Shadow') pad = Math.max(pad, 300);
       else if (e.m === 'ADBE Scatter') pad = Math.max(pad, PM('0001', 0) / 5);
       else if (e.m === 'ADBE Wave Warp') pad = Math.max(pad, PM('0002', 10) * 1.2);
     }
@@ -577,6 +580,8 @@ export class Engine {
         case 'ADBE Tint': swap(g.color(cur, 2, { uA: PM('0001', [0, 0, 0, 1]), uB: PM('0002', [1, 1, 1, 1]), uK: PM('0003', 100) / 100 })); break;
         case 'ADBE Exposure2': swap(g.color(cur, 3, { uA: [PM('0003', 0), PM('0004', 0), PM('0005', 1), 0] })); break;
         case 'ADBE Invert': swap(g.color(cur, 6)); break;
+        case 'S_QuadTone': { const c0 = PM('0053', [0, 0, 0, 1]), c1 = PM('0052', [0.33, 0.33, 0.33, 1]), c2 = PM('0051', [0.66, 0.66, 0.66, 1]), c3 = PM('0050', [1, 1, 1, 1]);
+          swap(g.color(cur, 22, { uA: [c0[0], c0[1], c0[2], c3[0]], uB: [c1[0], c1[1], c1[2], c3[1]], uC: [c2[0], c2[1], c2[2], c3[2]], uD: [PM('0060', 0.33), PM('0059', 0.66), 0, 0] })); break; }
         case 'ADBE Tritone': swap(g.color(cur, 20, { uA: PM('0001', [1, 1, 1, 1]), uB: PM('0002', [0.5, 0.5, 0.5, 1]), uC: PM('0003', [0, 0, 0, 1]), uK: 1 - PM('0004', 0) / 100 })); break;
         case 'ADBE Venetian Blinds': swap(g.color(cur, 21, { uA: [0, 0, PM('0002', 0), 0], uK: PM('0001', 0) / 100, uB: [Math.max(PM('0003', 10), 1) * sx, PM('0004', 0) * sx, 0, 0] })); break;
         case 'CC Threshold': swap(g.color(cur, 5, { uK: PM('0001', 0.5) > 1 ? PM('0001', 127) / 255 : PM('0001', 0.5) })); break;
@@ -591,6 +596,18 @@ export class Engine {
           break;
         }
         case 'ADBE Camera Lens Blur': { const r = PM('0001', 0) * sx * 0.5; if (r > 0.3) swap(g.blur(cur, r, r)); break; }
+        case 'BCC Cast Shadow': {   // built-in light + shadow plane: the silhouette projected from the light onto the plane, softened, behind the layer
+          const lp = PM('5287', [540, -900]), lz = PM('5288', 1000) || 1000, pz = PM('5251', 0);
+          const k = 1 - pz / lz;                                 // ray from the light through z=0 continued to the plane
+          const L0 = [(lp[0] - rect[0]) * sx, (lp[1] - rect[1]) * sx], ik = 1 / Math.max(k, 0.05);
+          const pr = g.target(cur.w, cur.h); g.clear(pr);
+          g.run('transform', pr, { uM: [ik, 0, 0, 0, ik, 0, L0[0] * (1 - ik), L0[1] * (1 - ik), 1], uK: 1, uClamp: 0 }, { uTex: cur });
+          const soft = PM('5262', 50) * 0.4 * sx, bl = g.blur(pr, soft + 0.01, soft * PM('5263', 1) + 0.01); g.release(pr);
+          const out = g.target(cur.w, cur.h);
+          g.run('shadow', out, { uOff: [0, 0], uA: PM('5266', [0, 0, 0, 1]), uK: PM('5267', 100) / 100, uOnly: 0 }, { uTex: bl, uDst: cur });
+          g.release(bl); swap(out);
+          break;
+        }
         case 'ADBE Drop Shadow': {
           const col = PM('0001', [0, 0, 0, 1]), op = PM('0002', 127.5) / 255, dir = PM('0003', 135), dist = PM('0004', 5) * sx, soft = PM('0005', 0) * sx, only = PM('0006', 0);
           const bl = g.blur(cur, soft / 2.5 + 0.01, soft / 2.5 + 0.01);
@@ -678,8 +695,21 @@ export class Engine {
           break;
         }
         case 'BCC Halftone': case 'X Halftone': {
+          // BCC Color Scheme 2 = colour inks: at HT Scale 5 the dots average back to the source colour (noupfront reel:
+          // "BIG" stays solid red/green), so only the B&W scheme gets the grey ink/paper screen
+          if (PM('0852', 1) === 2) break;
           const cell = P('Cell', 3.7) * sx; // BCC default scale 5 ~ 3.7 px cells in layer space (measured on the reel brain)
           swap(g.color(cur, 9, { uK: Math.max(2, cell), uA: P('Ink', [0.11, 0.11, 0.11, 1]), uB: P('Paper', [0.86, 0.86, 0.86, 1]) }));
+          break;
+        }
+        case 'APC Shatter': {   // glass pieces blown out from Force 1; held still before the layer's in-point
+          const tau = Math.max(0, t - L.in_point), org = PM('0014', [cur.w / sx / 2, cur.h / sx / 2]);
+          const W = (rect[2] - rect[0]), reps = Math.max(PM('0010', 10), 1), visc = Math.max(PM('0046', 0.5), 0.05);
+          const go = (1 - Math.exp(-tau * 6 * visc)) / visc;   // velocity decays with viscosity
+          const o = g.target(cur.w, cur.h);
+          g.run('shatter', o, { uO: [(org[0] - rect[0]) * sx, (org[1] - rect[1]) * sx], uRing: W / reps * sx, uSec: Math.round(reps * 1.7),
+            uR: PM('0028', 0.4) * W * 2 * sx, uAmt: 0.06 * PM('0030', 5) * go, uShrink: Math.min(0.35, 0.05 * PM('0030', 5) * go) }, { uTex: cur });
+          swap(o);
           break;
         }
         case 'CC Light Sweep': {
@@ -776,6 +806,22 @@ export class Engine {
           swap(o); break;
         }
         case 'ADBE Find Edges': { const o = g.target(cur.w, cur.h); g.run('findedges', o, { uInv: PM('0001', 0), uBlend: PM('0002', 0) / 100 }, { uTex: cur }); swap(o); break; }
+        case 'CC Spotlight': {   // From/To in layer px, Cone Angle (deg), Edge Softness 0..1, Intensity %; the Gel layer is not used
+          const F = PM('0001', [0, 0]), T = PM('0002', [540, 960]), o = g.target(cur.w, cur.h);
+          g.run('spot', o, { uF: [(F[0] - rect[0]) * sx, (F[1] - rect[1]) * sx], uT: [(T[0] - rect[0]) * sx, (T[1] - rect[1]) * sx], uCone: PM('0004', 20),
+            uSoft: Math.min(1, PM('0005', 0.5)), uI: PM('0007', 100) / 100 * 1.6, uAmb: 0.18, uCol: PM('0006', [1, 1, 1, 1]) }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'S_Rays': {   // light rays: zoom-blur streaks from Center XY, added over the source (Rays Length 0 = no rays)
+          const len = PM('0051', 0), c = PM('0050', [540, 960]);
+          if (len > 0.001) {
+            const zb = g.target(cur.w, cur.h);
+            g.run('spinblur', zb, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uAng: 0, uZoom: len, uN: 48 }, { uTex: cur });
+            const col = PM('0053', [1, 1, 1, 1]), tint = g.color(zb, 1, { uA: col, uK: PM('0070', 1) ? 0 : 1 }); g.release(zb);
+            const o = g.target(cur.w, cur.h); g.run('add', o, { uK: PM('0052', 1) * 0.35 }, { uTex: tint, uDst: cur }); g.release(tint); swap(o);
+          }
+          break;
+        }
         case 'ADBE Radial Blur': { // Type 1 = spin (amount in degrees), 2 = zoom
           const amt = PM('0001', 0), c = PM('0002', [540, 960]), zoom = PM('0003', 1) === 2;
           if (amt > 0) { const o = g.target(cur.w, cur.h); g.run('spinblur', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uAng: zoom ? 0 : amt * Math.PI / 180, uZoom: zoom ? amt / 100 : 0, uN: Math.max(8, Math.min(64, Math.round(PM('0004', 24)))) }, { uTex: cur }); swap(o); }
@@ -1329,7 +1375,7 @@ export class Engine {
     // the model renderer always looks from AE's default camera; re-express the layer in the active camera's frame
     // (default camera = T(W/2, H/2, -zoom)) so models follow camera moves like every other 3D layer
     const mc = mm(T(comp.w / 2, comp.h / 2, -cam.zoom), mm(cam.view, m));
-    const cv = this.models.render(this.assetUrl(f), mc, cam.zoom, comp.w, comp.h, L.model_env ?? this.modelOpts?.[`comp:${comp.name}`]?.env ?? 2.2, t - (L.start_time || 0));  // model_env: per-layer light level
+    const cv = this.models.render(this.assetUrl(f), mc, cam.zoom, comp.w, comp.h, L.model_env ?? this.modelOpts?.[`comp:${comp.name}`]?.env ?? 2.2, t - (L.start_time || 0), this.modelOpts?.[`comp:${comp.name}`]?.scale ?? 1);  // model_env: per-layer light level
     if (!cv) return;
     const tex = g.texFromImage(cv);
     let tg = g.target(comp.w, comp.h); g.copy(tex, tg); g.deleteTex(tex);

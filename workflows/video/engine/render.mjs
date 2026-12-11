@@ -120,6 +120,8 @@ const t0 = Date.now();
 for (let k = 0; k < n; k++) {
   const t = from + k / fps;
   const b64 = preview ? await page.evaluate(([t, w, h]) => window.renderSmall(t, w, h), [t, OW, OH]) : await page.evaluate((t) => window.renderFrame(t), t);
+  // a lost WebGL context (memory pressure) renders black from then on: fail so the caller re-renders this span
+  if (await page.evaluate(() => window.__glLost === true)) { console.error(`WebGL context lost at t=${t.toFixed(3)}; aborting`); ff?.stdin.end(); process.exit(3); }
   const buf = Buffer.from(b64, 'base64');
   if (ff) await new Promise((r) => (ff.stdin.write(buf) ? r() : ff.stdin.once('drain', r)));
   if (framesDir && (args.every ? k % +args.every === 0 : true)) {

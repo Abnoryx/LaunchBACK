@@ -76,7 +76,7 @@ export class ModelRenderer {
 
   // aeWorld: column-major 4x4 AE world matrix of the model layer (comp space, px). zoom: comp camera zoom.
   // camView: optional AE camera view matrix (comp space) when the model comp has a camera.
-  render(url, aeWorld, zoom = 1500, compW = this.w, compH = this.h, env = 2.2, time = 0) {
+  render(url, aeWorld, zoom = 1500, compW = this.w, compH = this.h, env = 2.2, time = 0, k = 1) {   // k: per-model size factor (modelopts scale)
     const holder = this.models.get(url);
     if (!holder) return null;
     this.scene.environmentIntensity = env;
@@ -86,7 +86,7 @@ export class ModelRenderer {
     // C: AE comp -> three  (x-W/2, -(y-H/2), -z);  F: glTF -> AE layer space U*(X,-Y,-Z)
     const C = new THREE.Matrix4().set(1, 0, 0, -compW / 2, 0, -1, 0, compH / 2, 0, 0, -1, 0, 0, 0, 0, 1);
     const M = new THREE.Matrix4().fromArray(aeWorld);
-    const F = new THREE.Matrix4().makeScale(U, -U, -U);
+    const F = new THREE.Matrix4().makeScale(U * k, -U * k, -U * k);
     holder.matrix.copy(C).multiply(M).multiply(F);
     holder.matrixWorldNeedsUpdate = true;
     const fov = (2 * Math.atan(compH / 2 / zoom) * 180) / Math.PI;
