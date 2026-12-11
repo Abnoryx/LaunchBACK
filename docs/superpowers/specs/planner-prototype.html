@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#07070d">
+<title>LaunchBack Planner (prototype)</title>
+<style>
+:root{--ink:#fff;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.38);--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.075);
+--acc:#ff5a3c;--tofu:#5ac8fa;--mofu:#ffd60a;--bofu:#ff8a7a;--ok:#30d158;--warn:#ff9f0a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#07070d;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+body.nogl{background:radial-gradient(60% 50% at 15% 20%,#ff5a3c88,transparent),radial-gradient(60% 50% at 80% 70%,#3d5bff88,transparent),#07070d}
+body.nogl [data-glass]{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.app{position:relative;z-index:1;height:100%;max-width:440px;margin:0 auto;transition:filter .35s}
+.app.dim main,.app.dim .tabbar{opacity:0}.app.dim header{opacity:.5}
+header{position:absolute;top:calc(10px + env(safe-area-inset-top));left:16px;right:16px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;z-index:5}
+header .t{font-weight:600;font-size:15px}
+.pill{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:var(--dim)}
+main{position:absolute;inset:0;overflow-y:auto;-webkit-mask-image:linear-gradient(transparent 0,#000 76px,#000 calc(100% - 150px),transparent calc(100% - 88px));mask-image:linear-gradient(transparent 0,#000 76px,#000 calc(100% - 150px),transparent calc(100% - 88px));transition:opacity .35s;padding:calc(70px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:6px 4px 2px}
+.sub{color:var(--dim);margin:0 4px 18px;font-size:15px}
+h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:22px 6px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s}
+.card:active,.row:active{transform:scale(.98)}
+.hero{border-radius:28px;padding:18px;margin-bottom:12px;position:relative}
+.hero .k{font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}
+.hero .h{font-size:22px;font-weight:650;letter-spacing:-.01em;margin:8px 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.28);color:rgba(255,255,255,.8);white-space:nowrap}
+.chip.TOFU{color:var(--tofu)}.chip.MOFU{color:var(--mofu)}.chip.BOFU{color:var(--bofu)}
+.chip.ok{color:#5be37d}.chip.warn{color:#ffb340}.chip.bad{color:#ff7b72}
+.btn{appearance:none;border:0;font:inherit;font-weight:600;font-size:15px;color:#fff;background:var(--acc);padding:11px 16px;border-radius:14px;cursor:pointer;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.96)}.btn.ghost{background:rgba(255,255,255,.12)}.btn.full{width:100%;margin-top:8px}.btn.danger{background:#ff453a26;color:#ff6961}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:8px;cursor:pointer;transition:transform .15s}
+.row .grow{flex:1;min-width:0}.row .ti{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .de{font-size:13px;color:var(--dim);margin-top:2px}
+.chev{color:var(--faint);font-size:20px}
+.ring{width:46px;height:46px;flex:none}.ring circle{fill:none;stroke-width:5}.ring .bg{stroke:rgba(255,255,255,.12)}.ring .fg{stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}.stat span{font-size:12px;color:var(--dim)}
+.seg{position:relative;display:flex;padding:3px;border-radius:14px;background:rgba(255,255,255,.1);margin:0 0 14px}
+.seg button{flex:1;position:relative;z-index:1;border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:8px;cursor:pointer}
+.seg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:11px;background:rgba(255,255,255,.22);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.seg.r i{transform:translateX(100%)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.chips button.on{background:#fff;color:#000}
+.match{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--dim)}
+.bar{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,#ff8a3c,var(--acc));border-radius:9px}
+.tabbar{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-around;z-index:5}
+.tabbar button{border:0;background:none;color:var(--faint);font:inherit;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 12px;border-radius:24px;transition:color .2s,transform .15s}
+.tabbar button:active{transform:scale(.9)}.tabbar button.on{color:#fff}.tabbar svg{width:24px;height:24px}
+.badge{position:absolute;margin:-4px 0 0 18px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:17px}
+.scrim{position:fixed;inset:0;z-index:8;display:none}.scrim.on{display:block}
+.sheet{position:fixed;left:50%;bottom:10px;width:min(424px,calc(100% - 16px));max-height:78%;overflow-y:auto;border-radius:34px;padding:10px 18px calc(18px + env(safe-area-inset-bottom));z-index:9;background:rgba(14,14,22,.28);transform:translate(-50%,115%);transition:transform .38s cubic-bezier(.25,1.15,.4,1)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:0 auto 12px}
+.sheet h3{font-size:20px;font-weight:650;margin-bottom:4px}.sheet p{color:var(--dim);font-size:14px;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:inherit;padding:12px 14px;border-radius:16px;margin-bottom:8px;cursor:pointer}
+.opt:active{transform:scale(.98)}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:20;background:rgba(30,30,36,.92);border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--faint);text-align:center;padding:20px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<canvas id="gl"></canvas>
+<div class="app" id="app">
+  <header data-glass="22"><span class="t" id="ht">LaunchBack</span><span class="pill" id="reset">Demo data · reset</span></header>
+  <main id="main"></main>
+  <nav class="tabbar" data-glass="33" id="tabs">
+    <button data-tab="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Today</button>
+    <button data-tab="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Videos</button>
+    <button data-tab="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Ideas</button>
+    <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</button>
+  </nav>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" data-glass="34"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- demo data (real repo state, Fri 11 Dec 2026) ---------- */
+const TODAY = new Date('2026-12-11T12:00:00'), COOL = 30;
+const SEED = {
+ videos:[
+  {id:'gen',name:'Gen',used:'2026-11-25',run:'michelin_gen'},
+  {id:'sells',name:'Sells',used:'2026-11-30',run:'forty_hours_sells'},
+  {id:'hormozi',name:'Hormozi',used:'2026-12-01',run:'monkey_jar'},
+  {id:'psych',name:'Psychology Trick',used:'2026-12-07',run:'wrong_views'},
+  {id:'stop',name:'Stop',used:'2026-12-08',run:'free_value'}],
+ drive:[
+  {id:'brands',name:'Brands Are Beliefs',state:'progress',note:'Preflight pass 2 of 5 · 41 s'},
+  {id:'biz',name:"Your Business Doesn't Need You",state:'broken',note:'Zip corrupt: 48 of 108 files'},
+  {id:'noupfront',name:'No Upfront Payment = No Project',state:'done',note:'Round 3 · not in library yet'}],
+ ideas:[
+  ['I-010','BOFU','What happens when you DM BUILD','picked'],['I-011','TOFU','Why your most-saved post sold nothing','picked'],
+  ['I-012','BOFU',"Who we build with, and who we don't",'picked'],['I-014','BOFU','Why your first product should be small','picked'],
+  ['I-015','TOFU','Your 2027 product is already in your comments','picked'],['I-016','MOFU','Validate before you build: 3 tests in 48 hours','picked'],
+  ['I-023','TOFU',"Free value built your audience. It won't pay you.",'used'],['I-004','MOFU',"Praise doesn't pay. Questions do.",'new'],
+  ['I-005','TOFU','Stop reading your likes. Read your questions.','new'],['I-006','TOFU','Your most-asked question is a course outline','new'],
+  ['I-009','MOFU','Reading one comment section in 60 seconds','new'],['I-018','TOFU',"You already wrote your course. It's in your DMs.",'new'],
+  ['I-024','TOFU','Your comments are demand. You have no supply.','new'],['I-025','MOFU',"One comment says 'fire'. One asks 'how?'",'new'],
+  ['I-027','MOFU',"Count your questions for 7 days. Here's how.",'new'],['I-030','BOFU','You teach. We build. Here\'s the split.','new'],
+  ['I-032','BOFU','You have the audience. Not the time to build.','new'],['I-035','TOFU','Broad teaching gets views. A narrow skill gets buyers.','new']
+ ].map(([id,stage,hook,status])=>({id,stage,hook,status})),
+ slots:[
+  ['2026-12-14T14:00','TOFU','Reel','wrong_views','scheduled'],['2026-12-16T12:30','TOFU','Reel','I-023','building'],
+  ['2026-12-17T12:30','MOFU','Carousel','',"open"],['2026-12-21T14:00','BOFU','Reel','I-010','planned'],
+  ['2026-12-23T12:30','TOFU','Reel','I-011','planned'],['2026-12-24T12:30','BOFU','Reel','I-012','planned'],
+  ['2026-12-28T14:00','MOFU','Carousel','','open'],['2026-12-30T12:30','BOFU','Reel','I-014','planned'],
+  ['2026-12-31T12:30','TOFU','Reel','I-015','planned'],['2027-01-04T14:00','MOFU','Reel','I-016','planned'],
+  ['2027-01-06T12:30','TOFU','Reel','','open'],['2027-01-07T12:30','BOFU','Reel','','open'],
+  ['2027-01-13T12:30','TOFU','Reel','','open'],['2027-01-14T12:30','TOFU','Reel','','open']
+ ].map(([at,stage,type,idea,status],i)=>({i,at,stage,type,idea,status}))
+};
+let S = JSON.parse(localStorage.getItem('lbplan')||'null') || structuredClone(SEED);
+const save = msg => { localStorage.setItem('lbplan', JSON.stringify(S)); toast('✓ ' + msg + ' · commits when live'); render(); };
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const D = s => new Date(s.length > 10 ? s : s + 'T12:00:00');
+const fmt = d => d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+const time = d => d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}).toLowerCase();
+const days = (a, b) => Math.round((b - a) / 864e5);
+const rest = v => { const r = days(D(v.used), TODAY), free = new Date(D(v.used).getTime() + COOL * 864e5); return {r: Math.min(r, COOL), left: Math.max(COOL - r, 0), free}; };
+const ready = () => S.videos.filter(v => rest(v).left === 0);
+const ideaById = id => S.ideas.find(x => x.id === id);
+/* demo match score: stable per idea x video (real version = gen.groups fit + stage mood, computed in-session) */
+const score = (idea, v) => { let h = 7; for (const c of idea.id + v.id) h = (h * 31 + c.charCodeAt(0)) % 997; return 58 + h % 40; };
+const best = idea => S.videos.map(v => ({v, s: score(idea, v), rs: rest(v)})).sort((a, b) => (a.rs.left > 0) - (b.rs.left > 0) || b.s - a.s)[0];
+const ring = (r, tot) => { const C = 2 * Math.PI * 19, p = r / tot, col = p >= 1 ? 'var(--ok)' : 'var(--acc)';
+  return `<svg class="ring" viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="19"/><circle class="fg" cx="23" cy="23" r="19" stroke="${col}" stroke-dasharray="${C * p} ${C}"/><text x="23" y="23">${p >= 1 ? '✓' : tot - r + 'd'}</text></svg>`; };
+const stageChip = s => `<span class="chip ${s}">${s}</span>`;
+
+/* ---------- screens ---------- */
+let tab = 'today', vseg = 'gen', ifilter = 'All';
+const V = {
+ today(){
+  const next = S.slots.find(s => D(s.at) > TODAY && s.type === 'Reel' && s.status !== 'scheduled' && s.status !== 'building');
+  const idea = next && ideaById(next.idea), b = idea && best(idea), r = ready();
+  const broken = S.drive.filter(d => d.state === 'broken'), prog = S.drive.filter(d => d.state === 'progress');
+  const posted = S.slots.filter(s => s.status === 'scheduled').length + 4;
+  return `<h1>Today</h1><div class="sub">${fmt(TODAY)} · ${r.length} video${r.length === 1 ? '' : 's'} ready for /gen</div>
+  ${next ? `<div class="hero" data-glass="28" data-act="slot:${next.i}">
+    <div class="k">NEXT SLOT · ${fmt(D(next.at))} ${time(D(next.at))} ET ${stageChip(next.stage)}</div>
+    <div class="h">${idea ? esc(idea.hook) : 'No idea picked yet'}</div>
+    ${b ? `<div class="match">Best video: <b style="color:#fff">${esc(b.v.name)}</b><div class="bar"><b style="width:${b.s}%"></b></div>${b.s}%</div>
+    <div class="meta">${b.rs.left ? `<span class="chip warn">rests till ${fmt(b.rs.free)}</span>` : '<span class="chip ok">ready</span>'}</div>` : ''}
+    <button class="btn full" data-act="slot:${next.i}">${idea ? 'Change or confirm' : 'Pick an idea'}</button></div>` : ''}
+  <h2>Needs you</h2>
+  ${r.length ? '' : `<div class="row" data-act="go:videos:gen"><span class="dot" style="background:var(--warn)"></span><div class="grow"><div class="ti">No videos ready for /gen</div><div class="de">First back: ${esc(S.videos.slice().sort((a, b) => rest(a).free - rest(b).free)[0].name)}, ${fmt(S.videos.map(v => rest(v).free).sort((a, b) => a - b)[0])}</div></div><span class="chev">›</span></div>`}
+  ${broken.map(d => `<div class="row" data-act="go:videos:drive"><span class="dot" style="background:#ff453a"></span><div class="grow"><div class="ti">${esc(d.name)}</div><div class="de">${esc(d.note)} · re-upload</div></div><span class="chev">›</span></div>`).join('')}
+  ${prog.map(d => `<div class="row" data-act="go:videos:drive"><span class="dot" style="background:var(--tofu)"></span><div class="grow"><div class="ti">${esc(d.name)}</div><div class="de">${esc(d.note)}</div></div><span class="chev">›</span></div>`).join('')}
+  ${S.slots.filter(s => s.status === 'open' && D(s.at) > TODAY).slice(0, 1).map(s => `<div class="row" data-act="slot:${s.i}"><span class="dot" style="background:var(--${s.stage.toLowerCase()})"></span><div class="grow"><div class="ti">Open slot · ${fmt(D(s.at))}</div><div class="de">${s.stage} ${s.type} · no idea yet</div></div><span class="chev">›</span></div>`).join('')}
+  <h2>Totals</h2><div class="stats"><div class="stat"><b>${posted}</b><span>reels posted</span></div><div class="stat"><b>${S.videos.length}</b><span>videos</span></div><div class="stat"><b>${S.ideas.filter(i => i.status === 'new').length}</b><span>ideas spare</span></div></div>`;
+ },
+ videos(){
+  const seg = `<div class="seg ${vseg === 'drive' ? 'r' : ''}"><i></i><button data-act="vseg:gen">For /gen</button><button data-act="vseg:drive">To rescene</button></div>`;
+  if (vseg === 'gen') return `<h1>Videos</h1><div class="sub">Each one is a whole video. Rests ${COOL} days after use.</div>${seg}` +
+   S.videos.slice().sort((a, b) => rest(a).left - rest(b).left).map(v => { const r = rest(v);
+    return `<div class="row" data-act="video:${v.id}">${ring(r.r, COOL)}<div class="grow"><div class="ti">${esc(v.name)}</div><div class="de">${r.left ? 'Back ' + fmt(r.free) : 'Ready now'} · last: ${esc(v.run)}</div></div><span class="chev">›</span></div>`; }).join('');
+  const st = {progress:['In progress','chip'], broken:['Broken zip','chip bad'], done:['Built','chip ok'], todo:['Not started','chip']};
+  return `<h1>Videos</h1><div class="sub">Template sets in your Drive.</div>${seg}` + S.drive.map(d =>
+   `<div class="row" data-act="drive:${d.id}"><div class="grow"><div class="ti">${esc(d.name)}</div><div class="de">${esc(d.note)}</div></div><span class="${st[d.state][1]}">${st[d.state][0]}</span></div>`).join('');
+ },
+ ideas(){
+  const list = S.ideas.filter(i => i.status !== 'dropped' && (ifilter === 'All' || i.stage === ifilter || (ifilter === 'Parked' && i.status === 'parked')));
+  return `<h1>Ideas</h1><div class="sub">${S.ideas.filter(i => i.status === 'new').length} in reserve · best video shown for each</div>
+  <div class="chips">${['All', 'TOFU', 'MOFU', 'BOFU', 'Parked'].map(f => `<button class="${f === ifilter ? 'on' : ''}" data-act="if:${f}">${f}</button>`).join('')}</div>` +
+  (list.map(i => { const b = best(i);
+   return `<div class="card" data-act="idea:${i.id}"><div class="meta" style="margin:0 0 6px">${stageChip(i.stage)}<span class="chip">${i.id}</span>${i.status !== 'new' ? `<span class="chip ${i.status === 'used' ? 'ok' : i.status === 'parked' ? '' : 'warn'}">${i.status}</span>` : ''}</div>
+   <div style="font-weight:600">${esc(i.hook)}</div><div class="match">${esc(b.v.name)}<div class="bar"><b style="width:${b.s}%"></b></div>${b.s}%${b.rs.left ? ' · ' + fmt(b.rs.free) : ''}</div></div>`; }).join('') || '<div class="empty">Nothing here</div>');
+ },
+ plan(){
+  let out = '<h1>Plan</h1><div class="sub">Mon 2:00 pm · Wed & Thu 12:30 pm ET</div>', wk = '';
+  for (const s of S.slots) { const d = D(s.at), mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const w = 'Week of ' + fmt(mon);
+   if (w !== wk) { out += `<h2>${w}</h2>`; wk = w; }
+   const idea = ideaById(s.idea), cls = {scheduled:'ok', building:'warn', planned:'', open:'bad'}[s.status];
+   out += `<div class="row" data-act="slot:${s.i}"><span class="dot" style="background:var(--${s.stage.toLowerCase()})"></span><div class="grow"><div class="ti">${idea ? esc(idea.hook) : s.idea ? esc(s.idea) : 'Open'}</div><div class="de">${fmt(d)} ${time(d)} · ${s.stage} ${s.type}</div></div><span class="chip ${cls}">${s.status}</span></div>`; }
+  return out;
+ }
+};
+
+/* ---------- sheets (actions) ---------- */
+const SH = {
+ slot(i){ const s = S.slots[i], cur = ideaById(s.idea), pool = S.ideas.filter(x => x.stage === s.stage && (x.status === 'new' || x.id === s.idea));
+  if (s.status === 'scheduled' || s.status === 'building') return `<h3>${fmt(D(s.at))} · ${s.status}</h3><p>${esc(cur ? cur.hook : s.idea)}. Locked: it's already ${s.status === 'building' ? 'being built' : 'in PostZen'}.</p><button class="btn ghost full" data-act="close">OK</button>`;
+  return `<h3>${fmt(D(s.at))} ${time(D(s.at))}</h3><p>${s.stage} ${s.type}${cur ? ' · now: ' + esc(cur.hook) : ' · open'}</p>` +
+   pool.map(x => { const b = best(x); return `<button class="opt" data-act="assign:${i}:${x.id}"><div class="grow"><div style="font-weight:600">${esc(x.hook)}</div><div class="de" style="font-size:13px;color:var(--dim)">${x.id} · best: ${esc(b.v.name)} ${b.s}%</div></div>${x.id === s.idea ? '✓' : ''}</button>`; }).join('') +
+   (cur ? `<button class="btn danger full" data-act="clear:${i}">Clear slot</button>` : '') + `<button class="btn ghost full" data-act="close">Cancel</button>`; },
+ idea(id){ const x = ideaById(id), b = best(x), open = S.slots.filter(s => s.stage === x.stage && s.status === 'open' && D(s.at) > TODAY);
+  return `<h3>${esc(x.hook)}</h3><p>${x.id} · ${x.stage} · ${x.status}</p>
+  <h2 style="margin-top:4px">Best videos</h2>${S.videos.map(v => ({v, s: score(x, v), r: rest(v)})).sort((a, c) => c.s - a.s).slice(0, 3).map(m => `<div class="match" style="margin:6px 0">${esc(m.v.name)}<div class="bar"><b style="width:${m.s}%"></b></div>${m.s}% ${m.r.left ? '· ' + fmt(m.r.free) : '· ready'}</div>`).join('')}
+  <h2>Put in a slot</h2>${open.map(s => `<button class="opt" data-act="assign:${s.i}:${x.id}">${fmt(D(s.at))} ${time(D(s.at))} · ${s.type}</button>`).join('') || `<div class="empty">No open ${x.stage} slots</div>`}
+  <div style="display:flex;gap:8px"><button class="btn ghost full" data-act="park:${x.id}">${x.status === 'parked' ? 'Unpark' : 'Park'}</button><button class="btn danger full" data-act="drop:${x.id}">Drop</button></div>`; },
+ video(id){ const v = S.videos.find(x => x.id === id), r = rest(v);
+  return `<h3>${esc(v.name)}</h3><p>Last used by ${esc(v.run)} on ${fmt(D(v.used))}. ${r.left ? 'Back on ' + fmt(r.free) + ' (' + r.left + ' days).' : 'Ready for /gen.'}</p>
+  ${r.left ? `<button class="btn full" data-act="reuse:${id}">Reuse anyway (skip rest)</button>` : `<button class="btn full" data-act="close">Use for next /gen</button>`}<button class="btn ghost full" data-act="close">Close</button>`; },
+ drive(id){ const d = S.drive.find(x => x.id === id), a = {progress:['Mark built','built'], broken:["I've re-uploaded it",'todo'], done:['Publish to library','pub'], todo:['Start /rescene next','next']}[d.state];
+  return `<h3>${esc(d.name)}</h3><p>${esc(d.note)}</p><button class="btn full" data-act="dset:${id}:${a[1]}">${a[0]}</button><button class="btn ghost full" data-act="close">Close</button>`; }
+};
+
+/* ---------- wiring ---------- */
+const sheet = $('#sheet'), scrim = $('#scrim'), app = $('#app');
+function openSheet(html){ sheet.innerHTML = '<div class="grab"></div>' + html; sheet.classList.add('on'); scrim.classList.add('on'); app.classList.add('dim'); GL.dim = 1; GL.burst(450); }
+function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); app.classList.remove('dim'); GL.dim = 0; GL.burst(450); }
+function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); }
+function render(){ $('#main').innerHTML = V[tab](); $('#ht').textContent = {today:'LaunchBack', videos:'Videos', ideas:'Ideas', plan:'Plan'}[tab];
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); GL.dirty(); }
+function go(t, seg){ tab = t; if (seg) vseg = seg; $('#main').scrollTop = 0; closeSheet(); render(); }
+
+document.addEventListener('click', e => {
+ const tb = e.target.closest('#tabs button'); if (tb) return go(tb.dataset.tab);
+ if (e.target.closest('#reset')) { localStorage.removeItem('lbplan'); S = structuredClone(SEED); return save('Demo reset'); }
+ if (e.target === scrim) return closeSheet();
+ const el = e.target.closest('[data-act]'); if (!el) return; e.stopPropagation();
+ const [a, x, y] = el.dataset.act.split(':');
+ if (a === 'go') return go(x, y);
+ if (a === 'close') return closeSheet();
+ if (a === 'vseg') { vseg = x; return render(); }
+ if (a === 'if') { ifilter = x; return render(); }
+ if (SH[a]) return openSheet(SH[a](a === 'slot' ? +x : x));
+ const idea = ideaById(y || x), slot = S.slots[+x];
+ if (a === 'assign') { const old = ideaById(slot.idea); if (old && old.status === 'picked') old.status = 'new';
+   S.slots.forEach(s => { if (s.idea === y) { s.idea = ''; s.status = 'open'; } }); slot.idea = y; slot.status = 'planned'; idea.status = 'picked'; closeSheet(); return save(`${y} → ${fmt(D(slot.at))}`); }
+ if (a === 'clear') { const old = ideaById(slot.idea); if (old) old.status = 'new'; slot.idea = ''; slot.status = 'open'; closeSheet(); return save('Slot cleared'); }
+ if (a === 'park') { idea.status = idea.status === 'parked' ? 'new' : 'parked'; closeSheet(); return save(idea.status === 'parked' ? 'Parked' : 'Back in reserve'); }
+ if (a === 'drop') { idea.status = 'dropped'; S.slots.forEach(s => { if (s.idea === x) { s.idea = ''; s.status = 'open'; } }); closeSheet(); return save('Dropped ' + x); }
+ if (a === 'reuse') { S.videos.find(v => v.id === x).used = '2026-10-01'; closeSheet(); return save('Rest skipped'); }
+ if (a === 'dset') { const d = S.drive.find(v => v.id === x);
+   if (y === 'built') { d.state = 'done'; d.note = 'Round 1 built · folder turns red'; }
+   if (y === 'todo') { d.state = 'todo'; d.note = 'Re-uploaded · next /rescene picks it up'; }
+   if (y === 'pub') { S.drive = S.drive.filter(v => v !== d); S.videos.push({id: d.id, name: d.name, used: '2026-10-01', run: 'new'}); }
+   if (y === 'next') d.note = 'Queued first for /rescene';
+   closeSheet(); return save(y === 'pub' ? 'Added to videos' : 'Updated'); }
+});
+$('#main').addEventListener('scroll', () => GL.dirty(), {passive: true});
+addEventListener('resize', () => GL.dirty());
+
+/* ---------- liquid glass: one WebGL canvas, drawn ONLY when something moves ---------- */
+const GL = (() => {
+ const c = $('#gl'), g = c.getContext('webgl', {antialias: false, alpha: false, powerPreference: 'low-power'});
+ if (!g) { document.body.classList.add('nogl'); return {dirty(){}, burst(){}, dim: 0}; }
+ const MAX = 8, vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',
+ fs = `precision mediump float;uniform vec2 R;uniform float S,M;uniform vec4 Q[${MAX}];uniform float K[${MAX}];uniform int N;uniform vec2 B;
+ float sd(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+ vec3 wall(vec2 p){vec2 u=p/R.y;vec3 c=vec3(.03,.03,.07);
+  vec2 a=u-vec2(.12,.22),b=u-vec2(.62,.62),d=u-vec2(.25,1.0),e=u-vec2(.55,.08);
+  c+=vec3(1.,.36,.22)*.6*exp(-7.*dot(a,a));c+=vec3(.24,.36,1.)*.6*exp(-5.*dot(b,b));
+  c+=vec3(.78,.22,.9)*.45*exp(-9.*dot(d,d));c+=vec3(1.,.7,.25)*.22*exp(-14.*dot(e,e));
+  c+=.022*sin(u.y*90.+u.x*30.);return c;}
+ void main(){vec2 p=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S;vec3 col=wall(p);float sh=0.;bool hit=false;
+  for(int i=0;i<${MAX};i++){if(i>=N)break;vec4 q=Q[i];vec2 h=q.zw*.5,c=q.xy+h;float r=min(abs(K[i]),min(h.x,h.y)),d=sd(p-c,h,r);float fd=K[i]<0.?smoothstep(B.x-56.,B.x,p.y)*(1.-smoothstep(B.y-62.,B.y,p.y)):1.;
+   if(d<0.){vec2 e=vec2(1.,0.);vec2 n=normalize(vec2(sd(p-c+e,h,r)-sd(p-c-e,h,r),sd(p-c+e.yx,h,r)-sd(p-c-e.yx,h,r))+1e-5);
+    float t=clamp(1.+d/20.,0.,1.);vec2 o=-n*t*t*26.;vec3 g=vec3(0.);
+    for(int k=0;k<5;k++){vec2 j=vec2(cos(float(k)*1.257),sin(float(k)*1.257))*7.;
+     g+=vec3(wall(p+o*1.1+j).r,wall(p+o+j).g,wall(p+o*.9+j).b);}
+    g=g/5.;g=mix(g,vec3(1.),.07)*1.08;float rim=smoothstep(2.,0.,-d)*(.45+.55*max(dot(n,normalize(vec2(-.6,-1.))),0.));
+    g+=rim*.55+t*.05;if(i==0&&M>0.)hit=true;col=mix(col,g,fd);break;}
+   sh=max(sh,exp(-d/14.)*.35*fd);}
+  if(!hit)col*=1.-sh*.6;if(M>0.&&!hit)col*=1.-.55*M;gl_FragColor=vec4(col,1.);}`;
+ const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw g.getShaderInfoLog(o); return o; };
+ const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, vs)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(pr); g.useProgram(pr);
+ g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+ const L = n => g.getUniformLocation(pr, n), pl = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(pl); g.vertexAttribPointer(pl, 2, g.FLOAT, false, 0, 0);
+ const U = {R: L('R'), S: L('S'), M: L('M'), Q: L('Q'), K: L('K'), N: L('N'), B: L('B')}, q = new Float32Array(MAX * 4), k = new Float32Array(MAX);
+ let queued = false, until = 0, dimNow = 0; const api = {dim: 0};
+ function draw(now){ queued = false;
+  const s = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight;   // capped resolution = smooth on phones
+  if (c.width !== Math.round(w * s) || c.height !== Math.round(h * s)) { c.width = Math.round(w * s); c.height = Math.round(h * s); g.viewport(0, 0, c.width, c.height); }
+  const els = [...document.querySelectorAll('[data-glass]')].filter(e => e.offsetParent !== null || e.id === 'sheet');
+  if (sheet.classList.contains('on')) els.sort((a, b) => (b === sheet) - (a === sheet)); else els.splice(els.indexOf(sheet), 1);
+  let n = 0; for (const e of els) { const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > h || n >= MAX) continue;
+   q.set([r.left, r.top, r.width, r.height], n * 4); k[n++] = +e.dataset.glass * (e.closest('main') ? -1 : 1); }
+  dimNow += (api.dim - dimNow) * 0.25; if (Math.abs(api.dim - dimNow) < .01) dimNow = api.dim;
+  g.uniform2f(U.R, w, h); g.uniform1f(U.S, s); g.uniform1f(U.M, dimNow); g.uniform4fv(U.Q, q); g.uniform1fv(U.K, k); g.uniform1i(U.N, n); g.uniform2f(U.B, 76, h - 88);
+  g.drawArrays(g.TRIANGLES, 0, 3);
+  if (performance.now() < until || dimNow !== api.dim) api.dirty();   // keep going only during an animation
+ }
+ api.dirty = () => { if (!queued && !document.hidden) { queued = true; requestAnimationFrame(draw); } };
+ api.burst = ms => { until = performance.now() + ms; api.dirty(); };
+ document.addEventListener('visibilitychange', api.dirty);
+ return api;
+})();
+render();
+</script>
+</body></html>
