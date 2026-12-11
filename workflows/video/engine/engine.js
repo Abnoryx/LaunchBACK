@@ -1359,7 +1359,9 @@ export class Engine {
     // layer's on-screen magnification (zoom / d * world scale), else near layers blur far too much and far ones too little
     const sc = Math.hypot(...xf(m, [1, 0, 0, 0]).slice(0, 3)) || 1;
     // capped: a layer brushing past the camera (d -> 0) would ask for a blur buffer larger than any GL texture and black the frame
-    return Math.min(DOF_MAX, DOF_K * ap * Math.abs(d - focus) / d * lvl * (cam.zoom / Math.max(1, focus))) * d / (cam.zoom * sc);
+    // AE's blur grows far less than linearly with Aperture: brands s03 (ap 21) fits as-is, s08 (ap 161) needs ~1/4; capping the
+    // effective aperture at 40 fits both (2026-12-11, two scenes; re-fit when a third DOF reel is checked)
+    return Math.min(DOF_MAX, DOF_K * Math.min(ap, 40) * Math.abs(d - focus) / d * lvl * (cam.zoom / Math.max(1, focus))) * d / (cam.zoom * sc);
   }
 
   // the mask used by "Path Options > Path" (1-based mask index), or null
