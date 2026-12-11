@@ -5,11 +5,11 @@ Prototype: `planner-prototype.html` is a single-file build; its source is `plann
 ## Why
 One place for everything except production. It shows what's ready and acts on it, so `/gen` and `/rescene` start with no digging.
 
-## Goals
-- **Today:** the next slot with its idea and best video, a "needs you" list, and totals.
-- **Videos:** "For /gen" shows whole videos (never single scenes) with a 30-day rest ring and their return date. "To rescene" shows the Drive sets (in progress, broken, built).
-- **Ideas:** the reserve, with a stage filter and the best-matching video plus match % on each idea. Actions: put in a slot, park, drop.
-- **Plan:** the slots by week, with the stage colour and status. Tap an open slot to pick an idea from that stage.
+## Goals (v3 structure: plain words, 3 tabs)
+- **Up next:** a "To sort out" box at the top (plain sentences), **Next to make** (one big card, one button), then **Coming up** (every post as a card with date, "in N days", its goal, idea, template and a 4-step bar: Idea → Template → Made → Scheduled). Tap a post to pick, swap or remove its idea.
+- **Templates:** **Ready to use**, **Resting** (bar plus the date it's back), and **Still to build** (Drive sets: Building, Broken, Built). Whole videos only.
+- **Ideas:** the spare ideas, filtered by goal, each with its best template as "Great fit: Hormozi". Tap one to schedule it into an empty post of the same goal, park it or delete it. Parked ideas are listed at the bottom.
+- **Plain words everywhere:** TOFU/MOFU/BOFU are shown as **Reach / Trust / Sell**, with a one-line reason. No idea IDs, no percentages (Great / Good / OK fit), no "slots".
 - **Every action writes back** (it becomes a repo commit). The next `/gen` or `/rescene` reads it.
 
 ## Non-goals
