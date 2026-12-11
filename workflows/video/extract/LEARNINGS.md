@@ -239,3 +239,15 @@ Rules here override defaults in the code until they are folded into it.
   - `loopOut("pingpong")` and `loopOut("continue")` now evaluated (they were `unknown`, which held the last key).
 - **Motion Tile** grows the layer: Output Width/Height % expands the canvas (effectPad, not capped at 600 px; the 8192 texture cap still holds), tiles repeat at Tile Width/Height % around Tile Center, mirror edges honoured. Before, the effect only wrapped inside the original bounds, so the s02 earth map (320 %) left a gap. The engine passes the un-padded layer rect to the shader via `this._rect0`.
 - **Fonts**: AdobeHandwriting-Ernie and -Tiffany are slanted scripts → Shadows Into Light. Frank stays on Patrick Hand. These are stand-ins; the real fonts are Adobe Fonts (paid).
+
+## 2026-12-11 brands pass-3 fixes (Opus eye pass)
+- **New effects**, all approximations:
+  - CC Radial Blur: straight, fading and centred zoom.
+  - CC Vector Blur: Natural type only; it smears along the lightness contours of a softened map.
+  - CC Ball Action: a grid of shaded dots scattered at random, drifting with Scatter Motion, the grid tilted by Rotation. Without it the s01 "Dark Gray Solid 3" plus Fill covered the whole frame in flat cyan.
+  - CC Glass: surface displacement only, no lighting.
+  - CC Slant: shear about the floor point; this is the s02 "people won't" reflection.
+- **Keylight**: matte × 1.15. The JPEG frame cache leaves 5-10 % residual alpha on a pure green screen, and Tritone turned that residue into a dark box (s01 fish).
+- **DOF**: the circle of confusion now includes the thin-lens magnification zoom / focus. K was refitted to 0.1 on s03 (focus ~250-550) and s08 (focus ~1000) together. With the old K 0.3 and no factor, s08 trophies at d=486 were blurred ~50 px while the reel has them sharp.
+- **Damaged zip member**: zipfile can still inflate a CRC-failed member. `fish overlay.mp4` came out 136 bytes short, with the first 32 s decodable; that is enough for s01. The recovered copy is in tpl assets. The batch's stage-1 fallback could try this before skipping a member (backlog).
+- **Open in s01** (underwater): the water surface (sky 2 pexels plate via a default-camera precomp at z 3948) renders as a framed 854 px plate, but the reel's is full-width; the sun rays are weak; S_DistortChroma is not implemented. The s02 nebula is ~3× brighter than the reel, with no cause found in the project (Levels identity, the overlay texture brightens). The s15 mint text comes from the MB Looks grade; the fitted LUT doesn't reach it.
