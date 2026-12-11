@@ -5,12 +5,17 @@ Prototype: `planner-prototype.html` is a single-file build; its source is `plann
 ## Why
 One place for everything except production. It shows what's ready and acts on it, so `/gen` and `/rescene` start with no digging.
 
-## Goals
-- **Today:** the next slot with its idea and best video, a "needs you" list, and totals.
-- **Videos:** "For /gen" shows whole videos (never single scenes) with a 30-day rest ring and their return date. "To rescene" shows the Drive sets (in progress, broken, built).
-- **Ideas:** the reserve, with a stage filter and the best-matching video plus match % on each idea. Actions: put in a slot, park, drop.
-- **Plan:** the slots by week, with the stage colour and status. Tap an open slot to pick an idea from that stage.
+## Goals (v3 structure: plain words, 3 tabs)
+- **Up next:** a "To sort out" box at the top (plain sentences), **Next to make** (one big card, one button), then **Coming up** (every post as a card with date, "in N days", its goal, idea, template and a 4-step bar: Idea → Template → Made → Scheduled). Tap a post to pick, swap or remove its idea.
+- **Templates:** **Ready to use**, **Resting** (bar plus the date it's back), and **Still to build** (Drive sets: Building, Broken, Built). Whole videos only.
+- **Ideas:** the spare ideas, filtered by goal, each with its best template as "Great fit: Hormozi". Tap one to schedule it into an empty post of the same goal, park it or delete it. Parked ideas are listed at the bottom.
+- **Plain words everywhere:** TOFU/MOFU/BOFU are shown as **Reach / Trust / Sell**, with a one-line reason. No idea IDs, no percentages (Great / Good / OK fit), no "slots".
 - **Every action writes back** (it becomes a repo commit). The next `/gen` or `/rescene` reads it.
+
+## v4: Apple HIG, dark, visual (user, Fri 11 Dec)
+- **HIG metrics** (tokens at the top of `planner-proto/src/index.css`): the iOS type scale (large title 34/41 down to caption2 11/13), 16 pt margins, tap targets of at least 44 pt, concentric corners (card 26 with 12 padding gives a 14 thumb), rows of at least 44 with separators inset to the text, and iOS dark system colours (`#000`, `#1C1C1E`, `#2C2C2E`; blue `#0A84FF`, green `#30D158`, orange `#FF9F0A`, red `#FF453A`, teal `#40CBE0`, indigo `#5E5CE6`).
+- **Motion:** tab changes slide in the direction of the tab (View Transitions). Cards rise in one after another. Scheduling turns the page with the kit's `sweepPage` (a blue ring from the tapped button). Every save shows a `GlassToaster` toast. Reduced motion turns all of this off.
+- **Visuals over words:** every template, post and idea shows a 9:16 preview of the reel that template made. These are PostZen media URLs loaded at runtime and never stored in git. "Needs you" is shown as icon tiles, fit as 3 bars, and status as an icon (✓ scheduled, hammer = being made, bulb = idea picked, dashed + = open).
 
 ## Non-goals
 Production: rendering, VO, Edit Lab, posting. Single-scene views. Live Drive or PostZen calls from the site.

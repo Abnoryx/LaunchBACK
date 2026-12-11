@@ -1,7 +1,9 @@
 import { createRoot } from 'react-dom/client'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import './index.css'
 import { GlassButton, GlassTabs, GlassSlideToConfirm } from '@/components/liquid-glass'
+import { sweepPage } from '@/components/liquid-glass/glass-sweep'
 import { GlassDialog, GlassDialogContent, GlassDialogTitle, GlassDialogDescription } from '@/components/liquid-glass/glass-dialog'
 import { createToaster, GlassToaster } from '@/components/liquid-glass/glass-toast'
 
@@ -56,142 +58,193 @@ const rest = (v: Video) => { const r = Math.round((+TODAY - +D(v.used)) / 864e5)
 /* demo match score (the real one = gen.groups fit + stage mood, written by each session) */
 const score = (idea: Idea, v: Video) => { let h = 7; for (const c of idea.id + v.id) h = (h * 31 + c.charCodeAt(0)) % 997; return 58 + (h % 40) }
 const ranked = (idea: Idea, vs: Video[]) => vs.map(v => ({ v, s: score(idea, v), rs: rest(v) })).sort((a, b) => b.s - a.s)
-const STAGE: Record<Stage, string> = { TOFU: '#30b0c7', MOFU: '#ff9500', BOFU: '#5856d6' }
-const STATUS: Record<string, string> = { scheduled: '#34c759', building: '#ff9500', planned: '#8e8e93', open: '#ff3b30', new: '#8e8e93', picked: '#007aff', used: '#34c759', parked: '#8e8e93' }
 const toaster = createToaster()
 
-/* ---------- small pieces ---------- */
-const Chip = ({ c, children }: { c: string; children: ReactNode }) => <span className="rounded-full px-2 py-0.5 text-[12px] font-semibold" style={{ color: c, background: c + '1f' }}>{children}</span>
-const Chev = () => <svg width="8" height="14" viewBox="0 0 8 14" className="shrink-0 text-[#c4c4c7]"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-const Ring = ({ r }: { r: number }) => { const C = 2 * Math.PI * 17, p = r / COOL, done = p >= 1
-  return <svg width="40" height="40" viewBox="0 0 40 40" className="shrink-0"><circle cx="20" cy="20" r="17" fill="none" stroke="#e5e5ea" strokeWidth="4" />
-    <circle cx="20" cy="20" r="17" fill="none" stroke={done ? '#34c759' : '#007aff'} strokeWidth="4" strokeLinecap="round" strokeDasharray={`${C * p} ${C}`} transform="rotate(-90 20 20)" />
-    <text x="20" y="20" textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="700" fill={done ? '#34c759' : '#000'}>{done ? '✓' : COOL - r + 'd'}</text></svg> }
-const Match = ({ name, s, sub }: { name: string; s: number; sub?: string }) => <div className="mt-2 flex items-center gap-2 text-[13px] text-[#3c3c43]/70">
-  <span className="min-w-0 truncate font-medium text-black">{name}</span><span className="h-1 flex-1 overflow-hidden rounded-full bg-[#e5e5ea]"><span className="block h-full rounded-full bg-[#007aff]" style={{ width: s + '%' }} /></span>{s}%{sub ? ' · ' + sub : ''}</div>
-const Cell = ({ onClick, left, title, sub, right }: { onClick?: () => void; left?: ReactNode; title: ReactNode; sub?: ReactNode; right?: ReactNode }) =>
-  <button className="cell" onClick={onClick}>{left}<span className="min-w-0 flex-1"><span className="block truncate text-[17px]">{title}</span>{sub && <span className="block truncate text-[14px] text-[#3c3c43]/60">{sub}</span>}</span>{right}<Chev /></button>
-const Head = ({ children }: { children: ReactNode }) => <h2 className="mx-4 mt-7 mb-2 text-[13px] font-medium uppercase text-[#3c3c43]/60">{children}</h2>
-const Dot = ({ c }: { c: string }) => <span className="size-2.5 shrink-0 rounded-full" style={{ background: c }} />
+/* ---------- real previews: the reel each template last made (PostZen, loaded at runtime, never in git) ---------- */
+const M = 'https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/'
+const PREVIEW: Record<string, string> = {
+  gen: M + '98d6ff26-70cc-450c-a0bb-da7dba67766a/michelin_newvoice_1080p.mp4', sells: M + '12db4350-5faa-48b0-9f5b-6e4d1ca67383/forty_hours_newvoice_1080p.mp4',
+  hormozi: M + 'aa821f72-d3a1-4c28-8e13-c2e0dbb1edee/monkey_jar_deepvoice_1080p.mp4', psych: M + '2f991a14-7c4f-4551-8f64-af21ff513ce5/wrong_views_newvoice_1080p.mp4',
+  stop: M + '9fc1631b-f0e3-4f15-9ec1-786774de2a13/free_value_1080p.mp4',
+}
+const RUN_TPL: Record<string, string> = { wrong_views: 'psych', 'I-023': 'stop' }
 
-const icon = (d: string) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+/* ---------- plain words + HIG system colours (dark) ---------- */
+const GOAL: Record<Stage, { name: string; c: string; icon: string }> = {
+  TOFU: { name: 'Reach', c: 'var(--teal)', icon: 'M3 12h4l3-8 4 16 3-8h4' },
+  MOFU: { name: 'Trust', c: 'var(--orange)', icon: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z' },
+  BOFU: { name: 'Sell', c: 'var(--indigo)', icon: 'M4 5h16v11H8l-4 4z' },
+}
+const fit = (n: number) => (n >= 90 ? 3 : n >= 75 ? 2 : 1)
+const until = (d: Date) => { const n = Math.round((+d - +TODAY) / 864e5); return n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n}d` }
+
+/* ---------- pieces ---------- */
+const I = ({ d, s = 20, w = 1.9, c }: { d: string; s?: number; w?: number; c?: string }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c ?? 'currentColor'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d={d} /></svg>
+const IC = { check: 'M5 12.5l4.5 4.5L19 7', hammer: 'M14 4l6 6-3 3-6-6zM11 7l-8 8 3 3 8-8', plus: 'M12 5v14M5 12h14', bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z', clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', play: 'M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 9.5v5l4-2.5z', chev: 'M9 6l6 6-6 6' }
+const GoalPill = ({ s }: { s: Stage }) => <span className="t-cap2 inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold" style={{ color: GOAL[s].c, background: `color-mix(in srgb, ${GOAL[s].c} 18%, transparent)` }}><I d={GOAL[s].icon} s={12} w={2.4} />{GOAL[s].name}</span>
+const Fit = ({ n }: { n: number }) => <span className="inline-flex gap-0.5" aria-label={['', 'OK', 'Good', 'Great'][fit(n)] + ' fit'}>{[1, 2, 3].map(k => <span key={k} className="h-2.5 w-1 rounded-full" style={{ background: k <= fit(n) ? 'var(--green)' : 'var(--fill)' }} />)}</span>
+
+/** A 9:16 preview. Paused on a frame until it is on screen and `play` is set. */
+function Preview({ tpl, w, r, play, label }: { tpl?: string; w: number; r: number; play?: boolean; label?: ReactNode }) {
+  const v = useRef<HTMLVideoElement>(null), src = tpl && PREVIEW[tpl]
+  useEffect(() => { const el = v.current; if (!el || !play) return
+    const io = new IntersectionObserver(([e]) => { e.isIntersecting ? el.play().catch(() => {}) : el.pause() }, { threshold: .6 }); io.observe(el); return () => io.disconnect() }, [play, src])
+  return <div className="relative shrink-0 overflow-hidden" style={{ width: w, height: w * 16 / 9, borderRadius: r, background: 'var(--bg3)' }}>
+    {src ? <video ref={v} className="thumb size-full" src={src + '#t=3'} muted loop playsInline preload="metadata" /> : <div className="grid size-full place-items-center l3"><I d={IC.plus} s={w / 3} /></div>}
+    {label && <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 pt-6">{label}</div>}
+  </div>
+}
+const StatusIcon = ({ s }: { s: Slot }) => ({
+  scheduled: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--green)' }}><I d={IC.check} s={15} w={2.8} c="#000" /></span>,
+  building: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--orange)' }}><I d={IC.hammer} s={14} w={2.4} c="#000" /></span>,
+  planned: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--fill)' }}><I d={IC.bulb} s={15} w={2.2} /></span>,
+  open: <span className="grid size-7 place-items-center rounded-full border-[1.5px] border-dashed" style={{ borderColor: 'var(--red)', color: 'var(--red)' }}><I d={IC.plus} s={14} w={2.6} /></span>,
+})[s.status]
+const Section = ({ children }: { children: ReactNode }) => <h2 className="t-title3 mx-4 mt-8 mb-3">{children}</h2>
+
 const TABS = [
-  { value: 'today', label: 'Today', icon: icon('M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z') },
-  { value: 'videos', label: 'Videos', icon: icon('M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 9.5v5l4-2.5z') },
-  { value: 'ideas', label: 'Ideas', icon: icon('M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z') },
-  { value: 'plan', label: 'Plan', icon: icon('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4') },
+  { value: 'next', label: 'Up next', icon: IC.cal },
+  { value: 'templates', label: 'Templates', icon: IC.play },
+  { value: 'ideas', label: 'Ideas', icon: IC.bulb },
 ] as const
 type Tab = (typeof TABS)[number]['value']
 
 /* ---------- app ---------- */
 function App() {
-  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan2') || 'null') || structuredClone(SEED))
-  const [tab, setTab] = useState<Tab>('today')
-  const [vseg, setVseg] = useState<'gen' | 'drive'>('gen')
-  const [filter, setFilter] = useState<'All' | Stage>('All')
-  const [sheet, setSheet] = useState<null | { kind: 'slot' | 'idea' | 'video' | 'drive'; id: string | number }>(null)
-  useEffect(() => { document.querySelector('main')?.scrollTo(0, 0) }, [tab])
-  const commit = (fn: (d: Data) => void, msg: string) => { const d = structuredClone(S); fn(d); localStorage.setItem('lbplan2', JSON.stringify(d)); setS(d); setSheet(null); toaster(msg, { description: 'Demo · commits to the repo when live' }) }
+  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan4') || 'null') || structuredClone(SEED))
+  const [tab, setTabRaw] = useState<Tab>('next')
+  const [goal, setGoal] = useState<'All' | Stage>('All')
+  const [sheet, setSheet] = useState<null | { kind: 'post' | 'idea' | 'video' | 'drive'; id: string | number }>(null)
   const idea = (id: string) => S.ideas.find(x => x.id === id)
-  const ready = S.videos.filter(v => !rest(v).left)
-  const assign = (slot: number, id: string) => commit(d => { const s = d.slots[slot], old = d.ideas.find(x => x.id === s.idea); if (old?.status === 'picked') old.status = 'new'
-    d.slots.forEach(x => { if (x.idea === id) { x.idea = ''; x.status = 'open' } }); s.idea = id; s.status = 'planned'; d.ideas.find(x => x.id === id)!.status = 'picked' }, `${id} → ${fmt(D(S.slots[slot].at))}`)
+  const tplOf = (s: Slot) => RUN_TPL[s.idea] ?? (idea(s.idea) ? ranked(idea(s.idea)!, S.videos)[0].v.id : undefined)
+  const ready = S.videos.filter(v => !rest(v).left), resting = S.videos.filter(v => rest(v).left).sort((a, b) => +rest(a).free - +rest(b).free)
+  const future = S.slots.filter(s => D(s.at) > TODAY)
+
+  /* page change: View Transition, sliding the way the tab moved */
+  const setTab = (t: Tab) => { if (t === tab) return
+    const order = TABS.map(x => x.value), dir = order.indexOf(t) > order.indexOf(tab) ? 1 : -1
+    document.documentElement.style.setProperty('--dir', String(dir))
+    const go = () => flushSync(() => { setTabRaw(t); document.querySelector('main')?.scrollTo(0, 0) })
+    document.startViewTransition ? document.startViewTransition(go) : go() }
+  /* every save: a toast; big saves (scheduling) also turn the page with the kit's sweep */
+  const commit = (fn: (d: Data) => void, msg: string, sub: string, at?: { x: number; y: number }) => {
+    const d = structuredClone(S); fn(d); localStorage.setItem('lbplan4', JSON.stringify(d))
+    const apply = () => flushSync(() => { setS(d); setSheet(null) })
+    const swept = at && sweepPage({ at, from: 'center', colors: ['#003a80', '#0a84ff', '#5ac8fa', '#d6ecff'], work: new Promise(r => setTimeout(r, 350)), change: apply })
+    if (!swept) apply()
+    toaster(msg, { description: sub }) }
+  const schedule = (slot: number, id: string, e: { clientX: number; clientY: number }) => commit(d => { const s = d.slots[slot], old = d.ideas.find(x => x.id === s.idea); if (old?.status === 'picked') old.status = 'new'
+    d.slots.forEach(x => { if (x.idea === id) { x.idea = ''; x.status = 'open' } }); s.idea = id; s.status = 'planned'; d.ideas.find(x => x.id === id)!.status = 'picked' },
+    'Scheduled', `${fmt(D(S.slots[slot].at))} · ${idea(id)!.hook}`, { x: e.clientX, y: e.clientY })
 
   const screens: Record<Tab, () => ReactNode> = {
-    today: () => { const next = S.slots.find(s => D(s.at) > TODAY && s.type === 'Reel' && s.status === 'planned'), ni = next && idea(next.idea), best = ni && ranked(ni, S.videos)[0]
-      const firstBack = [...S.videos].sort((a, b) => +rest(a).free - +rest(b).free)[0]
+    next: () => { const todo = future.filter(s => s.status === 'planned' || s.status === 'open'), next = todo.find(s => s.type === 'Reel') ?? todo[0]
+      const ni = next && idea(next.idea), nt = next && tplOf(next), needIdea = future.filter(s => s.status === 'open' && s.type === 'Reel').length, broken = S.drive.filter(d => d.state === 'broken').length
+      const alerts = [
+        needIdea && { k: 'idea', icon: IC.bulb, c: 'var(--red)', n: needIdea, l: 'need an idea', go: () => setTab('ideas') },
+        !ready.length && { k: 'tpl', icon: IC.clock, c: 'var(--orange)', n: fmt(rest(resting[0]).free).split(' ').slice(1).join(' '), l: 'first template free', go: () => setTab('templates') },
+        broken && { k: 'zip', icon: IC.warn, c: 'var(--red)', n: broken, l: 'broken zip', go: () => setTab('templates') },
+      ].filter(Boolean) as { k: string; icon: string; c: string; n: ReactNode; l: string; go: () => void }[]
       return <>
-        <p className="mx-4 text-[15px] text-[#3c3c43]/60">{fmt(TODAY)}</p>
-        {next && <div className="mx-4 mt-3 rounded-[26px] bg-white p-5">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#3c3c43]/60">NEXT SLOT · {fmt(D(next.at))}, {time(D(next.at))} <Chip c={STAGE[next.stage]}>{next.stage}</Chip></div>
-          <div className="mt-2 text-[22px] leading-tight font-bold tracking-tight">{ni?.hook}</div>
-          {best && <Match name={best.v.name} s={best.s} sub={best.rs.left ? 'back ' + fmt(best.rs.free) : 'ready'} />}
-          <GlassButton material="tinted" size="lg" className="mt-4 w-full bg-[#007aff] text-white" onClick={() => setSheet({ kind: 'slot', id: next.i })}>Change or confirm</GlassButton>
-        </div>}
-        <Head>Needs you</Head>
-        <div className="group mx-4">
-          {!ready.length && <Cell left={<Dot c="#ff9500" />} title="No videos ready for /gen" sub={`First back: ${firstBack.name}, ${fmt(rest(firstBack).free)}`} onClick={() => { setVseg('gen'); setTab('videos') }} />}
-          {S.drive.filter(d => d.state === 'broken' || d.state === 'progress').map(d => <Cell key={d.id} left={<Dot c={d.state === 'broken' ? '#ff3b30' : '#007aff'} />} title={d.name} sub={d.note} onClick={() => { setVseg('drive'); setTab('videos') }} />)}
-          {S.slots.filter(s => s.status === 'open' && D(s.at) > TODAY).slice(0, 1).map(s => <Cell key={s.i} left={<Dot c={STAGE[s.stage]} />} title={`Open slot · ${fmt(D(s.at))}`} sub={`${s.stage} ${s.type} · no idea yet`} onClick={() => setSheet({ kind: 'slot', id: s.i })} />)}
-        </div>
-        <Head>Totals</Head>
-        <div className="mx-4 grid grid-cols-3 gap-2">{[[5, 'reels posted'], [S.videos.length, 'videos'], [S.ideas.filter(i => i.status === 'new').length, 'ideas spare']].map(([n, l]) =>
-          <div key={l} className="rounded-[22px] bg-white p-3 text-center"><div className="text-[28px] font-bold tracking-tight">{n}</div><div className="text-[13px] text-[#3c3c43]/60">{l}</div></div>)}</div>
+        {alerts.length > 0 && <div className="mx-4 mt-2 grid gap-2" style={{ gridTemplateColumns: `repeat(${alerts.length},1fr)` }}>{alerts.map((a, i) =>
+          <button key={a.k} onClick={a.go} className="press rise rounded-[22px] p-3 text-left" style={{ background: 'var(--bg2)', animationDelay: i * 50 + 'ms' }}>
+            <span className="grid size-8 place-items-center rounded-full" style={{ background: `color-mix(in srgb, ${a.c} 22%, transparent)`, color: a.c }}><I d={a.icon} s={17} w={2.2} /></span>
+            <div className="t-title2 mt-2">{a.n}</div><div className="t-foot l2">{a.l}</div></button>)}</div>}
+        {next && <><Section>Next to make</Section>
+          <div className="press rise mx-4 flex gap-3 rounded-[26px] p-3" style={{ background: 'var(--bg2)' }} role="button" tabIndex={0} onClick={() => setSheet({ kind: 'post', id: next.i })}>
+            <Preview tpl={nt} w={112} r={14} play />
+            <div className="flex min-w-0 flex-1 flex-col py-1">
+              <div className="flex items-center justify-between"><span className="t-foot l2">{fmt(D(next.at))}</span><GoalPill s={next.stage} /></div>
+              <div className="t-head mt-1">{ni ? ni.hook : 'Needs an idea'}</div>
+              {nt && <div className="t-foot l2 mt-1">{S.videos.find(v => v.id === nt)?.name}</div>}
+              <div className="flex-1" />
+              <GlassButton material="tinted" size="md" className="w-full bg-[var(--blue)] text-white" onClick={e => { e.stopPropagation(); setSheet({ kind: 'post', id: next.i }) }}>{ni ? 'Review' : 'Pick idea'}</GlassButton>
+            </div></div></>}
+        <Section>Coming up</Section>
+        <div className="hscroll pb-1">{future.filter(s => s !== next).map((s, i) => { const t = tplOf(s), d = D(s.at)
+          return <button key={s.i} onClick={() => setSheet({ kind: 'post', id: s.i })} className="press rise w-[104px] text-left" style={{ animationDelay: i * 35 + 'ms' }}>
+            <Preview tpl={s.type === 'Reel' ? t : undefined} w={104} r={18} label={<div className="flex items-end justify-between"><span className="t-cap font-semibold">{d.toLocaleDateString('en-GB', { weekday: 'short' })}<br /><span className="t-title3">{d.getDate()}</span></span><StatusIcon s={s} /></div>} />
+            <div className="mt-1.5 flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ background: GOAL[s.stage].c }} /><span className="t-cap l2 truncate">{s.type === 'Carousel' ? 'Carousel' : idea(s.idea)?.hook ?? (s.idea || 'Open')}</span></div>
+          </button> })}</div>
       </> },
-    videos: () => <>
-      <div className="mx-4 mb-4 flex justify-center"><GlassTabs aria-label="Videos" size="md" value={vseg} onValueChange={setVseg} options={[{ value: 'gen', label: 'For /gen' }, { value: 'drive', label: 'To rescene' }]} /></div>
-      {vseg === 'gen' ? <>
-        <p className="mx-4 mb-3 text-[15px] text-[#3c3c43]/60">Whole videos. Each rests {COOL} days after use.</p>
-        <div className="group mx-4">{[...S.videos].sort((a, b) => rest(a).left - rest(b).left).map(v => { const r = rest(v)
-          return <Cell key={v.id} left={<Ring r={r.r} />} title={v.name} sub={`${r.left ? 'Back ' + fmt(r.free) : 'Ready now'} · last: ${v.run}`} onClick={() => setSheet({ kind: 'video', id: v.id })} /> })}</div>
-      </> : <>
-        <p className="mx-4 mb-3 text-[15px] text-[#3c3c43]/60">Template sets in your Drive.</p>
-        <div className="group mx-4">{S.drive.map(d => <Cell key={d.id} title={d.name} sub={d.note} onClick={() => setSheet({ kind: 'drive', id: d.id })}
-          right={<Chip c={{ progress: '#007aff', broken: '#ff3b30', done: '#34c759', todo: '#8e8e93' }[d.state]}>{{ progress: 'In progress', broken: 'Broken', done: 'Built', todo: 'Not started' }[d.state]}</Chip>} />)}</div>
-      </>}
+    templates: () => <>
+      <Section>Ready</Section>
+      {ready.length ? <div className="mx-4 grid grid-cols-2 gap-3">{ready.map(v => <div key={v.id}>{TplCard({ v })}</div>)}</div>
+        : <div className="mx-4 flex items-center gap-3 rounded-[22px] p-4" style={{ background: 'var(--bg2)' }}><I d={IC.clock} s={22} c="var(--orange)" /><span className="t-sub">None free · first back <b>{fmt(rest(resting[0]).free)}</b></span></div>}
+      <Section>Resting</Section>
+      <div className="mx-4 grid grid-cols-2 gap-3">{resting.map((v, i) => <div key={v.id}>{TplCard({ v, i })}</div>)}</div>
+      <Section>To build</Section>
+      <div className="group mx-4" style={{ ['--inset' as string]: '60px' }}>{S.drive.map(d => { const c = { progress: 'var(--blue)', broken: 'var(--red)', done: 'var(--green)', todo: 'var(--gray)' }[d.state]
+        return <button key={d.id} className="cell" onClick={() => setSheet({ kind: 'drive', id: d.id })}>
+          <span className="grid size-8 place-items-center rounded-[9px]" style={{ background: `color-mix(in srgb, ${c} 22%, transparent)`, color: c }}><I d={d.state === 'broken' ? IC.warn : d.state === 'done' ? IC.check : IC.folder} s={17} w={2.1} /></span>
+          <span className="min-w-0 flex-1"><span className="t-body block truncate">{d.name}</span><span className="t-foot l2 block">{{ progress: 'Building · pass 2/5', broken: '48 of 108 files', done: 'Built', todo: 'Waiting' }[d.state]}</span></span><I d={IC.chev} s={16} c="var(--label3)" /></button> })}</div>
     </>,
-    ideas: () => { const list = S.ideas.filter(i => i.status !== 'dropped' && (filter === 'All' || i.stage === filter))
+    ideas: () => { const spare = S.ideas.filter(i => i.status === 'new' && (goal === 'All' || i.stage === goal)), parked = S.ideas.filter(i => i.status === 'parked')
       return <>
-        <div className="mx-4 mb-4 flex justify-center"><GlassTabs aria-label="Stage" size="sm" value={filter} onValueChange={setFilter} options={(['All', 'TOFU', 'MOFU', 'BOFU'] as const).map(v => ({ value: v, label: v }))} /></div>
-        <div className="mx-4 flex flex-col gap-2">{list.map(i => { const b = ranked(i, S.videos)[0]
-          return <button key={i.id} onClick={() => setSheet({ kind: 'idea', id: i.id })} className="rounded-[22px] bg-white p-4 text-left active:bg-[#e5e5ea]">
-            <div className="flex gap-1.5"><Chip c={STAGE[i.stage]}>{i.stage}</Chip><Chip c="#8e8e93">{i.id}</Chip>{i.status !== 'new' && <Chip c={STATUS[i.status]}>{i.status}</Chip>}</div>
-            <div className="mt-2 text-[17px] leading-snug font-semibold">{i.hook}</div>
-            <Match name={b.v.name} s={b.s} sub={b.rs.left ? fmt(b.rs.free) : 'ready'} /></button> })}</div>
+        <div className="mx-4 mt-2 flex justify-center"><GlassTabs aria-label="Goal" size="sm" value={goal} onValueChange={setGoal} options={[{ value: 'All', label: `All ${S.ideas.filter(i => i.status === 'new').length}` }, ...(['TOFU', 'MOFU', 'BOFU'] as const).map(v => ({ value: v, label: GOAL[v].name }))]} /></div>
+        <div className="mx-4 mt-4 flex flex-col gap-2">{spare.map((i, k) => { const b = ranked(i, S.videos)[0]
+          return <button key={i.id} onClick={() => setSheet({ kind: 'idea', id: i.id })} className="press rise flex items-center gap-3 rounded-[22px] p-2.5 pr-4 text-left" style={{ background: 'var(--bg2)', animationDelay: k * 30 + 'ms' }}>
+            <Preview tpl={b.v.id} w={44} r={12} />
+            <span className="min-w-0 flex-1"><span className="t-head block">{i.hook}</span><span className="mt-1 flex items-center gap-2"><GoalPill s={i.stage} /><Fit n={b.s} /><span className="t-cap l2">{b.v.name}</span></span></span></button> })}</div>
+        {parked.length > 0 && <><Section>Parked</Section><div className="group mx-4">{parked.map(i => <button key={i.id} className="cell" onClick={() => setSheet({ kind: 'idea', id: i.id })}><span className="t-body min-w-0 flex-1 truncate">{i.hook}</span><I d={IC.chev} s={16} c="var(--label3)" /></button>)}</div></>}
       </> },
-    plan: () => { const weeks: Record<string, Slot[]> = {}
-      S.slots.forEach(s => { const d = D(s.at), m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); (weeks['Week of ' + fmt(m)] ||= []).push(s) })
-      return <><p className="mx-4 text-[15px] text-[#3c3c43]/60">Mon 2:00 PM · Wed & Thu 12:30 PM ET</p>
-        {Object.entries(weeks).map(([w, ss]) => <div key={w}><Head>{w}</Head><div className="group mx-4">{ss.map(s => { const i = idea(s.idea)
-          return <Cell key={s.i} left={<Dot c={STAGE[s.stage]} />} title={i ? i.hook : s.idea || 'Open'} sub={`${fmt(D(s.at))}, ${time(D(s.at))} · ${s.stage} ${s.type}`} right={<Chip c={STATUS[s.status]}>{s.status}</Chip>} onClick={() => setSheet({ kind: 'slot', id: s.i })} /> })}</div></div>)}</> },
   }
+  function TplCard({ v, i = 0 }: { v: Video; i?: number }) { const r = rest(v), C = 2 * Math.PI * 9
+    return <button onClick={() => setSheet({ kind: 'video', id: v.id })} className="press rise text-left" style={{ animationDelay: i * 40 + 'ms' }}>
+      <Preview tpl={v.id} w={(Math.min(innerWidth, 440) - 44) / 2} r={22} play={!r.left} label={<div className="flex items-end justify-between gap-2"><span className="t-head truncate">{v.name}</span>
+        {r.left ? <span className="flex items-center gap-1 t-cap2 font-semibold"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="rgba(255,255,255,.25)" strokeWidth="3" /><circle cx="11" cy="11" r="9" fill="none" stroke="var(--orange)" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${C * r.r / COOL} ${C}`} transform="rotate(-90 11 11)" /></svg>{r.left}d</span>
+          : <span className="grid size-6 place-items-center rounded-full" style={{ background: 'var(--green)' }}><I d={IC.check} s={14} w={2.8} c="#000" /></span>}</div>} />
+    </button> }
 
   const sheetBody = useMemo(() => {
     if (!sheet) return null
-    if (sheet.kind === 'slot') { const s = S.slots[sheet.id as number], cur = idea(s.idea)
-      if (s.status === 'scheduled' || s.status === 'building') return { t: `${fmt(D(s.at))} · ${s.status}`, d: `${cur?.hook ?? s.idea}. Locked: it's already ${s.status === 'building' ? 'being built' : 'in PostZen'}.`, body: null }
-      const pool = S.ideas.filter(x => x.stage === s.stage && (x.status === 'new' || x.id === s.idea))
-      return { t: `${fmt(D(s.at))}, ${time(D(s.at))}`, d: `${s.stage} ${s.type}${cur ? ' · now: ' + cur.hook : ' · open'}`, body: <>
-        <div className="group -mx-1">{pool.map(x => <Cell key={x.id} title={x.hook} sub={`${x.id} · best: ${ranked(x, S.videos)[0].v.name} ${ranked(x, S.videos)[0].s}%`} right={x.id === s.idea ? <span className="text-[#007aff]">✓</span> : null} onClick={() => assign(s.i, x.id)} />)}</div>
-        {cur && <GlassButton size="lg" className="mt-3 w-full text-[#ff3b30]" onClick={() => commit(d => { const o = d.ideas.find(x => x.id === s.idea); if (o) o.status = 'new'; d.slots[s.i].idea = ''; d.slots[s.i].status = 'open' }, 'Slot cleared')}>Clear slot</GlassButton>}</> } }
-    if (sheet.kind === 'idea') { const x = idea(sheet.id as string)!, open = S.slots.filter(s => s.stage === x.stage && s.status === 'open' && D(s.at) > TODAY)
-      return { t: x.hook, d: `${x.id} · ${x.stage} · ${x.status}`, body: <>
-        <div className="text-[13px] font-medium uppercase text-[#3c3c43]/60">Best videos</div>
-        {ranked(x, S.videos).slice(0, 3).map(m => <Match key={m.v.id} name={m.v.name} s={m.s} sub={m.rs.left ? fmt(m.rs.free) : 'ready'} />)}
-        <div className="mt-5 mb-2 text-[13px] font-medium uppercase text-[#3c3c43]/60">Put in a slot</div>
-        {open.length ? <div className="group -mx-1">{open.map(s => <Cell key={s.i} title={`${fmt(D(s.at))}, ${time(D(s.at))}`} sub={s.type} onClick={() => assign(s.i, x.id)} />)}</div> : <p className="text-[15px] text-[#3c3c43]/60">No open {x.stage} slots.</p>}
-        <div className="mt-4 flex gap-2">
-          <GlassButton size="lg" className="flex-1" onClick={() => commit(d => { const o = d.ideas.find(y => y.id === x.id)!; o.status = o.status === 'parked' ? 'new' : 'parked' }, x.status === 'parked' ? 'Back in reserve' : 'Parked')}>{x.status === 'parked' ? 'Unpark' : 'Park'}</GlassButton>
-          <GlassButton size="lg" className="flex-1 text-[#ff3b30]" onClick={() => commit(d => { d.ideas.find(y => y.id === x.id)!.status = 'dropped'; d.slots.forEach(s => { if (s.idea === x.id) { s.idea = ''; s.status = 'open' } }) }, 'Dropped ' + x.id)}>Drop</GlassButton>
+    const Sub = ({ children }: { children: ReactNode }) => <div className="t-foot l2 mt-5 mb-2 font-semibold uppercase">{children}</div>
+    if (sheet.kind === 'post') { const s = S.slots[sheet.id as number], cur = idea(s.idea), d = D(s.at), t = tplOf(s)
+      const head = <span className="flex items-center gap-2">{fmt(d)} · {time(d)} <GoalPill s={s.stage} /></span>
+      if (s.status === 'scheduled' || s.status === 'building') return { t: head, d: s.status === 'building' ? 'Being made now' : 'Scheduled ✓', body: <div className="flex justify-center"><Preview tpl={t} w={180} r={22} play /></div> }
+      if (s.type === 'Carousel') return { t: head, d: 'Carousel · made in Canva', body: null }
+      const pool = S.ideas.filter(x => x.stage === s.stage && x.status === 'new')
+      return { t: head, d: cur ? cur.hook : 'Pick an idea', body: <>
+        {cur && t && <div className="flex justify-center"><Preview tpl={t} w={150} r={20} play label={<span className="t-foot font-semibold">{S.videos.find(v => v.id === t)?.name}</span>} /></div>}
+        <Sub>{cur ? 'Swap for' : 'Ideas'}</Sub>
+        <div className="group" style={{ ['--inset' as string]: '68px' }}>{pool.map(x => { const b = ranked(x, S.videos)[0]
+          return <button key={x.id} className="cell" onClick={e => schedule(s.i, x.id, e)}><Preview tpl={b.v.id} w={40} r={10} /><span className="min-w-0 flex-1"><span className="t-sub block">{x.hook}</span><span className="mt-1 flex items-center gap-2"><Fit n={b.s} /><span className="t-cap l2">{b.v.name}</span></span></span></button> })}</div>
+        {cur && <GlassButton size="lg" className="mt-4 w-full text-[var(--red)]" onClick={() => commit(d => { const o = d.ideas.find(x => x.id === s.idea); if (o) o.status = 'new'; d.slots[s.i].idea = ''; d.slots[s.i].status = 'open' }, 'Idea removed', fmt(d))}>Remove idea</GlassButton>}</> } }
+    if (sheet.kind === 'idea') { const x = idea(sheet.id as string)!, open = S.slots.filter(s => s.stage === x.stage && s.status === 'open' && s.type === 'Reel' && D(s.at) > TODAY), top = ranked(x, S.videos).slice(0, 3)
+      return { t: x.hook, d: <GoalPill s={x.stage} />, body: <>
+        <div className="hscroll -mx-4 mt-2">{top.map((m, k) => <div key={m.v.id} className="w-[100px]"><Preview tpl={m.v.id} w={100} r={16} play={k === 0} /><div className="mt-1.5 flex items-center gap-1.5"><Fit n={m.s} /><span className="t-cap truncate">{m.v.name}</span></div><div className="t-cap2 l2">{m.rs.left ? 'back ' + fmt(m.rs.free) : 'ready'}</div></div>)}</div>
+        <Sub>Schedule</Sub>
+        {open.length ? <div className="flex flex-wrap gap-2">{open.map(s => <GlassButton key={s.i} material="tinted" size="md" className="bg-[var(--blue)] text-white" onClick={e => schedule(s.i, x.id, e)}>{fmt(D(s.at))}</GlassButton>)}</div> : <span className="t-sub l2">No empty {GOAL[x.stage].name} posts</span>}
+        <div className="mt-5 flex gap-2">
+          <GlassButton size="lg" className="flex-1" onClick={() => commit(d => { const o = d.ideas.find(y => y.id === x.id)!; o.status = o.status === 'parked' ? 'new' : 'parked' }, x.status === 'parked' ? 'Unparked' : 'Parked', x.hook)}>{x.status === 'parked' ? 'Unpark' : 'Park'}</GlassButton>
+          <GlassButton size="lg" className="flex-1 text-[var(--red)]" onClick={() => commit(d => { d.ideas.find(y => y.id === x.id)!.status = 'dropped' }, 'Deleted', x.hook)}>Delete</GlassButton>
         </div></> } }
     if (sheet.kind === 'video') { const v = S.videos.find(x => x.id === sheet.id)!, r = rest(v)
-      return { t: v.name, d: `Last used by ${v.run} on ${fmt(D(v.used))}. ${r.left ? `Back on ${fmt(r.free)} (${r.left} days).` : 'Ready for /gen.'}`, body: r.left
-        ? <GlassSlideToConfirm onConfirm={() => new Promise(res => setTimeout(res, 700)).then(() => commit(d => { d.videos.find(x => x.id === v.id)!.used = '2026-10-01' }, v.name + ' is ready now'))} pendingLabel="Saving…" successLabel="Ready">Slide to reuse now</GlassSlideToConfirm>
-        : <GlassButton material="tinted" size="lg" className="w-full bg-[#007aff] text-white" onClick={() => { setSheet(null); toaster('Next /gen uses ' + v.name) }}>Use for next /gen</GlassButton> } }
-    const d = S.drive.find(x => x.id === sheet.id)!, a = { progress: ['Mark built', 'built'], broken: ["I've re-uploaded it", 'todo'], done: ['Publish to library', 'pub'], todo: ['Rescene this next', 'next'] }[d.state]
-    return { t: d.name, d: d.note, body: <GlassButton material="tinted" size="lg" className="w-full bg-[#007aff] text-white" onClick={() => commit(x => { const s = x.drive.find(y => y.id === d.id)!
-      if (a[1] === 'built') { s.state = 'done'; s.note = 'Built · Drive folder turns red' } if (a[1] === 'todo') { s.state = 'todo'; s.note = 'Re-uploaded · next /rescene picks it up' }
-      if (a[1] === 'next') s.note = 'Queued first for /rescene'
-      if (a[1] === 'pub') { x.drive = x.drive.filter(y => y.id !== d.id); x.videos.push({ id: d.id, name: d.name, used: '2026-10-01', run: 'new' }) } }, a[1] === 'pub' ? 'Added to videos' : 'Updated')}>{a[0]}</GlassButton> }
+      return { t: v.name, d: r.left ? `Back ${fmt(r.free)} · last used ${fmt(D(v.used))}` : 'Ready', body: <>
+        <div className="flex justify-center"><Preview tpl={v.id} w={200} r={24} play /></div>
+        {r.left > 0 && <div className="mt-5"><GlassSlideToConfirm onConfirm={() => new Promise(res => setTimeout(res, 700)).then(() => commit(d => { d.videos.find(x => x.id === v.id)!.used = '2026-10-01' }, 'Template free', v.name))} pendingLabel="Saving…" successLabel="Free">Slide to use early</GlassSlideToConfirm></div>}</> } }
+    const d = S.drive.find(x => x.id === sheet.id)!, a = { progress: ['Mark built', 'built'], broken: ['Re-uploaded', 'todo'], done: ['Add to templates', 'pub'], todo: ['Build next', 'next'] }[d.state]
+    return { t: d.name, d: d.note, body: <GlassButton material="tinted" size="lg" className="w-full bg-[var(--blue)] text-white" onClick={() => commit(x => { const s = x.drive.find(y => y.id === d.id)!
+      if (a[1] === 'built') { s.state = 'done'; s.note = 'Built' } if (a[1] === 'todo') { s.state = 'todo'; s.note = 'Re-uploaded, waiting' }
+      if (a[1] === 'next') s.note = 'Up first'
+      if (a[1] === 'pub') { x.drive = x.drive.filter(y => y.id !== d.id); x.videos.push({ id: d.id, name: d.name, used: '2026-10-01', run: 'new' }) } }, a[1] === 'pub' ? 'Added to templates' : 'Updated', d.name)}>{a[0]}</GlassButton> }
   }, [sheet, S])
 
   return <>
-    <main className="scroll fixed inset-0 overflow-y-auto pt-[calc(env(safe-area-inset-top)+12px)] pb-36">
+    <main className="scroll fixed inset-0 overflow-y-auto pt-[calc(env(safe-area-inset-top)+8px)] pb-36">
       <div className="mx-auto max-w-[440px]">
-        <div className="mx-4 mb-1 flex items-end justify-between">
-          <h1 className="text-[34px] font-bold tracking-tight">{TABS.find(t => t.value === tab)!.label}</h1>
-          <button className="mb-2 text-[15px] text-[#007aff]" onClick={() => { localStorage.removeItem('lbplan2'); setS(structuredClone(SEED)); toaster('Demo reset') }}>Reset</button>
-        </div>
+        <div className="mx-4 flex items-end justify-between"><h1 className="t-large">{TABS.find(t => t.value === tab)!.label}</h1>
+          <button className="t-body mb-1.5 min-h-11 text-[var(--blue)]" onClick={() => { localStorage.removeItem('lbplan4'); setS(structuredClone(SEED)); toaster('Demo reset') }}>Reset</button></div>
         {screens[tab]()}
       </div>
     </main>
     <nav className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex justify-center">
-      <GlassTabs aria-label="Sections" size="lg" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <span className="flex w-14 flex-col items-center gap-0.5 text-[10px] leading-none font-semibold">{t.icon}{t.label}</span> }))} />
+      <GlassTabs aria-label="Sections" size="lg" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <span className="flex w-16 flex-col items-center gap-0.5 text-[10px] leading-none font-semibold"><I d={t.icon} s={22} />{t.label}</span> }))} />
     </nav>
     <GlassDialog open={!!sheet} onOpenChange={o => { if (!o) setSheet(null) }}>
       <GlassDialogContent className="w-[min(400px,calc(100vw-24px))]">
         {sheetBody && <><GlassDialogTitle>{sheetBody.t}</GlassDialogTitle><GlassDialogDescription>{sheetBody.d}</GlassDialogDescription>
-          <div className="mt-4 max-h-[55dvh] overflow-y-auto">{sheetBody.body}</div></>}
+          {sheetBody.body && <div className="mt-3 max-h-[62dvh] overflow-y-auto">{sheetBody.body}</div>}</>}
       </GlassDialogContent>
     </GlassDialog>
     <GlassToaster toaster={toaster} side="top" align="center" />
