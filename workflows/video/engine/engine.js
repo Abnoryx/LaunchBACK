@@ -521,8 +521,8 @@ export class Engine {
     if (cur !== tg && !keepInput) g.release(tg);
     return cur;
   }
-  effectPad(comp, L, t, sx) {
-    let pad = 0;
+  effectPad(comp, L, t, sx, rect) {
+    let pad = 0, big = 0;
     for (const st of this.layerStyles(L, t)) if (st.kind === 0 || st.kind === 3) pad = Math.max(pad, (st.kind === 0 ? st.P('distance', 5) : 0) + st.P('blur', 5) * 3);
     const fx = findM(L, 'ADBE Effect Parade');
     if (!fx?.c?.length) return Math.min(600, Math.ceil(pad * sx));
@@ -536,8 +536,12 @@ export class Engine {
       else if (e.m === 'BCC Cast Shadow') pad = Math.max(pad, 300);
       else if (e.m === 'ADBE Scatter') pad = Math.max(pad, PM('0001', 0) / 5);
       else if (e.m === 'ADBE Wave Warp') pad = Math.max(pad, PM('0002', 10) * 1.2);
+      else if (e.m === 'ADBE Tile' && rect) {   // output larger than the layer: brands s02 earth map (320%) left a gap
+        const W = rect[2] - rect[0], H = rect[3] - rect[1];
+        big = Math.max(big, (PM('0004', 100) / 100 - 1) * W / 2, (PM('0005', 100) / 100 - 1) * H / 2);
+      }
     }
-    return Math.min(600, Math.ceil(pad * sx));
+    return Math.max(Math.min(600, Math.ceil(pad * sx)), Math.ceil(big * sx));
   }
 
   applyEffects(comp, L, t, tg, rect, isAdjustment = false) {
@@ -781,9 +785,12 @@ export class Engine {
           break;
         }
         case 'ADBE Tile': { // Motion Tile: output size %, mirror edges
-          const ow = PM('0004', 100) / 100, oh = PM('0005', 100) / 100;
+          // tiles repeat across the output area (Output Width/Height % of the layer, centred on it); effectPad grew the canvas for it
+          const r0 = this._rect0 || rect, W = r0[2] - r0[0], H = r0[3] - r0[1];
+          const c = PM('0001', [r0[0] + W / 2, r0[1] + H / 2]);
           const o = g.target(cur.w, cur.h);
-          g.run('mtile', o, { uK: PM('0006', 0) ? 1 : 0, uOff: [ow, oh] }, { uTex: cur });
+          g.run('mtile', o, { uK: PM('0006', 0) ? 1 : 0, uOff: [W * PM('0004', 100) / 100, H * PM('0005', 100) / 100],
+            uA: r0, uB: rect, uC: [c[0], c[1], W * PM('0002', 100) / 100, H * PM('0003', 100) / 100] }, { uTex: cur });
           swap(o);
           break;
         }
@@ -1239,7 +1246,8 @@ export class Engine {
     // per-depth depth of field: camera DOF on -> blur radius (comp px) from the layer's distance to the focus plane (study/v6.md)
     const dofR = is3D ? this.dofRadius(cam, m, t) : 0;
     const pad = Math.min(Math.max(0, (8192 - Math.max(tg.w, tg.h)) >> 1),   // never past a GL texture limit (zero-size FBO = black frame)
-      Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0])), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0])))));
+      Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0]), ct.rect), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0])))));
+    const rect0 = ct.rect;
     if (pad > 0) {
       const sx = tg.w / (ct.rect[2] - ct.rect[0]);
       const big = g.target(tg.w + 2 * pad, tg.h + 2 * pad); g.clear(big);
@@ -1247,7 +1255,7 @@ export class Engine {
       g.release(tg); tg = big;
       ct.rect = [ct.rect[0] - pad / sx, ct.rect[1] - pad / sx, ct.rect[2] + pad / sx, ct.rect[3] + pad / sx];
     }
-    tg = this.applyEffects(comp, L, t, tg, ct.rect);
+    this._rect0 = rect0; tg = this.applyEffects(comp, L, t, tg, ct.rect); this._rect0 = null;
     if (dofR > 0.15) { const sxD = tg.w / (ct.rect[2] - ct.rect[0]), bl = g.blur(tg, dofR * sxD, dofR * sxD); g.release(tg); tg = bl; }
     tg = this.applyStyles(L, t, tg, ct.rect);
     // quad corners in layer space → clip
