@@ -1,6 +1,6 @@
 # Handoff: current state only (updated Mon 7 Dec 2026)
 
-Read `REQUIREMENTS.md` (rules) and the skill you're using. History lives in git log and `gen/LEARNINGS.md`, not here.
+Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md` (since Fri 11 Dec: header bar, buttons, `gen.state` home/resume/board). History lives in git log and `gen/LEARNINGS.md`, not here.
 
 ## Setup in a new container
 1. **Private templates:** `cd workflows/video && python3 -m kgl.tpl_backup restore`. This brings back the fonts, reels, zips, lib notes and previews into `/home/user/tpl`, from the private Kaggle dataset (`KAGGLE_USER` comes from the environment).

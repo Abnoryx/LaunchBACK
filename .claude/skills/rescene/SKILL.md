@@ -9,6 +9,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 - `route_b.md`: video only.
 - `content_fit.md`: how templates take any words.
 - `../gen/reference/preflight.md`: the 2-5 pass frame check before the first 540p render.
+- `workflows/video/UX.md`: how every reply looks; read it at the start of every run.
 
 ## Pick the route
 | Input | Route | When |
@@ -72,6 +73,8 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 | The user's note contradicts a rule | Ask once, quoting both. |
 
 ## Reply to the user
+- Follow `workflows/video/UX.md` (header bar, buttons, run state, home screen, run board, end card). It beats any looser habit.
+- Bare `/rescene` or "resume": show the home screen (`python3 -m gen.state home rescene`); "Next Drive set" = step 0.
 - Short and structured: a table per scene (scene, score, flag, fix), no long paragraphs, no thinking out loud.
 - Send videos and sheets with `SendUserFile`.
 - End every reply with:

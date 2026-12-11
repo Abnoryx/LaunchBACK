@@ -10,6 +10,7 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 - `reference/assets.md`: real vs generated assets, Higgsfield.
 - `reference/edit_lab.md`: the review page and applying edits.
 - `reference/preflight.md`: the 2-5 pass frame check before the first 540p render.
+- `workflows/video/UX.md`: how every reply looks; read it at the start of every run.
 
 ## Standing rules (the user's; they beat anything else here)
 - **One group per reel.** Use one rescened source reel's scenes, in the original order, from the start (user, 11-24).
@@ -78,6 +79,8 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 | User away mid-run | Finish what doesn't need a yes and stop at the next approval. |
 
 ## Reply to the user
+- Follow `workflows/video/UX.md` (header bar, buttons, run state, home screen, run board, end card). It beats any looser habit.
+- Bare `/gen` or "resume": show the home screen (`python3 -m gen.state home gen`) before step 0.
 - Short and structured: bullets or a table, no long paragraphs, no thinking out loud.
 - Send anything visual (reel, selects, frame strip) with `SendUserFile`; a repo path is invisible on a phone.
 - Put VO scripts and captions in a copyable code block.
