@@ -616,16 +616,22 @@ export class Engine {
           g.release(bl); swap(out);
           break;
         }
-        case 'PEDG': case 'PEDG2': { // Deep Glow (1 and 2, same Radius/Exposure names) approximation: multi-radius bloom added on top
-          const exp = P('Exposure', 0.5), rad = (P('Radius', 100)) * sx;
-          let acc = g.target(cur.w, cur.h); g.copy(cur, acc);
-          for (let k = 0; k < 5; k++) {
-            const b = g.blur(cur, Math.max(1, rad / Math.pow(2.2, k) / 3));
+        case 'PEDG': case 'PEDG2': { // Deep Glow (1 and 2, same Radius/Exposure names) approximation, gamma-correct like the plug-in's default:
+          // to linear light, add Glow Iterations blurs from Radius halving down to 1 comp px (each at Exposure * K), back to display gamma
+          const exp = P('Exposure', 0.5), R = P('Radius', 100), rad = R * sx, n = Math.max(5, Math.round(P('Glow Iterations', 8))), K = globalThis.__DGK ?? 0.6;
+          const lin = g.target(cur.w, cur.h); g.run('gam', lin, { uK: 2.2 }, { uTex: cur });
+          let acc = g.target(cur.w, cur.h); g.clear(acc);
+          for (let k = 0; k < n; k++) {
+            if (R / 3 / Math.pow(2, k) < 1) break;   // levels under 1 comp px add nothing but stacked copies of the source
+            const b = g.blur(lin, Math.max(1, rad / 3 / Math.pow(2, k)));
             const o = g.target(cur.w, cur.h);
-            g.run('add', o, { uK: exp * 0.35 }, { uTex: b, uDst: acc });
+            g.run('add', o, { uK: exp * K }, { uTex: b, uDst: acc });
             g.release(b); g.release(acc); acc = o;
           }
-          swap(acc);
+          const fa = g.target(cur.w, cur.h); g.run('efade', fa, { uP: Math.min(cur.w, cur.h) * 0.12 }, { uTex: acc }); g.release(acc);
+          const sum = g.target(cur.w, cur.h); g.run('add', sum, { uK: 1 }, { uTex: fa, uDst: lin }); g.release(fa); g.release(lin);
+          const o = g.target(cur.w, cur.h); g.run('gam', o, { uK: 1 / 2.2 }, { uTex: sum }); g.release(sum);
+          swap(o);
           break;
         }
         case 'ADBE Minimax': {

@@ -214,3 +214,11 @@ Rules here override defaults in the code until they are folded into it.
 ### 2026-12-11 — CC Spotlight cone is ~3x the raw angle (noupfront)
 - Reading Cone Angle as a plain half-angle from From toward To lit only a thin wedge (button at reel f640 dark, bag half-lit at f610). AE lights the whole bag/button. Cone x3 matches the reel by eye; the Gel layer and Height are still ignored.
 - Button layers are red YouTube icons turned green by Fill -> Spotlight -> QuadTone, so a dark spot shows as dark green, not as a missing button.
+
+### 2026-12-11 — Deep Glow 2: gamma-correct, 8 halving levels (noupfront)
+- The old 5-level bloom at Exposure x0.35 was ~10x too weak: noupfront's ring/"upfront"/text glows were missing. Now: to linear (2.2), add Glow Iterations blurs from Radius/3 halving down to 1 comp px, each at Exposure x0.6, back to display gamma.
+- Clamp un-premultiplied colour to 1 before linearising and clamp summed alpha to 1 after: alpha > 1 subtracted the green backdrop and left a pink rim on the falling man.
+- Fade the glow over the last 12% of the padded buffer, or the wide faint glow shows the layer's rect as a box.
+- One strength can't match both a thin ring (reel: strong glow) and a big soft shape (phone beam, Exposure 1.46: reel faint). 0.6 keeps big shapes from blowing out; the ring glows less than the reel.
+- Root "Turbulent Noise" stays a no-op: Contrast 0 makes it flat, and per-frame luma quantiles match the reel in most scenes.
+- noupfront's end smoke, barcode, tree, masks and credits are not in the project (its collect report lists all 30 files); they were added in the posted edit.

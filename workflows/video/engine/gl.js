@@ -307,6 +307,12 @@ const SHADERS = {
     o = vec4(a.r, c.g, b.b, max(c.a, max(a.a, b.a))); }`,
   rgbsplit: `${FS_HEAD} uniform vec2 uOff; void main(){ vec4 c = texture(uTex, vUV); float r = texture(uTex, vUV + uOff/uRes).r; float b = texture(uTex, vUV - uOff/uRes).b; o = vec4(r, c.g, b, c.a); }`,
   add: `${FS_HEAD} uniform sampler2D uDst; uniform float uK; void main(){ o = texture(uDst, vUV) + texture(uTex, vUV)*uK; }`,
+  // gamma on colour (premultiplied; exact for opaque pixels): uK 2.2 = to linear light, 1/2.2 = back
+  gam: `${FS_HEAD} uniform float uK; void main(){ vec4 c = texture(uTex, vUV); vec3 s = c.a > 1e-4 ? c.rgb / c.a : vec3(0.0);
+    float a = min(c.a, 1.0); o = vec4(pow(clamp(s, vec3(0.0), vec3(uK > 1.0 ? 1.0 : 1e4)), vec3(uK)) * a, a); }`,   // alpha > 1 (summed glow) would subtract the backdrop
+  // fade to 0 over uP px at the buffer border (a wide glow cut by the layer's padded rect would show a hard box)
+  efade: `${FS_HEAD} uniform float uP; void main(){ vec2 q = vUV * uRes; float d = min(min(q.x, q.y), min(uRes.x - q.x, uRes.y - q.y));
+    o = texture(uTex, vUV) * smoothstep(0.0, max(uP, 1.0), d); }`,
   mix: `${FS_HEAD} uniform sampler2D uDst, uMask; uniform float uK; uniform int uHasMask;
   void main(){ float m = uK * (uHasMask==1 ? texture(uMask, vUV).a : 1.0); o = mix(texture(uDst, vUV), texture(uTex, vUV), m); }`,
   accum: `${FS_HEAD} uniform float uK; void main(){ o = texture(uTex, vUV) * uK; }`,
