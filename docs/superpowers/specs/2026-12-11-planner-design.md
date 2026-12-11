@@ -1,6 +1,6 @@
 # LaunchBack Planner: design (Fri 11 Dec 2026)
 
-Prototype: `planner-prototype.html` (same folder). Open it on a phone. It uses demo data, and taps save locally.
+Prototype: `planner-prototype.html` is a single-file build; its source is `planner-proto/` (`npm ci && npx vite build`). It uses demo data, and taps save locally.
 
 ## Why
 One place for everything except production. It shows what's ready and acts on it, so `/gen` and `/rescene` start with no digging.
@@ -25,15 +25,16 @@ Production: rendering, VO, Edit Lab, posting. Single-scene views. Live Drive or 
 - C. A new app: duplicates the login and write logic.
 
 ## Decided
-- **Look:** iOS style, dark, with liquid glass on the header, tab bar, hero cards and sheets. iOS 26-style scroll-edge fade under the bars. No ui-ux-pro-max.
-- **Glass engine:** one WebGL canvas that refracts a static wallpaper. It is redrawn **only** on scroll, resize, tab change or sheet animation. Resolution is capped at 1.5x, at most 8 glass panels, and there's a CSS blur fallback with no WebGL.
-  - Why: the reference (Liquid Glass UI, bilalgursen) runs a render loop every frame and on pointer moves at full resolution, which causes the lag.
-  - Measured: 60 fps when scrolling, 0 redraws when idle.
+- **Look:** iOS 26 system style. Light grouped background `#F2F2F7`, white inset cells, SF font, system blue `#007AFF`, system colours per stage (TOFU teal, MOFU orange, BOFU indigo). No wallpaper colour. No ui-ux-pro-max.
+- **Glass:** the real **Liquid Glass UI** components (MIT, bilalgursen/liquid-glass), copied verbatim into `planner-proto/src/components/liquid-glass/`. Used: `GlassTabs` (tab bar and segment controls), `GlassButton`, `GlassDialog` (sheets), `GlassSlideToConfirm` (reuse a resting video), `GlassToaster`.
+  - The lag on their docs site comes from many live demos on one page. Here the glass sits only on controls, nothing is `live`, and a scroll-edge fade keeps content from moving under the tab bar.
+  - Measured: 62 fps when scrolling, about 1 draw a second when idle.
+- **Stack:** React 19, Tailwind 4 and `@ui-sdk` (the library needs them). The live build moves `/site` to React 19, or runs the Planner as its own Vite app on the same Vercel project.
 - **Data in:** each session writes `workflows/video/planner_status.json`. It holds video names, last use and return dates, Drive set states, and idea-to-video match scores. No bought media.
 - **Data out:** site actions edit `content/ideas/bank.md`, `content/calendar/*.md` and the status file through the GitHub API, one commit per action.
 
 ## Left to the builder
 - Real match score: `gen.groups` fit (length and text capacity) plus stage mood, computed in-session.
 - Parsing and writing the markdown tables safely.
-- Moving the prototype CSS and JS into `site/` as components.
+- Choosing between moving `/site` to React 19 and running a separate Vite app.
 - Repo privacy is done by the user on GitHub, since this session can't change it.
