@@ -34,6 +34,7 @@ const FONT_MAP = [
   [/^CoolveticaHv/, () => ({ family: 'League Gothic', weight: 400, natural: true })],
   [/^Coolvetica/, () => ({ family: 'Archivo Narrow', weight: 700 })],
   [/^Helvetica/, () => ({ family: 'Inter Variable', weight: 400 })],
+  [/^AdobeHandwriting-(Ernie|Tiffany)/, () => ({ family: 'Shadows Into Light', weight: 400 })],   // slanted script (brands s17 'comment Link')
   [/^InkFree|BradleyHand|AdobeHandwriting/, () => ({ family: 'Patrick Hand', weight: 400 })],
   // Kokila's Latin glyphs have a small x-height: scale down, width is then fitted to AE's advances
   // the reel renders it narrower than AE's saved layout: natural Tinos widths at 0.77x (fit on "someone" and "buy")
@@ -184,6 +185,7 @@ export function textAnimation(layer, tComp, ctx) {
     const a = Math.min(1, Math.max(0, (ctx.effectValue?.(tw.anim) ?? 100) / 100));
     text = text.slice(0, Math.trunc(text.length * a)) + (tw.cursors[(ctx.effectValue?.(tw.shape) ?? 1) - 1] ?? '');
   }
+  if (tw && tw.kind === 'timeCounter') text = String(Math.round(tw.k * (tComp - (layer.in_point || 0))));
   const font = (doc && doc._text && doc.font) || base.font;
   const size = (doc && doc._text && doc.size) || base.font_size || 72;
   const fill = (doc && doc._text && doc.fill) || base.fill_color || [1, 1, 1];

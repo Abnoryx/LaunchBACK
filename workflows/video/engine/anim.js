@@ -206,6 +206,13 @@ export function classifyExpression(x) {
   m = s.match(/text\.sourceText.*effect\("([^"]+)"\)\(1\).*var c = \[([^\]]*)\].*effect\("([^"]+)"\)\(1\)/);
   if (m) return { kind: 'typewriter', anim: m[1], cursors: JSON.parse('[' + m[2] + ']'), shape: m[3] };
   if (/showCursor/.test(s) && /Cursor Blink Speed/.test(s)) return { kind: 'cursorBlink' };
+  // brands s04: notification counter `speed = 3; Math.round(speed * (time - inPoint));` (Source Text) and an on/off blink
+  m = s.match(/(\w+)\s*=\s*([-\d.]+)\s*;.*Math\.round\(\s*\1\s*\*\s*\(\s*time\s*-\s*inPoint\s*\)\s*\)/);
+  if (m) return { kind: 'timeCounter', k: +m[2] };
+  m = s.match(/(\w+)\s*=\s*([-\d.]+)\s*;.*Math\.floor\(\s*time\s*\*\s*\1\s*\)\s*%\s*2\s*==\s*0\s*\?\s*([-\d.]+)\s*:\s*([-\d.]+)/);
+  if (m) return { kind: 'blink', k: +m[2], a: +m[3], b: +m[4] };
+  if (/^loopOut\(\s*"pingpong"\s*\)/.test(s)) return { kind: 'loopPingpong' };
+  if (/^loopOut\(\s*"continue"\s*\)/.test(s)) return { kind: 'loopContinue' };
   return { kind: 'unknown', src: s.slice(0, 80) };
 }
 
@@ -249,6 +256,19 @@ export function evalProp(prop, t, ctx = {}) {
       return keyValue(prop, a + ((t - a) % (b - a)));
     }
     case 'timeMul': return e.k * t;
+    case 'blink': return Math.floor(t * e.k) % 2 === 0 ? e.a : e.b;
+    case 'loopPingpong': {
+      const K = prop.k;
+      if (!K || K.length < 2 || t <= K[K.length - 1].t) return base;
+      const a = K[0].t, d = K[K.length - 1].t - a, u = (t - a) % (2 * d);
+      return keyValue(prop, a + (u <= d ? u : 2 * d - u));
+    }
+    case 'loopContinue': { // keep the last key's velocity
+      const K = prop.k;
+      if (!K || K.length < 2 || t <= K[K.length - 1].t) return base;
+      const tl = K[K.length - 1].t, h = 1e-3;
+      return add(keyValue(prop, tl), mul(sub(keyValue(prop, tl), keyValue(prop, tl - h)), (t - tl) / h));
+    }
     case 'depthOffset': {
       const off = ctx.ctrl?.(e.comp, e.layer, e.effect) ?? 0;
       const idx = ctx.index || 0;

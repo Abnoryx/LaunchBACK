@@ -243,7 +243,11 @@ const SHADERS = {
   tslice: `${FS_HEAD} uniform sampler2D uB; uniform vec2 uDir; uniform float uSoft; void main(){
     // one slice boundary through the centre, perpendicular to uDir: the start side shows the earlier frame
     float d = dot((vUV - 0.5) * uRes, uDir); o = mix(texture(uB, vUV), texture(uTex, vUV), smoothstep(-uSoft, uSoft, d)); }`,
-  mtile: `${FS_HEAD} uniform float uK; uniform vec2 uOff; void main(){ vec2 q = vUV; if (uK > 0.5) { q = abs(mod(q + 1.0, 2.0) - 1.0); } else { q = fract(q); } o = texture(uTex, q); }`,
+  // Motion Tile in layer units: uA = layer bounds before padding, uB = padded rect, uC = tile centre + tile size, uOff = output size (centred on the layer)
+  mtile: `${FS_HEAD} uniform float uK; uniform vec2 uOff; uniform vec4 uA, uB, uC; void main(){ vec2 p = uB.xy + vUV*(uB.zw-uB.xy), W = uA.zw-uA.xy, mid = (uA.xy+uA.zw)*0.5;
+    if (any(greaterThan(abs(p-mid), uOff*0.5))) { o = vec4(0.0); return; }
+    vec2 u = (p - uC.xy)/uC.zw + 0.5; u = uK > 0.5 ? abs(mod(u + 1.0, 2.0) - 1.0) : fract(u);
+    o = texture(uTex, (uA.xy + u*W - uB.xy)/(uB.zw-uB.xy)); }`,
   stencil: `${FS_HEAD} uniform sampler2D uDst; uniform int uMode; void main(){ float a = texture(uTex, vUV).a; vec4 d = texture(uDst, vUV);
     o = uMode == 9 ? d * a : uMode == 11 ? d * (1.0 - a) : d; }`,
   flare: `${FS_HEAD} uniform vec2 uPos; uniform float uK, uS; void main(){ vec2 p = vUV*uRes - uPos; float r = length(p);

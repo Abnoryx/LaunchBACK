@@ -231,3 +231,11 @@ Rules here override defaults in the code until they are folded into it.
 - **Fonts:** Luckiest Guy and Mea Culpa are free Google fonts: added via @fontsource, mapped, preloaded. Still stand-ins (paid): TuskerGrotesk (Anton), ROUND8-FOUR (Anton; the reel's NIKE is its slanted face), JMH Typewriter.
 - **Duplicate comp names.** This project holds two reels (`scene 1`..`scene 8`, `earth`, `Comp 1` twice). Resolve comps by `src_id`, never by name, in any analysis script; `render.mjs --comp` takes the first by name.
 - Open: text range selector Ease High/Low with negative values (s13 "THEY STAND" should pop word by word; ours fades both), the dump's Smoothness match name is `ADBE Text Selector Smoothness` but text.js reads `ADBE Text Levels Smoothness`; LightLayer (s01 VALUES 3D title, iPhone); Roughen Edges with big Border (earth highlights).
+
+## 2026-12-11 brands pass-2 fixes (Opus eye pass)
+- **Expressions** (anim.js `classifyExpression` / `evalProp`):
+  - `x = k; Math.round(x*(time-inPoint))` on Source Text → kind `timeCounter`; text.js writes the number (s04 "Nike · 5s ago").
+  - `k=…; Math.floor(time*k)%2==0 ? a : b` → kind `blink`.
+  - `loopOut("pingpong")` and `loopOut("continue")` now evaluated (they were `unknown`, which held the last key).
+- **Motion Tile** grows the layer: Output Width/Height % expands the canvas (effectPad, not capped at 600 px; the 8192 texture cap still holds), tiles repeat at Tile Width/Height % around Tile Center, mirror edges honoured. Before, the effect only wrapped inside the original bounds, so the s02 earth map (320 %) left a gap. The engine passes the un-padded layer rect to the shader via `this._rect0`.
+- **Fonts**: AdobeHandwriting-Ernie and -Tiffany are slanted scripts → Shadows Into Light. Frank stays on Patrick Hand. These are stand-ins; the real fonts are Adobe Fonts (paid).
