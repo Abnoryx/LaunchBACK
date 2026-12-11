@@ -40,7 +40,7 @@ function inv(m) {
 export let BLUR_K = 0.5;
 export const setBlurK = (k) => { BLUR_K = k; };
 const DOF_MAX = 400;   // comp px
-export let DOF_K = 0.3;   // fitted 2026-12-11 on brands s03 vs the reel (screen-space CoC); camera DOF blur radius = DOF_K * aperture * |d - focus| / d * blurLevel (comp px)
+export let DOF_K = 0.1;   // fitted 2026-12-11 on brands s03 + s08 vs the reel: blur radius = DOF_K * aperture * |d - focus| / d * blurLevel * zoom / focus (screen px; thin-lens magnification)
 export const setDofK = (k) => { DOF_K = k; };
 const findM = (node, m) => (node?.c || node?.props || []).find((c) => c.m === m);
 const isEnabled = (L) => L.enabled === true;
@@ -957,7 +957,54 @@ export class Engine {
           swap(o); break;
         }
         // Echo at the ~1 ms echo time used here is invisible; CC Glass bevel lighting not implemented yet: both pass through
-        case 'ADBE Echo': case 'CC Glass': break;
+        case 'CC Radial Blur': {   // brands s01 sun rays: fading zoom of the cloud plate towards a centre above the frame
+          const c = PM('0004', [rect[0] + (rect[2] - rect[0]) / 2, rect[1] + (rect[3] - rect[1]) / 2]);
+          const o = g.target(cur.w, cur.h);
+          g.run('radialblur', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uK: Math.min(1, PM('0002', 10) / 100), uType: Math.round(PM('0001', 1)) }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'CC Vector Blur': {   // Natural type only: smear along the lightness contours (brands s01 fractal caustics / seabed)
+          const soft = PM('0007', 0) * sx, B = soft > 0.5 ? g.blur(cur, soft / 3, soft / 3) : cur;
+          const o = g.target(cur.w, cur.h);
+          g.run('vecblur', o, { uK: PM('0002', 10) * sx, uAng: PM('0003', 0) }, { uTex: cur, uB: B });
+          if (B !== cur) g.release(B);
+          if (PM('0001', 1) !== 1) this.warn('CC Vector Blur: only the Natural type is implemented');
+          swap(o); break;
+        }
+        case 'CC Ball Action': {   // approximation: the layer becomes a grid of shaded dots (spacing, ball size %), scattered at random,
+          // drifting with Scatter Motion, the grid tilted by Rotation about X; white dots shaded by Shading (brands s01 sea specks)
+          const sp = Math.max(4, PM('0006', 10)), bs = PM('0007', 50) / 100, sc = PM('0001', 0), mo = PM('0008', 0), rot = PM('0003', 0) * Math.PI / 180;
+          const shade = PM('0010', 0) / 100, W = rect[2] - rect[0], H = rect[3] - rect[1];
+          const col = [1, 1, 1];   // a later Fill/Tint colours the dots (brands: Fill cyan)
+          const cv = new OffscreenCanvas(cur.w, cur.h), c = cv.getContext('2d');
+          const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
+          const cy = H / 2, cr = Math.cos(rot);
+          let k = 0;
+          for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp, k++) {
+            const a = rnd(k) * 6.2832, r = rnd(k + 0.37) * sc * 0.5 + mo, z = (rnd(k + 0.71) - 0.5) * sc;
+            const bx = x + Math.cos(a) * r, by = cy + (y - cy) * cr + Math.sin(a) * r;
+            const persp = 1 / Math.max(0.3, 1 + z / 1500), R = 0.5 * sp * bs * persp * sx;
+            const X = bx * sx, Y = by * sx;
+            const gr = c.createRadialGradient(X - R * 0.3, Y - R * 0.3, 0, X, Y, R);
+            const lit = `rgba(${col.map((v) => Math.round(v * 255)).join(',')},1)`, dark = `rgba(${col.map((v) => Math.round(v * 255 * (1 - Math.abs(shade)))).join(',')},1)`;
+            gr.addColorStop(0, shade < 0 ? lit : dark); gr.addColorStop(1, shade < 0 ? dark : lit);
+            c.fillStyle = gr; c.beginPath(); c.arc(X, Y, R, 0, 6.2832); c.fill();
+          }
+          const tex = g.texFromImage(cv.transferToImageBitmap()), o = g.target(cur.w, cur.h);
+          g.copy(tex, o); g.deleteTex(tex); swap(o); break;
+        }
+        case 'CC Slant': {   // brands s02 "people won't" reflection and astro shadow: shear about the floor point
+          const F = PM('0004', [rect[0] + (rect[2] - rect[0]) / 2, rect[3]]), o = g.target(cur.w, cur.h);
+          g.run('slant', o, { uF: [(F[0] - rect[0]) * sx, (F[1] - rect[1]) * sx], uK: PM('0001', 0) / 100, uH: PM('0003', 100) / 100,
+            uSet: PM('0005', 0) ? 1 : 0, uA: PM('0006', [0, 0, 0, 1]) }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'CC Glass': {   // surface displacement by its own lightness (Bump Map = layer itself); lighting not implemented
+          const soft = Math.max(1, PM('0004', 10) * sx), B = g.blur(cur, soft, soft), o = g.target(cur.w, cur.h);
+          g.run('glass', o, { uK: (PM('0006', 100) / 100) * (PM('0005', 50) / 50) * 60 * sx, uS: soft }, { uTex: cur, uB: B });
+          g.release(B); swap(o); break;
+        }
+        case 'ADBE Echo': break;
         case 'ADBE AudSpect': { // Digital display (bars) along Start->End; Side 1 = A (left of the line), 2 = B (right), 3 = both
           const src = this.audSpectSource(comp, e), pcm = src && this.pcm?.get(src.url);
           const SR = 22050, N = Math.max(1, Math.round(PM('0008', 64))), f0 = PM('0006', 20), f1 = PM('0007', 2000);
@@ -1312,7 +1359,9 @@ export class Engine {
     // layer's on-screen magnification (zoom / d * world scale), else near layers blur far too much and far ones too little
     const sc = Math.hypot(...xf(m, [1, 0, 0, 0]).slice(0, 3)) || 1;
     // capped: a layer brushing past the camera (d -> 0) would ask for a blur buffer larger than any GL texture and black the frame
-    return Math.min(DOF_MAX, DOF_K * ap * Math.abs(d - focus) / d * lvl) * d / (cam.zoom * sc);
+    // AE's blur grows far less than linearly with Aperture: brands s03 (ap 21) fits as-is, s08 (ap 161) needs ~1/4; capping the
+    // effective aperture at 40 fits both (2026-12-11, two scenes; re-fit when a third DOF reel is checked)
+    return Math.min(DOF_MAX, DOF_K * Math.min(ap, 40) * Math.abs(d - focus) / d * lvl * (cam.zoom / Math.max(1, focus))) * d / (cam.zoom * sc);
   }
 
   // the mask used by "Path Options > Path" (1-based mask index), or null
