@@ -806,9 +806,9 @@ export class Engine {
           swap(o); break;
         }
         case 'ADBE Find Edges': { const o = g.target(cur.w, cur.h); g.run('findedges', o, { uInv: PM('0001', 0), uBlend: PM('0002', 0) / 100 }, { uTex: cur }); swap(o); break; }
-        case 'CC Spotlight': {   // From/To in layer px, Cone Angle (deg), Edge Softness 0..1, Intensity %; the Gel layer is not used
+        case 'CC Spotlight': {   // From/To in layer px, Cone Angle x3 (fit by eye to noupfront f610/f640: AE's spot is ~3x wider than the raw angle), Edge Softness 0..1, Intensity %; the Gel layer is not used
           const F = PM('0001', [0, 0]), T = PM('0002', [540, 960]), o = g.target(cur.w, cur.h);
-          g.run('spot', o, { uF: [(F[0] - rect[0]) * sx, (F[1] - rect[1]) * sx], uT: [(T[0] - rect[0]) * sx, (T[1] - rect[1]) * sx], uCone: PM('0004', 20),
+          g.run('spot', o, { uF: [(F[0] - rect[0]) * sx, (F[1] - rect[1]) * sx], uT: [(T[0] - rect[0]) * sx, (T[1] - rect[1]) * sx], uCone: PM('0004', 20) * 3,
             uSoft: Math.min(1, PM('0005', 0.5)), uI: PM('0007', 100) / 100 * 1.6, uAmb: 0.18, uCol: PM('0006', [1, 1, 1, 1]) }, { uTex: cur });
           swap(o); break;
         }

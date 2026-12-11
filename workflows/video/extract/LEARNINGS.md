@@ -210,3 +210,7 @@ Rules here override defaults in the code until they are folded into it.
   - Root "Turbulent Noise" at Brightness -427 / Contrast 0, blend 6 is NOT Soft Light (the reel is not squared); keep it a no-op.
   - 8 motion-blur samples changed almost nothing visible at 540p and cost 7x; keep 1 for 540p.
   - Posted reel != project here: tree (s01-s02), smiling masks (s05, zip has a plain mask PNG), credits block + barcode + side text + smoke (s08-s10), green s10 background (project Fill is near-white). Not fixable from the .aep.
+
+### 2026-12-11 — CC Spotlight cone is ~3x the raw angle (noupfront)
+- Reading Cone Angle as a plain half-angle from From toward To lit only a thin wedge (button at reel f640 dark, bag half-lit at f610). AE lights the whole bag/button. Cone x3 matches the reel by eye; the Gel layer and Height are still ignored.
+- Button layers are red YouTube icons turned green by Fill -> Spotlight -> QuadTone, so a dark spot shows as dark green, not as a missing button.
