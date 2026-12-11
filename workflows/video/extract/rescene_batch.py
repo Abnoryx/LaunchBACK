@@ -103,7 +103,8 @@ if stage(6, 'shots', SHOTS):
 if stage(7, 'templates', f'{LIB}/templates'): sh(sys.executable, '-m', 'extract.aep_template', 'make', DUMP, SHOTS, f'{LIB}/templates')
 sj = json.load(open(SHOTS)); root = sj.get('root', root)
 PAR = f'{LIB}/parity_shots.json'
-if not os.path.exists(PAR) and 'shots' in sj:   # scenes = project shot boundaries (frames at project fps)
+# rebuilt whenever shots.json is newer (a --root re-run of stage 6 left the old root's cuts here: brands 2026-12-11)
+if 'shots' in sj and (not os.path.exists(PAR) or os.path.getmtime(PAR) < os.path.getmtime(SHOTS)):   # scenes = project shot boundaries (frames at project fps)
     sh_ = sj['shots']
     cuts = [s['start'] for s in sh_] + [sh_[-1]['end']]
     names = [f's{i+1:02d} {s.get("source", "")}' for i, s in enumerate(sh_)]
