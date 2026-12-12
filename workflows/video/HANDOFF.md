@@ -10,6 +10,11 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 3. **Batch dump:** `pip install py_aep`.
 4. **Per chat, not in git:** the EarnEdits SFX pack (`earnedits-sfx-pack.zip`, ask the user), music beds, and any reel upload.
 
+## Planner (live 12 Dec)
+- `/planner` on the library site: Up next, Calendar, Ideas, Library. Reads the idea bank, calendar, `gen/usage.json` and `planner_status.json` live from main; every tap is one commit (`planner: <action> ...`).
+- Source `site/planner/` (Vite). After UI edits: `cd site/planner && npm ci && npm run build`, then commit `site/public/planner/index.html`. API: `site/app/api/planner/route.ts`, parsing in `site/lib/planner.ts` (`node --test site/lib/planner.test.ts`).
+- `planner_status.json`: template previews, Drive set status (`next` = rescene first), `early` (groups released from cooldown), `scores` (idea fit, written by /gen). Empty scores = Planner shows "Soonest free".
+
 ## Instagram @launch.back (PostZen, live check 5 Dec)
 | When (ET) | Reel / run | Post id | State |
 |---|---|---|---|

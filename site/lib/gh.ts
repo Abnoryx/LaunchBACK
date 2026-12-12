@@ -14,6 +14,10 @@ export async function tree(): Promise<{ path: string; size?: number; type: strin
   const j = await (await gh(`/git/trees/${BRANCH}?recursive=1`)).json()
   return j.tree.filter((t: any) => t.path.startsWith(LIB + '/'))
 }
+export async function listDir(prefix: string): Promise<string[]> {
+  const j = await (await gh(`/git/trees/${BRANCH}?recursive=1`)).json()
+  return j.tree.filter((t: any) => t.type === 'blob' && t.path.startsWith(prefix)).map((t: any) => t.path)
+}
 export async function raw(path: string): Promise<Response> {
   return gh(`/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' } })
 }
