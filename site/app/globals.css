@@ -6,8 +6,8 @@ code,.mono{font-family:'Fira Code',monospace}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}
-.tabs{display:flex;gap:6px}.tabs button,.btn{cursor:pointer;border:1px solid var(--bd);background:#ffffff0d;color:var(--fg);padding:8px 14px;border-radius:10px;font:inherit;backdrop-filter:blur(12px);transition:background .15s,border-color .15s}
-.tabs button:hover,.btn:hover{background:#ffffff1a}.tabs .on{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}
+.tabs{display:flex;gap:6px}.tabs button,.btn{cursor:pointer;border:1px solid var(--bd);background:#ffffff0d;color:var(--fg);padding:8px 14px;border-radius:10px;font:inherit;backdrop-filter:blur(12px);transition:background .15s,border-color .15s;text-decoration:none;display:inline-block}
+.tabs button:hover,.btn:hover{background:#ffffff1a}.tabs .on,.tabs .on:hover{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}
 .btn.pri{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}.btn.bad{border-color:var(--bad);color:#fca5a5}.btn.bad:hover{background:#ef444422}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 input[type=search],textarea,input[type=password]{width:100%;background:#0b1220;border:1px solid var(--bd);color:var(--fg);padding:10px 12px;border-radius:10px;font:inherit}
