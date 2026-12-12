@@ -1320,7 +1320,7 @@ export class Engine {
     let quad;
     if (is3D) {
       quad = corners.map(([x, y]) => this.clip3(cam, xf(m, [x, y, 0, 1])));
-      if (quad.some((q) => q[3] <= 1)) { g.release(tg); return; } // behind camera
+      if (quad.some((q) => q[3] <= 10)) { g.release(tg); return; } // behind / at the camera: AE near-clips (brands s01 'Products': 7.7 px culled in the reel, 119 px drawn)
     } else quad = corners.map(([x, y]) => this.clip2(out.w, out.h, xf(m, [x, y, 0, 1])));
     // track matte
     let matte = null, matteMode = 0;
