@@ -2,6 +2,9 @@
 
 These rules came from the user; dates are when each was said. Keep this file current. Where two rules clashed, the later one is kept and the clash is noted. Skills: `.claude/skills/{gen,rescene,postzen}`.
 
+## Before anything
+- Read every rule and instruction properly before acting: CLAUDE.md, this file, HANDOFF.md, the skill's SKILL.md and the reference file for the step. Re-check the rule for each step, not from memory (12-12). Example of the miss: after approval of the round-1 540p the next step is the full-res final, not an Edit Lab.
+
 ## Talking to the user
 - Short, plain and structured: bullets or tables, no jargon walls, no thinking out loud (11-22, 12-05). The user is often on a phone.
 - End every reply with a short status block: what is happening now, what waits on the user, and what's next (11-21).
