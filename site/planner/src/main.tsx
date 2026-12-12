@@ -16,7 +16,7 @@ type Set = { id: string; name: string; state: 'progress' | 'broken' | 'done' | '
 type Idea = { id: string; stage: Stage; type: string; hook: string; status: 'new' | 'picked' | 'used' | 'parked' | 'dropped' }
 type Slot = { i: number; key: string; file: string; at: string; stage: Stage; type: string; idea: string; run: string; text: string; status: 'posted' | 'scheduled' | 'building' | 'planned' | 'open' }
 type Data = { videos: Video[]; drive: Set[]; ideas: Idea[]; slots: Slot[] }
-type Payload = Omit<Data, 'slots'> & { today: string; slots: Omit<Slot, 'i'>[]; scores: Record<string, Record<string, number>>; runTpl: Record<string, string> }
+type Payload = Omit<Data, 'slots'> & { today: string; slots: Omit<Slot, 'i'>[]; scores: Record<string, Record<string, number>>; runTpl: Record<string, string>; postzen: boolean }
 let PREVIEW: Record<string, string> = {}, RUN_TPL: Record<string, string> = {}, SCORES: Payload['scores'] = {}
 /** Takes a payload in: the module lookups first, then the data React keeps. */
 function adopt(p: Payload): Data {
@@ -109,7 +109,7 @@ function morph(kind: string, fn: () => void, ready?: () => boolean) {
 /* ---------- app ---------- */
 function Root() {
   const [d, setD] = useState<Data | null>(null), [err, setErr] = useState('')
-  const load = () => { setErr(''); api().then(p => setD(adopt(p)), e => setErr(e.message)) }
+  const load = () => { setErr(''); api().then((p: Payload) => { setD(adopt(p)); if (!p.postzen) setTimeout(() => toaster('PostZen not connected', { description: 'Posted and scheduled come from the calendar file, which can be out of date.' }), 600) }, e => setErr(e.message)) }
   useEffect(load, [])
   if (d) return <App init={d} />
   return <main className="grid min-h-dvh place-items-center p-8 text-center"><div>
