@@ -1,4 +1,4 @@
-// Liquid-glass carousel: HTML/CSS slides rendered to 1080x1350 PNGs with Playwright.
+// Carousel v3 ("unslopped"): flat off-black, editorial type, real-looking Instagram comment cards.
 // Usage: node render.js <fontsDir> <outDir>
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -8,15 +8,35 @@ const [fontsDir, outDir] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const font = w => `url(data:font/woff2;base64,${fs.readFileSync(path.join(fontsDir, `inter-latin-${w}-normal.woff2`)).toString('base64')}) format('woff2')`;
 
-const RED = '#E10600';
+// One comment card, styled like an Instagram comment. Handles are blurred bars (examples, not real people).
+const card = (text, { time = '2h', likes = '', hot = false, w = 120, tilt = 0 } = {}) => `
+<div class="c${hot ? ' hot' : ''}" style="transform:rotate(${tilt}deg)">
+  <div class="av"></div>
+  <div class="cb">
+    <div class="meta"><span class="handle" style="width:${w}px"></span><span class="t">${time} · example</span></div>
+    <div class="ct">${text}</div>
+    <div class="act">Reply${likes ? `<span>${likes} likes</span>` : ''}</div>
+  </div>
+  <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.5 1.2 4.4 2.6C11.9 6.2 13.3 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg>
+</div>`;
+
 const slides = [
-  { kicker: 'Read your comments', title: `<span class="q">“Can you<br>teach this?”</span>`, sub: 'is a purchase signal.', hero: true },
-  { kicker: '01 · Curiosity', title: 'Interest.<br><span class="dim">Not intent yet.</span>', bubble: 'How do I even start?' },
-  { kicker: '02 · Intent', title: 'They’re looking<br><span class="dim">for a path.</span>', bubble: 'Where can I learn more about this?' },
-  { kicker: '03 · Buyer', title: 'They’re asking<br>you to <span class="r">sell.</span>', bubble: 'Can you teach this?', hot: true },
-  { kicker: 'The method', title: 'Tally every question<br>for <span class="r">7 days.</span>', list: ['Curiosity', 'Intent', 'Buyer'], foot: 'Count them. Don’t guess.' },
-  { kicker: 'Then', title: 'Lots of buyer<br>comments?', sub: 'Run a small test.<br><span class="dim">Not a full build.</span>', bubbles: ['Can you teach this?', 'Do you have a course on this?'] },
-  { kicker: 'Your move', title: 'Save this.', sub: 'Then <span class="pill">DM BUILD</span>', foot: 'We’ll read your comments with you.', cta: true },
+  { cls: 'hero', body: `
+    <div class="stack">
+      ${card('This is so helpful, thank you', { w: 150, time: '5h', tilt: -2 })}
+      ${card('Where can I learn more about this?', { w: 110, time: '3h', tilt: 1.2 })}
+      ${card('Can you teach this?', { w: 135, time: '1h', likes: 48, hot: true, tilt: -0.6 })}
+    </div>
+    <h1>One of these comments<br>is a <em>purchase signal.</em></h1>` },
+  { body: `<div class="n">1</div><h1>Curiosity.</h1>${card('How do I even start?', { w: 140, likes: 6 })}<p>Interest, not intent. Answer it, don't sell to it.</p>` },
+  { body: `<div class="n">2</div><h1>Intent.</h1>${card('Where can I learn more about this?', { w: 120, likes: 19 })}<p>They want a path, and they're asking where it is.</p>` },
+  { body: `<div class="n">3</div><h1><em>Buyer.</em></h1>${card('Can you teach this?', { w: 130, likes: 48, hot: true })}<p>They're asking you to sell. Most creators reply "maybe one day".</p>` },
+  { body: `<h1>For 7 days,<br>tally every question.</h1>
+    <table><tr><td>Curiosity</td><td class="m">IIII IIII II</td></tr><tr><td>Intent</td><td class="m">IIII III</td></tr><tr><td><em>Buyer</em></td><td class="m"><em>IIII</em></td></tr></table>
+    <p>Count them. Don't guess.</p>` },
+  { body: `<h1>Buyer comments<br>keep showing up?</h1><p class="big">Run a small test.<br><span class="g">Not a full build.</span></p>
+    <p>A waitlist, a DM keyword, a question box. See who says yes before you make anything.</p>` },
+  { cls: 'end', body: `<h1>Save this.</h1><p class="big">Then DM us <em>BUILD</em>.</p><p>We'll read your comments with you.</p>` },
 ];
 
 const css = `
@@ -24,69 +44,42 @@ const css = `
 @font-face{font-family:I;font-weight:500;src:${font(500)}}
 @font-face{font-family:I;font-weight:600;src:${font(600)}}
 @font-face{font-family:I;font-weight:700;src:${font(700)}}
-@font-face{font-family:I;font-weight:800;src:${font(800)}}
 *{margin:0;box-sizing:border-box}
-body{width:1080px;height:1350px;font-family:I;color:#fff;background:#050505;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
-.blob{position:absolute;border-radius:50%;filter:blur(90px)}
-.b1{width:720px;height:720px;left:-220px;top:-180px;background:radial-gradient(circle,${RED} 0%,rgba(225,6,0,.0) 70%);opacity:.75}
-.b2{width:640px;height:640px;right:-240px;bottom:-160px;background:radial-gradient(circle,#ff3b2f 0%,rgba(255,59,47,0) 70%);opacity:.55}
-.b3{width:420px;height:420px;right:80px;top:260px;background:radial-gradient(circle,#7a0300 0%,rgba(122,3,0,0) 70%);opacity:.8}
-.grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.glass{position:absolute;left:64px;right:64px;top:64px;bottom:64px;border-radius:72px;
- background:linear-gradient(160deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.08) 100%);
- backdrop-filter:blur(48px) saturate(170%);-webkit-backdrop-filter:blur(48px) saturate(170%);
- box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.10),0 40px 120px rgba(0,0,0,.55);
- padding:88px 84px;display:flex;flex-direction:column}
-.glass:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
- background:radial-gradient(120% 60% at 15% -10%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
-.top{display:flex;justify-content:space-between;align-items:center;position:relative}
-.chip{font-weight:600;font-size:26px;letter-spacing:.02em;padding:14px 26px;border-radius:999px;
- background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
-.count{font-weight:500;font-size:26px;color:rgba(255,255,255,.55)}
-.kicker{margin-top:auto;font-weight:600;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:#ff4d45;position:relative}
-h1{margin-top:28px;font-weight:800;font-size:118px;line-height:1.02;letter-spacing:-.035em;position:relative}
-.hero h1{font-size:150px;margin-top:40px}
-.q{background:linear-gradient(180deg,#fff 30%,#ffb3ae 100%);-webkit-background-clip:text;color:transparent}
-.r{color:#ff3b30}
-.dim{color:rgba(255,255,255,.5)}
-.sub{margin-top:40px;font-weight:600;font-size:62px;line-height:1.15;letter-spacing:-.02em;position:relative}
-.bubble{position:relative;align-self:flex-start;margin-top:72px;max-width:760px;padding:34px 44px;border-radius:44px 44px 44px 14px;
- font-weight:500;font-size:52px;line-height:1.25;letter-spacing:-.01em;
- background:rgba(255,255,255,.10);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.35)}
-.bubble.hot{background:linear-gradient(160deg,rgba(255,59,48,.55),rgba(180,10,0,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,120,110,.35),0 24px 70px rgba(225,6,0,.45)}
-.tag{display:block;font-size:22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:12px}
-.two{margin-top:56px;display:flex;flex-direction:column;gap:28px;position:relative}
-.two .bubble{margin-top:0}
-.two .bubble:nth-child(2){align-self:flex-end;border-radius:44px 44px 14px 44px}
-.list{margin-top:64px;display:flex;gap:20px;position:relative}
-.list div{flex:1;text-align:center;padding:30px 0;border-radius:32px;font-weight:600;font-size:34px;
- background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.1)}
-.list div:last-child{background:rgba(255,59,48,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,120,110,.4)}
-.foot{margin-top:auto;font-weight:500;font-size:38px;color:rgba(255,255,255,.7);position:relative}
-.pill{display:inline-block;padding:10px 34px;border-radius:999px;background:linear-gradient(180deg,#ff453a,#c40500);
- box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 18px 50px rgba(225,6,0,.55);font-weight:800;letter-spacing:.01em}
-.cta h1{font-size:190px;margin-top:40px}
-.end{margin-top:auto}
-.dense .kicker{margin-top:56px}.dense h1{font-size:100px}.dense .sub{font-size:52px;margin-top:28px}.dense .two{margin-top:44px}.dense .bubble{font-size:46px;padding:28px 40px}
-.swipe{margin-top:auto;font-weight:500;font-size:30px;color:rgba(255,255,255,.55);position:relative}
+body{width:1080px;height:1350px;font-family:I;color:#F2F0EC;background:#0E0E0F;overflow:hidden;position:relative;
+ padding:120px 96px 170px;display:flex;flex-direction:column;justify-content:center;-webkit-font-smoothing:antialiased}
+body:after{content:'';position:absolute;inset:0;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+em{font-style:normal;color:#E5372E}
+h1{font-weight:700;font-size:104px;line-height:1.0;letter-spacing:-.045em}
+p{margin-top:56px;font-size:40px;line-height:1.35;color:#9B9893;max-width:820px;letter-spacing:-.01em}
+p.big{font-size:64px;line-height:1.12;color:#F2F0EC;font-weight:600;letter-spacing:-.03em;margin-top:48px}
+.g{color:#6E6B67}
+.n{font-size:30px;font-weight:500;color:#6E6B67;margin-bottom:28px;font-variant-numeric:tabular-nums}
+.n:before{content:'0'}
+.c{margin-top:64px;display:flex;gap:24px;align-items:flex-start;padding:30px 34px;border-radius:30px;width:100%;
+ background:#1B1B1D;border:1px solid #2A2A2D;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px rgba(0,0,0,.35);position:relative}
+.c.hot{border-color:rgba(229,55,46,.55);box-shadow:0 0 0 1px rgba(229,55,46,.25),0 18px 40px rgba(0,0,0,.35)}
+.av{flex:none;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#3A3A3E,#26262A)}
+.cb{flex:1}
+.meta{display:flex;align-items:center;gap:16px;height:30px}
+.handle{display:inline-block;height:20px;border-radius:10px;background:#3A3A3E;filter:blur(1.5px)}
+.t{font-size:26px;color:#6E6B67}
+.ct{margin-top:6px;font-size:42px;line-height:1.25;letter-spacing:-.015em;color:#F2F0EC}
+.act{margin-top:12px;font-size:26px;font-weight:600;color:#6E6B67;display:flex;gap:28px}
+.heart{flex:none;width:30px;height:30px;margin-top:40px;fill:none;stroke:#6E6B67;stroke-width:1.8}
+.hot .heart{fill:#E5372E;stroke:#E5372E}
+.stack{position:relative;margin-bottom:72px}
+.stack .c{margin-top:22px}
+.stack .c:not(.hot){opacity:.55}
+.hero h1{font-size:92px}
+table{margin-top:64px;border-collapse:collapse;width:100%}
+td{font-size:46px;padding:26px 0;border-bottom:1px solid #2A2A2D;letter-spacing:-.01em}
+td.m{text-align:right;font-weight:300;letter-spacing:.18em;color:#9B9893}
+.end h1{font-size:150px}
+.foot{position:absolute;left:96px;right:96px;bottom:76px;display:flex;justify-content:space-between;font-size:26px;color:#6E6B67;font-weight:500}
 `;
 
-function html(s, i) {
-  let body = `<div class="top"><div class="chip">@launch.back</div><div class="count">${i + 1} / ${slides.length}</div></div>`;
-  body += `<div class="kicker">${s.kicker}</div><h1>${s.title}</h1>`;
-  if (s.sub) body += `<div class="sub">${s.sub}</div>`;
-  if (s.bubble) body += `<div class="bubble${s.hot ? ' hot' : ''}"><span class="tag">example comment</span>“${s.bubble}”</div>`;
-  if (s.bubbles) body += `<div class="two">${s.bubbles.map(b => `<div class="bubble hot"><span class="tag">example comment</span>“${b}”</div>`).join('')}</div>`;
-  if (s.list) body += `<div class="list">${s.list.map(x => `<div>${x}</div>`).join('')}</div>`;
-  if (s.foot) body += `<div class="foot">${s.foot}</div>`;
-  else if (s.hero) body += `<div class="swipe">Swipe → the 3 comments that matter</div>`;
-  else body += `<div class="end"></div>`;
-  const cls = s.hero ? 'hero' : s.cta ? 'cta' : s.bubbles ? 'dense' : '';
-  return `<!doctype html><html><head><style>${css}</style></head><body class="${cls}">
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
-<div class="glass">${body}</div></body></html>`;
-}
+const html = (s, i) => `<!doctype html><html><head><style>${css}</style></head><body class="${s.cls || ''}">
+${s.body}<div class="foot"><span>@launch.back</span><span>${i === 0 ? 'Swipe' : `${i + 1}/${slides.length}`}</span></div></body></html>`;
 
 (async () => {
   const b = await chromium.launch();
