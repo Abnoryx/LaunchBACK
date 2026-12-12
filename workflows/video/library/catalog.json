@@ -2118,6 +2118,399 @@
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "brands/s01": {
+   "file": "tpl:lib/brands/templates/shot_01.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 1 f0-97",
+   "window": [
+    0.0,
+    3.23333
+   ],
+   "slots": {
+    "texts": 12,
+    "footage": 43,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.472,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 97,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "brands/s02": {
+   "file": "tpl:lib/brands/templates/shot_02.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 2 f97-200",
+   "window": [
+    3.23333,
+    6.66667
+   ],
+   "slots": {
+    "texts": 7,
+    "footage": 23,
+    "accent": true
+   },
+   "status": "draft",
+   "score": {
+    "ssim_reel": 0.306,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 103,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "brands/s03": {
+   "file": "tpl:lib/brands/templates/shot_03.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 3 f200-284",
+   "window": [
+    6.66667,
+    9.46667
+   ],
+   "slots": {
+    "texts": 28,
+    "footage": 41,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.987,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 84,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s04": {
+   "file": "tpl:lib/brands/templates/shot_04.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 4 f284-368",
+   "window": [
+    9.46667,
+    12.26667
+   ],
+   "slots": {
+    "texts": 29,
+    "footage": 44,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.939,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 84,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s05": {
+   "file": "tpl:lib/brands/templates/shot_05.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 5 f368-425",
+   "window": [
+    12.26667,
+    14.16667
+   ],
+   "slots": {
+    "texts": 10,
+    "footage": 38,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.958,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 57,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s06": {
+   "file": "tpl:lib/brands/templates/shot_06.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs White Solid 3 f425-456",
+   "window": [
+    14.16667,
+    15.2
+   ],
+   "slots": {
+    "texts": 6,
+    "footage": 22,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.909,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 31,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s07": {
+   "file": "tpl:lib/brands/templates/shot_07.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 6 f456-539",
+   "window": [
+    15.2,
+    17.96667
+   ],
+   "slots": {
+    "texts": 5,
+    "footage": 20,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.886,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 83,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s08": {
+   "file": "tpl:lib/brands/templates/shot_08.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 7 f539-600",
+   "window": [
+    17.96667,
+    20.0
+   ],
+   "slots": {
+    "texts": 10,
+    "footage": 34,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.972,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 61,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s09": {
+   "file": "tpl:lib/brands/templates/shot_09.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs cc jaws f600-619",
+   "window": [
+    20.0,
+    20.63333
+   ],
+   "slots": {
+    "texts": 3,
+    "footage": 17,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.973,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 19,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s10": {
+   "file": "tpl:lib/brands/templates/shot_10.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs double tick.png f619-646",
+   "window": [
+    20.63333,
+    21.53333
+   ],
+   "slots": {
+    "texts": 6,
+    "footage": 18,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.973,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 27,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s11": {
+   "file": "tpl:lib/brands/templates/shot_11.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs double tick.png f646-685",
+   "window": [
+    21.53333,
+    22.83333
+   ],
+   "slots": {
+    "texts": 10,
+    "footage": 20,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.968,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 39,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s12": {
+   "file": "tpl:lib/brands/templates/shot_12.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs Video-590.mp4 f685-812",
+   "window": [
+    22.83333,
+    27.06667
+   ],
+   "slots": {
+    "texts": 13,
+    "footage": 20,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.978,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 127,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s13": {
+   "file": "tpl:lib/brands/templates/shot_13.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs text animation f812-898",
+   "window": [
+    27.06667,
+    29.93333
+   ],
+   "slots": {
+    "texts": 11,
+    "footage": 21,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.923,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 86,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s14": {
+   "file": "tpl:lib/brands/templates/shot_14.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 8 f898-932",
+   "window": [
+    29.93333,
+    31.06667
+   ],
+   "slots": {
+    "texts": 4,
+    "footage": 12,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.985,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 34,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s15": {
+   "file": "tpl:lib/brands/templates/shot_15.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 9 f932-1054",
+   "window": [
+    31.06667,
+    35.13333
+   ],
+   "slots": {
+    "texts": 22,
+    "footage": 38,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.89,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 122,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s16": {
+   "file": "tpl:lib/brands/templates/shot_16.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 10 f1054-1135",
+   "window": [
+    35.13333,
+    37.83333
+   ],
+   "slots": {
+    "texts": 11,
+    "footage": 26,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.841,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 81,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "brands/s17": {
+   "file": "tpl:lib/brands/templates/shot_17.json",
+   "kind": "aep_scene",
+   "source": "Brands Are Beliefs scene 11 f1135-1227",
+   "window": [
+    37.83333,
+    40.9
+   ],
+   "slots": {
+    "texts": 7,
+    "footage": 13,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.888,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 92,
+    "round": "full-res final 2026-12-12"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   }
  },
  "transitions": {
@@ -4744,6 +5137,774 @@
   "hormozi/Riser Swooshy.wav": {
    "file": "tpl:lib/hormozi/assets/Riser Swooshy.wav",
    "source": "Hormozi reel .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Artwork 1.ai": {
+   "file": "tpl:lib/brands/assets/Artwork 1.ai",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Artwork 12.ai": {
+   "file": "tpl:lib/brands/assets/Artwork 12.ai",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Artwork 14.ai": {
+   "file": "tpl:lib/brands/assets/Artwork 14.ai",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Artwork 27.ai": {
+   "file": "tpl:lib/brands/assets/Artwork 27.ai",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Artwork 43.ai": {
+   "file": "tpl:lib/brands/assets/Artwork 43.ai",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Artwork 44.ai": {
+   "file": "tpl:lib/brands/assets/Artwork 44.ai",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/simple_rubix_cube.glb": {
+   "file": "tpl:lib/brands/assets/simple_rubix_cube.glb",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/tick-tock-tick-tock-clock.gif": {
+   "file": "tpl:lib/brands/assets/tick-tock-tick-tock-clock.gif",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/walking gif.gif": {
+   "file": "tpl:lib/brands/assets/walking gif.gif",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/02 Subtle Dust.mp4": {
+   "file": "tpl:lib/brands/assets/02 Subtle Dust.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/4K Dirt vintage film dust hair damage 35mm footage FREE noise overlay after effects premiere HD.mp4": {
+   "file": "tpl:lib/brands/assets/4K Dirt vintage film dust hair damage 35mm footage FREE noise overlay after effects premiere HD.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/air slices.mp4": {
+   "file": "tpl:lib/brands/assets/air slices.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Camcorder Overlay + Timer.mp4": {
+   "file": "tpl:lib/brands/assets/Camcorder Overlay + Timer.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/clock ticking.mp4": {
+   "file": "tpl:lib/brands/assets/clock ticking.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/film burn 6.mp4": {
+   "file": "tpl:lib/brands/assets/film burn 6.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/film burn 8.mp4": {
+   "file": "tpl:lib/brands/assets/film burn 8.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/film burn 9.mp4": {
+   "file": "tpl:lib/brands/assets/film burn 9.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/fire up particles.mp4": {
+   "file": "tpl:lib/brands/assets/fire up particles.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/glass smash.mp4": {
+   "file": "tpl:lib/brands/assets/glass smash.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/LIGHT BOKEH TRANSITIONS 1.mp4": {
+   "file": "tpl:lib/brands/assets/LIGHT BOKEH TRANSITIONS 1.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/light leak 14.mp4": {
+   "file": "tpl:lib/brands/assets/light leak 14.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/screen-20250927-221051.mp4": {
+   "file": "tpl:lib/brands/assets/screen-20250927-221051.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Subtle Film Dust Overlay [HD].mp4": {
+   "file": "tpl:lib/brands/assets/Subtle Film Dust Overlay [HD].mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/transition_2.mp4": {
+   "file": "tpl:lib/brands/assets/transition_2.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/dust 02.mov": {
+   "file": "tpl:lib/brands/assets/dust 02.mov",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/7b5fa151219f73421cdf5def86583fba (1).jpg": {
+   "file": "tpl:lib/brands/assets/7b5fa151219f73421cdf5def86583fba (1).jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/2932dca7bdcf534d9e4d0fda587e5dc5.jpg": {
+   "file": "tpl:lib/brands/assets/2932dca7bdcf534d9e4d0fda587e5dc5.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/glass texture.jpg": {
+   "file": "tpl:lib/brands/assets/glass texture.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/grunge.jpg": {
+   "file": "tpl:lib/brands/assets/grunge.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/halftone plane.jpg": {
+   "file": "tpl:lib/brands/assets/halftone plane.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/halftone.jpg": {
+   "file": "tpl:lib/brands/assets/halftone.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/scratch.jpg": {
+   "file": "tpl:lib/brands/assets/scratch.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Texturelabs_LensFX_153L.jpg": {
+   "file": "tpl:lib/brands/assets/Texturelabs_LensFX_153L.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/WhatsApp Image 2025-10-05 at 21.53.10_b4b3b07c.jpg": {
+   "file": "tpl:lib/brands/assets/WhatsApp Image 2025-10-05 at 21.53.10_b4b3b07c.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/studio_small_08_2k.exr": {
+   "file": "tpl:lib/brands/assets/studio_small_08_2k.exr",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/university_workshop_1k.exr": {
+   "file": "tpl:lib/brands/assets/university_workshop_1k.exr",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/34233-airpods.png": {
+   "file": "tpl:lib/brands/assets/34233-airpods.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Arsacre - Lens dirt texture.png": {
+   "file": "tpl:lib/brands/assets/Arsacre - Lens dirt texture.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/clippy-2024-11-05-18-19-22-74.png": {
+   "file": "tpl:lib/brands/assets/clippy-2024-11-05-18-19-22-74.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/iphone.png": {
+   "file": "tpl:lib/brands/assets/iphone.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/lily.png": {
+   "file": "tpl:lib/brands/assets/lily.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/man.png": {
+   "file": "tpl:lib/brands/assets/man.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/measure-5908342_1280.png": {
+   "file": "tpl:lib/brands/assets/measure-5908342_1280.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/person.png": {
+   "file": "tpl:lib/brands/assets/person.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/150.mp3": {
+   "file": "tpl:lib/brands/assets/150.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/gentle-small-whoosh-low-SBA-300063179.mp3": {
+   "file": "tpl:lib/brands/assets/gentle-small-whoosh-low-SBA-300063179.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Hit 3.mp3": {
+   "file": "tpl:lib/brands/assets/Hit 3.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Iron_Man.mp3": {
+   "file": "tpl:lib/brands/assets/Iron_Man.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/micro-air-swoosh_G18j6H4u.mp3": {
+   "file": "tpl:lib/brands/assets/micro-air-swoosh_G18j6H4u.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Radio.mp3": {
+   "file": "tpl:lib/brands/assets/Radio.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/sound-1 (1).mp3": {
+   "file": "tpl:lib/brands/assets/sound-1 (1).mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Subdrop Low 03.wav": {
+   "file": "tpl:lib/brands/assets/Subdrop Low 03.wav",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Whoosh Big 02.wav": {
+   "file": "tpl:lib/brands/assets/Whoosh Big 02.wav",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Whoosh Big 03.wav": {
+   "file": "tpl:lib/brands/assets/Whoosh Big 03.wav",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Whoosh Fast 01.wav": {
+   "file": "tpl:lib/brands/assets/Whoosh Fast 01.wav",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Whoosh Fast 02.wav": {
+   "file": "tpl:lib/brands/assets/Whoosh Fast 02.wav",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/diamond (1).glb": {
+   "file": "tpl:lib/brands/assets/diamond (1).glb",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/diamond.glb": {
+   "file": "tpl:lib/brands/assets/diamond.glb",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/iphone_14_pro.glb": {
+   "file": "tpl:lib/brands/assets/iphone_14_pro.glb",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/eye roll.gif": {
+   "file": "tpl:lib/brands/assets/eye roll.gif",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/11 th reel_1 sfx.mp4": {
+   "file": "tpl:lib/brands/assets/11 th reel_1 sfx.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/2026-01-03 21-41-33.mp4": {
+   "file": "tpl:lib/brands/assets/2026-01-03 21-41-33.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/2026-01-04 13-17-19.mp4": {
+   "file": "tpl:lib/brands/assets/2026-01-04 13-17-19.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/film burn 5.mp4": {
+   "file": "tpl:lib/brands/assets/film burn 5.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/LIGHT BOKEH TRANSITIONS 30.mp4": {
+   "file": "tpl:lib/brands/assets/LIGHT BOKEH TRANSITIONS 30.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Video-590.mp4": {
+   "file": "tpl:lib/brands/assets/Video-590.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/x-large-vecteezy_bubble-moves-backwards-3d-water-splash-transparent-isolated_24794283_x-large.mp4": {
+   "file": "tpl:lib/brands/assets/x-large-vecteezy_bubble-moves-backwards-3d-water-splash-transparent-isolated_24794283_x-large.mp4",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/2a924f0d7d5410236c7551197ad7a724.jpg": {
+   "file": "tpl:lib/brands/assets/2a924f0d7d5410236c7551197ad7a724.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/02f09b4dd8e3bb1f44d0c4853e22168a.jpg": {
+   "file": "tpl:lib/brands/assets/02f09b4dd8e3bb1f44d0c4853e22168a.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/8560ef3f7d57118e24e170772cbbff1a.jpg": {
+   "file": "tpl:lib/brands/assets/8560ef3f7d57118e24e170772cbbff1a.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/3473328f0c9ac1b3cffda2af0c515db1.jpg": {
+   "file": "tpl:lib/brands/assets/3473328f0c9ac1b3cffda2af0c515db1.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/actual halftone.jpg": {
+   "file": "tpl:lib/brands/assets/actual halftone.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/call icon.jpg": {
+   "file": "tpl:lib/brands/assets/call icon.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/camera winder frame.jpg": {
+   "file": "tpl:lib/brands/assets/camera winder frame.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/cursor.jpg": {
+   "file": "tpl:lib/brands/assets/cursor.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/hand cursor.jpg": {
+   "file": "tpl:lib/brands/assets/hand cursor.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/line graph.jpg": {
+   "file": "tpl:lib/brands/assets/line graph.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/message icon.jpg": {
+   "file": "tpl:lib/brands/assets/message icon.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/moon surface.jpg": {
+   "file": "tpl:lib/brands/assets/moon surface.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/newpaper texture.jpg": {
+   "file": "tpl:lib/brands/assets/newpaper texture.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/oil painting.jpg": {
+   "file": "tpl:lib/brands/assets/oil painting.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/pexels-pixabay-53594.jpg": {
+   "file": "tpl:lib/brands/assets/pexels-pixabay-53594.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/viewfinder.jpg": {
+   "file": "tpl:lib/brands/assets/viewfinder.jpg",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/20251229_2012_Astronaut Holding White Flag_simple_compose_01kdn8xrdhet8r6webs5vxvbhk.png": {
+   "file": "tpl:lib/brands/assets/20251229_2012_Astronaut Holding White Flag_simple_compose_01kdn8xrdhet8r6webs5vxvbhk.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/astronaut-space-stunning-image-spacewalker.png": {
+   "file": "tpl:lib/brands/assets/astronaut-space-stunning-image-spacewalker.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/ChatGPT Image Dec 29, 2025, 08_11_52 PM.png": {
+   "file": "tpl:lib/brands/assets/ChatGPT Image Dec 29, 2025, 08_11_52 PM.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/clippy-2024-11-18-13-34-58-67.png": {
+   "file": "tpl:lib/brands/assets/clippy-2024-11-18-13-34-58-67.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/cursor.png": {
+   "file": "tpl:lib/brands/assets/cursor.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/dock.png": {
+   "file": "tpl:lib/brands/assets/dock.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/double tick.png": {
+   "file": "tpl:lib/brands/assets/double tick.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/earnera logo.png": {
+   "file": "tpl:lib/brands/assets/earnera logo.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/earth trans.png": {
+   "file": "tpl:lib/brands/assets/earth trans.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/earth.png": {
+   "file": "tpl:lib/brands/assets/earth.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/james.png": {
+   "file": "tpl:lib/brands/assets/james.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/micheal jordan.png": {
+   "file": "tpl:lib/brands/assets/micheal jordan.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/nike blue.png": {
+   "file": "tpl:lib/brands/assets/nike blue.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Nike red.png": {
+   "file": "tpl:lib/brands/assets/Nike red.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Nike shoes green.png": {
+   "file": "tpl:lib/brands/assets/Nike shoes green.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Nike trans.png": {
+   "file": "tpl:lib/brands/assets/Nike trans.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/number keyboard.png": {
+   "file": "tpl:lib/brands/assets/number keyboard.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/ronaldo.png": {
+   "file": "tpl:lib/brands/assets/ronaldo.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-15 124331.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-15 124331.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-29 131321.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-29 131321.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 133124.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 133124.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 133522.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 133522.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 133535.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 133535.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 133543.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 133543.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 133601.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 133601.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 134149.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 134149.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 134204.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 134204.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2025-12-31 202039.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2025-12-31 202039.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-01 093612.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-01 093612.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-01 093727.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-01 093727.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-01 093736.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-01 093736.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-01 094930.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-01 094930.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-01 103312.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-01 103312.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-01 103344.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-01 103344.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-02 201403.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-02 201403.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-02 223548.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-02 223548.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-03 105808.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-03 105808.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Screenshot 2026-01-04 090830.png": {
+   "file": "tpl:lib/brands/assets/Screenshot 2026-01-04 090830.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/shoes.png": {
+   "file": "tpl:lib/brands/assets/shoes.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/tropy.png": {
+   "file": "tpl:lib/brands/assets/tropy.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/Untitled design.png": {
+   "file": "tpl:lib/brands/assets/Untitled design.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/yoo.png": {
+   "file": "tpl:lib/brands/assets/yoo.png",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/UnderWater_C_4K.hdr": {
+   "file": "tpl:lib/brands/assets/UnderWater_C_4K.hdr",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/11 reel audio.mp3": {
+   "file": "tpl:lib/brands/assets/11 reel audio.mp3",
+   "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "brands/ElevenLabs_2025-12-30T14_51_17_Brian - Deep, Resonant and Comforting_pre_sp100_s50_sb75_se0_b_m2.mp3": {
+   "file": "tpl:lib/brands/assets/ElevenLabs_2025-12-30T14_51_17_Brian - Deep, Resonant and Comforting_pre_sp100_s50_sb75_se0_b_m2.mp3",
+   "source": "Brands Are Beliefs .aep footage",
    "status": "approved",
    "license": "Earn Edits template: use only, private"
   }
