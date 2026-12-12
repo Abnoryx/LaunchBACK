@@ -13,6 +13,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 ## Planner (live 12 Dec)
 - `/planner` on the library site: Up next, Calendar, Ideas, Library. Reads the idea bank, calendar, `gen/usage.json` and `planner_status.json` live from main; every tap is one commit (`planner: <action> ...`).
 - Source `site/planner/` (Vite). After UI edits: `cd site/planner && npm ci && npm run build`, then commit `site/public/planner/index.html`. API: `site/app/api/planner/route.ts`, parsing in `site/lib/planner.ts` (`node --test site/lib/planner.test.ts`).
+- Deploy: Vercel project `launchback-library` is linked to this repo (root `site`); every push to `main` auto-deploys to launchback-library.vercel.app.
 - `planner_status.json`: template previews, Drive set status (`next` = rescene first), `early` (groups released from cooldown), `scores` (idea fit, written by /gen). Empty scores = Planner shows "Soonest free".
 
 ## Instagram @launch.back (PostZen, live check 5 Dec)
