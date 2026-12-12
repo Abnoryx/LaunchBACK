@@ -30,7 +30,8 @@ Production: rendering, VO, Edit Lab, posting. Single-scene views. Live Drive or 
 - C. A new app: duplicates the login and write logic.
 
 ## Decided
-- **Look:** iOS 26 system style. Light grouped background `#F2F2F7`, white inset cells, SF font, system blue `#007AFF`, system colours per stage (TOFU teal, MOFU orange, BOFU indigo). No wallpaper colour. No ui-ux-pro-max.
+- **Look:** iOS 26 dark mode, following Apple HIG: black `#000` background, `#1C1C1E` grouped cells, the HIG type scale, 16pt margins, 44pt tap targets, concentric corners (26/14). System colours mark status: gray posted, green scheduled, orange being made, blue idea picked, red needs idea. No ui-ux-pro-max.
+- **Calendar tab:** a month grid where each post day is a round cover of its video, ringed in its status colour, with a check once posted or scheduled; an empty slot is a dashed red +. Tapping a day slides a glass card into view with the preview, date, time, goal and hook, plus Pick or Swap idea. A legend sits under the grid.
 - **Glass:** the real **Liquid Glass UI** components (MIT, bilalgursen/liquid-glass), copied verbatim into `planner-proto/src/components/liquid-glass/`. Used: `GlassTabs` (tab bar and segment controls), `GlassButton`, `GlassDialog` (sheets), `GlassSlideToConfirm` (reuse a resting video), `GlassToaster`.
   - The lag on their docs site comes from many live demos on one page. Here the glass sits only on controls, nothing is `live`, and a scroll-edge fade keeps content from moving under the tab bar.
   - Measured: 62 fps when scrolling, about 1 draw a second when idle.

@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import './index.css'
-import { GlassButton, GlassTabs, GlassSlideToConfirm } from '@/components/liquid-glass'
+import { GlassButton, GlassCard, GlassTabs, GlassSlideToConfirm } from '@/components/liquid-glass'
 import { sweepPage } from '@/components/liquid-glass/glass-sweep'
 import { GlassDialog, GlassDialogContent, GlassDialogTitle, GlassDialogDescription } from '@/components/liquid-glass/glass-dialog'
 import { createToaster, GlassToaster } from '@/components/liquid-glass/glass-toast'
@@ -13,7 +13,7 @@ type Stage = 'TOFU' | 'MOFU' | 'BOFU'
 type Video = { id: string; name: string; used: string; run: string }
 type Set = { id: string; name: string; state: 'progress' | 'broken' | 'done' | 'todo'; note: string }
 type Idea = { id: string; stage: Stage; hook: string; status: 'new' | 'picked' | 'used' | 'parked' | 'dropped' }
-type Slot = { i: number; at: string; stage: Stage; type: string; idea: string; status: 'scheduled' | 'building' | 'planned' | 'open' }
+type Slot = { i: number; at: string; stage: Stage; type: string; idea: string; status: 'posted' | 'scheduled' | 'building' | 'planned' | 'open' }
 type Data = { videos: Video[]; drive: Set[]; ideas: Idea[]; slots: Slot[] }
 const SEED: Data = {
   videos: [
@@ -40,6 +40,7 @@ const SEED: Data = {
     ['I-032', 'BOFU', 'You have the audience. Not the time to build.', 'new'], ['I-035', 'TOFU', 'Broad teaching gets views. A narrow skill gets buyers.', 'new'],
   ] as const).map(([id, stage, hook, status]) => ({ id, stage, hook, status })) as Idea[],
   slots: ([
+    ['2026-12-07T18:00', 'TOFU', 'Reel', 'michelin_gen', 'posted'], ['2026-12-09T12:30', 'MOFU', 'Reel', 'forty_hours_sells', 'posted'], ['2026-12-10T12:30', 'TOFU', 'Reel', 'monkey_jar', 'posted'],
     ['2026-12-14T14:00', 'TOFU', 'Reel', 'wrong_views', 'scheduled'], ['2026-12-16T12:30', 'TOFU', 'Reel', 'I-023', 'building'],
     ['2026-12-17T12:30', 'MOFU', 'Carousel', '', 'open'], ['2026-12-21T14:00', 'BOFU', 'Reel', 'I-010', 'planned'],
     ['2026-12-23T12:30', 'TOFU', 'Reel', 'I-011', 'planned'], ['2026-12-24T12:30', 'BOFU', 'Reel', 'I-012', 'planned'],
@@ -67,7 +68,8 @@ const PREVIEW: Record<string, string> = {
   hormozi: M + 'aa821f72-d3a1-4c28-8e13-c2e0dbb1edee/monkey_jar_deepvoice_1080p.mp4', psych: M + '2f991a14-7c4f-4551-8f64-af21ff513ce5/wrong_views_newvoice_1080p.mp4',
   stop: M + '9fc1631b-f0e3-4f15-9ec1-786774de2a13/free_value_1080p.mp4',
 }
-const RUN_TPL: Record<string, string> = { wrong_views: 'psych', 'I-023': 'stop' }
+const RUN_TPL: Record<string, string> = { wrong_views: 'psych', 'I-023': 'stop', michelin_gen: 'gen', forty_hours_sells: 'sells', monkey_jar: 'hormozi' }
+const ST: Record<Slot['status'], { c: string; label: string }> = { posted: { c: 'var(--gray)', label: 'Posted' }, scheduled: { c: 'var(--green)', label: 'Scheduled' }, building: { c: 'var(--orange)', label: 'Being made' }, planned: { c: 'var(--blue)', label: 'Idea picked' }, open: { c: 'var(--red)', label: 'Needs idea' } }
 
 /* ---------- plain words + HIG system colours (dark) ---------- */
 const GOAL: Record<Stage, { name: string; c: string; icon: string }> = {
@@ -95,6 +97,7 @@ function Preview({ tpl, w, r, play, label }: { tpl?: string; w: number; r: numbe
   </div>
 }
 const StatusIcon = ({ s }: { s: Slot }) => ({
+  posted: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--fill)' }}><I d={IC.check} s={15} w={2.8} /></span>,
   scheduled: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--green)' }}><I d={IC.check} s={15} w={2.8} c="#000" /></span>,
   building: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--orange)' }}><I d={IC.hammer} s={14} w={2.4} c="#000" /></span>,
   planned: <span className="grid size-7 place-items-center rounded-full" style={{ background: 'var(--fill)' }}><I d={IC.bulb} s={15} w={2.2} /></span>,
@@ -103,7 +106,8 @@ const StatusIcon = ({ s }: { s: Slot }) => ({
 const Section = ({ children }: { children: ReactNode }) => <h2 className="t-title3 mx-4 mt-8 mb-3">{children}</h2>
 
 const TABS = [
-  { value: 'next', label: 'Up next', icon: IC.cal },
+  { value: 'next', label: 'Up next', icon: 'M12 2v2M12 20v2M2 12h2M20 12h2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
+  { value: 'cal', label: 'Calendar', icon: IC.cal },
   { value: 'templates', label: 'Templates', icon: IC.play },
   { value: 'ideas', label: 'Ideas', icon: IC.bulb },
 ] as const
@@ -111,9 +115,12 @@ type Tab = (typeof TABS)[number]['value']
 
 /* ---------- app ---------- */
 function App() {
-  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan4') || 'null') || structuredClone(SEED))
+  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan5') || 'null') || structuredClone(SEED))
   const [tab, setTabRaw] = useState<Tab>('next')
   const [goal, setGoal] = useState<'All' | Stage>('All')
+  const [month, setMonth] = useState('2026-12')
+  const [day, setDay] = useState(-1)
+  useEffect(() => { if (day >= 0) requestAnimationFrame(() => document.getElementById('daycard')?.scrollIntoView({ behavior: 'smooth', block: 'center' })) }, [day])
   const [sheet, setSheet] = useState<null | { kind: 'post' | 'idea' | 'video' | 'drive'; id: string | number }>(null)
   const idea = (id: string) => S.ideas.find(x => x.id === id)
   const tplOf = (s: Slot) => RUN_TPL[s.idea] ?? (idea(s.idea) ? ranked(idea(s.idea)!, S.videos)[0].v.id : undefined)
@@ -128,7 +135,7 @@ function App() {
     document.startViewTransition ? document.startViewTransition(go) : go() }
   /* every save: a toast; big saves (scheduling) also turn the page with the kit's sweep */
   const commit = (fn: (d: Data) => void, msg: string, sub: string, at?: { x: number; y: number }) => {
-    const d = structuredClone(S); fn(d); localStorage.setItem('lbplan4', JSON.stringify(d))
+    const d = structuredClone(S); fn(d); localStorage.setItem('lbplan5', JSON.stringify(d))
     const apply = () => flushSync(() => { setS(d); setSheet(null) })
     const swept = at && sweepPage({ at, from: 'center', colors: ['#003a80', '#0a84ff', '#5ac8fa', '#d6ecff'], work: new Promise(r => setTimeout(r, 350)), change: apply })
     if (!swept) apply()
@@ -167,6 +174,7 @@ function App() {
             <div className="mt-1.5 flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ background: GOAL[s.stage].c }} /><span className="t-cap l2 truncate">{s.type === 'Carousel' ? 'Carousel' : idea(s.idea)?.hook ?? (s.idea || 'Open')}</span></div>
           </button> })}</div>
       </> },
+    cal: () => Calendar(),
     templates: () => <>
       <Section>Ready</Section>
       {ready.length ? <div className="mx-4 grid grid-cols-2 gap-3">{ready.map(v => <div key={v.id}>{TplCard({ v })}</div>)}</div>
@@ -189,6 +197,42 @@ function App() {
         {parked.length > 0 && <><Section>Parked</Section><div className="group mx-4">{parked.map(i => <button key={i.id} className="cell" onClick={() => setSheet({ kind: 'idea', id: i.id })}><span className="t-body min-w-0 flex-1 truncate">{i.hook}</span><I d={IC.chev} s={16} c="var(--label3)" /></button>)}</div></>}
       </> },
   }
+  function Calendar() {
+    const months = [{ value: '2026-12', label: 'December' }, { value: '2027-01', label: 'January' }]
+    const [y, m] = month.split('-').map(Number), first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, n = new Date(y, m, 0).getDate()
+    const byDay: Record<number, Slot> = {}; S.slots.forEach(s => { const d = D(s.at); if (d.getFullYear() === y && d.getMonth() === m - 1) byDay[d.getDate()] = s })
+    const sel = S.slots.find(s => s.i === day) ?? null, st = sel && ST[sel.status], t = sel && sel.type === 'Reel' ? tplOf(sel) : undefined, si = sel && idea(sel.idea)
+    return <>
+      <div className="mx-4 mt-1 flex justify-center"><GlassTabs aria-label="Month" size="sm" value={month} onValueChange={v => { setMonth(v); setDay(-1) }} options={months} /></div>
+      <div className="mx-4 mt-4 grid grid-cols-7 text-center t-cap2 font-semibold l3">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
+      <div className="mx-4 mt-1 grid grid-cols-7 gap-y-0.5">
+        {Array.from({ length: lead }, (_, i) => <span key={'x' + i} />)}
+        {Array.from({ length: n }, (_, k) => { const d = k + 1, s = byDay[d], isToday = y === TODAY.getFullYear() && m - 1 === TODAY.getMonth() && d === TODAY.getDate(), on = s && s.i === day
+          const tp = s && s.type === 'Reel' ? tplOf(s) : undefined, c = s && ST[s.status].c
+          return <button key={d} disabled={!s} onClick={() => setDay(on ? -1 : s!.i)} className="press relative flex h-[58px] flex-col items-center justify-start gap-1 rounded-[16px] pt-1 transition-colors" style={{ background: on ? 'var(--bg3)' : undefined }}>
+            <span className={`t-foot grid size-6 place-items-center rounded-full ${s ? 'font-semibold' : 'l3'}`} style={isToday ? { background: 'var(--blue)', color: '#fff' } : undefined}>{d}</span>
+            {s && <span className="relative grid size-[30px] place-items-center rounded-full" style={{ boxShadow: `0 0 0 2px ${c}`, border: s.status === 'open' ? `1.5px dashed ${c}` : undefined }}>
+              {tp && PREVIEW[tp] ? <video className="thumb size-[26px] rounded-full" src={PREVIEW[tp] + '#t=3'} muted playsInline preload="metadata" />
+                : <span style={{ color: c }}><I d={s.type === 'Carousel' ? 'M4 6h12v12H4zM8 3h12v12' : IC.plus} s={14} w={2.4} /></span>}
+              {(s.status === 'scheduled' || s.status === 'posted') && <span className="absolute -right-1 -bottom-1 grid size-3.5 place-items-center rounded-full" style={{ background: c }}><I d={IC.check} s={9} w={3.5} c="#000" /></span>}
+            </span>}
+          </button> })}
+      </div>
+      <div className="mx-4 mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1">{(['posted', 'scheduled', 'building', 'planned', 'open'] as const).map(k => <span key={k} className="t-cap2 l2 flex items-center gap-1"><span className="size-2 rounded-full" style={{ background: ST[k].c }} />{ST[k].label}</span>)}</div>
+      {sel && <div key={sel.i} id="daycard" className="rise relative mx-4 mt-5 overflow-hidden rounded-[30px]">
+        {t && <video aria-hidden className="absolute inset-0 size-full scale-150 object-cover opacity-70 blur-2xl" src={PREVIEW[t] + '#t=3'} muted playsInline preload="metadata" />}
+        <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, ${GOAL[sel.stage].c} 45%, transparent), transparent 60%)` }} />
+        <div className="relative p-3"><GlassCard className="flex gap-3 rounded-[26px] p-3" tint={0.35} blur={14}>
+          <Preview tpl={t} w={96} r={14} play />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <span className="t-foot font-semibold" style={{ color: st!.c }}>{st!.label}</span>
+            <span className="t-title3 mt-0.5">{fmt(D(sel.at))}</span><span className="t-foot l2">{time(D(sel.at))} · <GoalPill s={sel.stage} /></span>
+            <span className="t-sub mt-2 line-clamp-3">{sel.type === 'Carousel' ? 'Carousel · made in Canva' : si?.hook ?? (sel.idea ? sel.idea.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : 'No idea yet')}</span>
+            <span className="flex-1" />
+            {(sel.status === 'open' || sel.status === 'planned') && sel.type === 'Reel' && <GlassButton material="tinted" size="sm" className="mt-2 self-start bg-[var(--blue)] text-white" onClick={() => setSheet({ kind: 'post', id: sel.i })}>{si ? 'Swap idea' : 'Pick idea'}</GlassButton>}
+          </div></GlassCard></div></div>}
+      {!sel && <p className="t-sub l3 mt-6 text-center">Tap a day</p>}
+    </> }
   function TplCard({ v, i = 0 }: { v: Video; i?: number }) { const r = rest(v), C = 2 * Math.PI * 9
     return <button onClick={() => setSheet({ kind: 'video', id: v.id })} className="press rise text-left" style={{ animationDelay: i * 40 + 'ms' }}>
       <Preview tpl={v.id} w={(Math.min(innerWidth, 440) - 44) / 2} r={22} play={!r.left} label={<div className="flex items-end justify-between gap-2"><span className="t-head truncate">{v.name}</span>
@@ -234,12 +278,12 @@ function App() {
     <main className="scroll fixed inset-0 overflow-y-auto pt-[calc(env(safe-area-inset-top)+8px)] pb-36">
       <div className="mx-auto max-w-[440px]">
         <div className="mx-4 flex items-end justify-between"><h1 className="t-large">{TABS.find(t => t.value === tab)!.label}</h1>
-          <button className="t-body mb-1.5 min-h-11 text-[var(--blue)]" onClick={() => { localStorage.removeItem('lbplan4'); setS(structuredClone(SEED)); toaster('Demo reset') }}>Reset</button></div>
+          <button className="t-body mb-1.5 min-h-11 text-[var(--blue)]" onClick={() => { localStorage.removeItem('lbplan5'); setS(structuredClone(SEED)); toaster('Demo reset') }}>Reset</button></div>
         {screens[tab]()}
       </div>
     </main>
     <nav className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex justify-center">
-      <GlassTabs aria-label="Sections" size="lg" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <span className="flex w-16 flex-col items-center gap-0.5 text-[10px] leading-none font-semibold"><I d={t.icon} s={22} />{t.label}</span> }))} />
+      <GlassTabs aria-label="Sections" size="lg" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <span className="flex w-[52px] flex-col items-center gap-0.5 text-[10px] leading-none font-semibold"><I d={t.icon} s={22} />{t.label}</span> }))} />
     </nav>
     <GlassDialog open={!!sheet} onOpenChange={o => { if (!o) setSheet(null) }}>
       <GlassDialogContent className="w-[min(400px,calc(100vw-24px))]">
