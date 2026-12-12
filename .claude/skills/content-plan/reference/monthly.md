@@ -25,7 +25,7 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 
 ## Type rules
 - **Reel:** about 30-45 s, one template group, built with `/gen`. Real screenshots go in as assets (comment proof: blur handles, log the URL).
-- **Carousel (rare):** PostZen `postType: "carousel"`, 2-10 images. 6-8 slides in Canva with the brand kit (red #E10600, handle launch.back). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
+- **Carousel (rare):** PostZen `postType: "carousel"`, 2-10 images. 6-8 slides built by `/gen` carousel mode (`gen/reference/carousel.md`). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
 - **Not in the schedule (needs the user's OK):** Stories.
 - **Trial reels:** PostZen `trialParams` on public accounts. Eligibility unclear (200 vs 1,000 followers). Check before using.
 
@@ -33,7 +33,7 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 1. Read last cycle's Review table and the Experiment log in `research.md`.
 2. Keep the roles. Change the stage mix, a hook formula or a type only if the data says so (rule in the audit). Say what changed and why.
 3. Check the 80% reels rule and the capacity check.
-4. Fill working ideas from the strategy doc's idea bank and the last briefs. Leave blank rows blank.
+4. Suggest working ideas from the idea bank and the last briefs: set those bank rows to `suggested (proposed <slot>)`, never `picked` (only the user picks). Leave blank rows blank.
 5. Check the slots in `GET /posts`; skip taken ones.
 
 ## Review (fill each Monday)

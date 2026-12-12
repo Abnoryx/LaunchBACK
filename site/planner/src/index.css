@@ -228,13 +228,26 @@ html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFon
 .cell:active,.press:active{filter:brightness(1.35)}
 .press{transition:transform .2s cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
 .thumb{background:#111;object-fit:cover;display:block}
-.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll>*{scroll-snap-align:start;flex:none}
-/* page change: the screen slides and fades (View Transitions) */
-main{view-transition-name:page}
-::view-transition-old(page){animation:page-out .18s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(page){animation:page-in .32s cubic-bezier(.23,1,.32,1) both}
+.hscroll{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll>*{scroll-snap-align:start;flex:none}
+/* morphs (View Transitions). Names are on only for the change that wants them (html[data-vt]) */
+html[data-vt=tab] main{view-transition-name:page}
+html[data-vt=tab]::view-transition-old(page){animation:page-out .18s cubic-bezier(.4,0,1,1) both}
+html[data-vt=tab]::view-transition-new(page){animation:page-in .32s cubic-bezier(.23,1,.32,1) both}
+html[data-vt=list] .vt-list,html[data-vt=day] .vt-day{view-transition-name:var(--vt)}
+html[data-vt=day] .vt-day[style*=cover],html[data-vt=hero] [data-hero]{view-transition-class:cover}
+html[data-vt=hero] [data-hero]{view-transition-name:hero}
+html[data-vt=month] .vt-month{view-transition-name:grid}
+html[data-vt=month]::view-transition-old(grid){animation:page-out .2s cubic-bezier(.4,0,1,1) both}
+html[data-vt=month]::view-transition-new(grid){animation:page-in .36s cubic-bezier(.23,1,.32,1) both}
+html[data-vt]::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+html[data-vt]::view-transition-old(*.cover),html[data-vt]::view-transition-new(*.cover){height:100%;object-fit:cover;border-radius:inherit}
+html[data-vt]::view-transition-group(*.cover){overflow:clip;border-radius:16px}
+html[data-vt=hero]::view-transition-group(hero){animation-duration:.55s;z-index:10}
+/* no visible scrollbars (iOS); rows scroll sideways only */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+.hscroll{overflow-y:hidden;overscroll-behavior-x:contain}
 @keyframes page-out{to{opacity:0;transform:translateX(calc(var(--dir,1) * -24px))}}
 @keyframes page-in{from{opacity:0;transform:translateX(calc(var(--dir,1) * 24px))}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .rise{animation:rise .45s cubic-bezier(.23,1,.32,1) both}
-@media (prefers-reduced-motion:reduce){::view-transition-old(page),::view-transition-new(page),.rise{animation:none}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),.rise{animation:none!important}}

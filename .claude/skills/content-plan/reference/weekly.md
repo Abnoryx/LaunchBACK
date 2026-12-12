@@ -14,9 +14,9 @@ Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after
    - Outlier search covers Reels/TikTok only. For a rare carousel slot, borrow topic and hook from reel outliers.
 4. **Optional (max 1):** `vidiq_watch_shortform_content` (10 credits) on the single best example.
 5. **Generate a pool of about 15 ideas** (5 per stage: TOFU, MOFU, BOFU), not just the slot's idea. Default type = reel. Each idea: hook (9 words or fewer), core message, why now (outlier URL, views x median, or the bank/Playbook source), CTA, proof source. Don't repeat a hook already in the bank.
-6. **Rank and pick:** mark a recommended idea for each open slot (this week + pre-brief). The rest stay in the pool.
+6. **Rank and suggest:** mark a recommended idea for each open slot (this week + pre-brief). The rest stay in the pool. Never mark anything `picked`: only the user does.
 7. **Check against the rules:** ICP words in the hook, no "make money online" bait, claims backed (comments are signals; tests and purchases are stronger evidence), no money terms or rev share, proof rule met, no promise of results.
-8. **Write the bank:** append all new ideas to `content/ideas/bank.md` with status `new`; set recommended ones to `suggested`. Never delete rows.
+8. **Write the bank:** append all new ideas to `content/ideas/bank.md` with status `new`; set recommended ones to `suggested (proposed <slot>)`. Never delete rows.
 9. **Send the brief:** a short table of the picks per slot, the full pool linked. The user picks; nothing is built before that.
 
 ## Idea bank (`content/ideas/bank.md`)
@@ -25,7 +25,7 @@ Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after
 | ID | I-001, I-002, ... never reused |
 | Stage / Type | TOFU, MOFU, BOFU / Reel (default) or Carousel (rare, 80% reels rule) |
 | Hook, Message, CTA, Evidence | as in step 5 |
-| Status | `new` (generated) → `suggested` (recommended for a slot) → `picked` (user chose, slot assigned) → `used` (posted) · `saved` (user likes it, keep for later) · `dropped` (user said no) |
+| Status | `new` (generated) → `suggested` (recommended for a slot) → `picked` (only the user sets this: chat or Planner) → `used` (posted) · `saved` (user likes it, keep for later) · `dropped` (user said no) |
 | Added / Source | date and brief file |
 - **User marks:** "pick X", "save Y", "drop Z". Ideas the user likes but doesn't pick this week become `saved`.
 - **Reuse first:** each brief starts from `saved` ideas (and good `new` ones) that fit an open slot. Refresh the evidence if it's over 4 weeks old. Reuse saves credits.
@@ -33,7 +33,7 @@ Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after
 
 ## After the pick
 - Reel: `/gen` flow from step C onward (idea already chosen).
-- Rare carousel: slide copy in a code block, then Canva, then the user's yes.
+- Rare carousel: slide copy in a code block, then `/gen` carousel mode, then the user's yes.
 - Captions: write with vidIQ with the funnel-specific ask: "Write an Instagram caption for a {stage} {type}: hook under 125 chars in the ICP's words, 3-5 niche hashtags, CTA {CTA}, first comment as a question."
 - Log picks with `python3 -m gen.learn pick <run>` for reels. Set the bank row to `picked`, then `used` after posting.
 
