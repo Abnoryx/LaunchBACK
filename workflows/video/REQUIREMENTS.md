@@ -5,6 +5,8 @@ These rules came from the user; dates are when each was said. Keep this file cur
 ## Before anything
 - Read every rule and instruction properly before acting: CLAUDE.md, this file, HANDOFF.md, the skill's SKILL.md and the reference file for the step. Re-check the rule for each step, not from memory (12-12). Example of the miss: after approval of the round-1 540p the next step is the full-res final, not an Edit Lab.
 
+- When the user asks for the full-res render, every scene is approved: go straight to full-res, then publish every scene to the library as `approved` (no Edit Lab, no draft by the SSIM bar) (12-12).
+
 ## Talking to the user
 - Short, plain and structured: bullets or tables, no jargon walls, no thinking out loud (11-22, 12-05). The user is often on a phone.
 - End every reply with a short status block: what is happening now, what waits on the user, and what's next (11-21).
