@@ -49,6 +49,6 @@ export async function POST(req: Request) {
     ...(next.status !== t.status ? [{ path: STATUS, content: next.status }] : []),
     ...Object.keys(next.cal).filter(f => next.cal[f] !== t.cal[f]).map(f => ({ path: f, content: next.cal[f] })),
   ]
-  try { await commit(changes, `planner: ${msg}`) } catch (e) { return NextResponse.json({ error: String(e) }, { status: 502 }) }
+  try { await commit(changes, `planner: ${msg}`) } catch (e) { console.error(e); return NextResponse.json({ error: 'GitHub refused the save (someone may have saved at the same time). Reopen the Planner and try again.' }, { status: 502 }) }
   return NextResponse.json(view(next))
 }

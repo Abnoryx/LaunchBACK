@@ -29,6 +29,7 @@ export default function Home() {
         <button role="tab" className={tab === 'shots' ? 'on' : ''} onClick={() => setTab('shots')}>Shots ({shots.length})</button>
         <button role="tab" className={tab === 'assets' ? 'on' : ''} onClick={() => setTab('assets')}>Assets ({assets.length})</button>
         <button className="btn" onClick={load} disabled={busy}>{busy ? '…' : 'Refresh'}</button>
+        <a className="btn" href="/planner">Planner</a>
       </div>
     </header>
     <input type="search" aria-label="Search" placeholder="Search…" value={q} onChange={e => setQ(e.target.value)} />

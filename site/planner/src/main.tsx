@@ -7,68 +7,41 @@ import { sweepPage, sweepFrom, pullPage, SWEEP } from '@/components/liquid-glass
 import { GlassDialog, GlassDialogContent, GlassDialogTitle, GlassDialogDescription } from '@/components/liquid-glass/glass-dialog'
 import { createToaster, GlassToaster } from '@/components/liquid-glass/glass-toast'
 
-/* ---------- demo data: real repo state, Fri 11 Dec 2026 ---------- */
-const TODAY = new Date('2026-12-11T12:00:00'), COOL = 30
+/* ---------- live data: GET /api/planner (repo state, read from main) ---------- */
+let TODAY = new Date()
+const COOL = 30
 type Stage = 'TOFU' | 'MOFU' | 'BOFU'
-type Video = { id: string; name: string; used: string; run: string }
-type Set = { id: string; name: string; state: 'progress' | 'broken' | 'done' | 'todo'; note: string }
-type Idea = { id: string; stage: Stage; hook: string; status: 'new' | 'picked' | 'used' | 'parked' | 'dropped' }
-type Slot = { i: number; at: string; stage: Stage; type: string; idea: string; status: 'posted' | 'scheduled' | 'building' | 'planned' | 'open' }
+type Video = { id: string; name: string; used: string; run: string; preview: string; early: boolean }
+type Set = { id: string; name: string; state: 'progress' | 'broken' | 'done' | 'todo'; note: string; next?: boolean }
+type Idea = { id: string; stage: Stage; type: string; hook: string; status: 'new' | 'picked' | 'used' | 'parked' | 'dropped' }
+type Slot = { i: number; key: string; file: string; at: string; stage: Stage; type: string; idea: string; run: string; text: string; status: 'posted' | 'scheduled' | 'building' | 'planned' | 'open' }
 type Data = { videos: Video[]; drive: Set[]; ideas: Idea[]; slots: Slot[] }
-const SEED: Data = {
-  videos: [
-    { id: 'gen', name: 'Gen', used: '2026-11-25', run: 'michelin_gen' },
-    { id: 'sells', name: 'Sells', used: '2026-11-30', run: 'forty_hours_sells' },
-    { id: 'hormozi', name: 'Hormozi', used: '2026-12-01', run: 'monkey_jar' },
-    { id: 'psych', name: 'Psychology Trick', used: '2026-12-07', run: 'wrong_views' },
-    { id: 'stop', name: 'Stop', used: '2026-12-08', run: 'free_value' },
-  ],
-  drive: [
-    { id: 'brands', name: 'Brands Are Beliefs', state: 'progress', note: 'Being built · step 2 of 5' },
-    { id: 'biz', name: "Your Business Doesn't Need You", state: 'broken', note: 'Zip is broken: only 48 of 108 files came through. Re-upload it to Drive.' },
-    { id: 'noupfront', name: 'No Upfront Payment = No Project', state: 'done', note: 'Built. Add it so /gen can use it.' },
-  ],
-  ideas: ([
-    ['I-010', 'BOFU', 'What happens when you DM BUILD', 'picked'], ['I-011', 'TOFU', 'Why your most-saved post sold nothing', 'picked'],
-    ['I-012', 'BOFU', "Who we build with, and who we don't", 'picked'], ['I-014', 'BOFU', 'Why your first product should be small', 'picked'],
-    ['I-015', 'TOFU', 'Your 2027 product is already in your comments', 'picked'], ['I-016', 'MOFU', 'Validate before you build: 3 tests in 48 hours', 'picked'],
-    ['I-023', 'TOFU', "Free value built your audience. It won't pay you.", 'used'], ['I-004', 'MOFU', "Praise doesn't pay. Questions do.", 'new'],
-    ['I-005', 'TOFU', 'Stop reading your likes. Read your questions.', 'new'], ['I-006', 'TOFU', 'Your most-asked question is a course outline', 'new'],
-    ['I-009', 'MOFU', 'Reading one comment section in 60 seconds', 'new'], ['I-018', 'TOFU', "You already wrote your course. It's in your DMs.", 'new'],
-    ['I-024', 'TOFU', 'Your comments are demand. You have no supply.', 'new'], ['I-025', 'MOFU', "One comment says 'fire'. One asks 'how?'", 'new'],
-    ['I-027', 'MOFU', "Count your questions for 7 days. Here's how.", 'new'], ['I-030', 'BOFU', "You teach. We build. Here's the split.", 'new'],
-    ['I-032', 'BOFU', 'You have the audience. Not the time to build.', 'new'], ['I-035', 'TOFU', 'Broad teaching gets views. A narrow skill gets buyers.', 'new'],
-  ] as const).map(([id, stage, hook, status]) => ({ id, stage, hook, status })) as Idea[],
-  slots: ([
-    ['2026-12-07T18:00', 'TOFU', 'Reel', 'michelin_gen', 'posted'], ['2026-12-09T12:30', 'MOFU', 'Reel', 'forty_hours_sells', 'posted'], ['2026-12-10T12:30', 'TOFU', 'Reel', 'monkey_jar', 'posted'],
-    ['2026-12-14T14:00', 'TOFU', 'Reel', 'wrong_views', 'scheduled'], ['2026-12-16T12:30', 'TOFU', 'Reel', 'I-023', 'building'],
-    ['2026-12-17T12:30', 'MOFU', 'Carousel', '', 'open'], ['2026-12-21T14:00', 'BOFU', 'Reel', 'I-010', 'planned'],
-    ['2026-12-23T12:30', 'TOFU', 'Reel', 'I-011', 'planned'], ['2026-12-24T12:30', 'BOFU', 'Reel', 'I-012', 'planned'],
-    ['2026-12-28T14:00', 'MOFU', 'Carousel', '', 'open'], ['2026-12-30T12:30', 'BOFU', 'Reel', 'I-014', 'planned'],
-    ['2026-12-31T12:30', 'TOFU', 'Reel', 'I-015', 'planned'], ['2027-01-04T14:00', 'MOFU', 'Reel', 'I-016', 'planned'],
-    ['2027-01-06T12:30', 'TOFU', 'Reel', '', 'open'], ['2027-01-07T12:30', 'BOFU', 'Reel', '', 'open'],
-    ['2027-01-13T12:30', 'TOFU', 'Reel', '', 'open'], ['2027-01-14T12:30', 'TOFU', 'Reel', '', 'open'],
-  ] as const).map(([at, stage, type, idea, status], i) => ({ i, at, stage, type, idea, status })) as Slot[],
+type Payload = Omit<Data, 'slots'> & { today: string; slots: Omit<Slot, 'i'>[]; scores: Record<string, Record<string, number>>; runTpl: Record<string, string> }
+let PREVIEW: Record<string, string> = {}, RUN_TPL: Record<string, string> = {}, SCORES: Payload['scores'] = {}
+/** Takes a payload in: the module lookups first, then the data React keeps. */
+function adopt(p: Payload): Data {
+  TODAY = new Date(p.today + 'T12:00:00'); RUN_TPL = p.runTpl; SCORES = p.scores
+  PREVIEW = Object.fromEntries(p.videos.filter(v => v.preview).map(v => [v.id, v.preview]))
+  return { videos: p.videos, drive: p.drive, ideas: p.ideas, slots: p.slots.map((s, i) => ({ ...s, i })) }
+}
+async function api(body?: object): Promise<Payload> {
+  const r = await fetch('/api/planner', body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' })
+  if (r.status === 401) { location.href = '/login'; throw new Error('Log in again') }
+  const j = await r.json().catch(() => ({ error: 'No answer from the server' }))
+  if (!r.ok || j.error) throw new Error(j.error || 'Save failed')
+  return j
 }
 
 /* ---------- helpers ---------- */
 const D = (s: string) => new Date(s.length > 10 ? s : s + 'T12:00:00')
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 const time = (d: Date) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
-const rest = (v: Video) => { const r = Math.round((+TODAY - +D(v.used)) / 864e5); return { r: Math.min(r, COOL), left: Math.max(COOL - r, 0), free: new Date(+D(v.used) + COOL * 864e5) } }
-/* demo match score (the real one = gen.groups fit + stage mood, written by each session) */
-const score = (idea: Idea, v: Video) => { let h = 7; for (const c of idea.id + v.id) h = (h * 31 + c.charCodeAt(0)) % 997; return 58 + (h % 40) }
-const ranked = (idea: Idea, vs: Video[]) => vs.map(v => ({ v, s: score(idea, v), rs: rest(v) })).sort((a, b) => b.s - a.s)
+const rest = (v: Video) => { const r = v.early ? COOL : Math.round((+TODAY - +D(v.used)) / 864e5); return { r: Math.min(r, COOL), left: Math.max(COOL - r, 0), free: new Date(+D(v.used) + COOL * 864e5) } }
+/* match score: written by /gen sessions into planner_status.json. No score = no fit shown; templates then go soonest-free first */
+const score = (idea: Idea, v: Video): number | undefined => SCORES[idea.id]?.[v.id]
+const ranked = (idea: Idea, vs: Video[]) => vs.map(v => ({ v, s: score(idea, v), rs: rest(v) })).sort((a, b) => (b.s ?? -1) - (a.s ?? -1) || +a.rs.free - +b.rs.free)
 const toaster = createToaster()
 
-/* ---------- real previews: the reel each template last made (PostZen, loaded at runtime, never in git) ---------- */
-const M = 'https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/'
-const PREVIEW: Record<string, string> = {
-  gen: M + '98d6ff26-70cc-450c-a0bb-da7dba67766a/michelin_newvoice_1080p.mp4', sells: M + '12db4350-5faa-48b0-9f5b-6e4d1ca67383/forty_hours_newvoice_1080p.mp4',
-  hormozi: M + 'aa821f72-d3a1-4c28-8e13-c2e0dbb1edee/monkey_jar_deepvoice_1080p.mp4', psych: M + '2f991a14-7c4f-4551-8f64-af21ff513ce5/wrong_views_newvoice_1080p.mp4',
-  stop: M + '9fc1631b-f0e3-4f15-9ec1-786774de2a13/free_value_1080p.mp4',
-}
-const RUN_TPL: Record<string, string> = { wrong_views: 'psych', 'I-023': 'stop', michelin_gen: 'gen', forty_hours_sells: 'sells', monkey_jar: 'hormozi' }
 const ST: Record<Slot['status'], { c: string; label: string }> = { posted: { c: 'var(--gray)', label: 'Posted' }, scheduled: { c: 'var(--green)', label: 'Scheduled' }, building: { c: 'var(--orange)', label: 'Being made' }, planned: { c: 'var(--blue)', label: 'Idea picked' }, open: { c: 'var(--red)', label: 'Needs idea' } }
 
 /* ---------- plain words + HIG system colours (dark) ---------- */
@@ -77,7 +50,7 @@ const GOAL: Record<Stage, { name: string; c: string; icon: string }> = {
   MOFU: { name: 'Trust', c: 'var(--orange)', icon: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z' },
   BOFU: { name: 'Sell', c: 'var(--indigo)', icon: 'M4 5h16v11H8l-4 4z' },
 }
-const fit = (n: number) => (n >= 90 ? 3 : n >= 75 ? 2 : 1)
+const fit = (n: number): 1 | 2 | 3 => (n >= 90 ? 3 : n >= 75 ? 2 : 1)
 const until = (d: Date) => { const n = Math.round((+d - +TODAY) / 864e5); return n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} days` }
 
 /* ---------- pieces ---------- */
@@ -89,8 +62,8 @@ const STEP = { open: 0, planned: 2, building: 3, scheduled: 4, posted: 4 } as co
 const Steps = ({ s, labels }: { s: Slot; labels?: boolean }) => { const n = STEP[s.status], c = ST[s.status].c
   return <div className="flex gap-1" aria-label={`${n} of 4 steps done`}>{['Idea', 'Template', 'Made', 'Scheduled'].map((l, k) => <div key={l} className="flex-1">
     <div className="h-1 rounded-full" style={{ background: k < n ? c : 'var(--fill)' }} />{labels && <div className={`t-cap2 mt-1 ${k < n ? '' : 'l3'}`}>{l}</div>}</div>)}</div> }
-const fitWord = (n: number) => ['', 'OK fit', 'Good fit', 'Great fit'][fit(n)]
-const Fit = ({ n }: { n: number }) => <span className="inline-flex gap-0.5" aria-label={['', 'OK', 'Good', 'Great'][fit(n)] + ' fit'}>{[1, 2, 3].map(k => <span key={k} className="h-2.5 w-1 rounded-full" style={{ background: k <= fit(n) ? 'var(--green)' : 'var(--fill)' }} />)}</span>
+const fitWord = (n?: number) => n == null ? 'Soonest free' : ['', 'OK fit', 'Good fit', 'Great fit'][fit(n)]
+const Fit = ({ n }: { n?: number }) => n == null ? null : <span className="inline-flex gap-0.5" aria-label={['', 'OK', 'Good', 'Great'][fit(n)] + ' fit'}>{[1, 2, 3].map(k => <span key={k} className="h-2.5 w-1 rounded-full" style={{ background: k <= fit(n) ? 'var(--green)' : 'var(--fill)' }} />)}</span>
 
 /** A 9:16 preview. Paused on a frame until it is on screen and `play` is set. */
 function Preview({ tpl, w, r, play, label, hero, vt }: { tpl?: string; w: number; r: number; play?: boolean; label?: ReactNode; hero?: boolean; vt?: [string, string] }) {
@@ -134,11 +107,21 @@ function morph(kind: string, fn: () => void, ready?: () => boolean) {
 }
 
 /* ---------- app ---------- */
-function App() {
-  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan6') || 'null') || structuredClone(SEED))
+function Root() {
+  const [d, setD] = useState<Data | null>(null), [err, setErr] = useState('')
+  const load = () => { setErr(''); api().then(p => setD(adopt(p)), e => setErr(e.message)) }
+  useEffect(load, [])
+  if (d) return <App init={d} />
+  return <main className="grid min-h-dvh place-items-center p-8 text-center"><div>
+    <div className="t-large">Planner</div>
+    {err ? <><p className="t-sub l2 mt-2">Couldn't load: {err}</p><GlassButton size="lg" className="mt-4" onClick={load}>Try again</GlassButton></> : <p className="t-sub l2 mt-2">Reading the repo…</p>}
+  </div></main>
+}
+function App({ init }: { init: Data }) {
+  const [S, setS] = useState<Data>(init)
   const [tab, setTabRaw] = useState<Tab>('next')
   const [goal, setGoal] = useState<'All' | Stage>('All')
-  const [month, setMonth] = useState('2026-12')
+  const [month, setMonth] = useState(() => TODAY.toISOString().slice(0, 7))
   const [day, setDay] = useState(() => S.slots.find(s => D(s.at) > TODAY)?.i ?? -1)
   const heroSrc = useRef<HTMLElement | null>(null)
   const [sheet, setSheet] = useState<null | { kind: 'post' | 'idea' | 'video' | 'drive'; id: string | number }>(null)
@@ -147,8 +130,8 @@ function App() {
     const t = setTimeout(() => { const el = document.querySelector('[role=dialog] [role=slider]'); if (el) stop = pullPage(el, TURN.from) }, 400)
     return () => { clearTimeout(t); stop?.() } }, [sheet])
   const idea = (id: string) => S.ideas.find(x => x.id === id)
-  const hookOf = (s: Slot) => s.type === 'Carousel' ? 'Carousel · made in Canva' : idea(s.idea)?.hook ?? (s.idea ? s.idea.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : 'Needs an idea')
-  const tplOf = (s: Slot) => RUN_TPL[s.idea] ?? (idea(s.idea) ? ranked(idea(s.idea)!, S.videos)[0].v.id : undefined)
+  const hookOf = (s: Slot) => idea(s.idea)?.hook ?? (s.run ? s.run.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : s.type === 'Carousel' ? 'Carousel · needs an idea' : 'Needs an idea')
+  const tplOf = (s: Slot) => RUN_TPL[s.run] ?? (idea(s.idea) ? ranked(idea(s.idea)!, S.videos)[0].v.id : undefined)
   const ready = S.videos.filter(v => !rest(v).left), resting = S.videos.filter(v => rest(v).left).sort((a, b) => +rest(a).free - +rest(b).free)
   const future = S.slots.filter(s => D(s.at) > TODAY)
 
@@ -173,14 +156,15 @@ function App() {
     if (i >= 0) vt ? vt.finished.then(go) : go() }
   /* every save: a toast. Big saves turn the page with the kit's full wave (the reference site's own landing turn);
      small ones morph the list in place */
-  const commit = (fn: (d: Data) => void, msg: string, sub: string, el?: Element | null) => {
-    const d = structuredClone(S); fn(d); localStorage.setItem('lbplan6', JSON.stringify(d)); heroSrc.current = null
-    const apply = () => flushSync(() => { setS(d); setSheet(null) }), say = () => toaster(msg, { description: sub })
-    const work = new Promise<void>(r => setTimeout(r, SWEEP.gather))
-    if (el && sweepPage({ ...sweepFrom(el, TURN.from), under: null, colors: TURN.colors, tune: TURN.tune, work, change: apply })) { work.then(() => setTimeout(say, 1100)); return work }
-    morph('list', () => { setS(d); setSheet(null) }); say(); return Promise.resolve() }
-  const schedule = (slot: number, id: string, e: { currentTarget: Element }) => commit(d => { const s = d.slots[slot], old = d.ideas.find(x => x.id === s.idea); if (old?.status === 'picked') old.status = 'new'
-    d.slots.forEach(x => { if (x.idea === id) { x.idea = ''; x.status = 'open' } }); s.idea = id; s.status = 'planned'; d.ideas.find(x => x.id === id)!.status = 'picked' },
+  const commit = (body: object, msg: string, sub: string, el?: Element | null) => {
+    heroSrc.current = null
+    const saved = api(body).then(adopt), fail = (e: Error) => toaster('Not saved', { description: e.message })
+    const apply = (d: Data) => flushSync(() => { setS(d); setSheet(null) }), say = () => toaster(msg, { description: sub })
+    const work = Promise.all([saved, new Promise<void>(r => setTimeout(r, SWEEP.gather))])
+    if (el && sweepPage({ ...sweepFrom(el, TURN.from), under: null, colors: TURN.colors, tune: TURN.tune, work, change: () => saved.then(apply) })) { work.then(() => setTimeout(say, 1100), fail); return work }
+    const r = saved.then(d => { morph('list', () => { setS(d); setSheet(null) }); say() }, e => { fail(e); throw e }); r.catch(() => {}); return r }
+  const at = (s: Slot) => ({ file: s.file, key: s.key })
+  const schedule = (slot: number, id: string, e: { currentTarget: Element }) => commit({ action: 'schedule', ...at(S.slots[slot]), idea: id },
     'Scheduled', `${fmt(D(S.slots[slot].at))} · ${idea(id)!.hook}`, e.currentTarget)
 
   const screens: Record<Tab, () => ReactNode> = {
@@ -227,7 +211,7 @@ function App() {
       <div className="group mx-4" style={{ ['--inset' as string]: '60px' }}>{S.drive.map(d => { const c = { progress: 'var(--blue)', broken: 'var(--red)', done: 'var(--green)', todo: 'var(--gray)' }[d.state]
         return <button key={d.id} className="cell vt-list" style={{ '--vt': 'd-' + d.id } as CSSProperties} onClick={() => setSheet({ kind: 'drive', id: d.id })}>
           <span className="grid size-8 place-items-center rounded-[9px]" style={{ background: `color-mix(in srgb, ${c} 22%, transparent)`, color: c }}><I d={d.state === 'broken' ? IC.warn : d.state === 'done' ? IC.check : IC.folder} s={17} w={2.1} /></span>
-          <span className="min-w-0 flex-1"><span className="t-body block truncate">{d.name}</span><span className="t-foot l2 block">{{ progress: 'Being built · step 2 of 5', broken: 'Broken zip · re-upload', done: 'Built · tap to add', todo: 'Waiting' }[d.state]}</span></span><I d={IC.chev} s={16} c="var(--label3)" /></button> })}</div>
+          <span className="min-w-0 flex-1"><span className="t-body block truncate">{d.name}</span><span className="t-foot l2 block truncate">{d.next ? 'Up next for /rescene' : d.note}</span></span><I d={IC.chev} s={16} c="var(--label3)" /></button> })}</div>
     </>,
     ideas: () => { const spare = S.ideas.filter(i => i.status === 'new' && (goal === 'All' || i.stage === goal)), parked = S.ideas.filter(i => i.status === 'parked')
       return <>
@@ -240,7 +224,7 @@ function App() {
       </> },
   }
   function Calendar() {
-    const months = [{ value: '2026-12', label: 'December' }, { value: '2027-01', label: 'January' }]
+    const months = [...new Set(S.slots.map(s => s.at.slice(0, 7)))].sort().map(v => ({ value: v, label: new Date(v + '-15').toLocaleDateString('en-GB', { month: 'short' }) }))
     const [y, m] = month.split('-').map(Number), first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, n = new Date(y, m, 0).getDate()
     const byDay: Record<number, Slot> = {}; S.slots.forEach(s => { const d = D(s.at); if (d.getFullYear() === y && d.getMonth() === m - 1) byDay[d.getDate()] = s })
     const sel = S.slots.find(s => s.i === day) ?? null, st = sel && ST[sel.status], t = sel && sel.type === 'Reel' ? tplOf(sel) : undefined, si = sel && idea(sel.idea)
@@ -296,7 +280,7 @@ function App() {
         <Sub>{cur ? 'Swap for' : 'Ideas'}</Sub>
         <div className="group" style={{ ['--inset' as string]: '68px' }}>{pool.map(x => { const b = ranked(x, S.videos)[0]
           return <button key={x.id} className="cell" onClick={e => schedule(s.i, x.id, e)}><Preview tpl={b.v.id} w={40} r={10} /><span className="min-w-0 flex-1"><span className="t-sub block">{x.hook}</span><span className="mt-1 flex items-center gap-2"><Fit n={b.s} /><span className="t-cap l2">{fitWord(b.s)}: {b.v.name}</span></span></span></button> })}</div>
-        {cur && <GlassButton size="lg" className="mt-4 w-full text-[var(--red)]" onClick={e => commit(d => { const o = d.ideas.find(x => x.id === s.idea); if (o) o.status = 'new'; d.slots[s.i].idea = ''; d.slots[s.i].status = 'open' }, 'Idea removed', fmt(D(s.at)), e.currentTarget)}>Remove idea</GlassButton>}</> } }
+        {cur && <GlassButton size="lg" className="mt-4 w-full text-[var(--red)]" onClick={e => commit({ action: 'unschedule', ...at(s) }, 'Idea removed', fmt(D(s.at)), e.currentTarget)}>Remove idea</GlassButton>}</> } }
     if (sheet.kind === 'idea') { const x = idea(sheet.id as string)!, open = S.slots.filter(s => s.stage === x.stage && s.status === 'open' && s.type === 'Reel' && D(s.at) > TODAY), top = ranked(x, S.videos).slice(0, 3)
       return { t: x.hook, d: <GoalPill s={x.stage} />, body: <>
         <Sub>Best templates</Sub>
@@ -304,18 +288,16 @@ function App() {
         <Sub>Put it in a post</Sub>
         {open.length ? <div className="flex flex-wrap gap-2">{open.map(s => <GlassButton key={s.i} material="tinted" size="md" className="bg-[var(--blue)] text-white" onClick={e => schedule(s.i, x.id, e)}>{fmt(D(s.at))}</GlassButton>)}</div> : <span className="t-sub l2">Every {GOAL[x.stage].name} post already has an idea. Park this one for later.</span>}
         <div className="mt-4 flex gap-2">
-          <GlassButton size="lg" className="flex-1" onClick={() => commit(d => { const o = d.ideas.find(y => y.id === x.id)!; o.status = o.status === 'parked' ? 'new' : 'parked' }, x.status === 'parked' ? 'Unparked' : 'Parked', x.hook)}>{x.status === 'parked' ? 'Unpark' : 'Park'}</GlassButton>
-          <GlassButton size="lg" className="flex-1 text-[var(--red)]" onClick={() => commit(d => { d.ideas.find(y => y.id === x.id)!.status = 'dropped' }, 'Deleted', x.hook)}>Delete</GlassButton>
+          <GlassButton size="lg" className="flex-1" onClick={() => commit({ action: x.status === 'parked' ? 'unpark' : 'park', idea: x.id }, x.status === 'parked' ? 'Unparked' : 'Parked', x.hook)}>{x.status === 'parked' ? 'Unpark' : 'Park'}</GlassButton>
+          <GlassButton size="lg" className="flex-1 text-[var(--red)]" onClick={() => commit({ action: 'drop', idea: x.id }, 'Deleted', x.hook)}>Delete</GlassButton>
         </div></> } }
     if (sheet.kind === 'video') { const v = S.videos.find(x => x.id === sheet.id)!, r = rest(v)
       return { t: v.name, d: r.left ? `Back ${fmt(r.free)} · last used ${fmt(D(v.used))}` : 'Ready', body: <>
         <div className="flex justify-center"><Preview tpl={v.id} w={150} r={22} play hero /></div>
-        {r.left > 0 && <div data-sweep-keep className="mt-3 p-2"><GlassSlideToConfirm onConfirm={() => commit(d => { d.videos.find(x => x.id === v.id)!.used = '2026-10-01' }, 'Template free', v.name, document.querySelector('[role=dialog] [role=slider]'))} pendingLabel="Saving…" successLabel="Free">Slide to use early</GlassSlideToConfirm></div>}</> } }
-    const d = S.drive.find(x => x.id === sheet.id)!, a = { progress: ['Mark built', 'built'], broken: ['Re-uploaded', 'todo'], done: ['Add to templates', 'pub'], todo: ['Build next', 'next'] }[d.state]
-    return { t: d.name, d: d.note, body: <GlassButton material="tinted" size="lg" className="w-full bg-[var(--blue)] text-white" onClick={e => commit(x => { const s = x.drive.find(y => y.id === d.id)!
-      if (a[1] === 'built') { s.state = 'done'; s.note = 'Built' } if (a[1] === 'todo') { s.state = 'todo'; s.note = 'Re-uploaded, waiting' }
-      if (a[1] === 'next') s.note = 'Up first'
-      if (a[1] === 'pub') { x.drive = x.drive.filter(y => y.id !== d.id); x.videos.push({ id: d.id, name: d.name, used: '2026-10-01', run: 'new' }) } }, a[1] === 'pub' ? 'Added to templates' : 'Updated', d.name, e.currentTarget)}>{a[0]}</GlassButton> }
+        {r.left > 0 && <div data-sweep-keep className="mt-3 p-2"><GlassSlideToConfirm onConfirm={() => commit({ action: 'early', group: v.id }, 'Template free', `${v.name} · /gen may use it now`, document.querySelector('[role=dialog] [role=slider]'))} pendingLabel="Saving…" successLabel="Free">Slide to use early</GlassSlideToConfirm></div>}</> } }
+    const d = S.drive.find(x => x.id === sheet.id)!
+    return { t: d.name, d: d.note, body: d.state === 'done' ? null : d.next ? <p className="t-sub l2">Up next for /rescene</p>
+      : <GlassButton material="tinted" size="lg" className="w-full bg-[var(--blue)] text-white" onClick={e => commit({ action: 'drive-next', id: d.id }, 'Up next for /rescene', d.name, e.currentTarget)}>Rescene this next</GlassButton> }
   }, [sheet, S])
 
   return <>
@@ -323,7 +305,6 @@ function App() {
       <div className="mx-auto max-w-[440px]">
         <div className="mx-4"><h1 className="t-large">{TABS.find(t => t.value === tab)!.label}</h1><p className="t-sub l2">{SUB[tab]}</p></div>
         {screens[tab]()}
-        <div className="mt-10 text-center"><button className="t-foot l3 min-h-11" onClick={e => commit(d => Object.assign(d, structuredClone(SEED)), 'Demo reset', 'Back to the start', e.currentTarget)}>Reset demo</button></div>
       </div>
     </main>
     <nav className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex justify-center">
@@ -338,4 +319,4 @@ function App() {
     <GlassToaster toaster={toaster} side="top" align="center" />
   </>
 }
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<Root />)

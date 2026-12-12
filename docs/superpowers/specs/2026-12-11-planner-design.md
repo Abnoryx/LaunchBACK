@@ -1,6 +1,6 @@
 # LaunchBack Planner: design (Fri 11 Dec 2026)
 
-Prototype: `planner-prototype.html` is a single-file build; its source is `planner-proto/` (`npm ci && npx vite build`). It uses demo data, and taps save locally.
+**Live:** `/planner` on the library site (source `site/planner/`, API `site/app/api/planner/`). `planner-prototype.html` here is the frozen design prototype (demo data).
 
 ## Why
 One place for everything except production. It shows what's ready and acts on it, so `/gen` and `/rescene` start with no digging.
