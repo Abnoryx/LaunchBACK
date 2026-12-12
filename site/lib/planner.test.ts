@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { parseBank, parseCalendar, setBankStatus, schedule } from './planner.ts'
+import { parseBank, parseCalendar, setBankStatus, schedule, applyPosts } from './planner.ts'
 
 const root = new URL('../../', import.meta.url)
 const read = (p: string) => readFileSync(new URL(p, root), 'utf8')
@@ -9,6 +9,7 @@ const BANK = read('content/ideas/bank.md')
 const C1 = read('content/calendar/cycle-01_2026-12-07.md'), C2 = read('content/calendar/cycle-02_2027-01-06.md')
 const RUNS = ['michelin_gen', 'forty_hours_sells', 'monkey_jar', 'wrong_views', 'free_value']
 const TODAY = '2026-12-12'
+const PICKED = setBankStatus(BANK, 'I-010', 'picked (Mon 21 Dec)')   // as if the user picked I-010 for Mon 21 Dec
 
 test('parses bank', () => {
   const b = parseBank(BANK), get = (id: string) => b.find(i => i.id === id)!
@@ -16,7 +17,8 @@ test('parses bank', () => {
   assert.deepEqual([get('I-004').status, get('I-004').stage, get('I-004').type], ['new', 'MOFU', 'Reel'])
   assert.equal(get('I-004').hook, "Praise doesn't pay. Questions do.")
   assert.equal(get('I-009').status, 'parked')
-  assert.equal(get('I-010').status, 'picked')
+  assert.equal(get('I-010').status, 'new')   // suggested only: the user has not picked it
+  assert.equal(get('I-023').status, 'picked')
 })
 
 test('parses messy cycle-1 rows', () => {
@@ -30,9 +32,21 @@ test('parses messy cycle-1 rows', () => {
   assert.equal(s.find(x => x.key.includes('Thu 17 Dec'))!.type, 'Carousel')
 })
 
-test('links idea by date', () => {
-  const mon21 = parseCalendar(C1, 'c1.md', RUNS, parseBank(BANK), TODAY).find(x => x.key.includes('Mon 21 Dec'))!
-  assert.deepEqual([mon21.idea, mon21.status], ['I-010', 'planned'])
+test('links only user-picked ideas by date', () => {
+  const at = (bank: string) => parseCalendar(C1, 'c1.md', RUNS, parseBank(bank), TODAY).find(x => x.key.includes('Mon 21 Dec'))!
+  assert.deepEqual([at(BANK).idea, at(BANK).status], ['', 'open'])   // I-010 is only suggested for Mon 21 Dec
+  assert.deepEqual([at(PICKED).idea, at(PICKED).status], ['I-010', 'planned'])
+})
+
+test('PostZen wins over the calendar', () => {
+  const s = parseCalendar(C1, 'c1.md', RUNS, parseBank(BANK), TODAY)
+  const out = applyPosts(s, [{ at: '2026-12-16T12:30', status: 'scheduled' }, { at: '2026-12-07T14:00', status: 'posted' }])
+  const st = (k: string) => out.find(x => x.key.includes(k))!.status
+  assert.equal(st('Wed 16 Dec'), 'scheduled')          // calendar said building
+  assert.equal(st('Mon 14 Dec'), 'planned')            // calendar said scheduled, PostZen has nothing that day
+  assert.deepEqual([st('Mon 7 Dec'), out.find(x => x.key.includes('Mon 7 Dec'))!.at], ['posted', '2026-12-07T14:00'])   // PostZen's time wins (calendar said 6 pm)
+  assert.equal(st('Thu 17 Dec'), s.find(x => x.key.includes('Thu 17 Dec'))!.status)
+  assert.deepEqual(applyPosts(s, null), s)              // PostZen unreachable: calendar as is
 })
 
 test('year rollover', () => {
@@ -44,10 +58,10 @@ test('year rollover', () => {
 })
 
 test('schedule moves idea', () => {
-  const ideas = parseBank(BANK)
+  const ideas = parseBank(PICKED)
   const slots = [...parseCalendar(C1, 'c1.md', RUNS, ideas, TODAY), ...parseCalendar(C2, 'c2.md', RUNS, ideas, TODAY)]
   const thu7 = slots.find(x => x.key.includes('Thu 7 Jan'))!, i10 = ideas.find(i => i.id === 'I-010')!
-  const out = schedule({ 'c1.md': C1, 'c2.md': C2 }, BANK, thu7, i10, slots)
+  const out = schedule({ 'c1.md': C1, 'c2.md': C2 }, PICKED, thu7, i10, slots)
   const re = [...parseCalendar(out.files['c1.md'], 'c1.md', RUNS, parseBank(out.bank), TODAY), ...parseCalendar(out.files['c2.md'], 'c2.md', RUNS, parseBank(out.bank), TODAY)]
   assert.deepEqual([re.find(x => x.key.includes('Thu 7 Jan'))!.idea, re.find(x => x.key.includes('Thu 7 Jan'))!.status], ['I-010', 'planned'])
   assert.deepEqual([re.find(x => x.key.includes('Mon 21 Dec'))!.idea, re.find(x => x.key.includes('Mon 21 Dec'))!.status], ['', 'open'])
