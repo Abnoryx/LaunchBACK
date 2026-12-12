@@ -39,7 +39,23 @@ def stage(i, msg, out=None):
 
 # 1 unzip
 if stage(1, 'unzip', SRC):
-    os.makedirs(SRC); sh('unzip', '-q', '-o', a.zip, '-d', SRC, ok=(0, 1))   # 1 = filename-encoding warnings only
+    os.makedirs(SRC)
+    if subprocess.run(['unzip', '-q', '-o', a.zip, '-d', SRC]).returncode not in (0, 1):   # 1 = filename-encoding warnings only
+        # damaged members (Drive uploads): keep every file that reads clean, list the rest for the user, never substitute
+        import zipfile
+        bad = []
+        with zipfile.ZipFile(a.zip) as z:
+            for m in z.infolist():
+                out = os.path.join(SRC, m.filename)
+                try:
+                    if m.is_dir(): os.makedirs(out, exist_ok=True); continue
+                    os.makedirs(os.path.dirname(out), exist_ok=True)
+                    with z.open(m) as f, open(out, 'wb') as o: shutil.copyfileobj(f, o)
+                except Exception:
+                    bad.append(m.filename)
+                    if os.path.exists(out): os.remove(out)
+        open(f'{LIB}/damaged.txt', 'w').write('\n'.join(bad) + '\n')
+        print(f'WARNING: {len(bad)} damaged file(s) in the zip, skipped (see {LIB}/damaged.txt):', *bad, sep='\n  ', flush=True)
 aeps = [p for p in glob.glob(f'{SRC}/**/*.aep', recursive=True)]
 if not aeps: sys.exit('no .aep in zip')
 aep = max(aeps, key=os.path.getsize)
@@ -87,7 +103,8 @@ if stage(6, 'shots', SHOTS):
 if stage(7, 'templates', f'{LIB}/templates'): sh(sys.executable, '-m', 'extract.aep_template', 'make', DUMP, SHOTS, f'{LIB}/templates')
 sj = json.load(open(SHOTS)); root = sj.get('root', root)
 PAR = f'{LIB}/parity_shots.json'
-if not os.path.exists(PAR) and 'shots' in sj:   # scenes = project shot boundaries (frames at project fps)
+# rebuilt whenever shots.json is newer (a --root re-run of stage 6 left the old root's cuts here: brands 2026-12-11)
+if 'shots' in sj and (not os.path.exists(PAR) or os.path.getmtime(PAR) < os.path.getmtime(SHOTS)):   # scenes = project shot boundaries (frames at project fps)
     sh_ = sj['shots']
     cuts = [s['start'] for s in sh_] + [sh_[-1]['end']]
     names = [f's{i+1:02d} {s.get("source", "")}' for i, s in enumerate(sh_)]

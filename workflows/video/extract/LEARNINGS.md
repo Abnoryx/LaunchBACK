@@ -222,3 +222,54 @@ Rules here override defaults in the code until they are folded into it.
 - One strength can't match both a thin ring (reel: strong glow) and a big soft shape (phone beam, Exposure 1.46: reel faint). 0.6 keeps big shapes from blowing out; the ring glows less than the reel.
 - Root "Turbulent Noise" stays a no-op: Contrast 0 makes it flat, and per-frame luma quantiles match the reel in most scenes.
 - noupfront's end smoke, barcode, tree, masks and credits are not in the project (its collect report lists all 30 files); they were added in the posted edit.
+
+## 2026-12-11 brands (Brands Are Beliefs) preflight pass 1 fixes
+- **Camera DOF was in layer space.** `dofRadius` returned AE's circle of confusion (a SCREEN px size) and the blur ran on the layer texture before projection, so it was multiplied by the layer's on-screen magnification (zoom / d x world scale): near bubbles blurred 5-10x too much, far keys too little. Now divided by that magnification. DOF_K (was 0.5, a guess) fitted to 0.3 on brands s03 vs the reel (`--dofk` overrides). Re-check older DOF scenes (wrong_views dolly) against their refs when next touched.
+- **DOF cap.** A layer brushing past the camera (d -> 4 px) asked for a 3000 px sigma; the padded buffer passed the GL texture limit, the FBO had zero size and the WHOLE frame went black (pass 1 flashes at 210/237). Radius capped at 400 comp px and padding capped at the 8192 texture limit.
+- **render.mjs frame grid.** The batch passes `--from` with 4 decimals (22.8333 for frame 685); `from + k/fps` then sat just below each frame and footage `floor()` picked the previous frame (s12: a repeat at 694, one frame late to 730). Frame times now snap to the grid when `--from` is within 1/100 frame of it.
+- **Extract channel.** The shader always keyed luma; AE's Channel (1 luma, 2 R, 3 G, 4 B, 5 alpha) is now honoured. brands' earth keys Blue 0-108: luma dropped 99% of the continents, Blue keeps 68%.
+- **Fonts:** Luckiest Guy and Mea Culpa are free Google fonts: added via @fontsource, mapped, preloaded. Still stand-ins (paid): TuskerGrotesk (Anton), ROUND8-FOUR (Anton; the reel's NIKE is its slanted face), JMH Typewriter.
+- **Duplicate comp names.** This project holds two reels (`scene 1`..`scene 8`, `earth`, `Comp 1` twice). Resolve comps by `src_id`, never by name, in any analysis script; `render.mjs --comp` takes the first by name.
+- Open: text range selector Ease High/Low with negative values (s13 "THEY STAND" should pop word by word; ours fades both), the dump's Smoothness match name is `ADBE Text Selector Smoothness` but text.js reads `ADBE Text Levels Smoothness`; LightLayer (s01 VALUES 3D title, iPhone); Roughen Edges with big Border (earth highlights).
+
+## 2026-12-11 brands pass-2 fixes (Opus eye pass)
+- **Expressions** (anim.js `classifyExpression` / `evalProp`):
+  - `x = k; Math.round(x*(time-inPoint))` on Source Text → kind `timeCounter`; text.js writes the number (s04 "Nike · 5s ago").
+  - `k=…; Math.floor(time*k)%2==0 ? a : b` → kind `blink`.
+  - `loopOut("pingpong")` and `loopOut("continue")` now evaluated (they were `unknown`, which held the last key).
+- **Motion Tile** grows the layer: Output Width/Height % expands the canvas (effectPad, not capped at 600 px; the 8192 texture cap still holds), tiles repeat at Tile Width/Height % around Tile Center, mirror edges honoured. Before, the effect only wrapped inside the original bounds, so the s02 earth map (320 %) left a gap. The engine passes the un-padded layer rect to the shader via `this._rect0`.
+- **Fonts**: AdobeHandwriting-Ernie and -Tiffany are slanted scripts → Shadows Into Light. Frank stays on Patrick Hand. These are stand-ins; the real fonts are Adobe Fonts (paid).
+
+## 2026-12-11 brands pass-3 fixes (Opus eye pass)
+- **New effects**, all approximations:
+  - CC Radial Blur: straight, fading and centred zoom.
+  - CC Vector Blur: Natural type only; it smears along the lightness contours of a softened map.
+  - CC Ball Action: a grid of shaded dots scattered at random, drifting with Scatter Motion, the grid tilted by Rotation. Without it the s01 "Dark Gray Solid 3" plus Fill covered the whole frame in flat cyan.
+  - CC Glass: surface displacement only, no lighting.
+  - CC Slant: shear about the floor point; this is the s02 "people won't" reflection.
+- **Keylight**: matte × 1.15. The JPEG frame cache leaves 5-10 % residual alpha on a pure green screen, and Tritone turned that residue into a dark box (s01 fish).
+- **DOF**: the circle of confusion now includes the thin-lens magnification zoom / focus. K was refitted to 0.1 on s03 (focus ~250-550) and s08 (focus ~1000) together. With the old K 0.3 and no factor, s08 trophies at d=486 were blurred ~50 px while the reel has them sharp.
+- **Damaged zip member**: zipfile can still inflate a CRC-failed member. `fish overlay.mp4` came out 136 bytes short, with the first 32 s decodable; that is enough for s01. The recovered copy is in tpl assets. The batch's stage-1 fallback could try this before skipping a member (backlog).
+- **Open in s01** (underwater): the water surface (sky 2 pexels plate via a default-camera precomp at z 3948) renders as a framed 854 px plate, but the reel's is full-width; the sun rays are weak; S_DistortChroma is not implemented. The s02 nebula is ~3× brighter than the reel, with no cause found in the project (Levels identity, the overlay texture brightens). The s15 mint text comes from the MB Looks grade; the fitted LUT doesn't reach it.
+
+## 2026-12-11 brands pass-4 review
+- **DOF aperture cap**: AE's camera blur grows far less than linearly with Aperture. s03 (ap 21) fits; s08 (ap 161) needed about 1/4 of the linear blur. The effective aperture is capped at 40 (fits both); re-fit when a third DOF reel is checked.
+- **Levels values are not in the dump**: every `ADBE Easy Levels2` reads as identity with `syn: True`, because py_aep reports the params unmodified and the Histogram arb (0002) has an empty cdat. The real per-channel levels sit somewhere py_aep doesn't decode. This is the likely cause of the s02 nebula (3× too bright) and the s17 grunge speckle (screen-blended grunge.jpg with its Levels lost). Backlog: decode the Levels blob from the raw .aep.
+- **Auto-check false positives confirmed by frame diff**: 730 (the clip's own cut, same brightness curve as the reel), 142 (the reel cuts there too), and the s02 pops.
+
+## 2026-12-11 brands s01 water plate + Environment Light
+- **The user rejected the procedural s01 water** ("absolutely shit"). It was replaced with a generated plate. Nano Banana 3 made the image from reel frames 3 and 84, with the text removed. MAGI-2 animated it: 4 s, image-to-video, 10 credits; Seedance 2.5 would have cost 35. The plate is `s01_plate_magi.mp4` in the tpl assets, and the patch is `tpl/lib/brands/notes/s01_plate_patch.py`.
+  - The patch turns off sky, sky 2, the blue solid, the fractal, the Ball Action specks (now baked into the plate) and the Curves layer (the plate is already graded).
+  - It also turns off the bubble clip, which renders too dark; this looks like the Levels gap again.
+- **Copying a layer as a template carries its masks.** The bubble layer's feathered mask gave the new plate a transparent vignette. Drop `ADBE Mask Parade` and `ADBE Layer Styles` when cloning a layer.
+- **Environment Light (engine)**: an enabled `Environment Light` in a model comp now lights glTF models with the comp's `.hdr` layer.
+  - Pipeline: RGBELoader, then PMREM. Intensity = AE % / 100 × `ENV_K` (20). The light's X/Y rotation rotates the environment.
+  - Before this, the iPhone was lit by the neutral room env, so it looked space-black. It fell visibly from the top of the frame, while the reel's teal-white phone is camouflaged against the surface until the cut. The user reported this as "the slide in isn't paced properly".
+  - `render.mjs` now serves `.hdr` raw.
+- **Levels decoded (fixes the pass-4 gap)**:
+  - **Where the values are**: `ADBE Easy Levels2` keeps its real values in the Histogram param's `aRbp` chunk. Layout: an 8-byte header (`000f10a7 00000001`), then 25 big-endian floats = (RGB, R, G, B, A) × (in black, in white, gamma, out black, out white), all 0..1. py_aep reports the sliders as unmodified defaults.
+  - **Dump**: `aep_dump.levels_arb` stores them as `levels` on the effect.
+  - **Engine**: the engine treated Levels as a no-op. It now applies them with colour op 14, one pass for the master RGB group and one for the per-channel groups.
+  - **Brands results**: the s02 nebula is now black like the reel; the s17 grunge speckle is gone (grunge in 121-208, out 0-189); the s01 bubble clip no longer darkens the frame, so it's back on.
+  - **Rule**: every older dump with Levels needs a re-dump, or a re-inject from the .aep, to pick this up.
+- 2026-12-11 brands s01: a 3D layer the camera pushes through ("Products") filled the frame flat for one frame at 7.7 px in front of the camera; AE shows nothing there (it near-clips). Engine now culls a 3D layer when any corner is <= 10 comp px from the camera (was 1). Bounds from this reel: 7.7 px culled, 119 px drawn.

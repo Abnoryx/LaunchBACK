@@ -39,6 +39,10 @@ function inv(m) {
 // AE Gaussian 'Blurriness' -> sigma (px). Calibrated against renders; see golden-shot notes.
 export let BLUR_K = 0.5;
 export const setBlurK = (k) => { BLUR_K = k; };
+const DOF_MAX = 400;   // comp px
+export let DOF_K = 0.1;   // fitted 2026-12-11 on brands s03 + s08 vs the reel: blur radius = DOF_K * aperture * |d - focus| / d * blurLevel * zoom / focus (screen px; thin-lens magnification)
+export let ENV_K = 20;   // Environment Light intensity (AE %/100) -> three.js environmentIntensity; fitted on brands s01 phone vs the reel (UnderWater_C_4K.hdr)
+export const setDofK = (k) => { DOF_K = k; };
 const findM = (node, m) => (node?.c || node?.props || []).find((c) => c.m === m);
 const isEnabled = (L) => L.enabled === true;
 
@@ -77,7 +81,7 @@ export class Engine {
     canvas.addEventListener?.('webglcontextlost', () => { window.__glLost = true; });
     this.g = new GL(canvas);
     this.g.keep = [...new Set(this.p.comps.map((c) => c.w + 'x' + c.h))].map((k) => k.split('x').map(Number));
-    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light'])
+    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light', 'Luckiest Guy', 'Mea Culpa'])
     { let n = 0; for (const w of [100, 300, 400, 500, 600, 700, 800, 900]) for (const st of ['', 'italic ']) n += (await document.fonts.load(`${st}${w} 40px "${f}"`).catch(() => [])).length;
       if (!n) this.warn('font did not load: ' + f); }
   }
@@ -273,7 +277,7 @@ export class Engine {
       if (sub) { await this.prepare(sub, lt, depth + 1); continue; }
       const f = this.footage.get(L.src_id);
       if (!f || f.source_type === 'SolidSource' || /\.(mp3|wav|aac|m4a|aif+)$/i.test(f.file || f.name)) continue;
-      if (/\.glb$/i.test(f.file || '')) { await this.loadModel(f); continue; }
+      if (/\.glb$/i.test(f.file || '')) { await this.loadModel(f); const e = this.envLight(comp); if (e) await this.models.loadEnv(e.url); continue; }
       if (f.is_still || !f.duration) { const u = this.assetUrl(f); if (u) await this.loadImage(u); }
       else { const u = this.videoFrameUrl(f, lt); if (u) await this.loadImage(u); }
     }
@@ -518,8 +522,8 @@ export class Engine {
     if (cur !== tg && !keepInput) g.release(tg);
     return cur;
   }
-  effectPad(comp, L, t, sx) {
-    let pad = 0;
+  effectPad(comp, L, t, sx, rect) {
+    let pad = 0, big = 0;
     for (const st of this.layerStyles(L, t)) if (st.kind === 0 || st.kind === 3) pad = Math.max(pad, (st.kind === 0 ? st.P('distance', 5) : 0) + st.P('blur', 5) * 3);
     const fx = findM(L, 'ADBE Effect Parade');
     if (!fx?.c?.length) return Math.min(600, Math.ceil(pad * sx));
@@ -533,8 +537,12 @@ export class Engine {
       else if (e.m === 'BCC Cast Shadow') pad = Math.max(pad, 300);
       else if (e.m === 'ADBE Scatter') pad = Math.max(pad, PM('0001', 0) / 5);
       else if (e.m === 'ADBE Wave Warp') pad = Math.max(pad, PM('0002', 10) * 1.2);
+      else if (e.m === 'ADBE Tile' && rect) {   // output larger than the layer: brands s02 earth map (320%) left a gap
+        const W = rect[2] - rect[0], H = rect[3] - rect[1];
+        big = Math.max(big, (PM('0004', 100) / 100 - 1) * W / 2, (PM('0005', 100) / 100 - 1) * H / 2);
+      }
     }
-    return Math.min(600, Math.ceil(pad * sx));
+    return Math.max(Math.min(600, Math.ceil(pad * sx)), Math.ceil(big * sx));
   }
 
   applyEffects(comp, L, t, tg, rect, isAdjustment = false) {
@@ -765,9 +773,9 @@ export class Engine {
           swap(o);
           break;
         }
-        case 'ADBE Extract': { // luma key: below black point -> transparent (softness ramps)
+        case 'ADBE Extract': { // key on Channel (1 luma, 2 R, 3 G, 4 B, 5 alpha): outside black..white -> transparent (softness ramps)
           const bp = PM('0003', 0) / 255, wp = PM('0004', 255) / 255, bs = PM('0005', 0) / 255, ws = PM('0006', 0) / 255;
-          swap(g.color(cur, 11, { uA: [bp, wp, Math.max(bs, 1e-3), Math.max(ws, 1e-3)] }));
+          swap(g.color(cur, 11, { uA: [bp, wp, Math.max(bs, 1e-3), Math.max(ws, 1e-3)], uB: [PM('0002', 1), 0, 0, 0] }));
           break;
         }
         case 'ADBE Simple Choker': {
@@ -778,9 +786,12 @@ export class Engine {
           break;
         }
         case 'ADBE Tile': { // Motion Tile: output size %, mirror edges
-          const ow = PM('0004', 100) / 100, oh = PM('0005', 100) / 100;
+          // tiles repeat across the output area (Output Width/Height % of the layer, centred on it); effectPad grew the canvas for it
+          const r0 = this._rect0 || rect, W = r0[2] - r0[0], H = r0[3] - r0[1];
+          const c = PM('0001', [r0[0] + W / 2, r0[1] + H / 2]);
           const o = g.target(cur.w, cur.h);
-          g.run('mtile', o, { uK: PM('0006', 0) ? 1 : 0, uOff: [ow, oh] }, { uTex: cur });
+          g.run('mtile', o, { uK: PM('0006', 0) ? 1 : 0, uOff: [W * PM('0004', 100) / 100, H * PM('0005', 100) / 100],
+            uA: r0, uB: rect, uC: [c[0], c[1], W * PM('0002', 100) / 100, H * PM('0003', 100) / 100] }, { uTex: cur });
           swap(o);
           break;
         }
@@ -947,7 +958,54 @@ export class Engine {
           swap(o); break;
         }
         // Echo at the ~1 ms echo time used here is invisible; CC Glass bevel lighting not implemented yet: both pass through
-        case 'ADBE Echo': case 'CC Glass': break;
+        case 'CC Radial Blur': {   // brands s01 sun rays: fading zoom of the cloud plate towards a centre above the frame
+          const c = PM('0004', [rect[0] + (rect[2] - rect[0]) / 2, rect[1] + (rect[3] - rect[1]) / 2]);
+          const o = g.target(cur.w, cur.h);
+          g.run('radialblur', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uK: Math.min(1, PM('0002', 10) / 100), uType: Math.round(PM('0001', 1)) }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'CC Vector Blur': {   // Natural type only: smear along the lightness contours (brands s01 fractal caustics / seabed)
+          const soft = PM('0007', 0) * sx, B = soft > 0.5 ? g.blur(cur, soft / 3, soft / 3) : cur;
+          const o = g.target(cur.w, cur.h);
+          g.run('vecblur', o, { uK: PM('0002', 10) * sx, uAng: PM('0003', 0) }, { uTex: cur, uB: B });
+          if (B !== cur) g.release(B);
+          if (PM('0001', 1) !== 1) this.warn('CC Vector Blur: only the Natural type is implemented');
+          swap(o); break;
+        }
+        case 'CC Ball Action': {   // approximation: the layer becomes a grid of shaded dots (spacing, ball size %), scattered at random,
+          // drifting with Scatter Motion, the grid tilted by Rotation about X; white dots shaded by Shading (brands s01 sea specks)
+          const sp = Math.max(4, PM('0006', 10)), bs = PM('0007', 50) / 100, sc = PM('0001', 0), mo = PM('0008', 0), rot = PM('0003', 0) * Math.PI / 180;
+          const shade = PM('0010', 0) / 100, W = rect[2] - rect[0], H = rect[3] - rect[1];
+          const col = [1, 1, 1];   // a later Fill/Tint colours the dots (brands: Fill cyan)
+          const cv = new OffscreenCanvas(cur.w, cur.h), c = cv.getContext('2d');
+          const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
+          const cy = H / 2, cr = Math.cos(rot);
+          let k = 0;
+          for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp, k++) {
+            const a = rnd(k) * 6.2832, r = rnd(k + 0.37) * sc * 0.5 + mo, z = (rnd(k + 0.71) - 0.5) * sc;
+            const bx = x + Math.cos(a) * r, by = cy + (y - cy) * cr + Math.sin(a) * r;
+            const persp = 1 / Math.max(0.3, 1 + z / 1500), R = 0.5 * sp * bs * persp * sx;
+            const X = bx * sx, Y = by * sx;
+            const gr = c.createRadialGradient(X - R * 0.3, Y - R * 0.3, 0, X, Y, R);
+            const lit = `rgba(${col.map((v) => Math.round(v * 255)).join(',')},1)`, dark = `rgba(${col.map((v) => Math.round(v * 255 * (1 - Math.abs(shade)))).join(',')},1)`;
+            gr.addColorStop(0, shade < 0 ? lit : dark); gr.addColorStop(1, shade < 0 ? dark : lit);
+            c.fillStyle = gr; c.beginPath(); c.arc(X, Y, R, 0, 6.2832); c.fill();
+          }
+          const tex = g.texFromImage(cv.transferToImageBitmap()), o = g.target(cur.w, cur.h);
+          g.copy(tex, o); g.deleteTex(tex); swap(o); break;
+        }
+        case 'CC Slant': {   // brands s02 "people won't" reflection and astro shadow: shear about the floor point
+          const F = PM('0004', [rect[0] + (rect[2] - rect[0]) / 2, rect[3]]), o = g.target(cur.w, cur.h);
+          g.run('slant', o, { uF: [(F[0] - rect[0]) * sx, (F[1] - rect[1]) * sx], uK: PM('0001', 0) / 100, uH: PM('0003', 100) / 100,
+            uSet: PM('0005', 0) ? 1 : 0, uA: PM('0006', [0, 0, 0, 1]) }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'CC Glass': {   // surface displacement by its own lightness (Bump Map = layer itself); lighting not implemented
+          const soft = Math.max(1, PM('0004', 10) * sx), B = g.blur(cur, soft, soft), o = g.target(cur.w, cur.h);
+          g.run('glass', o, { uK: (PM('0006', 100) / 100) * (PM('0005', 50) / 50) * 60 * sx, uS: soft }, { uTex: cur, uB: B });
+          g.release(B); swap(o); break;
+        }
+        case 'ADBE Echo': break;
         case 'ADBE AudSpect': { // Digital display (bars) along Start->End; Side 1 = A (left of the line), 2 = B (right), 3 = both
           const src = this.audSpectSource(comp, e), pcm = src && this.pcm?.get(src.url);
           const SR = 22050, N = Math.max(1, Math.round(PM('0008', 64))), f0 = PM('0006', 20), f1 = PM('0007', 2000);
@@ -1091,7 +1149,15 @@ export class Engine {
         } break;
         case 'ADBE Noise Alpha2': case 'ADBE Optics Compensation': break;
         // identity at the values these projects use, or a <=5 px shift: deliberately a no-op
-        case 'ADBE Easy Levels2': break;
+        case 'ADBE Easy Levels2': { // e.levels = the Histogram arb: 5 groups (RGB, R, G, B, A) x (in black, in white, gamma, out black, out white), 0..1
+          const lv = e.levels; if (!lv || lv.length < 25) break;
+          const G = (i) => lv.slice(i * 5, i * 5 + 5), id = (q) => q[0] === 0 && q[1] === 1 && q[2] === 1 && q[3] === 0 && q[4] === 1;
+          const pass = (r, gg, b, al) => swap(g.color(cur, 14, { uA: [r[0], gg[0], b[0], al[0]], uB: [r[1], gg[1], b[1], al[1]], uC: [r[2], gg[2], b[2], al[2]], uD: [r[3], gg[3], b[3], al[3]], uE: [r[4], gg[4], b[4], al[4]] }));
+          const I = [0, 1, 1, 0, 1], M = G(0);
+          if (!id(M)) pass(M, M, M, I);
+          if (![1, 2, 3, 4].every((i) => id(G(i)))) pass(G(1), G(2), G(3), G(4));
+          break;
+        }
         case 'ADBE Displacement Map': { // map = the referenced layer's source picture stretched to this layer (luminance, 0.5 = no shift);
           // Max Horizontal/Vertical Displacement are in px; with no map layer it stays a no-op (older projects)
           const map = this.layerSourceImage(comp, PM('0001', 0), t);
@@ -1235,7 +1301,9 @@ export class Engine {
     }
     // per-depth depth of field: camera DOF on -> blur radius (comp px) from the layer's distance to the focus plane (study/v6.md)
     const dofR = is3D ? this.dofRadius(cam, m, t) : 0;
-    const pad = Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0])), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0]))));
+    const pad = Math.min(Math.max(0, (8192 - Math.max(tg.w, tg.h)) >> 1),   // never past a GL texture limit (zero-size FBO = black frame)
+      Math.max(this.effectPad(comp, L, t, tg.w / (ct.rect[2] - ct.rect[0]), ct.rect), Math.ceil(dofR * 3 * (tg.w / (ct.rect[2] - ct.rect[0])))));
+    const rect0 = ct.rect;
     if (pad > 0) {
       const sx = tg.w / (ct.rect[2] - ct.rect[0]);
       const big = g.target(tg.w + 2 * pad, tg.h + 2 * pad); g.clear(big);
@@ -1243,7 +1311,7 @@ export class Engine {
       g.release(tg); tg = big;
       ct.rect = [ct.rect[0] - pad / sx, ct.rect[1] - pad / sx, ct.rect[2] + pad / sx, ct.rect[3] + pad / sx];
     }
-    tg = this.applyEffects(comp, L, t, tg, ct.rect);
+    this._rect0 = rect0; tg = this.applyEffects(comp, L, t, tg, ct.rect); this._rect0 = null;
     if (dofR > 0.15) { const sxD = tg.w / (ct.rect[2] - ct.rect[0]), bl = g.blur(tg, dofR * sxD, dofR * sxD); g.release(tg); tg = bl; }
     tg = this.applyStyles(L, t, tg, ct.rect);
     // quad corners in layer space → clip
@@ -1252,7 +1320,7 @@ export class Engine {
     let quad;
     if (is3D) {
       quad = corners.map(([x, y]) => this.clip3(cam, xf(m, [x, y, 0, 1])));
-      if (quad.some((q) => q[3] <= 1)) { g.release(tg); return; } // behind camera
+      if (quad.some((q) => q[3] <= 10)) { g.release(tg); return; } // behind / at the camera: AE near-clips (brands s01 'Products': 7.7 px culled in the reel, 119 px drawn)
     } else quad = corners.map(([x, y]) => this.clip2(out.w, out.h, xf(m, [x, y, 0, 1])));
     // track matte
     let matte = null, matteMode = 0;
@@ -1288,14 +1356,21 @@ export class Engine {
     g.release(tg); if (matte) g.release(matte);
   }
 
-  // blur sigma in comp px for a 3D layer at world matrix m: aperture*|d-focus|/d*blurLevel*0.5 (0 when the camera's DOF is off)
+  // DOF blur sigma in LAYER px for a 3D layer at world matrix m (screen sigma = DOF_K*aperture*|d-focus|/d*blurLevel; 0 when DOF is off)
   dofRadius(cam, m, t) {
     const co = cam.dof; if (!co) return 0;
     const on = findM(co, 'ADBE Camera Depth of Field'); if (!on || !evalProp(on, t)) return 0;
     const pv = (mn, d) => { const p = findM(co, mn); return p ? evalProp(p, t) : d; };
     const focus = pv('ADBE Camera Focus Distance', cam.zoom), ap = pv('ADBE Camera Aperture', 185), lvl = pv('ADBE Camera Blur Level', 100) / 100;
     const d = xf(cam.view, xf(m, [0, 0, 0, 1]))[2];
-    return d > 1 ? 0.5 * ap * Math.abs(d - focus) / d * lvl : 0;
+    if (d <= 1) return 0;
+    // AE's circle of confusion is in SCREEN px; the blur runs on the layer texture before projection, so divide by the
+    // layer's on-screen magnification (zoom / d * world scale), else near layers blur far too much and far ones too little
+    const sc = Math.hypot(...xf(m, [1, 0, 0, 0]).slice(0, 3)) || 1;
+    // capped: a layer brushing past the camera (d -> 0) would ask for a blur buffer larger than any GL texture and black the frame
+    // AE's blur grows far less than linearly with Aperture: brands s03 (ap 21) fits as-is, s08 (ap 161) needs ~1/4; capping the
+    // effective aperture at 40 fits both (2026-12-11, two scenes; re-fit when a third DOF reel is checked)
+    return Math.min(DOF_MAX, DOF_K * Math.min(ap, 40) * Math.abs(d - focus) / d * lvl * (cam.zoom / Math.max(1, focus))) * d / (cam.zoom * sc);
   }
 
   // the mask used by "Path Options > Path" (1-based mask index), or null
@@ -1379,6 +1454,18 @@ export class Engine {
     }
   }
 
+  // An enabled Environment Light lights 3D models with its source image: the comp's (usually disabled) .hdr layer.
+  envLight(comp) {
+    if (comp._env !== undefined) return comp._env;
+    const light = comp.layers.find((x) => x.type === 'LightLayer' && x.enabled !== false && /environment/i.test(x.name));
+    const src = light && comp.layers.find((x) => /\.(hdr|exr)$/i.test(this.footage.get(x.src_id)?.file || ''));
+    if (!src) return (comp._env = null);
+    const lo = light.props?.find((p) => p.m === 'ADBE Light Options Group')?.c || [], tr = light.props?.find((p) => p.m === 'ADBE Transform Group')?.c || [];
+    const v = (arr, m, d) => arr.find((p) => p.m === m)?.v ?? d, rad = Math.PI / 180;
+    return (comp._env = { url: this.assetUrl(this.footage.get(src.src_id)), intensity: v(lo, 'ADBE Light Intensity', 100) / 100,
+      rot: [-v(tr, 'ADBE Rotate X', 0) * rad, -v(tr, 'ADBE Rotate Y', 0) * rad, 0] });
+  }
+
   drawModel(comp, L, t, out, cam, m, op) {
     const g = this.g;
     const f = this.footage.get(L.src_id);
@@ -1387,7 +1474,8 @@ export class Engine {
     // the model renderer always looks from AE's default camera; re-express the layer in the active camera's frame
     // (default camera = T(W/2, H/2, -zoom)) so models follow camera moves like every other 3D layer
     const mc = mm(T(comp.w / 2, comp.h / 2, -cam.zoom), mm(cam.view, m));
-    const cv = this.models.render(this.assetUrl(f), mc, cam.zoom, comp.w, comp.h, L.model_env ?? this.modelOpts?.[`comp:${comp.name}`]?.env ?? 2.2, t - (L.start_time || 0), this.modelOpts?.[`comp:${comp.name}`]?.scale ?? 1);  // model_env: per-layer light level
+    const e = this.envLight(comp), eTex = e && this.models.envs.get(e.url);
+    const cv = this.models.render(this.assetUrl(f), mc, cam.zoom, comp.w, comp.h, L.model_env ?? this.modelOpts?.[`comp:${comp.name}`]?.env ?? (eTex ? ENV_K * e.intensity : 2.2), t - (L.start_time || 0), this.modelOpts?.[`comp:${comp.name}`]?.scale ?? 1, eTex, eTex ? e.rot : null);  // model_env: per-layer light level
     if (!cv) return;
     const tex = g.texFromImage(cv);
     let tg = g.target(comp.w, comp.h); g.copy(tex, tg); g.deleteTex(tex);

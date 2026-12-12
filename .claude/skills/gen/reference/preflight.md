@@ -24,7 +24,8 @@ User rule (2026-12-09): check at least 2 and at most 5 times, frame by frame at 
 ## When to stop
 | State | Do |
 |---|---|
-| Pass 1 is clean | Run pass 2 anyway (a confirming pass). Minimum is 2. |
+| Opus advisor says a pass (any, pass 1 included) is perfect, no changes | Stop. Start the 540p render (user 2026-12-11; overrides the minimum of 2). |
+| Pass 1 is clean, no Opus verdict | Run pass 2 anyway (a confirming pass). Minimum is 2. |
 | Pass N (N ≥ 2) clean: auto PASS + eye pass finds nothing | Stop. Start the 540p render. |
 | Pass 5 still has findings | Stop. No 540p. Send `flags.jpg` and the log to the user and ask. |
 

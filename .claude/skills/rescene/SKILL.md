@@ -9,6 +9,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 - `route_b.md`: video only.
 - `content_fit.md`: how templates take any words.
 - `../gen/reference/preflight.md`: the 2-5 pass frame check before the first 540p render.
+- `workflows/video/UX.md`: how every reply looks; read it at the start of every run.
 
 ## Pick the route
 | Input | Route | When |
@@ -23,6 +24,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
   - Use an Opus advisor through the Agent tool (`model: opus`) for the judging. The batch may re-run `--stage 8` only to re-render after an engine fix.
 - **Render rounds** (11-22):
   - Before round 1: the preflight loop (user, 2026-12-09). Check 2-5 times frame by frame at 30 fps until nothing is inconsistent. Minimum 2 passes; the last one must need no fix. After pass 5 with findings, stop and ask.
+  - Exception (12-11): if the Opus advisor calls any pass perfect, with no changes, go straight to the 540p.
   - Round 1 at 540p, scene by scene.
   - Round 2 re-renders only changed scenes (`--only`) and includes the user's notes plus my own review fixes.
   - The final is full-res. Never go full-res before the final.
@@ -71,6 +73,8 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 | The user's note contradicts a rule | Ask once, quoting both. |
 
 ## Reply to the user
+- Follow `workflows/video/UX.md` (header bar, buttons, run state, home screen, run board, end card). It beats any looser habit.
+- Bare `/rescene` or "resume": show the home screen (`python3 -m gen.state home rescene`); "Next Drive set" = step 0.
 - Short and structured: a table per scene (scene, score, flag, fix), no long paragraphs, no thinking out loud.
 - Send videos and sheets with `SendUserFile`.
 - End every reply with:

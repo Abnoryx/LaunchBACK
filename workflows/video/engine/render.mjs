@@ -37,7 +37,7 @@ await page.route('http://engine.local/**', async (route) => {
   try {
     if (p === '/') return route.fulfill({ path: path.join(HERE, 'page.html') });
     if (p === '/project.json') return route.fulfill({ body: JSON.stringify(project), contentType: 'application/json' });
-    if (p === '/config.json') return route.fulfill({ body: JSON.stringify({ comp: args.comp, samples, supersample: preview ? 1 : undefined, blurK: args.blurk ? +args.blurk : undefined, modelOpts: args.modelopts ? JSON.parse(fs.readFileSync(args.modelopts)) : {}, luts: args.luts ? JSON.parse(fs.readFileSync(args.luts)) : {} }), contentType: 'application/json' });
+    if (p === '/config.json') return route.fulfill({ body: JSON.stringify({ comp: args.comp, samples, supersample: preview ? 1 : undefined, blurK: args.blurk ? +args.blurk : undefined, dofK: args.dofk ? +args.dofk : undefined, modelOpts: args.modelopts ? JSON.parse(fs.readFileSync(args.modelopts)) : {}, luts: args.luts ? JSON.parse(fs.readFileSync(args.luts)) : {} }), contentType: 'application/json' });
     if (p.startsWith('/engine/')) return route.fulfill({ path: path.join(HERE, p.slice(8)), contentType: MIME[path.extname(p)] });
     if (p.startsWith('/nm/')) return route.fulfill({ path: path.join(HERE, '..', 'node_modules', p.slice(4)), contentType: MIME[path.extname(p)] || undefined });
     if (p.startsWith('/file/')) return route.fulfill({ path: p.slice(5) });
@@ -47,6 +47,7 @@ await page.route('http://engine.local/**', async (route) => {
       const ext = path.extname(f).toLowerCase();
       if (['.png', '.jpg', '.jpeg', '.gif', '.webp'].includes(ext)) return route.fulfill({ path: f, contentType: MIME[ext] });
       if (ext === '.glb') return route.fulfill({ path: f, contentType: 'model/gltf-binary' });
+      if (ext === '.hdr') return route.fulfill({ path: f, contentType: 'application/octet-stream' });   // Environment Light source, read as float by RGBELoader
       // psd/ai/other stills: rasterise once via ImageMagick
       const out = path.join(cacheDir, 'still_' + path.basename(f) + '.png');
       // .ai/.pdf/.eps go straight to ghostscript's alpha device (ImageMagick's default gs device is opaque: black boxes)
@@ -117,8 +118,11 @@ if (framesDir) fs.mkdirSync(framesDir, { recursive: true });
 const OW = preview ? PW : comp.w, OH = preview ? 2 * Math.round(comp.h * PW / comp.w / 2) : comp.h;   // even for x264
 const ff = args.out ? spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${OW}x${OH}`, '-r', String(fps), '-i', '-', '-c:v', 'libx264', '-crf', '14', '-tune', 'grain', '-pix_fmt', 'yuv420p', args.out], { stdio: ['pipe', 'inherit', 'inherit'] }) : null;
 const t0 = Date.now();
+// a --from rounded in text (22.8333 for frame 685) puts every frame time just before its frame and footage lands a frame
+// late: snap to the frame grid when --from is within 1/100 frame of it (brands s12, 2026-12-11)
+const F0 = Math.abs(from * fps - Math.round(from * fps)) < 0.01 ? Math.round(from * fps) : from * fps;
 for (let k = 0; k < n; k++) {
-  const t = from + k / fps;
+  const t = (F0 + k) / fps;
   const b64 = preview ? await page.evaluate(([t, w, h]) => window.renderSmall(t, w, h), [t, OW, OH]) : await page.evaluate((t) => window.renderFrame(t), t);
   // a lost WebGL context (memory pressure) renders black from then on: fail so the caller re-renders this span
   if (await page.evaluate(() => window.__glLost === true)) { console.error(`WebGL context lost at t=${t.toFixed(3)}; aborting`); ff?.stdin.end(); process.exit(3); }

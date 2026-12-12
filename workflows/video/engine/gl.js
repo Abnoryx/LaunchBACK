@@ -109,7 +109,7 @@ const SHADERS = {
     // screen matte = how far the dominant screen channel exceeds the other two, relative to the screen colour; despill clamps it
     float sp = uP==0 ? uSc.r : uP==1 ? uSc.g : uSc.b, so = uP==0 ? max(uSc.g,uSc.b) : uP==1 ? max(uSc.r,uSc.b) : max(uSc.r,uSc.g);
     float cp = uP==0 ? r.r : uP==1 ? r.g : r.b, co = uP==0 ? max(r.g,r.b) : uP==1 ? max(r.r,r.b) : max(r.r,r.g);
-    float m = clamp((cp - co)/max(sp - so, 1e-3), 0.0, 1.0), a = c.a*(1.0 - m);
+    float m = clamp(1.15*(cp - co)/max(sp - so, 1e-3), 0.0, 1.0), a = c.a*(1.0 - m);   // 1.15: the JPEG frame cache leaves ~5-10% residual matte on a pure screen (brands s01 fish box)
     if (uP==0) r.r = min(r.r, co); else if (uP==1) r.g = min(r.g, co); else r.b = min(r.b, co);
     o = vec4(r*a, a); }`,
   cornerpin: `${FS_HEAD} uniform mat3 uH; uniform vec2 uSz, uOff; void main(){ vec3 q = uH*vec3(vUV*uRes, 1.0); vec2 uv = q.xy/q.z;
@@ -178,8 +178,11 @@ const SHADERS = {
       m = uMax==1 ? max(m,c) : min(m,c); } o = m; }`,
   // colour ops on premultiplied input
   color: `${FS_HEAD}
-  uniform int uOp; uniform vec4 uA, uB, uC, uD; uniform float uK; uniform sampler2D uLut;
+  uniform int uOp; uniform vec4 uA, uB, uC, uD, uE; uniform float uK; uniform sampler2D uLut;
   void main(){ vec4 c = texture(uTex, vUV); float a = c.a; vec3 rgb = a > 0.0 ? c.rgb/a : vec3(0.0);
+    if (uOp == 14) { // Levels per channel (r,g,b,a): uA input black, uB input white, uC gamma, uD output black, uE output white
+      vec4 x = vec4(rgb, a); vec4 v = pow(clamp((x - uA)/max(uB - uA, vec4(1e-5)), 0.0, 1.0), 1.0/max(uC, vec4(1e-3))); x = uD + v*(uE - uD);
+      rgb = x.rgb; a = clamp(x.a, 0.0, 1.0); }
     if (uOp == 1) rgb = mix(rgb, uA.rgb, uK);                                     // fill
     else if (uOp == 2) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = mix(rgb, mix(uA.rgb, uB.rgb, l), uK); } // tint
     else if (uOp == 3) { rgb = pow(max(rgb*exp2(uA.x) + uA.y, 0.0), vec3(1.0/max(uA.z,0.01))); }               // exposure
@@ -198,8 +201,9 @@ const SHADERS = {
       vec2 cp = transpose(R)*cell; vec4 s = texture(uTex, cp/uRes); float l = s.a > 0.0 ? dot(s.rgb/s.a, vec3(.2126,.7152,.0722)) : 1.0;
       float r = uK*0.5*1.414*sqrt(clamp(1.0-l,0.0,1.0)); float d = length(q-cell);
       float ink = 1.0 - smoothstep(r-0.75, r+0.75, d); rgb = mix(uB.rgb, uA.rgb, ink); }
-    else if (uOp == 11) { // Extract luma key: uA = (black, white, black soft, white soft)
-      float l = dot(rgb, vec3(.2126,.7152,.0722));
+    else if (uOp == 11) { // Extract key: uA = (black, white, black soft, white soft), uB.x = channel (1 luma, 2 R, 3 G, 4 B, 5 alpha)
+      int ch = int(uB.x + 0.5);
+      float l = ch == 2 ? rgb.r : ch == 3 ? rgb.g : ch == 4 ? rgb.b : ch == 5 ? a : dot(rgb, vec3(.2126,.7152,.0722));
       float k = smoothstep(uA.x - uA.z, uA.x + uA.z, l) * (1.0 - smoothstep(uA.y - uA.w, uA.y + uA.w, l));
       a *= k; }
     else if (uOp == 12) { // linear wipe: uA = (cx, cy, angle deg, half-extent), uK = completion 0..1, uB.x = feather px
@@ -242,7 +246,33 @@ const SHADERS = {
   tslice: `${FS_HEAD} uniform sampler2D uB; uniform vec2 uDir; uniform float uSoft; void main(){
     // one slice boundary through the centre, perpendicular to uDir: the start side shows the earlier frame
     float d = dot((vUV - 0.5) * uRes, uDir); o = mix(texture(uB, vUV), texture(uTex, vUV), smoothstep(-uSoft, uSoft, d)); }`,
-  mtile: `${FS_HEAD} uniform float uK; uniform vec2 uOff; void main(){ vec2 q = vUV; if (uK > 0.5) { q = abs(mod(q + 1.0, 2.0) - 1.0); } else { q = fract(q); } o = texture(uTex, q); }`,
+  // Motion Tile in layer units: uA = layer bounds before padding, uB = padded rect, uC = tile centre + tile size, uOff = output size (centred on the layer)
+  mtile: `${FS_HEAD} uniform float uK; uniform vec2 uOff; uniform vec4 uA, uB, uC; void main(){ vec2 p = uB.xy + vUV*(uB.zw-uB.xy), W = uA.zw-uA.xy, mid = (uA.xy+uA.zw)*0.5;
+    if (any(greaterThan(abs(p-mid), uOff*0.5))) { o = vec4(0.0); return; }
+    vec2 u = (p - uC.xy)/uC.zw + 0.5; u = uK > 0.5 ? abs(mod(u + 1.0, 2.0) - 1.0) : fract(u);
+    o = texture(uTex, (uA.xy + u*W - uB.xy)/(uB.zw-uB.xy)); }`,
+  // CC Radial Blur: uType 1 straight zoom, 2 fading zoom (taps fade with distance), 3 centred zoom; uK = amount (0..1), uC = centre px
+  radialblur: `${FS_HEAD} uniform vec2 uC; uniform float uK; uniform int uType; void main(){ vec2 p = vUV*uRes; vec4 acc = vec4(0.0); float ws = 0.0;
+    for (int i = 0; i < 48; i++) { float s = float(i)/47.0; float k = uType == 3 ? (s-0.5)*uK : s*uK; float w = uType == 2 ? 1.0 - s : 1.0;
+      acc += texture(uTex, (uC + (p-uC)*(1.0-k))/uRes) * w; ws += w; } o = acc/ws; }`,
+  // CC Vector Blur (Natural): blur along the luminance contours of uB (the softened map), length uK px
+  vecblur: `${FS_HEAD} uniform sampler2D uB; uniform float uK, uAng; void main(){ vec2 px = 1.0/uRes;
+    float l = dot(texture(uB, vUV - vec2(px.x,0.0)).rgb, vec3(0.333)), r = dot(texture(uB, vUV + vec2(px.x,0.0)).rgb, vec3(0.333));
+    float d = dot(texture(uB, vUV - vec2(0.0,px.y)).rgb, vec3(0.333)), u = dot(texture(uB, vUV + vec2(0.0,px.y)).rgb, vec3(0.333));
+    vec2 gr = vec2(r-l, u-d); float m = length(gr); if (m < 1e-5) { o = texture(uTex, vUV); return; }
+    vec2 dir = vec2(-gr.y, gr.x)/m; float a = radians(uAng); dir = vec2(dir.x*cos(a)-dir.y*sin(a), dir.x*sin(a)+dir.y*cos(a));
+    float len = uK*clamp(m*40.0, 0.0, 1.0); vec4 acc = vec4(0.0);
+    for (int i = 0; i < 16; i++) { float s = float(i)/15.0 - 0.5; acc += texture(uTex, vUV + dir*s*len*px); } o = acc/16.0; }`,
+  // CC Glass (surface displacement only): offset each pixel along the gradient of the softened bump map uB; uK = strength px
+  glass: `${FS_HEAD} uniform sampler2D uB; uniform float uK, uS; void main(){ vec2 px = uS/uRes;
+    float l = dot(texture(uB, vUV - vec2(px.x,0.0)).rgb, vec3(0.333)), r = dot(texture(uB, vUV + vec2(px.x,0.0)).rgb, vec3(0.333));
+    float d = dot(texture(uB, vUV - vec2(0.0,px.y)).rgb, vec3(0.333)), u = dot(texture(uB, vUV + vec2(0.0,px.y)).rgb, vec3(0.333));
+    o = texture(uTex, vUV + vec2(r-l, u-d)*uK/uRes); }`,
+  // CC Slant: shear about the floor line (uF px): x moves by uK * height above the floor; height scaled by uH; uSet = flat colour uA
+  slant: `${FS_HEAD} uniform vec2 uF; uniform float uK, uH, uSet; uniform vec4 uA; void main(){ vec2 p = vUV*uRes;
+    float h = (uF.y - p.y); vec2 q = vec2(p.x - uK*h, uF.y - h/max(uH, 1e-3));
+    vec4 c = texture(uTex, q/uRes); if (any(lessThan(q, vec2(0.0))) || any(greaterThan(q, uRes))) c = vec4(0.0);
+    o = uSet > 0.5 ? vec4(uA.rgb*c.a, c.a) : c; }`,
   stencil: `${FS_HEAD} uniform sampler2D uDst; uniform int uMode; void main(){ float a = texture(uTex, vUV).a; vec4 d = texture(uDst, vUV);
     o = uMode == 9 ? d * a : uMode == 11 ? d * (1.0 - a) : d; }`,
   flare: `${FS_HEAD} uniform vec2 uPos; uniform float uK, uS; void main(){ vec2 p = vUV*uRes - uPos; float r = length(p);

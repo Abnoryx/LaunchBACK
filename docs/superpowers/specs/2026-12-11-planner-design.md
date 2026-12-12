@@ -1,0 +1,45 @@
+# LaunchBack Planner: design (Fri 11 Dec 2026)
+
+Prototype: `planner-prototype.html` is a single-file build; its source is `planner-proto/` (`npm ci && npx vite build`). It uses demo data, and taps save locally.
+
+## Why
+One place for everything except production. It shows what's ready and acts on it, so `/gen` and `/rescene` start with no digging.
+
+## Goals (v3 structure: plain words, 3 tabs)
+- **Up next:** a "To sort out" box at the top (plain sentences), **Next to make** (one big card, one button), then **Coming up** (every post as a card with date, "in N days", its goal, idea, template and a 4-step bar: Idea → Template → Made → Scheduled). Tap a post to pick, swap or remove its idea.
+- **Templates:** **Ready to use**, **Resting** (bar plus the date it's back), and **Still to build** (Drive sets: Building, Broken, Built). Whole videos only.
+- **Ideas:** the spare ideas, filtered by goal, each with its best template as "Great fit: Hormozi". Tap one to schedule it into an empty post of the same goal, park it or delete it. Parked ideas are listed at the bottom.
+- **Plain words everywhere:** TOFU/MOFU/BOFU are shown as **Reach / Trust / Sell**, with a one-line reason. No idea IDs, no percentages (Great / Good / OK fit), no "slots".
+- **Every action writes back** (it becomes a repo commit). The next `/gen` or `/rescene` reads it.
+
+## v4: Apple HIG, dark, visual (user, Fri 11 Dec)
+- **HIG metrics** (tokens at the top of `planner-proto/src/index.css`): the iOS type scale (large title 34/41 down to caption2 11/13), 16 pt margins, tap targets of at least 44 pt, concentric corners (card 26 with 12 padding gives a 14 thumb), rows of at least 44 with separators inset to the text, and iOS dark system colours (`#000`, `#1C1C1E`, `#2C2C2E`; blue `#0A84FF`, green `#30D158`, orange `#FF9F0A`, red `#FF453A`, teal `#40CBE0`, indigo `#5E5CE6`).
+- **Motion:** tab changes slide in the direction of the tab (View Transitions). Cards rise in one after another. Scheduling turns the page with the kit's `sweepPage` (a blue ring from the tapped button). Every save shows a `GlassToaster` toast. Reduced motion turns all of this off.
+- **Visuals over words:** every template, post and idea shows a 9:16 preview of the reel that template made. These are PostZen media URLs loaded at runtime and never stored in git. "Needs you" is shown as icon tiles, fit as 3 bars, and status as an icon (✓ scheduled, hammer = being made, bulb = idea picked, dashed + = open).
+
+## Non-goals
+Production: rendering, VO, Edit Lab, posting. Single-scene views. Live Drive or PostZen calls from the site.
+
+## Anti-goals
+- Any lag: it must stay at 60 fps when scrolling and do zero work when idle.
+- Showing bought template files (licence).
+
+## Approaches
+- **A. A Planner inside the existing `/site` (picked).** It reuses the password, Vercel and the commit API, and can be added to the iPhone home screen.
+- B. A Claude artifact: its data would live outside the repo, so it needs syncing.
+- C. A new app: duplicates the login and write logic.
+
+## Decided
+- **Look:** iOS 26 system style. Light grouped background `#F2F2F7`, white inset cells, SF font, system blue `#007AFF`, system colours per stage (TOFU teal, MOFU orange, BOFU indigo). No wallpaper colour. No ui-ux-pro-max.
+- **Glass:** the real **Liquid Glass UI** components (MIT, bilalgursen/liquid-glass), copied verbatim into `planner-proto/src/components/liquid-glass/`. Used: `GlassTabs` (tab bar and segment controls), `GlassButton`, `GlassDialog` (sheets), `GlassSlideToConfirm` (reuse a resting video), `GlassToaster`.
+  - The lag on their docs site comes from many live demos on one page. Here the glass sits only on controls, nothing is `live`, and a scroll-edge fade keeps content from moving under the tab bar.
+  - Measured: 62 fps when scrolling, about 1 draw a second when idle.
+- **Stack:** React 19, Tailwind 4 and `@ui-sdk` (the library needs them). The live build moves `/site` to React 19, or runs the Planner as its own Vite app on the same Vercel project.
+- **Data in:** each session writes `workflows/video/planner_status.json`. It holds video names, last use and return dates, Drive set states, and idea-to-video match scores. No bought media.
+- **Data out:** site actions edit `content/ideas/bank.md`, `content/calendar/*.md` and the status file through the GitHub API, one commit per action.
+
+## Left to the builder
+- Real match score: `gen.groups` fit (length and text capacity) plus stage mood, computed in-session.
+- Parsing and writing the markdown tables safely.
+- Choosing between moving `/site` to React 19 and running a separate Vite app.
+- Repo privacy is done by the user on GitHub, since this session can't change it.
