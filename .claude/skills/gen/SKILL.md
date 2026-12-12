@@ -19,6 +19,7 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
   - Cut a creator's own end CTA or ad.
 - **Cooldown:** a group used by a run rests for 30 days (`gen.usage`). Keep that rule; the user will buy more template sets.
   - If every group is resting, `gen.groups` stops. Then ask the user: wait, rescene a new reel, or reuse one (`--group G --ignore-cooldown`).
+  - Planner: a group listed in `workflows/video/planner_status.json` `early` was released early by the user: use it with `--ignore-cooldown`, then remove it from `early`. After scoring an idea against the groups, write those 0-100 scores to `scores` (`{"I-xxx": {"gen": 82, ...}}`) so the Planner shows real fit.
 - **One ease:** every bezier becomes `gen/config.json` `ease` (`quad_out`). The user never said "no quad_out".
 - Texturing is DROPPED (user 2026-12-06): do no texture work.
 - Every transition = box cut + heavy motion blur, and scenes get the depth effect (3D camera dolly + per-depth DOF): `workflows/video/library/transitions_motion.md`.
