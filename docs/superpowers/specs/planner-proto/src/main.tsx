@@ -24,9 +24,9 @@ const SEED: Data = {
     { id: 'stop', name: 'Stop', used: '2026-12-08', run: 'free_value' },
   ],
   drive: [
-    { id: 'brands', name: 'Brands Are Beliefs', state: 'progress', note: 'Preflight pass 2 of 5' },
-    { id: 'biz', name: "Your Business Doesn't Need You", state: 'broken', note: 'Zip corrupt · 48 of 108 files' },
-    { id: 'noupfront', name: 'No Upfront Payment = No Project', state: 'done', note: 'Built · not in library yet' },
+    { id: 'brands', name: 'Brands Are Beliefs', state: 'progress', note: 'Being built · step 2 of 5' },
+    { id: 'biz', name: "Your Business Doesn't Need You", state: 'broken', note: 'Zip is broken: only 48 of 108 files came through. Re-upload it to Drive.' },
+    { id: 'noupfront', name: 'No Upfront Payment = No Project', state: 'done', note: 'Built. Add it so /gen can use it.' },
   ],
   ideas: ([
     ['I-010', 'BOFU', 'What happens when you DM BUILD', 'picked'], ['I-011', 'TOFU', 'Why your most-saved post sold nothing', 'picked'],
@@ -78,12 +78,18 @@ const GOAL: Record<Stage, { name: string; c: string; icon: string }> = {
   BOFU: { name: 'Sell', c: 'var(--indigo)', icon: 'M4 5h16v11H8l-4 4z' },
 }
 const fit = (n: number) => (n >= 90 ? 3 : n >= 75 ? 2 : 1)
-const until = (d: Date) => { const n = Math.round((+d - +TODAY) / 864e5); return n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n}d` }
+const until = (d: Date) => { const n = Math.round((+d - +TODAY) / 864e5); return n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} days` }
 
 /* ---------- pieces ---------- */
 const I = ({ d, s = 20, w = 1.9, c }: { d: string; s?: number; w?: number; c?: string }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c ?? 'currentColor'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d={d} /></svg>
 const IC = { check: 'M5 12.5l4.5 4.5L19 7', hammer: 'M14 4l6 6-3 3-6-6zM11 7l-8 8 3 3 8-8', plus: 'M12 5v14M5 12h14', bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z', clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', play: 'M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 9.5v5l4-2.5z', chev: 'M9 6l6 6-6 6' }
 const GoalPill = ({ s }: { s: Stage }) => <span className="t-cap2 inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold" style={{ color: GOAL[s].c, background: `color-mix(in srgb, ${GOAL[s].c} 18%, transparent)` }}><I d={GOAL[s].icon} s={12} w={2.4} />{GOAL[s].name}</span>
+/** Where a post is: Idea → Template → Made → Scheduled (labels on big cards) */
+const STEP = { open: 0, planned: 2, building: 3, scheduled: 4, posted: 4 } as const
+const Steps = ({ s, labels }: { s: Slot; labels?: boolean }) => { const n = STEP[s.status], c = ST[s.status].c
+  return <div className="flex gap-1" aria-label={`${n} of 4 steps done`}>{['Idea', 'Template', 'Made', 'Scheduled'].map((l, k) => <div key={l} className="flex-1">
+    <div className="h-1 rounded-full" style={{ background: k < n ? c : 'var(--fill)' }} />{labels && <div className={`t-cap2 mt-1 ${k < n ? '' : 'l3'}`}>{l}</div>}</div>)}</div> }
+const fitWord = (n: number) => ['', 'OK fit', 'Good fit', 'Great fit'][fit(n)]
 const Fit = ({ n }: { n: number }) => <span className="inline-flex gap-0.5" aria-label={['', 'OK', 'Good', 'Great'][fit(n)] + ' fit'}>{[1, 2, 3].map(k => <span key={k} className="h-2.5 w-1 rounded-full" style={{ background: k <= fit(n) ? 'var(--green)' : 'var(--fill)' }} />)}</span>
 
 /** A 9:16 preview. Paused on a frame until it is on screen and `play` is set. */
@@ -112,6 +118,7 @@ const TABS = [
   { value: 'ideas', label: 'Ideas', icon: IC.bulb },
 ] as const
 type Tab = (typeof TABS)[number]['value']
+const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Spare ideas, each with the template that fits it best' }
 
 /* ---------- motion ---------- */
 /** The reference site's own landing turn: a ring from what was pressed, the kit's palette, colour left on the edges. */
@@ -128,11 +135,11 @@ function morph(kind: string, fn: () => void, ready?: () => boolean) {
 
 /* ---------- app ---------- */
 function App() {
-  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan5') || 'null') || structuredClone(SEED))
+  const [S, setS] = useState<Data>(() => JSON.parse(localStorage.getItem('lbplan6') || 'null') || structuredClone(SEED))
   const [tab, setTabRaw] = useState<Tab>('next')
   const [goal, setGoal] = useState<'All' | Stage>('All')
   const [month, setMonth] = useState('2026-12')
-  const [day, setDay] = useState(-1)
+  const [day, setDay] = useState(() => S.slots.find(s => D(s.at) > TODAY)?.i ?? -1)
   const heroSrc = useRef<HTMLElement | null>(null)
   const [sheet, setSheet] = useState<null | { kind: 'post' | 'idea' | 'video' | 'drive'; id: string | number }>(null)
   /* the page leans in as the slide is pulled, before its wave (the kit's pullPage) */
@@ -140,6 +147,7 @@ function App() {
     const t = setTimeout(() => { const el = document.querySelector('[role=dialog] [role=slider]'); if (el) stop = pullPage(el, TURN.from) }, 400)
     return () => { clearTimeout(t); stop?.() } }, [sheet])
   const idea = (id: string) => S.ideas.find(x => x.id === id)
+  const hookOf = (s: Slot) => s.type === 'Carousel' ? 'Carousel · made in Canva' : idea(s.idea)?.hook ?? (s.idea ? s.idea.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : 'Needs an idea')
   const tplOf = (s: Slot) => RUN_TPL[s.idea] ?? (idea(s.idea) ? ranked(idea(s.idea)!, S.videos)[0].v.id : undefined)
   const ready = S.videos.filter(v => !rest(v).left), resting = S.videos.filter(v => rest(v).left).sort((a, b) => +rest(a).free - +rest(b).free)
   const future = S.slots.filter(s => D(s.at) > TODAY)
@@ -166,7 +174,7 @@ function App() {
   /* every save: a toast. Big saves turn the page with the kit's full wave (the reference site's own landing turn);
      small ones morph the list in place */
   const commit = (fn: (d: Data) => void, msg: string, sub: string, el?: Element | null) => {
-    const d = structuredClone(S); fn(d); localStorage.setItem('lbplan5', JSON.stringify(d)); heroSrc.current = null
+    const d = structuredClone(S); fn(d); localStorage.setItem('lbplan6', JSON.stringify(d)); heroSrc.current = null
     const apply = () => flushSync(() => { setS(d); setSheet(null) }), say = () => toaster(msg, { description: sub })
     const work = new Promise<void>(r => setTimeout(r, SWEEP.gather))
     if (el && sweepPage({ ...sweepFrom(el, TURN.from), under: null, colors: TURN.colors, tune: TURN.tune, work, change: apply })) { work.then(() => setTimeout(say, 1100)); return work }
@@ -179,9 +187,9 @@ function App() {
     next: () => { const todo = future.filter(s => s.status === 'planned' || s.status === 'open'), next = todo.find(s => s.type === 'Reel') ?? todo[0]
       const ni = next && idea(next.idea), nt = next && tplOf(next), needIdea = future.filter(s => s.status === 'open' && s.type === 'Reel').length, broken = S.drive.filter(d => d.state === 'broken').length
       const alerts = [
-        needIdea && { k: 'idea', icon: IC.bulb, c: 'var(--red)', n: needIdea, l: 'need an idea', go: () => setTab('ideas') },
-        !ready.length && { k: 'tpl', icon: IC.clock, c: 'var(--orange)', n: fmt(rest(resting[0]).free).split(' ').slice(1).join(' '), l: 'first template free', go: () => setTab('templates') },
-        broken && { k: 'zip', icon: IC.warn, c: 'var(--red)', n: broken, l: 'broken zip', go: () => setTab('templates') },
+        needIdea && { k: 'idea', icon: IC.bulb, c: 'var(--red)', n: needIdea, l: 'posts need an idea', go: () => setTab('ideas') },
+        !ready.length && { k: 'tpl', icon: IC.clock, c: 'var(--orange)', n: fmt(rest(resting[0]).free).split(' ').slice(1).join(' '), l: 'next template free', go: () => setTab('templates') },
+        broken && { k: 'zip', icon: IC.warn, c: 'var(--red)', n: broken, l: 'Drive set broken', go: () => setTab('templates') },
       ].filter(Boolean) as { k: string; icon: string; c: string; n: ReactNode; l: string; go: () => void }[]
       return <>
         {alerts.length > 0 && <div className="mx-4 mt-2 grid gap-2" style={{ gridTemplateColumns: `repeat(${alerts.length},1fr)` }}>{alerts.map((a, i) =>
@@ -192,17 +200,20 @@ function App() {
           <div className="press rise mx-4 flex gap-3 rounded-[26px] p-3" style={{ background: 'var(--bg2)' }} role="button" tabIndex={0} onClick={e => openSheet({ kind: 'post', id: next.i }, e.currentTarget)}>
             <Preview tpl={nt} w={112} r={14} play />
             <div className="flex min-w-0 flex-1 flex-col py-1">
-              <div className="flex items-center justify-between"><span className="t-foot l2">{fmt(D(next.at))}</span><GoalPill s={next.stage} /></div>
+              <div className="flex items-center justify-between"><span className="t-foot l2">{fmt(D(next.at))} · {until(D(next.at))}</span><GoalPill s={next.stage} /></div>
               <div className="t-head mt-1">{ni ? ni.hook : 'Needs an idea'}</div>
-              {nt && <div className="t-foot l2 mt-1">{S.videos.find(v => v.id === nt)?.name}</div>}
+              {nt && <div className="t-foot l2 mt-1">Template: {S.videos.find(v => v.id === nt)?.name}</div>}
               <div className="flex-1" />
-              <GlassButton material="tinted" size="md" className="w-full bg-[var(--blue)] text-white" onClick={e => { e.stopPropagation(); openSheet({ kind: 'post', id: next.i }, e.currentTarget.closest('[role=button]')) }}>{ni ? 'Review' : 'Pick idea'}</GlassButton>
+              <div className="my-2"><Steps s={next} labels /></div>
+              <div className="t-foot mb-2">{ni ? <>Next: run <b>/gen</b> to make it</> : 'Next: pick an idea'}</div>
+              <GlassButton material="tinted" size="md" className="w-full bg-[var(--blue)] text-white" onClick={e => { e.stopPropagation(); openSheet({ kind: 'post', id: next.i }, e.currentTarget.closest('[role=button]')) }}>{ni ? 'Open post' : 'Pick idea'}</GlassButton>
             </div></div></>}
         <Section>Coming up</Section>
         <div className="hscroll pb-1">{future.filter(s => s !== next).map((s, i) => { const t = tplOf(s), d = D(s.at)
           return <button key={s.i} onClick={e => openSheet({ kind: 'post', id: s.i }, e.currentTarget)} className="press rise vt-list w-[104px] text-left" style={{ animationDelay: i * 35 + 'ms', '--vt': 's-' + s.i } as CSSProperties}>
             <Preview tpl={s.type === 'Reel' ? t : undefined} w={104} r={18} label={<div className="flex items-end justify-between"><span className="t-cap font-semibold">{d.toLocaleDateString('en-GB', { weekday: 'short' })}<br /><span className="t-title3">{d.getDate()}</span></span><StatusIcon s={s} /></div>} />
-            <div className="mt-1.5 flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ background: GOAL[s.stage].c }} /><span className="t-cap l2 truncate">{s.type === 'Carousel' ? 'Carousel' : idea(s.idea)?.hook ?? (s.idea || 'Open')}</span></div>
+            <div className="mt-1.5 flex items-center gap-1"><span className="size-1.5 rounded-full" style={{ background: GOAL[s.stage].c }} /><span className="t-cap l2 truncate">{hookOf(s)}</span></div>
+            <div className="mt-1.5"><Steps s={s} /></div>
           </button> })}</div>
       </> },
     cal: () => Calendar(),
@@ -216,7 +227,7 @@ function App() {
       <div className="group mx-4" style={{ ['--inset' as string]: '60px' }}>{S.drive.map(d => { const c = { progress: 'var(--blue)', broken: 'var(--red)', done: 'var(--green)', todo: 'var(--gray)' }[d.state]
         return <button key={d.id} className="cell vt-list" style={{ '--vt': 'd-' + d.id } as CSSProperties} onClick={() => setSheet({ kind: 'drive', id: d.id })}>
           <span className="grid size-8 place-items-center rounded-[9px]" style={{ background: `color-mix(in srgb, ${c} 22%, transparent)`, color: c }}><I d={d.state === 'broken' ? IC.warn : d.state === 'done' ? IC.check : IC.folder} s={17} w={2.1} /></span>
-          <span className="min-w-0 flex-1"><span className="t-body block truncate">{d.name}</span><span className="t-foot l2 block">{{ progress: 'Building · pass 2/5', broken: '48 of 108 files', done: 'Built', todo: 'Waiting' }[d.state]}</span></span><I d={IC.chev} s={16} c="var(--label3)" /></button> })}</div>
+          <span className="min-w-0 flex-1"><span className="t-body block truncate">{d.name}</span><span className="t-foot l2 block">{{ progress: 'Being built · step 2 of 5', broken: 'Broken zip · re-upload', done: 'Built · tap to add', todo: 'Waiting' }[d.state]}</span></span><I d={IC.chev} s={16} c="var(--label3)" /></button> })}</div>
     </>,
     ideas: () => { const spare = S.ideas.filter(i => i.status === 'new' && (goal === 'All' || i.stage === goal)), parked = S.ideas.filter(i => i.status === 'parked')
       return <>
@@ -224,7 +235,7 @@ function App() {
         <div className="mx-4 mt-4 flex flex-col gap-2">{spare.map((i, k) => { const b = ranked(i, S.videos)[0]
           return <button key={i.id} onClick={e => openSheet({ kind: 'idea', id: i.id }, e.currentTarget)} className="press rise vt-list flex items-center gap-3 rounded-[22px] p-2.5 pr-4 text-left" style={{ background: 'var(--bg2)', animationDelay: k * 30 + 'ms', '--vt': 'i-' + i.id } as CSSProperties}>
             <Preview tpl={b.v.id} w={44} r={12} />
-            <span className="min-w-0 flex-1"><span className="t-head block">{i.hook}</span><span className="mt-1 flex items-center gap-2"><GoalPill s={i.stage} /><Fit n={b.s} /><span className="t-cap l2">{b.v.name}</span></span></span></button> })}</div>
+            <span className="min-w-0 flex-1"><span className="t-head block">{i.hook}</span><span className="mt-1 flex items-center gap-2"><GoalPill s={i.stage} /><Fit n={b.s} /><span className="t-cap l2">{fitWord(b.s)}: {b.v.name}</span></span></span></button> })}</div>
         {parked.length > 0 && <><Section>Parked</Section><div className="group mx-4">{parked.map(i => <button key={i.id} className="cell vt-list" style={{ '--vt': 'i-' + i.id } as CSSProperties} onClick={() => setSheet({ kind: 'idea', id: i.id })}><span className="t-body min-w-0 flex-1 truncate">{i.hook}</span><I d={IC.chev} s={16} c="var(--label3)" /></button>)}</div></>}
       </> },
   }
@@ -257,12 +268,13 @@ function App() {
           <Preview tpl={t} w={96} r={14} play vt={['vt-day', 'cover-' + sel.i]} />
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="t-foot font-semibold" style={{ color: st!.c }}>{st!.label}</span>
-            <span className="t-title3 mt-0.5">{fmt(D(sel.at))}</span><span className="t-foot l2">{time(D(sel.at))} · <GoalPill s={sel.stage} /></span>
-            <span className="t-sub mt-2 line-clamp-3">{sel.type === 'Carousel' ? 'Carousel · made in Canva' : si?.hook ?? (sel.idea ? sel.idea.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : 'No idea yet')}</span>
+            <span className="t-title3 mt-0.5">{fmt(D(sel.at))}</span><span className="t-cap l2">{D(sel.at) > TODAY ? until(D(sel.at)) : 'Done'}</span><span className="t-foot l2">{time(D(sel.at))} · <GoalPill s={sel.stage} /></span>
+            <span className="t-sub mt-2 line-clamp-3">{hookOf(sel)}</span>
+            <div className="mt-2"><Steps s={sel} labels /></div>
             <span className="flex-1" />
             {(sel.status === 'open' || sel.status === 'planned') && sel.type === 'Reel' && <GlassButton material="tinted" size="sm" className="mt-2 self-start bg-[var(--blue)] text-white" onClick={e => openSheet({ kind: 'post', id: sel.i }, e.currentTarget.closest('.flex.gap-3'))}>{si ? 'Swap idea' : 'Pick idea'}</GlassButton>}
           </div></GlassCard></div></div>}
-      {!sel && <p className="t-sub l3 mt-6 text-center">Tap a day</p>}
+      {!sel && <p className="t-sub l3 mt-6 text-center">Tap a day with a circle to see its post</p>}
     </> }
   function TplCard({ v, i = 0 }: { v: Video; i?: number }) { const r = rest(v), C = 2 * Math.PI * 9
     return <button onClick={e => openSheet({ kind: 'video', id: v.id }, e.currentTarget)} className="press rise vt-list text-left" style={{ animationDelay: i * 40 + 'ms', '--vt': 't-' + v.id } as CSSProperties}>
@@ -283,13 +295,14 @@ function App() {
         {cur && t && <div className="flex justify-center"><Preview tpl={t} w={110} r={18} play hero label={<span className="t-foot font-semibold">{S.videos.find(v => v.id === t)?.name}</span>} /></div>}
         <Sub>{cur ? 'Swap for' : 'Ideas'}</Sub>
         <div className="group" style={{ ['--inset' as string]: '68px' }}>{pool.map(x => { const b = ranked(x, S.videos)[0]
-          return <button key={x.id} className="cell" onClick={e => schedule(s.i, x.id, e)}><Preview tpl={b.v.id} w={40} r={10} /><span className="min-w-0 flex-1"><span className="t-sub block">{x.hook}</span><span className="mt-1 flex items-center gap-2"><Fit n={b.s} /><span className="t-cap l2">{b.v.name}</span></span></span></button> })}</div>
+          return <button key={x.id} className="cell" onClick={e => schedule(s.i, x.id, e)}><Preview tpl={b.v.id} w={40} r={10} /><span className="min-w-0 flex-1"><span className="t-sub block">{x.hook}</span><span className="mt-1 flex items-center gap-2"><Fit n={b.s} /><span className="t-cap l2">{fitWord(b.s)}: {b.v.name}</span></span></span></button> })}</div>
         {cur && <GlassButton size="lg" className="mt-4 w-full text-[var(--red)]" onClick={e => commit(d => { const o = d.ideas.find(x => x.id === s.idea); if (o) o.status = 'new'; d.slots[s.i].idea = ''; d.slots[s.i].status = 'open' }, 'Idea removed', fmt(D(s.at)), e.currentTarget)}>Remove idea</GlassButton>}</> } }
     if (sheet.kind === 'idea') { const x = idea(sheet.id as string)!, open = S.slots.filter(s => s.stage === x.stage && s.status === 'open' && s.type === 'Reel' && D(s.at) > TODAY), top = ranked(x, S.videos).slice(0, 3)
       return { t: x.hook, d: <GoalPill s={x.stage} />, body: <>
-        <div className="mt-2 flex gap-3">{top.map((m, k) => <div key={m.v.id} className="w-[84px]"><Preview tpl={m.v.id} w={84} r={14} play={k === 0} hero={k === 0} /><div className="mt-1.5 flex items-center gap-1.5"><Fit n={m.s} /><span className="t-cap truncate">{m.v.name}</span></div><div className="t-cap2 l2">{m.rs.left ? 'back ' + fmt(m.rs.free) : 'ready'}</div></div>)}</div>
-        <Sub>Schedule</Sub>
-        {open.length ? <div className="flex flex-wrap gap-2">{open.map(s => <GlassButton key={s.i} material="tinted" size="md" className="bg-[var(--blue)] text-white" onClick={e => schedule(s.i, x.id, e)}>{fmt(D(s.at))}</GlassButton>)}</div> : <span className="t-sub l2">No empty {GOAL[x.stage].name} posts</span>}
+        <Sub>Best templates</Sub>
+        <div className="flex gap-3">{top.map((m, k) => <div key={m.v.id} className="w-[84px]"><Preview tpl={m.v.id} w={84} r={14} play={k === 0} hero={k === 0} /><div className="mt-1.5 flex items-center gap-1.5"><Fit n={m.s} /><span className="t-cap truncate">{m.v.name}</span></div><div className="t-cap2 l2">{m.rs.left ? 'free ' + fmt(m.rs.free) : 'ready now'}</div></div>)}</div>
+        <Sub>Put it in a post</Sub>
+        {open.length ? <div className="flex flex-wrap gap-2">{open.map(s => <GlassButton key={s.i} material="tinted" size="md" className="bg-[var(--blue)] text-white" onClick={e => schedule(s.i, x.id, e)}>{fmt(D(s.at))}</GlassButton>)}</div> : <span className="t-sub l2">Every {GOAL[x.stage].name} post already has an idea. Park this one for later.</span>}
         <div className="mt-4 flex gap-2">
           <GlassButton size="lg" className="flex-1" onClick={() => commit(d => { const o = d.ideas.find(y => y.id === x.id)!; o.status = o.status === 'parked' ? 'new' : 'parked' }, x.status === 'parked' ? 'Unparked' : 'Parked', x.hook)}>{x.status === 'parked' ? 'Unpark' : 'Park'}</GlassButton>
           <GlassButton size="lg" className="flex-1 text-[var(--red)]" onClick={() => commit(d => { d.ideas.find(y => y.id === x.id)!.status = 'dropped' }, 'Deleted', x.hook)}>Delete</GlassButton>
@@ -308,9 +321,9 @@ function App() {
   return <>
     <main className="scroll fixed inset-0 overflow-y-auto pt-[calc(env(safe-area-inset-top)+8px)] pb-36">
       <div className="mx-auto max-w-[440px]">
-        <div className="mx-4 flex items-end justify-between"><h1 className="t-large">{TABS.find(t => t.value === tab)!.label}</h1>
-          <button className="t-body mb-1.5 min-h-11 text-[var(--blue)]" onClick={e => commit(d => Object.assign(d, structuredClone(SEED)), 'Demo reset', 'Back to the start', e.currentTarget)}>Reset</button></div>
+        <div className="mx-4"><h1 className="t-large">{TABS.find(t => t.value === tab)!.label}</h1><p className="t-sub l2">{SUB[tab]}</p></div>
         {screens[tab]()}
+        <div className="mt-10 text-center"><button className="t-foot l3 min-h-11" onClick={e => commit(d => Object.assign(d, structuredClone(SEED)), 'Demo reset', 'Back to the start', e.currentTarget)}>Reset demo</button></div>
       </div>
     </main>
     <nav className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex justify-center">
