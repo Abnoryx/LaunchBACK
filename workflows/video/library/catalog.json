@@ -2132,7 +2132,7 @@
     "footage": 43,
     "accent": true
    },
-   "status": "draft",
+   "status": "approved",
    "score": {
     "ssim_reel": 0.472,
     "bar": 0.7,
@@ -2141,7 +2141,7 @@
     "round": "full-res final 2026-12-12"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
-   "notes": "Known gap: scores below its bar against the reel and the motion check flags it as too still / static (engine gap, see extract/BATCH_LEARNINGS.md)."
+   "notes": "Approved by the user with the full-res final (2026-12-12). Low SSIM (0.47) is the generated Higgsfield water plate (assets/s01_plate_magi.mp4), not a defect."
   },
   "brands/s02": {
    "file": "tpl:lib/brands/templates/shot_02.json",
@@ -2156,7 +2156,7 @@
     "footage": 23,
     "accent": true
    },
-   "status": "draft",
+   "status": "approved",
    "score": {
     "ssim_reel": 0.306,
     "bar": 0.7,
@@ -2165,7 +2165,7 @@
     "round": "full-res final 2026-12-12"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
-   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+   "notes": "Approved by the user with the full-res final (2026-12-12). Low SSIM (0.31) is the fine star grain; matches the reel by eye."
   },
   "brands/s03": {
    "file": "tpl:lib/brands/templates/shot_03.json",
