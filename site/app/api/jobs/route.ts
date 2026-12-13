@@ -1,7 +1,7 @@
 // App job queue: GET jobs + Drive sets; POST rescene / notes / answer / final. One action = one commit.
 import { NextResponse } from 'next/server'
 import { text, commit } from '@/lib/gh'
-import { addRescene, addNotes, answer, approveFinal, type Job } from '@/lib/jobs'
+import { addRescene, addNotes, answer, approveFinal, removeDemo, type Job } from '@/lib/jobs'
 export const dynamic = 'force-dynamic'
 
 const Q = 'workflows/video/jobs/queue.json', STATUS = 'workflows/video/planner_status.json'
@@ -21,6 +21,7 @@ export async function POST(req: Request) {
       case 'notes': if (!Array.isArray(b.pins) || !b.pins.length) throw new Error('No notes'); return { q: addNotes(q, b.id, b.pins, now, typeof b.prompt === 'string' ? b.prompt : undefined), id: b.id }
       case 'answer': if (!String(b.text ?? '').trim()) throw new Error('Empty answer'); return { q: answer(q, b.id, String(b.text).trim(), now), id: b.id }
       case 'final': return { q: approveFinal(q, b.id, now), id: b.id }
+      case 'remove': return { q: removeDemo(q, b.id), id: b.id }
       default: throw new Error('unknown action')
     }
   }
