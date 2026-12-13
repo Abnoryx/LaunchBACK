@@ -6,6 +6,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - Read every rule and instruction properly before acting: CLAUDE.md, this file, HANDOFF.md, the skill's SKILL.md and the reference file for the step. Re-check the rule for each step, not from memory (12-12). Example of the miss: after approval of the round-1 540p the next step is the full-res final, not an Edit Lab.
 
 - When the user asks for the full-res render, every scene is approved: go straight to full-res, then publish every scene to the library as `approved` (no Edit Lab, no draft by the SSIM bar) (12-12).
+- **Full-res = auto-save (12-13):** as soon as a full-res render the user asked for is done and checked, publish it to the library and do the rest of that step yourself (previews, `gen.embed`, Kaggle backup, HANDOFF), without waiting for 'approved' or 'save it' (user: 'if I ask for a full res render it should auto save to library and whatever').
 
 ## Talking to the user
 - Short, plain and structured: bullets or tables, no jargon walls, no thinking out loud (11-22, 12-05). The user is often on a phone.
@@ -41,7 +42,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - **Final renders run twice (12-08):** start the full-res render on Kaggle AND on local CPU at the same time, as a backup (user: 'you have to run on kaggle as well as cpu for backup'). Ship whichever finishes first complete.
 - **Template-first:** each scene is built once as a parameterised template, proven against the reel, then reused.
 - **Library of everything:** shots, transitions, camera moves, type, fonts, palettes, eases, finishes, assets, SFX, music.
-  - It grows only after the user approves a full-res final, or says "save it" (11-22).
+  - It grows only after the user approves a full-res final, or says "save it" (11-22); since 12-13 a full-res render the user asked for is saved automatically once done.
   - Everything in the library is usable by /gen automatically. No score or approval stat biases the shot choice; only the fit to the script does (11-23).
 - **/rescene source (12-10):** a bare `/rescene` (no context) = the next set in the user's Google Drive not yet done (one folder per set: .aep zip + reel; earliest-uploaded white folder first). When a set is rescened (round-1 templates built), colour its Drive folder **red**; white = not done. Integrity-test each zip after download.
 - **/rescene:** batch for round 1, then by hand (11-29). At most 2 tries (12-01). Don't ask between agreed pipeline steps (11-21).
