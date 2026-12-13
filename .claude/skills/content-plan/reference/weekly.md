@@ -33,7 +33,7 @@ Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after
 
 ## After the pick
 - Reel: `/gen` flow from step C onward (idea already chosen).
-- Rare carousel: slide copy in a code block, then Canva, then the user's yes.
+- Rare carousel: slide copy in a code block, then `/gen` carousel mode, then the user's yes.
 - Captions: write with vidIQ with the funnel-specific ask: "Write an Instagram caption for a {stage} {type}: hook under 125 chars in the ICP's words, 3-5 niche hashtags, CTA {CTA}, first comment as a question."
 - Log picks with `python3 -m gen.learn pick <run>` for reels. Set the bank row to `picked`, then `used` after posting.
 

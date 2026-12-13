@@ -25,7 +25,7 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 
 ## Type rules
 - **Reel:** about 30-45 s, one template group, built with `/gen`. Real screenshots go in as assets (comment proof: blur handles, log the URL).
-- **Carousel (rare):** PostZen `postType: "carousel"`, 2-10 images. 6-8 slides in Canva with the brand kit (red #E10600, handle launch.back). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
+- **Carousel (rare):** PostZen `postType: "carousel"`, 2-10 images. 6-8 slides built by `/gen` carousel mode (`gen/reference/carousel.md`). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
 - **Not in the schedule (needs the user's OK):** Stories.
 - **Trial reels:** PostZen `trialParams` on public accounts. Eligibility unclear (200 vs 1,000 followers). Check before using.
 

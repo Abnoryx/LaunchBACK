@@ -3,7 +3,7 @@ Status: new → suggested → picked → used · saved · dropped. Default type 
 
 | ID | Stage | Type | Hook | Message | CTA | Evidence | Status | Added / Source |
 |---|---|---|---|---|---|---|---|---|
-| I-001 | MOFU | Carousel | "'Can you teach this?' is a purchase signal" | 3 comment kinds: curiosity, intent, buyer; tally a week, then test | Save + DM BUILD | @bennettccoyne 114x (contrast hook); ICP high-intent comments | suggested (proposed Thu 17 Dec) | 2026-12-06 / weeks/2026-W50 |
+| I-001 | MOFU | Carousel | "'Can you teach this?' is a purchase signal" | 3 comment kinds: curiosity, intent, buyer; tally a week, then test | Save + DM BUILD | @bennettccoyne 114x (contrast hook); ICP high-intent comments | used (scheduled Thu 17 Dec, m1751a5w…) | 2026-12-06 / weeks/2026-W50 |
 | I-002 | MOFU | Carousel | "3 comments that signal 'I'd pay'" | same body as I-001, plainer hook | Save + DM BUILD | as I-001 | new | 2026-12-06 / W50 |
 | I-003 | MOFU | Carousel | "Your comments are a price list you haven't read" | same body, curiosity hook | Save + DM BUILD | as I-001 | new | 2026-12-06 / W50 |
 | I-004 | MOFU | Reel | "Praise doesn't pay. Questions do." | which comment types to count | Save | Playbook: comments are signals | new | 2026-12-06 / W50 |
