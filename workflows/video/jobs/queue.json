@@ -17,5 +17,350 @@
    "2026-12-13T06:45:19.962Z queued from the app"
   ],
   "want": "round"
+ },
+ {
+  "id": "rs-test-brands",
+  "kind": "rescene",
+  "set": {
+   "id": "brands-test",
+   "name": "Brands (test)"
+  },
+  "status": "review",
+  "round": 1,
+  "step": "round 1 ready (test)",
+  "created": "2026-12-13T07:51:37Z",
+  "demo": true,
+  "previews": [
+   {
+    "scene": "s02",
+    "url": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/rescene/rs-test-brands/r1/s02-i56hyeFm653Pgakl4hJE2ZgVD5Jfzh.mp4",
+    "dur": 3.43,
+    "hit": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/rescene/rs-test-brands/r1/s02.hit-G8CEKCdI5jdPBcRUXjJHsIdbJDz982.png",
+    "meta": {
+     "fps": 10,
+     "w": 135,
+     "h": 240,
+     "frames": 34,
+     "layers": [
+      {
+       "k": 1,
+       "id": "L1",
+       "i": 29,
+       "name": "White Solid 1",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 1.0,
+       "in": 0.0,
+       "out": 3.4
+      },
+      {
+       "k": 2,
+       "id": "L2",
+       "i": 28,
+       "name": "star",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 1.0,
+       "in": 0.0,
+       "out": 3.4
+      },
+      {
+       "k": 3,
+       "id": "L3",
+       "i": 2,
+       "name": "actual halftone.jpg",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 1.0,
+       "in": 0.0,
+       "out": 3.4
+      },
+      {
+       "k": 4,
+       "id": "L4",
+       "i": 27,
+       "name": "earth",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.071,
+       "in": 0.0,
+       "out": 3.4
+      },
+      {
+       "k": 5,
+       "id": "L5",
+       "i": 26,
+       "name": "eye roll.gif",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.001,
+       "in": 0.0,
+       "out": 3.4
+      },
+      {
+       "k": 6,
+       "id": "L6",
+       "i": 23,
+       "name": "world",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.02,
+       "in": 0.0,
+       "out": 3.4,
+       "text": "world"
+      },
+      {
+       "k": 7,
+       "id": "L7",
+       "i": 22,
+       "name": "loud",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.012,
+       "in": 0.7,
+       "out": 3.4,
+       "text": "loud"
+      },
+      {
+       "k": 8,
+       "id": "L8",
+       "i": 20,
+       "name": "moon surface",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.285,
+       "in": 1.5,
+       "out": 3.4
+      },
+      {
+       "k": 9,
+       "id": "L9",
+       "i": 19,
+       "name": "astro shadow",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.144,
+       "in": 1.5,
+       "out": 2.2
+      },
+      {
+       "k": 10,
+       "id": "L10",
+       "i": 18,
+       "name": "caption 3",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.039,
+       "in": 1.6,
+       "out": 3.4
+      },
+      {
+       "k": 11,
+       "id": "L11",
+       "i": 17,
+       "name": "caption 2",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.017,
+       "in": 1.6,
+       "out": 3.4
+      },
+      {
+       "k": 12,
+       "id": "L12",
+       "i": 16,
+       "name": "astro",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.094,
+       "in": 1.5,
+       "out": 2.2
+      },
+      {
+       "k": 13,
+       "id": "L13",
+       "i": 15,
+       "name": "astronaut-space-stunning-image-spacewalker.png",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.169,
+       "in": 2.0,
+       "out": 3.4
+      },
+      {
+       "k": 14,
+       "id": "L14",
+       "i": 14,
+       "name": "Shape Layer 1",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.029,
+       "in": 2.0,
+       "out": 3.4
+      },
+      {
+       "k": 15,
+       "id": "L15",
+       "i": 13,
+       "name": "REMEMBER",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.013,
+       "in": 2.1,
+       "out": 3.4,
+       "text": "REMEMBER"
+      },
+      {
+       "k": 16,
+       "id": "L16",
+       "i": 12,
+       "name": "Shape Layer 2",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.042,
+       "in": 2.5,
+       "out": 3.4
+      },
+      {
+       "k": 17,
+       "id": "L17",
+       "i": 11,
+       "name": "MUCH ABOUT",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.018,
+       "in": 2.5,
+       "out": 3.4,
+       "text": "MUCH ABOUT"
+      },
+      {
+       "k": 18,
+       "id": "L18",
+       "i": 10,
+       "name": "Shape Layer 3",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.114,
+       "in": 3.0,
+       "out": 3.4
+      },
+      {
+       "k": 19,
+       "id": "L19",
+       "i": 9,
+       "name": "YOU",
+       "comp": "scene 2",
+       "path": [
+        [
+         "11 th reel",
+         63
+        ]
+       ],
+       "cover": 0.038,
+       "in": 3.0,
+       "out": 3.4,
+       "text": "YOU"
+      }
+     ]
+    }
+   }
+  ],
+  "summary": "Test job: Brands scene 2 at 540p with its element map. Tap or circle anything and send notes to see what the session would get.",
+  "pending_notes": [],
+  "rounds": [],
+  "log": [
+   "2026-12-13T07:51:37Z test job added"
+  ],
+  "want": "round"
  }
 ]

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { addRescene, addNotes, answer, approveFinal, claimable, type Job, type Pin } from './jobs.ts'
+import { addRescene, addNotes, answer, approveFinal, claimable, removeDemo, type Job, type Pin } from './jobs.ts'
 
 const T = '2026-12-13T12:00:00Z', set = { id: 'biz', name: 'Biz' }
 const pin = (id: string): Pin => ({ id, scene: 's01', t: 1, x: .5, y: .25, mode: 'precise', note: 'n' })
@@ -35,4 +35,11 @@ test('answer and final', () => {
   const r = answer(q, q[0].id, 'yes', T); assert.equal(r[0].status, 'queued'); assert.equal(r[0].answer, 'yes')
   assert.throws(() => approveFinal(addRescene([], set, T), q[0].id, T))
   const f = approveFinal(at(q, { status: 'review' }), q[0].id, T); assert.equal(f[0].want, 'final'); assert.equal(f[0].status, 'queued')
+})
+test('demo job: notes recorded, never queued, no full-res, removable', () => {
+  const q0 = at(addRescene([], set, T), { status: 'review', demo: true }), id = q0[0].id
+  const q = addNotes(q0, id, [pin('a')], T, '1. x')
+  assert.equal(q[0].status, 'review'); assert.equal(q[0].pending_notes.length, 0); assert.equal(q[0].rounds.length, 1); assert.equal(claimable(q, T), null)
+  assert.throws(() => approveFinal(q, id, T), /Test job/); assert.equal(removeDemo(q, id).length, 0)
+  assert.throws(() => removeDemo(at(q, { demo: false }), id), /Only a test job/)
 })

@@ -5,7 +5,7 @@ import { Button, Card, createToaster } from './m3'
 import { Annotate, promptOf, type Note, type Scene } from './annotate'
 
 type Job = { id: string; set: { id: string; name: string }; status: string; round: number; step: string; heartbeat?: string; question?: string
-  previews: Scene[]; reel?: string; summary?: string; pending_notes: Note[]; log: string[]; want: string }
+  previews: Scene[]; reel?: string; summary?: string; pending_notes: Note[]; log: string[]; want: string; demo?: boolean; prompt?: string }
 type DSet = { id: string; name: string; state: string; note: string }
 type Toaster = ReturnType<typeof createToaster>
 
@@ -29,7 +29,7 @@ function Review({ job, toaster, reload }: { job: Job; toaster: Toaster; reload: 
     {notes.length > 0 && <Card className="p-4"><div className="t-label l2 mb-2">NOTES · what gets sent</div>
       {notes.map(n => <div key={n.id} className="flex items-start gap-2 py-1"><pre className="t-body-s flex-1 whitespace-pre-wrap font-[inherit]">{promptOf([n])}</pre>
         <Button size="sm" variant="text" onClick={() => setNotes(notes.filter(x => x !== n))}>Remove</Button></div>)}</Card>}
-    <Button size="lg" variant="filled" disabled={!notes.length || busy} onClick={() => go({ action: 'notes', id: job.id, pins: notes, prompt: promptOf(notes) }, `${notes.length} note(s) sent, next round queued`)}>Send {notes.length || ''} note{notes.length === 1 ? '' : 's'}</Button>
+    <Button size="lg" variant="filled" disabled={!notes.length || busy} onClick={() => go({ action: 'notes', id: job.id, pins: notes, prompt: promptOf(notes) }, job.demo ? `Test: ${notes.length} note(s) received. Nothing gets re-rendered.` : `${notes.length} note(s) sent, next round queued`)}>Send {notes.length || ''} note{notes.length === 1 ? '' : 's'}</Button>
     {!sure ? <Button size="lg" disabled={busy || notes.length > 0} onClick={() => setSure(true)}>Looks right, make full-res</Button>
       : <Card className="p-4"><p className="t-body-m">Full-res render of every scene, then it saves to the library. No more notes after this.</p>
         <div className="mt-3 flex gap-2"><Button variant="filled" onClick={() => go({ action: 'final', id: job.id }, 'Full-res queued')}>Yes, make full-res</Button><Button variant="text" onClick={() => setSure(false)}>Not yet</Button></div></Card>}
@@ -47,7 +47,8 @@ export function ReScenePane({ toaster }: { toaster: Toaster }) {
   const post = (body: object, msg: string) => call(body).then(r => { setJobs(r.jobs); toaster(msg) }, e => toaster('Not sent', { description: e.message, error: true }))
   return <div className="mx-4 flex flex-col gap-4">
     {live.map(j => <Card key={j.id} className="p-4">
-      <div className="t-title-m">{j.set.name}</div>
+      <div className="t-title-m">{j.set.name}{j.demo ? ' · TEST' : ''}</div>
+      {j.demo && <p className="t-body-s l2 mt-1">Test job to try the Edit Lab. Notes you send are only recorded: no render, no runner.</p>}
       <div className="t-body-m mt-1">{WORD[j.status] ?? j.status}{j.want === 'final' && j.status !== 'review' ? ' · full-res' : j.round ? ` · round ${j.round}` : ''}</div>
       <div className="t-body-s l2 mt-1">{j.step}{j.heartbeat ? ` · last update ${ago(j.heartbeat)}` : ''}{j.pending_notes.length ? ` · ${j.pending_notes.length} note(s) waiting` : ''}</div>
       {j.status === 'needs_you' && <div className="mt-3"><p className="t-body-m">{j.question}</p>
@@ -55,6 +56,8 @@ export function ReScenePane({ toaster }: { toaster: Toaster }) {
         <Button variant="filled" className="mt-2" disabled={!ans.trim()} onClick={() => post({ action: 'answer', id: j.id, text: ans }, 'Answer sent').then(() => setAns(''))}>Send answer</Button></div>}
       {j.status === 'review' && (open === j.id ? <div className="mt-4"><Review job={j} toaster={toaster} reload={js => { setJobs(js); setOpen('') }} /></div>
         : <Button variant="filled" className="mt-3" onClick={() => setOpen(j.id)}>Review round {j.round}</Button>)}
+      {j.demo && j.prompt && <details className="mt-3"><summary className="t-label l2 cursor-pointer">What the session would get</summary><pre className="t-body-s mt-1 whitespace-pre-wrap font-[inherit]">{j.prompt}</pre></details>}
+      {j.demo && <Button size="sm" variant="text" className="mt-2" onClick={() => post({ action: 'remove', id: j.id }, 'Test job removed')}>Remove test job</Button>}
       <details className="mt-3"><summary className="t-label l2 cursor-pointer">Log</summary><pre className="t-body-s l2 mt-1 whitespace-pre-wrap font-[inherit]">{j.log.slice(-8).join('\n')}</pre></details>
     </Card>)}
     <h2 className="t-title-l mt-4">Drive sets</h2>
