@@ -1,253 +1,134 @@
 @import 'tailwindcss';
 
-/* `dark:` follows <html data-theme="dark"> (set before paint by site/head-script.ts). */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* ---- Planner: Material 3 Expressive, dark ----
+   Colour: M3 dark scheme from seed #4f7cff (tonal palette). Surfaces step up by container level.
+   Type: Roboto Flex, M3 type scale. Shape: full pills for actions, 28 px cards and sheets, press morphs radius.
+   Motion: M3E springs as CSS linear() (spatial = moves/size, slight overshoot; effects = colour/opacity, none).
+   Only transform / opacity / border-radius animate: no blur, no backdrop-filter, no filters (that was the lag). */
+:root{
+ --m3-primary:#b3c5ff;--m3-on-primary:#002b75;--m3-primary-c:#1f428f;--m3-on-primary-c:#dbe1ff;
+ --m3-secondary-c:#3e4659;--m3-on-secondary-c:#dae2f9;--m3-tertiary-c:#5b3b67;--m3-on-tertiary-c:#fbd7ff;
+ --m3-error:#ffb4ab;--m3-error-c:#93000a;--m3-on-error-c:#ffdad6;
+ --m3-surface:#121318;--m3-c-lowest:#0d0e13;--m3-c-low:#1a1b21;--m3-c:#1e1f25;--m3-c-high:#292a2f;--m3-c-highest:#33353a;
+ --m3-on-surface:#e3e2e9;--m3-on-surface-v:#c5c6d0;--m3-outline:#8f909a;--m3-outline-v:#45464f;
+ --m3-inverse:#e3e2e9;--m3-on-inverse:#2f3036;
+ --m3-spatial:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.9%,1.05 23.6%,1.049 27.3%,1.019 34.2%,.997 41.4%,.993 50%,1);
+ --m3-spatial-fast:linear(0,.018,.07 2.6%,.576 11%,.896 17.3%,1.037 23.6%,1.05 28.3%,1.01 39.4%,.998 54%,1);
+ --m3-effects:cubic-bezier(.34,.8,.34,1);
+ /* names main.tsx already uses, mapped onto the M3 scheme */
+ --stage:var(--m3-surface);--background:var(--m3-surface);--surface:var(--m3-c);
+ --bg:var(--m3-surface);--bg2:var(--m3-c);--bg3:var(--m3-c-highest);--label:var(--m3-on-surface);--label2:var(--m3-on-surface-v);--label3:#8f909a;--sep:var(--m3-outline-v);
+ --blue:var(--m3-primary);--green:#7fdb9a;--orange:#ffb870;--red:var(--m3-error);--teal:#7fd6e6;--indigo:#c6b8ff;--gray:#8f909a;--fill:var(--m3-c-highest)}
+html,body{background:var(--m3-surface);color:var(--m3-on-surface);font-family:'Roboto Flex','Roboto',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+button,[role=button],[role=tab],[role=slider]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--m3-primary);outline-offset:2px}
 
-@theme {
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Display: page titles and landing headings only. One weight (400), so never pair with font-semibold. */
-  --font-display: 'Cal Sans', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+/* M3 type scale (+ the old names main.tsx uses) */
+.t-display{font-size:45px;line-height:52px;font-weight:500;font-variation-settings:'wdth' 110}
+.t-headline-l,.t-large{font-size:32px;line-height:40px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-.25px}
+.t-headline-s,.t-title2{font-size:24px;line-height:32px;font-weight:600}
+.t-title-l,.t-title3{font-size:22px;line-height:28px;font-weight:600}
+.t-title-m,.t-head{font-size:16px;line-height:24px;font-weight:600;letter-spacing:.15px}
+.t-body-l,.t-body{font-size:16px;line-height:24px;letter-spacing:.25px}
+.t-body-m,.t-sub{font-size:14px;line-height:20px;letter-spacing:.25px}
+.t-body-s,.t-foot{font-size:12px;line-height:16px;letter-spacing:.4px}
+.t-label-l{font-size:14px;line-height:20px;font-weight:600;letter-spacing:.1px}
+.t-label,.t-cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.5px}
+.t-cap2{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.5px}
+.l2{color:var(--m3-on-surface-v)}.l3{color:var(--label3)}
 
-  /* Type scale: one size per role, in rem so the reader's font size still applies. Tailwind's
-     own sizes (text-sm…) stay untouched: the demos use them and must match users' projects.
-     Display sizes on the landing page are one-offs. Register new names in src/lib/utils.ts. */
-  --text-micro: 0.6875rem; /* 11px: badges, mono tags */
-  --text-micro--line-height: 1.5;
-  --text-caption: 0.75rem; /* 12px: captions, eyebrows, meta */
-  --text-caption--line-height: 1.5;
-  --text-ui: 0.8125rem; /* 13px: controls, navigation, tables, code */
-  --text-ui--line-height: 1.5;
-  --text-body-sm: 0.875rem; /* 14px: short secondary text */
-  --text-body-sm--line-height: 1.5;
-  --text-body: 0.9375rem; /* 15px: running text */
-  --text-body--line-height: 1.7;
-  --text-lead: 1.0625rem; /* 17px: page descriptions */
-  --text-lead--line-height: 1.6;
-  --text-title: 1.375rem; /* 22px: section headings */
-  --text-title--line-height: 1.25;
+/* press: shape morph + small squish, spring back */
+.press{transition:transform .35s var(--m3-spatial-fast),border-radius .35s var(--m3-spatial-fast)}
+.press:not(:disabled):active{transform:scale(.96)}
 
-  /* Motion. Enter/exit: --ease-out. On-screen moves: --ease-in-out. Sliding highlights: --ease-drawer. */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-css: cubic-bezier(0.25, 0.1, 0.25, 1);
-}
+/* buttons */
+.m3-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;white-space:nowrap;position:relative;overflow:hidden;
+ transition:border-radius .35s var(--m3-spatial-fast),transform .35s var(--m3-spatial-fast),background-color .2s var(--m3-effects),color .2s var(--m3-effects)}
+.m3-btn::after{content:'';position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .2s var(--m3-effects)}
+.m3-btn:hover::after{opacity:.08}.m3-btn:active::after{opacity:.12}
+.m3-btn:not(:disabled):active{border-radius:12px;transform:scale(.97)}
+.m3-btn:disabled{opacity:.38;pointer-events:none}
+.m3-filled{background:var(--m3-primary);color:var(--m3-on-primary)}
+.m3-tonal{background:var(--m3-secondary-c);color:var(--m3-on-secondary-c)}
+.m3-text{background:transparent;color:var(--m3-primary)}
+.m3-danger{background:var(--m3-error-c);color:var(--m3-on-error-c)}
 
-/* Site tokens. The glass reads its surface from the nearest opaque background, so
-   previews just sit on --stage. Every text token clears 4.5:1 on the surfaces it is used on. */
-:root {
-  /* Height of the band above the header (site/gaza-band.tsx; on the landing page only). */
-  --band: 2.25rem;
-  --background: #fbfbfc;
-  --foreground: #0b0b0c;
-  --muted: #f3f3f5;
-  --muted-foreground: #66666e;
-  /* Tertiary text: 4.5:1 on every surface but the stage. */
-  --faint: #6e6e75;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.14);
-  --stage: #ececee;
-  --code: #f6f6f7;
-  --surface: #ffffff;
+.m3-card{background:var(--m3-c-high);border-radius:28px}
 
-  /* The brand blue: text selection. Focus rings use --ring (3:1 on every surface). */
-  --brand: #3291ff;
-  --ring: #2788f5;
+/* connected button group (segmented) */
+.m3-seg{display:inline-flex;gap:2px}
+.m3-seg-item{height:36px;padding:0 16px;background:var(--m3-c-high);color:var(--m3-on-surface);border-radius:8px;font:600 13px/20px inherit;letter-spacing:.1px;
+ transition:border-radius .4s var(--m3-spatial),background-color .2s var(--m3-effects),color .2s var(--m3-effects),transform .35s var(--m3-spatial-fast)}
+.m3-seg-item:first-child{border-radius:999px 8px 8px 999px}.m3-seg-item:last-child{border-radius:8px 999px 999px 8px}
+.m3-seg-item.on{background:var(--m3-primary);color:var(--m3-on-primary);border-radius:999px}
+.m3-seg-item:active{transform:scale(.95)}
 
-  /* The frame: rails and dividers, and the rivets where they meet. */
-  --rail: rgba(10, 20, 40, 0.075);
-  --node: rgba(10, 20, 40, 0.2);
+/* navigation bar: pill indicator grows from the centre */
+.m3-nav{display:flex;justify-content:space-around;width:100%;padding:12px 8px calc(16px + env(safe-area-inset-bottom));background:var(--m3-c);border-radius:28px 28px 0 0}
+.m3-nav-item{display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;color:var(--m3-on-surface-v);font:600 12px/16px inherit}
+.m3-nav-item .ind{display:grid;place-items:center;width:56px;height:32px;border-radius:999px;position:relative}
+.m3-nav-item .ind::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--m3-secondary-c);transform:scaleX(.3);opacity:0;transition:transform .45s var(--m3-spatial),opacity .15s var(--m3-effects)}
+.m3-nav-item .ind>*{position:relative}
+.m3-nav-item.on{color:var(--m3-on-surface)}.m3-nav-item.on .ind::before{transform:none;opacity:1}
+.m3-nav-item:active .ind{transform:scale(.92);transition:transform .3s var(--m3-spatial-fast)}
 
-  --kind-new: #007044;
-  --kind-improved: #1b5bcc;
-  --kind-fixed: #954f00;
-  --kind-removed: #b4234a;
+/* slide to confirm */
+.m3-slide{position:relative;height:64px;border-radius:999px;background:var(--m3-primary-c);color:var(--m3-on-primary-c);display:grid;place-items:center;user-select:none;touch-action:none}
+.m3-slide-label{pointer-events:none}
+.m3-slide-knob{position:absolute;left:4px;top:4px;width:56px;height:56px;border-radius:999px;background:var(--m3-primary);color:var(--m3-on-primary);display:grid;place-items:center;cursor:grab;
+ transition:transform .5s var(--m3-spatial),border-radius .35s var(--m3-spatial-fast)}
+.m3-slide-knob.drag{transition:border-radius .35s var(--m3-spatial-fast);border-radius:18px;cursor:grabbing}
+.m3-slide-knob.busy{animation:m3-spin 1s linear infinite;border-radius:20px}
+@keyframes m3-spin{to{rotate:360deg}}
 
-  --tok-keyword: #b4237e;
-  --tok-string: #0a7d55;
-  --tok-tag: #2463d6;
-  --tok-attr: #8a4f00;
-  --tok-comment: #707078;
+/* bottom sheet */
+.m3-sheet-wrap{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.m3-scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);animation:m3-fade .25s var(--m3-effects) both}
+.m3-sheet{position:relative;width:min(560px,100vw);max-height:92dvh;overflow:auto;background:var(--m3-c-low);border-radius:28px 28px 0 0;padding:0 0 calc(24px + env(safe-area-inset-bottom));
+ animation:m3-up .5s var(--m3-spatial) both;overscroll-behavior:contain}
+.m3-handle{width:32px;height:4px;border-radius:2px;background:var(--m3-outline);opacity:.6;margin:16px auto 20px}
+.m3-sheet-wrap.leaving .m3-scrim{animation:m3-fade .22s var(--m3-effects) reverse both}
+.m3-sheet-wrap.leaving .m3-sheet{animation:m3-down .25s cubic-bezier(.3,0,.8,.15) both}
+@keyframes m3-fade{from{opacity:0}}
+@keyframes m3-up{from{transform:translateY(100%)}}
+@keyframes m3-down{to{transform:translateY(100%)}}
 
-  /* shadcn/ui roles (src/components/ui), pointed at the site tokens. `accent` is shadcn's
-     hover surface, not a hue; the brand blue is --brand. */
-  --card: var(--surface);
-  --card-foreground: var(--foreground);
-  --popover: var(--background);
-  --popover-foreground: var(--foreground);
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --secondary: var(--muted);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--muted);
-  --accent-foreground: var(--foreground);
-  --destructive: var(--kind-removed);
-  --input: var(--border-strong);
+/* snackbars */
+.m3-snacks{position:fixed;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.m3-snack{pointer-events:auto;width:min(420px,calc(100vw - 32px));background:var(--m3-inverse);color:var(--m3-on-inverse);border-radius:16px;padding:14px 16px;box-shadow:0 4px 12px rgba(0,0,0,.4);
+ animation:m3-snack-in .5s var(--m3-spatial) both;transform-origin:bottom center}
+.m3-snack.err{background:var(--m3-error-c);color:var(--m3-on-error-c)}
+.m3-snack.leaving{animation:m3-snack-out .22s var(--m3-effects) both}
+@keyframes m3-snack-in{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes m3-snack-out{to{opacity:0;transform:scale(.92)}}
 
-  interpolate-size: allow-keywords;
-}
-
-[data-theme='dark'] {
-  --background: #08090a;
-  --foreground: #f4f4f5;
-  --muted: #131416;
-  --muted-foreground: #8e8f98;
-  --faint: #7c7d85;
-  --border: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --stage: #121315;
-  --code: #0d0e10;
-  --surface: #0d0e10;
-
-  --ring: #3291ff;
-
-  --rail: rgba(220, 230, 255, 0.08);
-  --node: rgba(220, 230, 255, 0.24);
-
-  --kind-new: #4fd6a0;
-  --kind-improved: #7cb0ff;
-  --kind-fixed: #f2c27b;
-  --kind-removed: #f58aa6;
-
-  --tok-keyword: #f37ac2;
-  --tok-string: #6fd3a3;
-  --tok-tag: #7cb0ff;
-  --tok-attr: #f2c27b;
-  --tok-comment: #7b7b85;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-faint: var(--faint);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-stage: var(--stage);
-  --color-code: var(--code);
-  --color-surface: var(--surface);
-  --color-rail: var(--rail);
-  --color-brand: var(--brand);
-  --color-ring: var(--ring);
-  --color-kind-new: var(--kind-new);
-  --color-kind-improved: var(--kind-improved);
-  --color-kind-fixed: var(--kind-fixed);
-  --color-kind-removed: var(--kind-removed);
-
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-input: var(--input);
-}
-
-@layer base {
-  html {
-    scroll-padding-top: 5rem;
-  }
-  /* What the controls' glass (controls/glass/runtime.ts) bends where nothing is drawn: the stage they sit on. */
-  :root {
-    --glass-surface: var(--stage);
-  }
-  body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-  ::selection {
-    background: color-mix(in srgb, var(--brand) 25%, transparent);
-  }
-  /* One focus style for the whole site, shadcn components included. */
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
-  button,
-  a,
-  summary,
-  [role='button'],
-  [role='slider'],
-  [role='switch'],
-  [role='tab'] {
-    -webkit-tap-highlight-color: transparent;
-  }
-}
-
-/* Press: 0.96 over 150ms, never when disabled. It carries the whole transition list, so it is
-   the only transition utility an element needs. */
-@utility press {
-  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
-  &:not(:disabled):active {
-    scale: 0.96;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    &:not(:disabled):active {
-      scale: 1;
-    }
-  }
-}
-
-/* Syntax tokens (site/code.tsx). */
-
-/* ---- Planner: Apple HIG (iOS 26), dark ----
-   Type (pt): large title 34/41 bold · title2 22/28 bold · title3 20/25 semibold · headline 17/22 semibold
-   body 17/22 · subhead 15/20 · footnote 13/18 · caption 12/16 · caption2 11/13. Margins 16. Tap targets >= 44.
-   Corners are concentric: inner radius = outer radius - padding (card 26, padding 12 -> thumb 14). */
-:root{--stage:#000;--background:#000;--surface:#1c1c1e;
- --bg:#000;--bg2:#1c1c1e;--bg3:#2c2c2e;--label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.65);
- --blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--red:#ff453a;--teal:#40cbe0;--indigo:#5e5ce6;--gray:#8e8e93;--fill:rgba(120,120,128,.24)}
-html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.t-large{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px}
-.t-title2{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.26px}
-.t-title3{font-size:20px;line-height:25px;font-weight:600;letter-spacing:-.45px}
-.t-head{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.43px}
-.t-body{font-size:17px;line-height:22px;letter-spacing:-.43px}
-.t-sub{font-size:15px;line-height:20px;letter-spacing:-.23px}
-.t-foot{font-size:13px;line-height:18px;letter-spacing:-.08px}
-.t-cap{font-size:12px;line-height:16px}
-.t-cap2{font-size:11px;line-height:13px;letter-spacing:.06px}
-.l2{color:var(--label2)}.l3{color:var(--label3)}
+/* lists */
 .scroll{-webkit-mask-image:linear-gradient(#000 calc(100% - 130px),transparent calc(100% - 70px));mask-image:linear-gradient(#000 calc(100% - 130px),transparent calc(100% - 70px))}
-.group{border-radius:26px;overflow:hidden;background:var(--bg2)}
-.cell{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:44px;text-align:left;width:100%;background:var(--bg2);position:relative}
-.cell+.cell::before{content:'';position:absolute;top:0;right:0;left:var(--inset,16px);height:.5px;background:var(--sep)}
-.cell:active{filter:brightness(1.35)}
+.group{border-radius:28px;overflow:hidden;background:var(--m3-c);display:flex;flex-direction:column;gap:2px}
+.cell{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;text-align:left;width:100%;background:var(--m3-c-high);position:relative;border-radius:4px;
+ transition:border-radius .35s var(--m3-spatial-fast),background-color .2s var(--m3-effects)}
+.group>.cell:first-child{border-radius:24px 24px 4px 4px}.group>.cell:last-child{border-radius:4px 4px 24px 24px}.group>.cell:only-child{border-radius:24px}
+.cell:active{border-radius:20px;background:var(--m3-c-highest)}
 .thumb{background:#111;object-fit:cover;display:block}
 .hscroll{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll>*{scroll-snap-align:start;flex:none}
-/* morphs (View Transitions). Names are on only for the change that wants them (html[data-vt]) */
+
+/* morphs (View Transitions), kept from before; M3E springs. Names are on only for the change that wants them (html[data-vt]) */
 html[data-vt=tab] main{view-transition-name:page}
-html[data-vt=tab]::view-transition-old(page){animation:page-out .18s cubic-bezier(.4,0,1,1) both}
-html[data-vt=tab]::view-transition-new(page){animation:page-in .32s cubic-bezier(.23,1,.32,1) both}
+html[data-vt=tab]::view-transition-old(page){animation:page-out .2s var(--m3-effects) both}
+html[data-vt=tab]::view-transition-new(page){animation:page-in .5s var(--m3-spatial) both}
 html[data-vt=list] .vt-list,html[data-vt=day] .vt-day{view-transition-name:var(--vt)}
 html[data-vt=day] .vt-day[style*=cover],html[data-vt=hero] [data-hero]{view-transition-class:cover}
 html[data-vt=hero] [data-hero]{view-transition-name:hero}
 html[data-vt=month] .vt-month{view-transition-name:grid}
-html[data-vt=month]::view-transition-old(grid){animation:page-out .2s cubic-bezier(.4,0,1,1) both}
-html[data-vt=month]::view-transition-new(grid){animation:page-in .36s cubic-bezier(.23,1,.32,1) both}
-html[data-vt]::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+html[data-vt=month]::view-transition-old(grid){animation:page-out .2s var(--m3-effects) both}
+html[data-vt=month]::view-transition-new(grid){animation:page-in .5s var(--m3-spatial) both}
+html[data-vt]::view-transition-group(*){animation-duration:.5s;animation-timing-function:var(--m3-spatial)}
 html[data-vt]::view-transition-old(*.cover),html[data-vt]::view-transition-new(*.cover){height:100%;object-fit:cover;border-radius:inherit}
 html[data-vt]::view-transition-group(*.cover){overflow:clip;border-radius:16px}
 html[data-vt=hero]::view-transition-group(hero){animation-duration:.55s;z-index:10}
-/* no visible scrollbars (iOS); rows scroll sideways only */
-*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
-.hscroll{overflow-y:hidden;overscroll-behavior-x:contain}
-@keyframes page-out{to{opacity:0;transform:translateX(calc(var(--dir,1) * -24px))}}
-@keyframes page-in{from{opacity:0;transform:translateX(calc(var(--dir,1) * 24px))}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.rise{animation:rise .45s cubic-bezier(.23,1,.32,1) both}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),.rise{animation:none!important}}
+@keyframes page-out{to{opacity:0;transform:translateX(calc(var(--dir,1) * -32px))}}
+@keyframes page-in{from{opacity:0;transform:translateX(calc(var(--dir,1) * 32px))}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.rise{animation:rise .55s var(--m3-spatial) both}
 html[data-dir="-1"]{--dir:-1}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),.rise,.m3-sheet,.m3-snack{animation:none!important}}
