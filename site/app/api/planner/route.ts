@@ -1,6 +1,7 @@
 // Planner API. GET: everything the Planner shows, read live from main. POST: one action = one commit.
 import { NextResponse } from 'next/server'
 import { text, commit, listDir, type Change } from '@/lib/gh'
+import { listPosts } from '@/lib/postzen'
 import { parseBank, parseCalendar, applyPosts, schedule, unschedule, setBankStatus, shortDate, type Post } from '@/lib/planner'
 export const dynamic = 'force-dynamic'
 
@@ -18,14 +19,8 @@ const ET = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year
 const et = (iso: string) => { const p = Object.fromEntries(ET.formatToParts(new Date(iso)).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}` }
 /** Instagram posts from PostZen (POSTZEN_API_KEY on Vercel). null if not set or unreachable: the Planner then shows the calendar file. */
 async function posts(): Promise<Post[] | null> {
-  if (!process.env.POSTZEN_API_KEY) return null
-  try {
-    const r = await fetch('https://api.postzen.dev/v1/posts?limit=100', { headers: { Authorization: `Bearer ${process.env.POSTZEN_API_KEY}` }, cache: 'no-store' })
-    if (!r.ok) return null
-    const j: { posts: { status: string; scheduledFor: string; platforms: { platform: string }[] }[] } = await r.json()
-    return j.posts.filter(p => p.platforms.some(x => x.platform === 'instagram') && (p.status === 'published' || p.status === 'scheduled'))
-      .map(p => ({ at: et(p.scheduledFor), status: p.status === 'published' ? 'posted' : 'scheduled' }))
-  } catch { return null }
+  const list = await listPosts()
+  return list && list.filter(p => p.status === 'published' || p.status === 'scheduled').map(p => ({ at: et(p.scheduledFor), status: p.status === 'published' ? 'posted' : 'scheduled' }))
 }
 function view(t: Texts, pz: Post[] | null) {
   const st: Status = JSON.parse(t.status), use: { group: string; run: string; date: string }[] = JSON.parse(t.usage), d = today()

@@ -12,6 +12,8 @@ description: Post, schedule and manage the user's social posts (Instagram @launc
 5. **Key:** the proxy injects the PostZen key. Never ask for it, print it, or add an Authorization header. If you get a 401 or 403, ask the user to re-save it (`request_credential`, host `api.postzen.dev`).
 6. **After sending:** report the post id and status from the API. Append one line to `gen/runs/<run>/posted.md`: date, post id, scheduled time, and the user's own words that asked for it, in quotes.
 
+- **Planner Post tab:** posts made there log `User: via Planner (slide to confirm)` in posted.md. That slide is the user's ask for that one post. Don't re-send or change those posts from chat without a new ask.
+
 ## API (base `https://api.postzen.dev/v1`; spec at https://www.postzen.dev/openapi.json)
 | Step | Call |
 |---|---|
