@@ -33,11 +33,23 @@ export function parseCalendar(md: string, file: string, runs: string[], ideas: P
     const at = `${y}-${String(mo + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}T${String(h).padStart(2, '0')}:${m[5]}`
     const ideaCell = clean(c[3]), st = c[6].toLowerCase(), day = shortDate(c[0])
     const run = [...ideaCell.matchAll(/`([^`]+)`/g)].map(x => x[1]).find(r => runs.includes(r)) ?? ''
-    const idea = /\bI-\d+\b/.exec(ideaCell)?.[0] ?? (ideas.find(i => i.status !== 'dropped' && i.raw.includes(day))?.id ?? '')
+    const idea = /\bI-\d+\b/.exec(ideaCell)?.[0] ?? (ideas.find(i => i.status === 'picked' && i.raw.includes(day))?.id ?? '')   // only ideas the user picked
     const status: PSlot['status'] = st.includes('scheduled') ? (at.slice(0, 10) < today ? 'posted' : 'scheduled') : st.includes('building') ? 'building' : idea || run ? 'planned' : 'open'
     out.push({ key: c[0], file, at, stage: clean(c[1]) as Stage, type: /carousel/i.test(c[2]) ? 'Carousel' : 'Reel', idea, run, status, text: ideaCell })
   }
   return out
+}
+
+export type Post = { at: string; status: 'posted' | 'scheduled' }
+/** PostZen is the truth for what is posted or scheduled: a post sets its day's slot (and its real time); a slot the calendar
+ *  calls scheduled/posted but PostZen doesn't have falls back to planned/open. null = PostZen unreachable: calendar as is. */
+export function applyPosts(slots: PSlot[], posts: Post[] | null): PSlot[] {
+  if (!posts) return slots
+  return slots.map(s => {
+    const p = posts.find(p => p.at.slice(0, 10) === s.at.slice(0, 10))
+    if (p) return { ...s, at: p.at, status: p.status }
+    return s.status === 'posted' || s.status === 'scheduled' ? { ...s, status: s.idea || s.run ? 'planned' : 'open' } : s
+  })
 }
 
 /** Replace raw cell k of the row that `match` picks; every other byte stays. */

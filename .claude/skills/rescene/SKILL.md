@@ -29,7 +29,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
   - Round 2 re-renders only changed scenes (`--only`) and includes the user's notes plus my own review fixes.
   - The final is full-res. Never go full-res before the final.
 - **Engine gaps** get fixed in the engine, never as a per-shot hack. Log them in `extract/LEARNINGS.md`.
-- **Library:** only after the user approves a full-res render or says "save it" (step 5).
+- **Library:** only after the user approves a full-res render or says "save it" (step 6). A full-res render the user asked for is saved automatically as soon as it is done and checked (12-13): no waiting for approval.
 - **Edit Lab** on every version except the final full-res (`../gen/reference/edit_lab.md`).
 - **Two tries at most** (12-01). Never show a try that fails its own checks.
 - **Git:** push code and learnings to `main` (merge `origin/main` first; never force-push), plus the session branch.
@@ -44,7 +44,7 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 | 3b | Preflight | The batch must run with `--until 7` first (no render). Then pass N: `python3 -m extract.rescene_batch <zip> <reel> <name> --stage 8 --local --proxy [--only …]`. It renders a 270 px proxy at 30 fps, runs `gen.preflight` against the reel, and writes `batch/preflight/pass_N/`. Eye pass on `cuts.jpg`, `strip_*.jpg`, `flags.jpg`; fix in the engine; repeat. 2-5 passes; stop at the first pass ≥ 2 that needed no fix. Then `--stage 8` for the real 540p. Details: `../gen/reference/preflight.md`. |
 | 4 | Report | Read only `/home/user/tpl/lib/<name>/batch_report.md`. It has SSIM vs the 0.80 paper / 0.70 dark bar, STATIC, and TOO STILL / TOO BUSY. Send the 540p mp4 and the weakest scenes' sheets (`SendUserFile`). Don't view strips scene by scene. |
 | 5 | Fix failures | For scenes under the bar or flagged: check `coverage.json` for unsupported effects, fix the engine, log it, then re-render with `--stage 8 --local --only s03,s04 --reuse <lib>/batch/r1`. |
-| 6 | Library | On approval (the user asking for full-res = all scenes approved: set any `draft` the script marks to `approved`): `python3 -m extract.library_publish <name> "<Title>" --batch batch<tag> --round "<what>"`. Then delete test copies (e.g. `sellsb`, `psychnew`) from `/home/user/tpl/lib`, because /gen picks up every folder there. |
+| 6 | Library | Right after a requested full-res render is done (auto, 12-13), or on approval (the user asking for full-res = all scenes approved: set any `draft` the script marks to `approved`): `python3 -m extract.library_publish <name> "<Title>" --batch batch<tag> --round "<what>"`. Then delete test copies (e.g. `sellsb`, `psychnew`) from `/home/user/tpl/lib`, because /gen picks up every folder there. |
 | 7 | Improve | Every run, append a dated entry to `extract/BATCH_LEARNINGS.md` and ship one backlog fix. Re-test it with `--stage 9` (free), then commit and push. |
 
 **Flags:**

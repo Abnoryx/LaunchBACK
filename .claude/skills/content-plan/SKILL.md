@@ -13,6 +13,7 @@ Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-con
 - Slots: ONLY Mon 2:00 pm, Wed 12:30 pm, Thu 12:30 pm ET. Never other days or times.
 - **At least 80% of posts are reels (user, 2026-12-06):** at most 20% carousels, rounded down per cycle (12 of 14 posts = 2 carousels max). Faceless. Funnel: TOFU / MOFU / BOFU. One CTA everywhere: **DM BUILD**. No rev share or money terms on posts.
 - Proof: real public comment (handle blurred, URL logged) or labelled "example". Never invent comments or results.
+- **Only the user picks ideas (user, 2026-12-12):** you may only *suggest* (bank status `suggested (proposed <slot>)`). Never set `picked` yourself, not in the bank and not in a calendar row; the user picks in chat or in the Planner (`/planner`). Automations too.
 - Every post: vidIQ caption, 3-5 niche hashtags, first comment, no title. Post only on the user's yes (postzen skill).
 - Replies: short and structured, status block at the end.
 
@@ -21,7 +22,7 @@ Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-con
 |---|---|---|---|
 | 1 | Cycle: copy last `content/calendar/cycle-NN_*.md`, apply `monthly.md`, use last cycle's review | `content/calendar/cycle-NN_<start>.md` | yes: approve cycle |
 | 2 | Weekly brief (Fri, for next week + pre-brief next week's reel slots): `weekly.md` | `content/weeks/<ISO-week>.md` | yes: pick ideas |
-| 3 | Build: reel via `/gen` (its step P reads this plan first); the rare carousel via Canva (see `monthly.md`) | files in the run folder | per `/gen` |
+| 3 | Build: reel via `/gen` (its step P reads this plan first); the rare carousel via `/gen` carousel mode | files in the run folder | per `/gen` |
 | 4 | Post via the postzen skill | PostZen id in `posted.md` | yes before posting |
 | 5 | Monday review: metrics into the cycle file | "Review" table | no |
 

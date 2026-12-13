@@ -1,7 +1,7 @@
 // Planner API. GET: everything the Planner shows, read live from main. POST: one action = one commit.
 import { NextResponse } from 'next/server'
 import { text, commit, listDir, type Change } from '@/lib/gh'
-import { parseBank, parseCalendar, schedule, unschedule, setBankStatus, shortDate } from '@/lib/planner'
+import { parseBank, parseCalendar, applyPosts, schedule, unschedule, setBankStatus, shortDate, type Post } from '@/lib/planner'
 export const dynamic = 'force-dynamic'
 
 const BANK = 'content/ideas/bank.md', CAL = 'content/calendar/', USAGE = 'workflows/video/gen/usage.json', STATUS = 'workflows/video/planner_status.json'
@@ -14,20 +14,33 @@ async function load(): Promise<Texts> {
   const [bank, usage, status, ...cals] = await Promise.all([text(BANK), text(USAGE), text(STATUS), ...files.map(f => text(f))])
   return { bank, usage, status, cal: Object.fromEntries(files.map((f, k) => [f, cals[k]])) }
 }
-function view(t: Texts) {
+const ET = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+const et = (iso: string) => { const p = Object.fromEntries(ET.formatToParts(new Date(iso)).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}` }
+/** Instagram posts from PostZen (POSTZEN_API_KEY on Vercel). null if not set or unreachable: the Planner then shows the calendar file. */
+async function posts(): Promise<Post[] | null> {
+  if (!process.env.POSTZEN_API_KEY) return null
+  try {
+    const r = await fetch('https://api.postzen.dev/v1/posts?limit=100', { headers: { Authorization: `Bearer ${process.env.POSTZEN_API_KEY}` }, cache: 'no-store' })
+    if (!r.ok) return null
+    const j: { posts: { status: string; scheduledFor: string; platforms: { platform: string }[] }[] } = await r.json()
+    return j.posts.filter(p => p.platforms.some(x => x.platform === 'instagram') && (p.status === 'published' || p.status === 'scheduled'))
+      .map(p => ({ at: et(p.scheduledFor), status: p.status === 'published' ? 'posted' : 'scheduled' }))
+  } catch { return null }
+}
+function view(t: Texts, pz: Post[] | null) {
   const st: Status = JSON.parse(t.status), use: { group: string; run: string; date: string }[] = JSON.parse(t.usage), d = today()
   const ideas = parseBank(t.bank), runs = use.map(u => u.run)
-  const slots = Object.entries(t.cal).flatMap(([f, md]) => parseCalendar(md, f, runs, ideas, d))
+  const slots = applyPosts(Object.entries(t.cal).flatMap(([f, md]) => parseCalendar(md, f, runs, ideas, d)), pz)
   const videos = Object.entries(st.templates).map(([id, v]) => { const last = use.filter(u => u.group === id).sort((a, b) => a.date.localeCompare(b.date)).pop()
     return { id, name: v.name, preview: v.preview ?? '', used: last?.date ?? '2000-01-01', run: last?.run ?? '', early: st.early.includes(id) } })
-  return { today: d, videos, drive: st.drive, ideas: ideas.map(({ raw, ...i }) => i), slots, scores: st.scores, runTpl: Object.fromEntries(use.map(u => [u.run, u.group])) }
+  return { today: d, postzen: !!pz, videos, drive: st.drive, ideas: ideas.map(({ raw, ...i }) => i), slots, scores: st.scores, runTpl: Object.fromEntries(use.map(u => [u.run, u.group])) }
 }
 export async function GET() {
-  try { return NextResponse.json(view(await load())) } catch (e) { return NextResponse.json({ error: String(e) }, { status: 502 }) }
+  try { const [t, pz] = await Promise.all([load(), posts()]); return NextResponse.json(view(t, pz)) } catch (e) { return NextResponse.json({ error: String(e) }, { status: 502 }) }
 }
 
 export async function POST(req: Request) {
-  const b = await req.json().catch(() => ({})), t = await load(), v = view(t), next: Texts = { ...t, cal: { ...t.cal } }
+  const b = await req.json().catch(() => ({})), [t, pz] = await Promise.all([load(), posts()]), v = view(t, pz), next: Texts = { ...t, cal: { ...t.cal } }
   const slot = v.slots.find(s => s.file === b.file && s.key === b.key), idea = parseBank(t.bank).find(i => i.id === b.idea)
   const bad = (m: string) => NextResponse.json({ error: m }, { status: 400 })
   let msg: string
@@ -50,5 +63,5 @@ export async function POST(req: Request) {
     ...Object.keys(next.cal).filter(f => next.cal[f] !== t.cal[f]).map(f => ({ path: f, content: next.cal[f] })),
   ]
   try { await commit(changes, `planner: ${msg}`) } catch (e) { console.error(e); return NextResponse.json({ error: 'GitHub refused the save (someone may have saved at the same time). Reopen the Planner and try again.' }, { status: 502 }) }
-  return NextResponse.json(view(next))
+  return NextResponse.json(view(next, pz))
 }

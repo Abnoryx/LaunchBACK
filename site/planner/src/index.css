@@ -225,8 +225,7 @@ html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFon
 .group{border-radius:26px;overflow:hidden;background:var(--bg2)}
 .cell{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:44px;text-align:left;width:100%;background:var(--bg2);position:relative}
 .cell+.cell::before{content:'';position:absolute;top:0;right:0;left:var(--inset,16px);height:.5px;background:var(--sep)}
-.cell:active,.press:active{filter:brightness(1.35)}
-.press{transition:transform .2s cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+.cell:active{filter:brightness(1.35)}
 .thumb{background:#111;object-fit:cover;display:block}
 .hscroll{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll>*{scroll-snap-align:start;flex:none}
 /* morphs (View Transitions). Names are on only for the change that wants them (html[data-vt]) */
@@ -251,3 +250,4 @@ html[data-vt=hero]::view-transition-group(hero){animation-duration:.55s;z-index:
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .rise{animation:rise .45s cubic-bezier(.23,1,.32,1) both}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),.rise{animation:none!important}}
+html[data-dir="-1"]{--dir:-1}
