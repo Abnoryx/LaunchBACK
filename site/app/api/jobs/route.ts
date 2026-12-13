@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     switch (b.action) {
       case 'rescene': { const st = JSON.parse(await text(STATUS)), set = st.drive.find((d: { id: string }) => d.id === b.set)
         if (!set) throw new Error('Drive set not found'); const n = addRescene(q, { id: set.id, name: set.name }, now); return { q: n, id: n[n.length - 1].id } }
-      case 'notes': if (!Array.isArray(b.pins) || !b.pins.length) throw new Error('No notes'); return { q: addNotes(q, b.id, b.pins, now), id: b.id }
+      case 'notes': if (!Array.isArray(b.pins) || !b.pins.length) throw new Error('No notes'); return { q: addNotes(q, b.id, b.pins, now, typeof b.prompt === 'string' ? b.prompt : undefined), id: b.id }
       case 'answer': if (!String(b.text ?? '').trim()) throw new Error('Empty answer'); return { q: answer(q, b.id, String(b.text).trim(), now), id: b.id }
       case 'final': return { q: approveFinal(q, b.id, now), id: b.id }
       default: throw new Error('unknown action')

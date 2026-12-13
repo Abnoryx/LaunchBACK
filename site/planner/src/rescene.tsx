@@ -1,11 +1,11 @@
 // Rescene tab: start /rescene on a Drive set, follow the job, watch each round, pin notes (simple Edit Lab), answer questions, ask for full-res.
 // Jobs run in an hourly Claude session (workflows/video/jobs/RUNNER.md). Function first: plain layout.
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { Button, Card, createToaster } from './m3'
+import { Annotate, promptOf, type Note, type Scene } from './annotate'
 
-type Pin = { id: string; scene: string; t: number; x: number; y: number; mode: 'auto' | 'precise' | 'frame'; note: string }
 type Job = { id: string; set: { id: string; name: string }; status: string; round: number; step: string; heartbeat?: string; question?: string
-  previews: { scene: string; url: string; dur: number }[]; reel?: string; summary?: string; pending_notes: Pin[]; log: string[]; want: string }
+  previews: Scene[]; reel?: string; summary?: string; pending_notes: Note[]; log: string[]; want: string }
 type DSet = { id: string; name: string; state: string; note: string }
 type Toaster = ReturnType<typeof createToaster>
 
@@ -18,46 +18,19 @@ async function call(body?: object): Promise<{ jobs: Job[]; drive?: DSet[] }> {
 const ago = (iso?: string) => { if (!iso) return ''; const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago` }
 const WORD: Record<string, string> = { queued: 'Waiting for the runner (checks every hour)', running: 'Working', review: 'Ready for you to review', needs_you: 'Needs your answer', done: 'Done', failed: 'Failed' }
 
-/** One scene clip with tap-to-pin. Pins are in this clip's own time. */
-function Clip({ scene, url, pins, onPin }: { scene: string; url: string; pins: Pin[]; onPin: (p: Omit<Pin, 'id' | 'note'>) => void }) {
-  const v = useRef<HTMLVideoElement>(null), [broken, setBroken] = useState(false), [arm, setArm] = useState(false)
-  if (broken) return <div className="grid aspect-[9/16] w-full place-items-center rounded-2xl bg-[var(--m3-c-high)] t-body-m l2">Preview missing</div>
-  const tap = (e: MouseEvent<HTMLDivElement>) => { if (!arm || !v.current) return; const r = e.currentTarget.getBoundingClientRect()
-    onPin({ scene, t: +v.current.currentTime.toFixed(2), x: +((e.clientX - r.left) / r.width).toFixed(3), y: +((e.clientY - r.top) / r.height).toFixed(3), mode: 'precise' }); setArm(false) }
-  const whole = (mode: 'frame' | 'auto') => { v.current?.pause(); onPin({ scene, t: +(v.current?.currentTime ?? 0).toFixed(2), x: .5, y: .5, mode }) }
-  return <div>
-    <div className="relative" onClick={tap}>
-      <video ref={v} src={url} controls={!arm} playsInline loop className="aspect-[9/16] w-full rounded-2xl bg-black object-contain" onError={() => setBroken(true)} />
-      {pins.filter(p => p.mode === 'precise').map(p => <span key={p.id} className="pointer-events-none absolute size-5 -translate-1/2 rounded-full border-2 border-white bg-[var(--m3-error)]" style={{ left: p.x * 100 + '%', top: p.y * 100 + '%' }} />)}
-      {arm && <div className="absolute inset-x-0 top-0 rounded-t-2xl bg-black/70 p-2 text-center t-label-l">Tap the spot to change</div>}
-    </div>
-    <div className="mt-2 flex flex-wrap gap-2">
-      <Button size="sm" variant={arm ? 'filled' : 'tonal'} onClick={() => { v.current?.pause(); setArm(!arm) }}>{arm ? 'Cancel' : 'Tap a spot'}</Button>
-      <Button size="sm" onClick={() => whole('frame')}>Whole frame</Button>
-      <Button size="sm" onClick={() => whole('auto')}>Let Claude pick</Button>
-    </div>
-  </div>
-}
-
-/** Simple Edit Lab: scenes, pins with notes, send. */
+/** Review a round: Annotate (tap / draw on elements), numbered notes, send; or ask for full-res. */
 function Review({ job, toaster, reload }: { job: Job; toaster: Toaster; reload: (j: Job[]) => void }) {
-  const [scene, setScene] = useState(job.previews[0]?.scene ?? ''), [pins, setPins] = useState<Pin[]>([]), [draft, setDraft] = useState<Omit<Pin, 'id' | 'note'> | null>(null), [note, setNote] = useState(''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false)
-  const cur = job.previews.find(p => p.scene === scene)
-  const add = () => { if (!draft || !note.trim()) return; setPins([...pins, { ...draft, id: 'p' + Date.now().toString(36), note: note.trim() }]); setDraft(null); setNote('') }
-  const go = (body: object, msg: string) => { setBusy(true); call(body).then(r => { toaster(msg); setPins([]); reload(r.jobs) }, e => toaster('Not sent', { description: e.message, error: true })).finally(() => setBusy(false)) }
+  const [notes, setNotes] = useState<Note[]>([]), [sure, setSure] = useState(false), [busy, setBusy] = useState(false)
+  const go = (body: object, msg: string) => { setBusy(true); call(body).then(r => { toaster(msg); setNotes([]); reload(r.jobs) }, e => toaster('Not sent', { description: e.message, error: true })).finally(() => setBusy(false)) }
   return <div className="flex flex-col gap-4">
-    {job.summary && <Card className="p-4"><div className="t-label l2 mb-1">ROUND {job.round} SUMMARY</div><pre className="t-body-s max-h-48 overflow-auto whitespace-pre-wrap font-[inherit]">{job.summary}</pre></Card>}
+    {job.summary && <details><summary className="t-title-m cursor-pointer">Round {job.round} summary</summary><pre className="t-body-s mt-2 max-h-48 overflow-auto whitespace-pre-wrap font-[inherit]">{job.summary}</pre></details>}
     {job.reel && <details><summary className="t-title-m cursor-pointer">Whole reel</summary><video src={job.reel} controls playsInline className="mt-2 aspect-[9/16] w-full rounded-2xl bg-black" /></details>}
-    <div className="flex flex-wrap gap-2">{job.previews.map(p => <button key={p.scene} onClick={() => setScene(p.scene)} className={`m3-seg-item !rounded-full ${p.scene === scene ? 'on' : ''}`}>
-      {p.scene}{pins.some(x => x.scene === p.scene) ? ' •' : ''}</button>)}</div>
-    {cur && <Clip key={cur.scene} scene={cur.scene} url={cur.url} pins={pins.filter(p => p.scene === cur.scene)} onPin={setDraft} />}
-    {draft && <Card className="p-4"><div className="t-label l2">{draft.scene} at {draft.t}s · {draft.mode === 'precise' ? 'this spot' : draft.mode === 'frame' ? 'whole frame' : 'Claude picks what is there'}</div>
-      <textarea autoFocus value={note} onChange={e => setNote(e.target.value)} placeholder="What should change?" className="mt-2 block min-h-20 w-full rounded-xl bg-[var(--m3-c-highest)] p-3" />
-      <div className="mt-2 flex gap-2"><Button variant="filled" onClick={add} disabled={!note.trim()}>Add note</Button><Button variant="text" onClick={() => setDraft(null)}>Cancel</Button></div></Card>}
-    {pins.length > 0 && <div className="group">{pins.map(p => <div key={p.id} className="cell"><div className="min-w-0 flex-1"><div className="t-label l2">{p.scene} · {p.t}s · {p.mode}</div><div className="t-body-m">{p.note}</div></div>
-      <Button size="sm" variant="text" onClick={() => setPins(pins.filter(x => x !== p))}>Remove</Button></div>)}</div>}
-    <Button size="lg" variant="filled" disabled={!pins.length || busy} onClick={() => go({ action: 'notes', id: job.id, pins }, `${pins.length} note(s) sent, next round queued`)}>Send {pins.length || ''} note{pins.length === 1 ? '' : 's'}</Button>
-    {!sure ? <Button size="lg" disabled={busy || pins.length > 0} onClick={() => setSure(true)}>Looks right, make full-res</Button>
+    <Annotate scenes={job.previews} notes={notes} setNotes={setNotes} />
+    {notes.length > 0 && <Card className="p-4"><div className="t-label l2 mb-2">NOTES · what gets sent</div>
+      {notes.map(n => <div key={n.id} className="flex items-start gap-2 py-1"><pre className="t-body-s flex-1 whitespace-pre-wrap font-[inherit]">{promptOf([n])}</pre>
+        <Button size="sm" variant="text" onClick={() => setNotes(notes.filter(x => x !== n))}>Remove</Button></div>)}</Card>}
+    <Button size="lg" variant="filled" disabled={!notes.length || busy} onClick={() => go({ action: 'notes', id: job.id, pins: notes, prompt: promptOf(notes) }, `${notes.length} note(s) sent, next round queued`)}>Send {notes.length || ''} note{notes.length === 1 ? '' : 's'}</Button>
+    {!sure ? <Button size="lg" disabled={busy || notes.length > 0} onClick={() => setSure(true)}>Looks right, make full-res</Button>
       : <Card className="p-4"><p className="t-body-m">Full-res render of every scene, then it saves to the library. No more notes after this.</p>
         <div className="mt-3 flex gap-2"><Button variant="filled" onClick={() => go({ action: 'final', id: job.id }, 'Full-res queued')}>Yes, make full-res</Button><Button variant="text" onClick={() => setSure(false)}>Not yet</Button></div></Card>}
   </div>

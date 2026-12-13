@@ -30,7 +30,7 @@ Don't act from recall.
 | Job | What to do |
 |---|---|
 | `round == 0` | rescene SKILL batch flow, steps 0–5, for `job.set` (the Drive set id). This includes the preflight loop (2–5 passes, or the Opus no-change go) and the Opus advisor. Render the 540p. Colour the Drive folder red and update `planner_status.json` `drive`. |
-| `want == "round"` and `round ≥ 1` | `python3 -m jobs.q pins <id> <dir>`. Then `edit_lab.md` "Apply edits" with `resolve_pins.py` on `<dir>`. Use Route A by hand, plus your own review fixes. Re-render ONLY the changed scenes at 540p (`--only … --reuse`) and re-stitch. |
+| `want == "round"` and `round ≥ 1` | `python3 -m jobs.q pins <id> <dir>`. Read `<dir>/prompt.txt` (the user's numbered notes). A pin with `element` names the exact layer the user tapped or circled (`comp`, layer `i`, precomp `path`): edit THAT layer, with no resolving needed. Only pins without `element` go through `edit_lab.md` "Apply edits" with `resolve_pins.py` on `<dir>`. Use Route A by hand, plus your own review fixes. Re-render ONLY the changed scenes at 540p (`--only … --reuse`) and re-stitch. |
 | `want == "final"` | Full-res (1080×1920) on Kaggle AND local CPU (REQUIREMENTS "Final renders run twice"). Check it with ffprobe. Then rescene step 6 auto-save: `library_publish`, previews, `gen.embed`, `kgl.tpl_backup backup`, HANDOFF. Then `done`. No Edit Lab for the final. |
 | `answer` is set | The user answered your last question: apply it, then carry on from where you asked. |
 
@@ -40,9 +40,10 @@ The two-try limit and check-twice still apply: never show a try that fails its o
 1. Make a folder `<dir>`.
    - Put in one 540p clip per scene, named `s01.mp4`, `s02.mp4`, …, in reel order, plus the stitched `reel.mp4`.
    - Add `summary.md`: a scene table (scene | score | flag | fix), what changed for each user note, and the limits line from the skill.
-2. Run `python3 -m jobs.q preview <id> <round> <dir>`. It uploads the clips to Blob and sets the job to `review`; the user sees it in the app.
+2. Element maps, so the user can tap exact elements in the app: `python3 edit_room/hitmaps.py /home/user/tpl/lib/<set> <dir> [--only <changed scenes>]`. It writes `sNN.hit.png` + `sNN.hit.json` next to the clips. For scenes you didn't re-render, copy last round's maps. It needs `<lib>/assets`: if they're missing, rebuild them with `extract.aep_harvest`.
+3. Run `python3 -m jobs.q preview <id> <round> <dir>`. It uploads the clips to Blob and sets the job to `review`; the user sees it in the app.
    - The Blob token is a network secret of this cloud environment for host `blob.vercel-storage.com`. If the upload gets a 401/403, `ask` the user to re-save it, then end the session.
-3. Don't send files in chat: nobody is watching this session. The app is the place they're seen.
+4. Don't send files in chat: nobody is watching this session. The app is the place they're seen.
 
 ## 6. Stop points: ask, then end the session
 Each of these is `python3 -m jobs.q ask <id> "<short question, plain words>"`, then end the session:
