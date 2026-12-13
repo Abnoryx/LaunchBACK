@@ -1,9 +1,9 @@
 {
  "run": "biz",
  "kind": "rescene",
- "step": "Run",
- "wait": "540p render",
- "updated": "2026-12-13T09:58",
+ "step": "Report",
+ "wait": "user review of round 1",
+ "updated": "2026-12-13T10:39",
  "history": [
   [
    "Inputs",
@@ -20,6 +20,10 @@
   [
    "Run",
    "2026-12-13T09:58"
+  ],
+  [
+   "Report",
+   "2026-12-13T10:39"
   ]
  ]
 }
