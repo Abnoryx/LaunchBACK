@@ -53,14 +53,32 @@ class Queue:
     def pins(s, jid, out):
         j = next(x for x in s.load() if x['id'] == jid); starts, acc = {}, 0.0
         for p in j.get('previews', []): starts[p['scene']] = acc; acc += p['dur']
-        pins = [{'id': p['id'], 't': round(p['t'] + starts.get(p['scene'], 0.0), 3), 'x': p['x'], 'y': p['y'], 'mode': p['mode'], 'note': p['note'], 'target': p['scene']} for p in j['pending_notes']]
+        metas = {p['scene']: (p.get('meta') or {}) for p in j.get('previews', [])}
+        def element(p):   # the tapped element, as hitmaps.py described it (comp, layer index, precomp path) - no guessing needed
+            L = next((l for l in metas.get(p['scene'], {}).get('layers', []) if l['id'] == (p.get('layer') or {}).get('id')), None)
+            return {k: L[k] for k in ('comp', 'i', 'name', 'path', 'text') if k in L} if L else None
+        pins = []
+        for p in j['pending_notes']:
+            el = element(p)
+            pin = {'id': p['id'], 'n': p.get('n'), 't': round(p['t'] + starts.get(p['scene'], 0.0), 3), 'x': p['x'], 'y': p['y'], 'note': p['note'], 'target': p['scene'],
+                   'mode': 'precise' if el else ('auto' if p['mode'] == 'element' else p['mode'])}
+            if el: pin['element'] = el
+            for k in ('lasso', 'bbox'):
+                if p.get(k): pin[k] = p[k]
+            pins.append(pin)
+        if j.get('prompt'): open(os.path.join(out, 'prompt.txt'), 'w').write(j['prompt'] + '\n')
         os.makedirs(os.path.join(out, 'pins'), exist_ok=True); json.dump(pins, open(os.path.join(out, 'pins/reel.json'), 'w'), indent=1); return pins
     def preview(s, jid, rnd, d):
-        files = sorted(glob.glob(os.path.join(d, 's[0-9]*.mp4'))); reel = os.path.join(d, 'reel.mp4')
+        files = sorted(f for f in glob.glob(os.path.join(d, 's[0-9]*.mp4')) if re.fullmatch(r's\d+\.mp4', os.path.basename(f))); reel = os.path.join(d, 'reel.mp4')
         if not files or not os.path.exists(reel): raise SystemExit(f'{d} needs sNN.mp4 clips and reel.mp4')
         summary = open(os.path.join(d, 'summary.md')).read().strip() if os.path.exists(os.path.join(d, 'summary.md')) else ''
         q = s.load(); j = next(x for x in q if x['id'] == jid); base = f"rescene/{j['set']['id']}/r{rnd}"
-        prev = [{'scene': os.path.basename(f)[:-4], 'url': s.upload(f, f'{base}/{os.path.basename(f)}'), 'dur': duration(f)} for f in files]
+        def one(f):
+            sid = os.path.basename(f)[:-4]; e = {'scene': sid, 'url': s.upload(f, f'{base}/{sid}.mp4'), 'dur': duration(f)}
+            hp, hj = os.path.join(d, sid + '.hit.png'), os.path.join(d, sid + '.hit.json')   # element map from edit_room/hitmaps.py
+            if os.path.exists(hp) and os.path.exists(hj): e['hit'] = s.upload(hp, f'{base}/{sid}.hit.png', 'image/png'); e['meta'] = json.load(open(hj))
+            return e
+        prev = [one(f) for f in files]
         t = now(); j.update(previews=prev, reel=s.upload(reel, f'{base}/reel.mp4'), round=int(rnd), summary=summary, status='review', step=f'round {rnd} ready', heartbeat=t)
         j['rounds'].append({'round': int(rnd), 'notes': j['pending_notes'], 'summary': summary}); j['pending_notes'] = []; j['log'].append(f'{t} round {rnd} preview ready')
         s.save(q, f'{jid} round {rnd} preview'); return j
@@ -70,12 +88,12 @@ class Queue:
 def duration(f):
     try: return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True, check=True).stdout.strip())
     except Exception: return 0.0
-def blob_put(f, path):
+def blob_put(f, path, ctype='video/mp4'):
     """Vercel Blob upload (random suffix in the URL). Token: the cloud environment's network secret for blob.vercel-storage.com
     (the proxy puts it in the Authorization header), or env BLOB_READ_WRITE_TOKEN elsewhere."""
     tok = os.environ.get('BLOB_READ_WRITE_TOKEN', 'vercel_blob_rw_proxy_injects_real_token')
     r = urllib.request.Request(f'https://blob.vercel-storage.com/{path}', data=open(f, 'rb').read(), method='PUT',
-        headers={'authorization': f'Bearer {tok}', 'x-api-version': '7', 'x-add-random-suffix': '1', 'x-content-type': 'video/mp4'})
+        headers={'authorization': f'Bearer {tok}', 'x-api-version': '7', 'x-add-random-suffix': '1', 'x-content-type': ctype})
     return json.loads(urllib.request.urlopen(r, timeout=600).read())['url']
 
 if __name__ == '__main__':

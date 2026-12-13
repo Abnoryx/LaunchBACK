@@ -11,7 +11,7 @@ def job(i, **k):
 class Q(unittest.TestCase):
     def mk(self, jobs):
         d = tempfile.mkdtemp(); p = os.path.join(d, 'queue.json'); json.dump(jobs, open(p, 'w'))
-        return Queue(p, git=False, upload=lambda f, path: 'https://blob.test/' + path), d
+        return Queue(p, git=False, upload=lambda f, path, ct='video/mp4': 'https://blob.test/' + path), d
     def test_empty(self): self.assertEqual(self.mk([])[0].claim(T), {})
     def test_claim_twice(self):
         q, _ = self.mk([job('a'), job('b')]); self.assertEqual(q.claim(T)['id'], 'a'); self.assertEqual(q.claim(T), {})
@@ -28,5 +28,16 @@ class Q(unittest.TestCase):
         j = q.preview('a', 2, d)
         self.assertEqual(j['status'], 'review'); self.assertEqual(j['pending_notes'], []); self.assertEqual(j['rounds'][-1]['notes'][0]['id'], 'p1')
         self.assertEqual(j['reel'], 'https://blob.test/rescene/a/r2/reel.mp4'); self.assertEqual([x['scene'] for x in j['previews']], ['s01', 's02'])
+    def test_element_pins_and_hitmaps(self):
+        meta = {'fps': 10, 'w': 4, 'h': 7, 'frames': 1, 'layers': [{'k': 1, 'id': 'L1', 'i': 8, 'name': 'Greatness', 'comp': 'scene 2', 'path': [['11 th reel', 1]], 'text': 'Greatness'}]}
+        pin = {'id': 'p1', 'n': 1, 'scene': 's01', 't': 1.2, 'x': .5, 'y': .3, 'mode': 'element', 'layer': {'id': 'L1', 'i': 8, 'name': 'Greatness'}, 'lasso': [[.1, .1], [.2, .2], [.1, .3]], 'note': 'glow pink'}
+        q, d = self.mk([job('a', status='running', pending_notes=[pin], prompt='1. Greatness (L1) in s01 at 1.20s: "glow pink"', previews=[{'scene': 's01', 'url': 'u', 'dur': 2.0, 'meta': meta}])])
+        p = q.pins('a', d)[0]
+        self.assertEqual(p['element'], {'comp': 'scene 2', 'i': 8, 'name': 'Greatness', 'path': [['11 th reel', 1]], 'text': 'Greatness'})
+        self.assertEqual(p['mode'], 'precise'); self.assertEqual(len(p['lasso']), 3); self.assertIn('glow pink', open(os.path.join(d, 'prompt.txt')).read())
+        for n in ('s01', 'reel'): open(os.path.join(d, n + '.mp4'), 'wb').write(b'x')
+        open(os.path.join(d, 's01.hit.png'), 'wb').write(b'x'); json.dump(meta, open(os.path.join(d, 's01.hit.json'), 'w'))
+        e = q.preview('a', 2, d)['previews'][0]
+        self.assertEqual(e['hit'], 'https://blob.test/rescene/a/r2/s01.hit.png'); self.assertEqual(e['meta']['layers'][0]['id'], 'L1')
 
 if __name__ == '__main__': unittest.main()
