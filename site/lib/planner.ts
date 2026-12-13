@@ -1,6 +1,7 @@
 // Planner: read and edit the content markdown (idea bank, calendar cycles). Pure functions; edits change only the cells they touch.
 export type Stage = 'TOFU' | 'MOFU' | 'BOFU'
-export type PIdea = { id: string; stage: Stage; type: string; hook: string; status: 'new' | 'picked' | 'parked' | 'dropped' | 'used'; raw: string }
+export type PIdea = { id: string; stage: Stage; type: string; hook: string; status: 'new' | 'picked' | 'parked' | 'dropped' | 'used'; raw: string
+  message: string; cta: string; evidence: string; proposed?: string }   // proposed: the slot the idea skill suggested it for, e.g. "Mon 21 Dec"
 export type PSlot = { key: string; file: string; at: string; stage: Stage; type: 'Reel' | 'Carousel'; idea: string; run: string; status: 'posted' | 'scheduled' | 'building' | 'planned' | 'open'; text: string }
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -11,7 +12,9 @@ const BANK_STATUS: Record<string, PIdea['status']> = { new: 'new', suggested: 'n
 export function parseBank(md: string): PIdea[] {
   return md.split('\n').filter(l => /^\| I-\d+ \|/.test(l)).map(l => {
     const c = cells(l)
-    return { id: c[0], stage: c[1] as Stage, type: c[2], hook: c[3].replace(/^"(.*)"$/, '$1'), status: BANK_STATUS[c[7].split(/[\s(]/)[0]] ?? 'new', raw: c[7] }
+    const prop = /^suggested \(proposed ([^,)]+)/.exec(c[7])?.[1]
+    return { id: c[0], stage: c[1] as Stage, type: c[2], hook: c[3].replace(/^"(.*)"$/, '$1'), status: BANK_STATUS[c[7].split(/[\s(]/)[0]] ?? 'new', raw: c[7],
+      message: c[4] ?? '', cta: c[5] ?? '', evidence: c[6] ?? '', ...(prop ? { proposed: prop.trim() } : {}) }
   })
 }
 
