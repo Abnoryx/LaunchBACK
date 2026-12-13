@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPE, type ReactNode } from 'react'
 import { Button, Card } from './m3'
 
-export type Layer = { k: number; id: string; i: number; name: string; text?: string; in: number; out: number }
+export type Layer = { k: number; id: string; i: number; name: string; raw?: string; text?: string; in: number; out: number }
 export type HitMeta = { fps: number; w: number; h: number; frames: number; layers: Layer[] }
 export type Scene = { scene: string; url: string; dur: number; hit?: string; meta?: HitMeta }
 export type Note = { id: string; n: number; scene: string; t: number; x: number; y: number; mode: 'element' | 'precise' | 'frame'
@@ -29,6 +29,35 @@ function useHits(s: Scene) {
   return lab
 }
 
+/** Plain names for elements: AE layer names ("Shape Layer 2", "astronaut-space-...png") are not readable.
+ *  Text -> its words in quotes; a shape behind a text -> Box behind "TEXT"; files -> 2 words + (image/GIF/clip); solids -> Background. */
+export function friendly(m: HitMeta, lab: Uint8ClampedArray): Layer[] {
+  const n = m.w * m.h, K = Math.max(0, ...m.layers.map(l => l.k)) + 1, bb = new Float32Array(m.frames * K * 4).fill(-1), px = new Float64Array(K)
+  for (let f = 0; f < m.frames; f++) for (let p = 0; p < n; p++) { const k = lab[f * n + p]; if (!k) continue; px[k]++
+    const x = p % m.w, y = (p / m.w) | 0, o = (f * K + k) * 4
+    if (bb[o] < 0) { bb[o] = x; bb[o + 1] = y; bb[o + 2] = x; bb[o + 3] = y } else { bb[o] = Math.min(bb[o], x); bb[o + 1] = Math.min(bb[o + 1], y); bb[o + 2] = Math.max(bb[o + 2], x); bb[o + 3] = Math.max(bb[o + 3], y) } }
+  const quote = (t: string) => `“${t.length > 22 ? t.slice(0, 21) + '…' : t}”`, cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+  const texts = m.layers.filter(l => l.text)
+  const behind = (k: number) => { let best = '', most = 0   // the text whose middle sits inside this shape in the most frames
+    for (const T of texts) { let c = 0; for (let f = 0; f < m.frames; f++) { const a = (f * K + k) * 4, b = (f * K + T.k) * 4
+      if (bb[a] < 0 || bb[b] < 0) continue; const cx = (bb[b] + bb[b + 2]) / 2, cy = (bb[b + 1] + bb[b + 3]) / 2
+      if (cx >= bb[a] && cx <= bb[a + 2] && cy >= bb[a + 1] && cy <= bb[a + 3]) c++ }
+      if (c > most) { most = c; best = T.text! } }
+    return best }
+  const name = (l: Layer & { cover?: number }) => {
+    if (l.text) return quote(l.text.replace(/\s+/g, ' ').trim())
+    const raw = l.name.trim(), file = raw.match(/^(.*)\.(png|jpe?g|webp|psd|ai|tiff?|gif|mp4|mov|webm|m4v)$/i)
+    if (file) { const words = file[1].split(/[-_.\s]+/).filter(w => w && !/^\d+$/.test(w) && !/^(x|large|small|img|image|vecteezy|final|copy)$/i.test(w)).slice(0, 2).join(' ') || 'Picture'
+      const ext = file[2].toLowerCase(); return `${cap(words)} (${ext === 'gif' ? 'GIF' : /mp4|mov|webm|m4v/.test(ext) ? 'clip' : 'image'})` }
+    if (/solid/i.test(raw)) return (l.cover ?? px[l.k] / (n * m.frames)) > .6 ? 'Background' : 'Colour block'
+    if (/^(shape layer|rectangle|ellipse|polygon|shape)\b/i.test(raw)) { const t = behind(l.k); return t ? `Box behind ${quote(t)}` : 'Shape' }
+    if (/adjustment|^null/i.test(raw)) return 'Effect layer'
+    return cap(raw.replace(/[-_]+/g, ' ').replace(/\s+copy\s*\d*$/i, '').replace(/\s+/g, ' '))
+  }
+  const seen = new Map<string, number>()
+  return m.layers.map(l => { let nm = name(l); const c = (seen.get(nm) ?? 0) + 1; seen.set(nm, c); if (c > 1) nm += ` ${c}`; return { ...l, raw: l.name, name: nm } })
+}
+
 /** Smooth spotlight of the selected elements: dim the rest of the frame, bright white outline edged in black (shows on any colour).
  *  The hit map is low-res, so the mask is upscaled with smoothing + a light blur, then cut at 50% for clean curved edges. */
 function spotlight(g: CanvasRenderingContext2D, W: number, H: number, lab: Uint8ClampedArray, m: HitMeta, fr: number, ks: Set<number>) {
@@ -49,7 +78,8 @@ function spotlight(g: CanvasRenderingContext2D, W: number, H: number, lab: Uint8
 }
 
 export function Annotate({ scenes, notes, setNotes, children }: { scenes: Scene[]; notes: Note[]; setNotes: (n: Note[]) => void; children?: ReactNode }) {
-  const [si, setSi] = useState(0), s = scenes[si], m = s.meta, lab = useHits(s)
+  const [si, setSi] = useState(0), s = scenes[si], lab = useHits(s)
+  const m = useMemo(() => s.meta && lab ? { ...s.meta, layers: friendly(s.meta, lab) } : s.meta, [s.meta, lab])
   const v = useRef<HTMLVideoElement>(null), cv = useRef<HTMLCanvasElement>(null), path = useRef<[number, number][]>([])
   const [draw, bump] = useState(0), [t, setT] = useState(0), [play, setPlay] = useState(false), [mode, setMode] = useState<'tap' | 'draw'>('tap'), [pick, setPick] = useState<Pick | null>(null), [text, setText] = useState(''), [broken, setBroken] = useState(false)
   const frame = (tt: number) => m ? Math.min(m.frames - 1, Math.max(0, Math.round(tt * m.fps))) : 0
@@ -145,7 +175,7 @@ export function Annotate({ scenes, notes, setNotes, children }: { scenes: Scene[
       {vis.length > 0 && <details><summary className="t-title-m cursor-pointer">Elements ({vis.length})</summary>
         <div className="mt-2 flex flex-col gap-1">{vis.map(L => { const on = t >= L.in && t <= L.out, chosen = picked.some(l => l.id === L.id)
           return <button key={L.id} onClick={() => fromList(L)} className={`cell !min-h-11 !py-1.5 ${chosen ? '!bg-[var(--m3-secondary-c)]' : ''}`}>
-            <div className="w-28 shrink-0 truncate t-body-s" style={{ opacity: on ? 1 : .55 }}>{L.text ? `“${L.text}”` : L.name}</div>
+            <div className="w-28 shrink-0 truncate t-body-s" style={{ opacity: on ? 1 : .55 }}>{L.name}</div>
             <div className="relative h-2 flex-1 rounded-full bg-[var(--m3-c-highest)]">
               <div className="absolute inset-y-0 rounded-full bg-[var(--m3-primary)]" style={{ left: L.in / (s.dur || 1) * 100 + '%', width: Math.max(1, (L.out - L.in) / (s.dur || 1) * 100) + '%', opacity: on ? 1 : .5 }} />
               <div className="absolute -inset-y-1 w-0.5 bg-white" style={{ left: t / (s.dur || 1) * 100 + '%' }} />
