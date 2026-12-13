@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import './index.css'
+import { AudioTab } from './audio'
 import { PostTab } from './post'
 import { ReScenePane } from './rescene'
 import { Button, Card, Tabs, SlideToConfirm, Sheet, SheetTitle, SheetDescription, createToaster, Toaster } from './m3'
@@ -84,15 +85,16 @@ const StatusIcon = ({ s }: { s: Slot }) => ({
 const Section = ({ children }: { children: ReactNode }) => <h2 className="t-title3 mx-4 mt-8 mb-3">{children}</h2>
 
 const TABS = [
-  { value: 'next', label: 'Up next', icon: 'M12 2v2M12 20v2M2 12h2M20 12h2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
-  { value: 'cal', label: 'Calendar', icon: IC.cal },
-  { value: 'templates', label: 'Templates', icon: IC.play },
+  { value: 'next', label: 'Up next', short: 'Next', icon: 'M12 2v2M12 20v2M2 12h2M20 12h2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
+  { value: 'cal', label: 'Calendar', short: 'Plan', icon: IC.cal },
+  { value: 'templates', label: 'Templates', short: 'Library', icon: IC.play },
   { value: 'ideas', label: 'Ideas', icon: IC.bulb },
   { value: 'rescene', label: 'Rescene', icon: 'M4 4h16v16H4zM4 9h16M9 4v16' },
+  { value: 'audio', label: 'Audio', icon: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' },
   { value: 'post', label: 'Post', icon: 'M22 2 11 13M22 2l-7 20-4-9-9-4z' },
 ] as const
 type Tab = (typeof TABS)[number]['value']
-const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Every idea from /content-plan, by funnel level. Accept, save or reject.', post: 'Schedule, move or delete reels on @launch.back', rescene: 'Queue a Drive set, review each round, send notes' }
+const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Every idea from /content-plan, by funnel level. Accept, save or reject.', post: 'Schedule, move or delete reels on @launch.back', audio: 'Your voice take, music and sound effects for each reel', rescene: 'Queue a Drive set, review each round, send notes' }
 
 /* ---------- motion ---------- */
 let vtId = 0
@@ -164,6 +166,7 @@ function App({ init }: { init: Data }) {
 
   const screens: Record<Tab, () => ReactNode> = {
     post: () => <PostTab toaster={toaster} />,
+    audio: () => <AudioTab toaster={toaster} />,
     rescene: () => <ReScenePane toaster={toaster} />,
     next: () => { const todo = future.filter(s => s.status === 'planned' || s.status === 'open'), next = todo.find(s => s.type === 'Reel') ?? todo[0]
       const ni = next && idea(next.idea), nt = next && tplOf(next), needIdea = future.filter(s => s.status === 'open' && s.type === 'Reel').length, broken = S.drive.filter(d => d.state === 'broken').length
@@ -318,7 +321,7 @@ function App({ init }: { init: Data }) {
       </div>
     </main>
     <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[560px]">
-      <Tabs kind="nav" aria-label="Sections" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <><span className="ind"><I d={t.icon} s={22} /></span>{t.label}</> }))} />
+      <Tabs kind="nav" aria-label="Sections" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <><span className="ind"><I d={t.icon} s={22} /></span>{'short' in t ? t.short : t.label}</> }))} />
     </nav>
     <Sheet open={!!sheet} onOpenChange={o => { if (!o) closeSheet() }}>
         {sheetBody && <><SheetTitle>{sheetBody.t}</SheetTitle><SheetDescription>{sheetBody.d}</SheetDescription>

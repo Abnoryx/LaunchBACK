@@ -44,6 +44,11 @@ One-line concept; visual spine = 2 recurring props + 1 motif (LaunchBack arrow),
 - **Encode finals** with `-movflags +faststart` and BT.709 colour tags.
 
 ## Audio, in this order
+**Planner Audio tab (13 Dec):** `<run>/audio.json` holds the user's choices. Follow them over defaults:
+- `take`: the VO file in the run folder (the user uploads it in the app).
+- `music`: `off` | `subtle` (default) | `upbeat` | `dark`, plus `music_note`. Write the Higgsfield music prompt from these.
+- `sfx`: `auto` (EarnEdits pack, default) | `off`, plus `sfx_note`. `sfx_like` = starred files (relative to `library/sfx/`): use them first where a cue fits.
+
 1. **VO placement:** `python3 -m gen.vo_plan words.json script_scenes.json scene_starts.json placement.json`.
    - Each line starts as its scene comes in.
    - The take is cut only where it already breathes.
