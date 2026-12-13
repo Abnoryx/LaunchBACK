@@ -33,9 +33,9 @@
   "previews": [
    {
     "scene": "s02",
-    "url": "/demo/s02.mp4",
+    "url": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/rescene/rs-test-brands/r1/s02-i56hyeFm653Pgakl4hJE2ZgVD5Jfzh.mp4",
     "dur": 3.43,
-    "hit": "/demo/s02.hit.png",
+    "hit": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/rescene/rs-test-brands/r1/s02.hit-G8CEKCdI5jdPBcRUXjJHsIdbJDz982.png",
     "meta": {
      "fps": 10,
      "w": 135,
