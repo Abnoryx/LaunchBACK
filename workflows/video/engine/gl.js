@@ -189,6 +189,7 @@ const SHADERS = {
     else if (uOp == 4) { rgb = vec3(texture(uLut, vec2(rgb.r,.5)).r, texture(uLut, vec2(rgb.g,.5)).g, texture(uLut, vec2(rgb.b,.5)).b); } // curves
     else if (uOp == 5) { float l = dot(rgb, vec3(.2126,.7152,.0722)); rgb = vec3(step(uK, l)); }                 // threshold
     else if (uOp == 6) { rgb = 1.0 - rgb; }
+    else if (uOp == 23) { float d = length(vUV*uRes - 0.5*uRes) / length(0.5*uRes); rgb *= pow(max(1.0 - uA.x*smoothstep(uA.y, uA.z, d), 0.0), 1.0/2.2); } // MB Looks Lens Vignette (fitted): linear x (1 - strength*smoothstep(r0,r1,r)), r = 1 at the corners
     else if (uOp == 22) { float l = clamp(dot(rgb, vec3(.2126,.7152,.0722)),0.0,1.0); vec3 t = l < uD.x ? mix(uA.rgb, uB.rgb, smoothstep(0.0, uD.x, l)) : l < uD.y ? mix(uB.rgb, uC.rgb, smoothstep(uD.x, uD.y, l)) : mix(uC.rgb, vec3(uA.w, uB.w, uC.w), smoothstep(uD.y, 1.0, l)); rgb = mix(rgb, t, uK); } // S_QuadTone: Color0..2 in uA..uC (rgb), Color3 packed in their .w, breakpoints in uD.xy
     else if (uOp == 20) { float l = clamp(dot(rgb, vec3(.2126,.7152,.0722)),0.0,1.0); vec3 t = l < 0.5 ? mix(uC.rgb, uB.rgb, l*2.0) : mix(uB.rgb, uA.rgb, l*2.0-1.0); rgb = mix(rgb, t, uK); } // tritone: uC shadows, uB midtones, uA highlights
     else if (uOp == 21) { // venetian blinds: stripes of width uB.x px across direction uA.z deg; uK = completion 0..1 (share of each stripe hidden), uB.y = feather px

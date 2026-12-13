@@ -686,6 +686,7 @@ export class Engine {
           if (!lut) break;
           this._lutTex = this._lutTex || new Map();
           if (!this._lutTex.has(key)) this._lutTex.set(key, g.lut3dTex(lut.data, lut.n));
+          if (lut.vig) swap(g.color(cur, 23, { uA: [lut.vig[0], lut.vig[1], lut.vig[2], 0] }));   // optional per-entry Lens Vignette (biz only); absent -> unchanged
           const o = g.target(cur.w, cur.h);
           g.run('lut3d', o, { uN: lut.n, uK: 1 }, { uTex: cur, uLut: this._lutTex.get(key) });
           swap(o);
