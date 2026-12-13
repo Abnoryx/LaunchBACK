@@ -1,13 +1,17 @@
 {
  "run": "biz",
  "kind": "rescene",
- "step": "Inputs",
+ "step": "Preflight",
  "wait": "",
- "updated": "2026-12-13T05:38",
+ "updated": "2026-12-13T06:09",
  "history": [
   [
    "Inputs",
    "2026-12-13T05:38"
+  ],
+  [
+   "Preflight",
+   "2026-12-13T06:09"
   ]
  ]
 }
