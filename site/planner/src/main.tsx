@@ -138,7 +138,7 @@ function App({ init }: { init: Data }) {
   /* page change: View Transition, sliding the way the tab moved */
   const setTab = (t: Tab) => { if (t === tab) return
     const order = TABS.map(x => x.value), dir = order.indexOf(t) > order.indexOf(tab) ? 1 : -1
-    document.documentElement.style.setProperty('--dir', String(dir))
+    document.documentElement.dataset.dir = String(dir)
     morph('tab', () => { setTabRaw(t); document.querySelector('main')?.scrollTo(0, 0) }) }
   /* a sheet grows out of the preview that was tapped, and shrinks back into it */
   const openSheet = (next: NonNullable<typeof sheet>, from?: Element | null) => {
@@ -229,7 +229,7 @@ function App({ init }: { init: Data }) {
     const byDay: Record<number, Slot> = {}; S.slots.forEach(s => { const d = D(s.at); if (d.getFullYear() === y && d.getMonth() === m - 1) byDay[d.getDate()] = s })
     const sel = S.slots.find(s => s.i === day) ?? null, st = sel && ST[sel.status], t = sel && sel.type === 'Reel' ? tplOf(sel) : undefined, si = sel && idea(sel.idea)
     return <>
-      <div className="mx-4 mt-1 flex justify-center"><GlassTabs aria-label="Month" size="sm" value={month} onValueChange={v => { document.documentElement.style.setProperty('--dir', v > month ? '1' : '-1'); morph('month', () => { setMonth(v); setDay(-1) }) }} options={months} /></div>
+      <div className="mx-4 mt-1 flex justify-center"><GlassTabs aria-label="Month" size="sm" value={month} onValueChange={v => { document.documentElement.dataset.dir = v > month ? '1' : '-1'; morph('month', () => { setMonth(v); setDay(-1) }) }} options={months} /></div>
       <div className="mx-4 mt-4 grid grid-cols-7 text-center t-cap2 font-semibold l3">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
       <div className="vt-month mx-4 mt-1 grid grid-cols-7 gap-y-0.5">
         {Array.from({ length: lead }, (_, i) => <span key={'x' + i} />)}
