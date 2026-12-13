@@ -27,7 +27,7 @@ Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after
 | Hook, Message, CTA, Evidence | as in step 5 |
 | Status | `new` (generated) → `suggested` (recommended for a slot) → `picked` (only the user sets this: chat or Planner) → `used` (posted) · `saved` (user likes it, keep for later) · `dropped` (user said no) |
 | Added / Source | date and brief file |
-- **User marks:** "pick X", "save Y", "drop Z". Ideas the user likes but doesn't pick this week become `saved`.
+- **User marks:** "pick X", "save Y", "drop Z", in chat or in the Planner **Ideas** tab (13 Dec). The tab lists every bank idea by funnel level (TOFU/MOFU/BOFU). Suggested ones sit on top with Accept (puts it in its proposed post, i.e. `picked`), Save (`saved`) and Reject (`dropped`). So every idea MUST go in the bank with its Stage, and a suggestion MUST use the exact form `suggested (proposed Mon 21 Dec)`, or the app can't place it. Ideas the user likes but doesn't pick this week become `saved`.
 - **Reuse first:** each brief starts from `saved` ideas (and good `new` ones) that fit an open slot. Refresh the evidence if it's over 4 weeks old. Reuse saves credits.
 - **Don't reuse** `used` or `dropped` ideas, and don't use two ideas with the same hook in one cycle.
 

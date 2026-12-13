@@ -75,3 +75,9 @@ test('setBankStatus keeps other bytes', () => {
   assert.equal(parseBank(out).find(i => i.id === 'I-004')!.status, 'parked')
   assert.equal(out.split('\n').filter((l, k) => l !== BANK.split('\n')[k]).length, 1)
 })
+test('suggested ideas keep their proposed slot and details', () => {
+  const md = '| I-009 | BOFU | Reel | "Hook" | the message | DM BUILD | @x 40x | suggested (proposed Thu 24 Dec, optional) | 2026-12-11 / W51 |'
+  const [i] = parseBank(md)
+  assert.equal(i.status, 'new'); assert.equal(i.proposed, 'Thu 24 Dec'); assert.equal(i.message, 'the message'); assert.equal(i.evidence, '@x 40x')
+  assert.equal(parseBank(md.replace(/suggested \(proposed Thu 24 Dec, optional\)/, 'new'))[0].proposed, undefined)
+})

@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import './index.css'
+import { AudioTab } from './audio'
 import { PostTab } from './post'
 import { ReScenePane } from './rescene'
 import { Button, Card, Tabs, SlideToConfirm, Sheet, SheetTitle, SheetDescription, createToaster, Toaster } from './m3'
@@ -12,7 +13,7 @@ const COOL = 30
 type Stage = 'TOFU' | 'MOFU' | 'BOFU'
 type Video = { id: string; name: string; used: string; run: string; preview: string; early: boolean }
 type Set = { id: string; name: string; state: 'progress' | 'broken' | 'done' | 'todo'; note: string; next?: boolean }
-type Idea = { id: string; stage: Stage; type: string; hook: string; status: 'new' | 'picked' | 'used' | 'parked' | 'dropped' }
+type Idea = { id: string; stage: Stage; type: string; hook: string; status: 'new' | 'picked' | 'used' | 'parked' | 'dropped'; message?: string; cta?: string; evidence?: string; proposed?: string }
 type Slot = { i: number; key: string; file: string; at: string; stage: Stage; type: string; idea: string; run: string; text: string; status: 'posted' | 'scheduled' | 'building' | 'planned' | 'open' }
 type Data = { videos: Video[]; drive: Set[]; ideas: Idea[]; slots: Slot[] }
 type Payload = Omit<Data, 'slots'> & { today: string; slots: Omit<Slot, 'i'>[]; scores: Record<string, Record<string, number>>; runTpl: Record<string, string>; postzen: boolean }
@@ -55,7 +56,7 @@ const until = (d: Date) => { const n = Math.round((+d - +TODAY) / 864e5); return
 /* ---------- pieces ---------- */
 const I = ({ d, s = 20, w = 1.9, c }: { d: string; s?: number; w?: number; c?: string }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c ?? 'currentColor'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d={d} /></svg>
 const IC = { check: 'M5 12.5l4.5 4.5L19 7', hammer: 'M14 4l6 6-3 3-6-6zM11 7l-8 8 3 3 8-8', plus: 'M12 5v14M5 12h14', bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z', clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', play: 'M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 9.5v5l4-2.5z', chev: 'M9 6l6 6-6 6' }
-const GoalPill = ({ s }: { s: Stage }) => <span className="t-cap2 inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold" style={{ color: GOAL[s].c, background: `color-mix(in srgb, ${GOAL[s].c} 18%, transparent)` }}><I d={GOAL[s].icon} s={12} w={2.4} />{GOAL[s].name}</span>
+const GoalPill = ({ s }: { s: Stage }) => <span className="t-cap2 inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold" style={{ color: GOAL[s].c, background: `color-mix(in srgb, ${GOAL[s].c} 18%, transparent)` }}><I d={GOAL[s].icon} s={12} w={2.4} />{s} · {GOAL[s].name}</span>
 /** Where a post is: Idea → Template → Made → Scheduled (labels on big cards) */
 const STEP = { open: 0, planned: 2, building: 3, scheduled: 4, posted: 4 } as const
 const Steps = ({ s, labels }: { s: Slot; labels?: boolean }) => { const n = STEP[s.status], c = ST[s.status].c
@@ -84,15 +85,16 @@ const StatusIcon = ({ s }: { s: Slot }) => ({
 const Section = ({ children }: { children: ReactNode }) => <h2 className="t-title3 mx-4 mt-8 mb-3">{children}</h2>
 
 const TABS = [
-  { value: 'next', label: 'Up next', icon: 'M12 2v2M12 20v2M2 12h2M20 12h2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
-  { value: 'cal', label: 'Calendar', icon: IC.cal },
-  { value: 'templates', label: 'Templates', icon: IC.play },
+  { value: 'next', label: 'Up next', short: 'Next', icon: 'M12 2v2M12 20v2M2 12h2M20 12h2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
+  { value: 'cal', label: 'Calendar', short: 'Plan', icon: IC.cal },
+  { value: 'templates', label: 'Templates', short: 'Library', icon: IC.play },
   { value: 'ideas', label: 'Ideas', icon: IC.bulb },
   { value: 'rescene', label: 'Rescene', icon: 'M4 4h16v16H4zM4 9h16M9 4v16' },
+  { value: 'audio', label: 'Audio', icon: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' },
   { value: 'post', label: 'Post', icon: 'M22 2 11 13M22 2l-7 20-4-9-9-4z' },
 ] as const
 type Tab = (typeof TABS)[number]['value']
-const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Spare ideas, each with the template that fits it best', post: 'Schedule, move or delete reels on @launch.back', rescene: 'Queue a Drive set, review each round, send notes' }
+const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Every idea from /content-plan, by funnel level. Accept, save or reject.', post: 'Schedule, move or delete reels on @launch.back', audio: 'Your voice take, music and sound effects for each reel', rescene: 'Queue a Drive set, review each round, send notes' }
 
 /* ---------- motion ---------- */
 let vtId = 0
@@ -154,14 +156,17 @@ function App({ init }: { init: Data }) {
   const commit = (body: object, msg: string, sub: string, el?: Element | null) => {
     heroSrc.current = null
     const saved = api(body).then(adopt), fail = (e: Error) => toaster('Not saved', { description: e.message, error: true })
-    say = () => toaster(msg, { description: sub })
+    const say = () => toaster(msg, { description: sub })
     const r = saved.then(d => { morph('list', () => { setS(d); setSheet(null) }); say() }, e => { fail(e); throw e }); r.catch(() => {}); return r }
   const at = (s: Slot) => ({ file: s.file, key: s.key })
   const schedule = (slot: number, id: string, e: { currentTarget: Element }) => commit({ action: 'schedule', ...at(S.slots[slot]), idea: id },
     'Scheduled', `${fmt(D(S.slots[slot].at))} · ${idea(id)!.hook}`, e.currentTarget)
+  /** The open post the idea skill suggested this idea for ("Mon 21 Dec"), if it is still free. */
+  const slotFor = (i: Idea) => i.proposed ? S.slots.find(s => s.status === 'open' && fmt(D(s.at)) === i.proposed && D(s.at) > TODAY) : undefined
 
   const screens: Record<Tab, () => ReactNode> = {
     post: () => <PostTab toaster={toaster} />,
+    audio: () => <AudioTab toaster={toaster} />,
     rescene: () => <ReScenePane toaster={toaster} />,
     next: () => { const todo = future.filter(s => s.status === 'planned' || s.status === 'open'), next = todo.find(s => s.type === 'Reel') ?? todo[0]
       const ni = next && idea(next.idea), nt = next && tplOf(next), needIdea = future.filter(s => s.status === 'open' && s.type === 'Reel').length, broken = S.drive.filter(d => d.state === 'broken').length
@@ -208,14 +213,26 @@ function App({ init }: { init: Data }) {
           <span className="grid size-8 place-items-center rounded-[9px]" style={{ background: `color-mix(in srgb, ${c} 22%, transparent)`, color: c }}><I d={d.state === 'broken' ? IC.warn : d.state === 'done' ? IC.check : IC.folder} s={17} w={2.1} /></span>
           <span className="min-w-0 flex-1"><span className="t-body block truncate">{d.name}</span><span className="t-foot l2 block truncate">{d.next ? 'Up next for /rescene' : d.note}</span></span><I d={IC.chev} s={16} c="var(--label3)" /></button> })}</div>
     </>,
-    ideas: () => { const spare = S.ideas.filter(i => i.status === 'new' && (goal === 'All' || i.stage === goal)), parked = S.ideas.filter(i => i.status === 'parked')
+    ideas: () => { const inGoal = (i: Idea) => goal === 'All' || i.stage === goal
+      const sugg = S.ideas.filter(i => i.status === 'new' && i.proposed && inGoal(i)), spare = S.ideas.filter(i => i.status === 'new' && !i.proposed && inGoal(i)), parked = S.ideas.filter(i => i.status === 'parked' && inGoal(i))
+      const card = (i: Idea, k: number) => { const b = ranked(i, S.videos)[0]
+        return <button key={i.id} onClick={e => openSheet({ kind: 'idea', id: i.id }, e.currentTarget)} className="press rise vt-list flex items-center gap-3 rounded-[22px] p-2.5 pr-4 text-left" style={{ background: 'var(--bg2)', animationDelay: k * 30 + 'ms', '--vt': 'i-' + i.id } as CSSProperties}>
+          <Preview tpl={b.v.id} w={44} r={12} />
+          <span className="min-w-0 flex-1"><span className="t-head block">{i.hook}</span>{i.message && <span className="t-foot l2 mt-0.5 block line-clamp-2">{i.message}</span>}
+            <span className="mt-1 flex flex-wrap items-center gap-2"><GoalPill s={i.stage} /><Fit n={b.s} /><span className="t-cap l2">{fitWord(b.s)}: {b.v.name}</span></span></span></button> }
       return <>
-        <div className="mx-4 mt-2 flex justify-center"><Tabs aria-label="Goal" value={goal} onValueChange={v => morph('list', () => setGoal(v))} options={[{ value: 'All', label: `All ${S.ideas.filter(i => i.status === 'new').length}` }, ...(['TOFU', 'MOFU', 'BOFU'] as const).map(v => ({ value: v, label: GOAL[v].name }))]} /></div>
-        <div className="mx-4 mt-4 flex flex-col gap-2">{spare.map((i, k) => { const b = ranked(i, S.videos)[0]
-          return <button key={i.id} onClick={e => openSheet({ kind: 'idea', id: i.id }, e.currentTarget)} className="press rise vt-list flex items-center gap-3 rounded-[22px] p-2.5 pr-4 text-left" style={{ background: 'var(--bg2)', animationDelay: k * 30 + 'ms', '--vt': 'i-' + i.id } as CSSProperties}>
-            <Preview tpl={b.v.id} w={44} r={12} />
-            <span className="min-w-0 flex-1"><span className="t-head block">{i.hook}</span><span className="mt-1 flex items-center gap-2"><GoalPill s={i.stage} /><Fit n={b.s} /><span className="t-cap l2">{fitWord(b.s)}: {b.v.name}</span></span></span></button> })}</div>
-        {parked.length > 0 && <><Section>Parked</Section><div className="group mx-4">{parked.map(i => <button key={i.id} className="cell vt-list" style={{ '--vt': 'i-' + i.id } as CSSProperties} onClick={() => setSheet({ kind: 'idea', id: i.id })}><span className="t-body min-w-0 flex-1 truncate">{i.hook}</span><I d={IC.chev} s={16} c="var(--label3)" /></button>)}</div></>}
+        <div className="mx-4 mt-2 flex justify-center"><Tabs aria-label="Funnel level" value={goal} onValueChange={v => morph('list', () => setGoal(v))} options={[{ value: 'All', label: `All ${S.ideas.filter(i => i.status === 'new').length}` }, ...(['TOFU', 'MOFU', 'BOFU'] as const).map(v => ({ value: v, label: `${v} ${S.ideas.filter(i => i.status === 'new' && i.stage === v).length}` }))]} /></div>
+        {sugg.length > 0 && <><Section>Suggested for a post</Section><div className="mx-4 flex flex-col gap-2">{sugg.map((i, k) => { const slot = slotFor(i)
+          return <div key={i.id} className="rounded-[22px] p-3" style={{ background: 'var(--bg2)' }}>
+            <button className="block w-full text-left" onClick={e => openSheet({ kind: 'idea', id: i.id }, e.currentTarget)}><span className="t-head block">{i.hook}</span>{i.message && <span className="t-foot l2 mt-0.5 block line-clamp-2">{i.message}</span>}
+              <span className="mt-1.5 flex flex-wrap items-center gap-2"><GoalPill s={i.stage} /><span className="t-cap l2">for {i.proposed}{slot ? '' : ' (slot taken)'}</span></span></button>
+            <div className="mt-2.5 flex gap-2">
+              <Button variant="filled" size="sm" className="flex-1" onClick={e => slot ? schedule(slot.i, i.id, e) : openSheet({ kind: 'idea', id: i.id }, e.currentTarget)}>Accept</Button>
+              <Button size="sm" className="flex-1" onClick={() => commit({ action: 'park', idea: i.id }, 'Saved for later', i.hook)}>Save</Button>
+              <Button variant="danger" size="sm" className="flex-1" onClick={() => commit({ action: 'drop', idea: i.id }, 'Rejected', i.hook)}>Reject</Button>
+            </div></div> })}</div></>}
+        {spare.length > 0 && <><Section>All ideas</Section><div className="mx-4 flex flex-col gap-2">{spare.map(card)}</div></>}
+        {parked.length > 0 && <><Section>Saved for later</Section><div className="group mx-4">{parked.map(i => <button key={i.id} className="cell vt-list" style={{ '--vt': 'i-' + i.id } as CSSProperties} onClick={() => setSheet({ kind: 'idea', id: i.id })}><span className="t-body min-w-0 flex-1 truncate">{i.hook}</span><GoalPill s={i.stage} /><I d={IC.chev} s={16} c="var(--label3)" /></button>)}</div></>}
       </> },
   }
   function Calendar() {
@@ -277,14 +294,15 @@ function App({ init }: { init: Data }) {
           return <button key={x.id} className="cell" onClick={e => schedule(s.i, x.id, e)}><Preview tpl={b.v.id} w={40} r={10} /><span className="min-w-0 flex-1"><span className="t-sub block">{x.hook}</span><span className="mt-1 flex items-center gap-2"><Fit n={b.s} /><span className="t-cap l2">{fitWord(b.s)}: {b.v.name}</span></span></span></button> })}</div>
         {cur && <Button variant="danger" size="lg" className="mt-4 w-full" onClick={e => commit({ action: 'unschedule', ...at(s) }, 'Idea removed', fmt(D(s.at)), e.currentTarget)}>Remove idea</Button>}</> } }
     if (sheet.kind === 'idea') { const x = idea(sheet.id as string)!, open = S.slots.filter(s => s.stage === x.stage && s.status === 'open' && s.type === 'Reel' && D(s.at) > TODAY), top = ranked(x, S.videos).slice(0, 3)
-      return { t: x.hook, d: <GoalPill s={x.stage} />, body: <>
+      return { t: x.hook, d: <span className="flex flex-wrap items-center gap-2"><GoalPill s={x.stage} />{x.proposed && <span className="t-cap l2">suggested for {x.proposed}</span>}</span>, body: <>
+        {(x.message || x.evidence) && <div className="t-sub flex flex-col gap-1.5">{x.message && <p>{x.message}</p>}{x.cta && <p className="l2">CTA: {x.cta}</p>}{x.evidence && <p className="l2">Why: {x.evidence}</p>}</div>}
         <Sub>Best templates</Sub>
         <div className="flex gap-3">{top.map((m, k) => <div key={m.v.id} className="w-[84px]"><Preview tpl={m.v.id} w={84} r={14} play={k === 0} hero={k === 0} /><div className="mt-1.5 flex items-center gap-1.5"><Fit n={m.s} /><span className="t-cap truncate">{m.v.name}</span></div><div className="t-cap2 l2">{m.rs.left ? 'free ' + fmt(m.rs.free) : 'ready now'}</div></div>)}</div>
         <Sub>Put it in a post</Sub>
-        {open.length ? <div className="flex flex-wrap gap-2">{open.map(s => <Button key={s.i} material="tinted" size="md" className="bg-[var(--blue)] text-white" onClick={e => schedule(s.i, x.id, e)}>{fmt(D(s.at))}</Button>)}</div> : <span className="t-sub l2">Every {GOAL[x.stage].name} post already has an idea. Park this one for later.</span>}
+        {open.length ? <div className="flex flex-wrap gap-2">{open.map(s => <Button key={s.i} variant="filled" size="md" onClick={e => schedule(s.i, x.id, e)}>{fmt(D(s.at))}</Button>)}</div> : <span className="t-sub l2">Every {GOAL[x.stage].name} post already has an idea. Save this one for later.</span>}
         <div className="mt-4 flex gap-2">
-          <Button size="lg" className="flex-1" onClick={() => commit({ action: x.status === 'parked' ? 'unpark' : 'park', idea: x.id }, x.status === 'parked' ? 'Unparked' : 'Parked', x.hook)}>{x.status === 'parked' ? 'Unpark' : 'Park'}</Button>
-          <Button variant="danger" size="lg" className="flex-1" onClick={() => commit({ action: 'drop', idea: x.id }, 'Deleted', x.hook)}>Delete</Button>
+          <Button size="lg" className="flex-1" onClick={() => commit({ action: x.status === 'parked' ? 'unpark' : 'park', idea: x.id }, x.status === 'parked' ? 'Back in the list' : 'Saved for later', x.hook)}>{x.status === 'parked' ? 'Back to list' : 'Save'}</Button>
+          <Button variant="danger" size="lg" className="flex-1" onClick={() => commit({ action: 'drop', idea: x.id }, 'Rejected', x.hook)}>Reject</Button>
         </div></> } }
     if (sheet.kind === 'video') { const v = S.videos.find(x => x.id === sheet.id)!, r = rest(v)
       return { t: v.name, d: r.left ? `Back ${fmt(r.free)} · last used ${fmt(D(v.used))}` : 'Ready', body: <>
@@ -303,7 +321,7 @@ function App({ init }: { init: Data }) {
       </div>
     </main>
     <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-[560px]">
-      <Tabs kind="nav" aria-label="Sections" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <><span className="ind"><I d={t.icon} s={22} /></span>{t.label}</> }))} />
+      <Tabs kind="nav" aria-label="Sections" value={tab} onValueChange={setTab} options={TABS.map(t => ({ value: t.value, 'aria-label': t.label, label: <><span className="ind"><I d={t.icon} s={22} /></span>{'short' in t ? t.short : t.label}</> }))} />
     </nav>
     <Sheet open={!!sheet} onOpenChange={o => { if (!o) closeSheet() }}>
         {sheetBody && <><SheetTitle>{sheetBody.t}</SheetTitle><SheetDescription>{sheetBody.d}</SheetDescription>
