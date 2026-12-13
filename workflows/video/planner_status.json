@@ -32,8 +32,8 @@
   {
    "id": "noupfront",
    "name": "No Upfront Payment = No Project",
-   "state": "progress",
-   "note": "Final sent · waiting for your OK to add it"
+   "state": "done",
+   "note": "Rebuilt and in the library"
   },
   {
    "id": "biz",

@@ -2511,6 +2511,244 @@
     "round": "full-res final 2026-12-12"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "noupfront/s01": {
+   "file": "tpl:lib/noupfront/templates/shot_01.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project person standing (1).png Comp 1 f0-24",
+   "window": [
+    0.0,
+    0.96
+   ],
+   "slots": {
+    "texts": 2,
+    "footage": 11,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.728,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 24,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "noupfront/s02": {
+   "file": "tpl:lib/noupfront/templates/shot_02.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project Falling man green screen, real man falling footage.mp4 f24-43",
+   "window": [
+    0.96,
+    1.72
+   ],
+   "slots": {
+    "texts": 3,
+    "footage": 12,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.623,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 19,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s03": {
+   "file": "tpl:lib/noupfront/templates/shot_03.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project Falling man green screen, real man falling footage.mp4 f43-48",
+   "window": [
+    1.72,
+    1.92
+   ],
+   "slots": {
+    "texts": 2,
+    "footage": 16,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.57,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 5,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s04": {
+   "file": "tpl:lib/noupfront/templates/shot_04.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project Medium Gray-Green Solid 1 f48-108",
+   "window": [
+    1.92,
+    4.32
+   ],
+   "slots": {
+    "texts": 11,
+    "footage": 17,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.729,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 60,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "noupfront/s05": {
+   "file": "tpl:lib/noupfront/templates/shot_05.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project Comp 1 f108-200",
+   "window": [
+    4.32,
+    8.0
+   ],
+   "slots": {
+    "texts": 22,
+    "footage": 30,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.628,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 92,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s06": {
+   "file": "tpl:lib/noupfront/templates/shot_06.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project 700K f200-361",
+   "window": [
+    8.0,
+    14.44
+   ],
+   "slots": {
+    "texts": 22,
+    "footage": 38,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.512,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 161,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s07": {
+   "file": "tpl:lib/noupfront/templates/shot_07.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project work delivered  f361-409",
+   "window": [
+    14.44,
+    16.36
+   ],
+   "slots": {
+    "texts": 11,
+    "footage": 30,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.637,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 48,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s08": {
+   "file": "tpl:lib/noupfront/templates/shot_08.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project get ghosted f409-659",
+   "window": [
+    16.36,
+    26.36
+   ],
+   "slots": {
+    "texts": 26,
+    "footage": 53,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.486,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 250,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s09": {
+   "file": "tpl:lib/noupfront/templates/shot_09.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project save the video f659-715",
+   "window": [
+    26.36,
+    28.6
+   ],
+   "slots": {
+    "texts": 21,
+    "footage": 47,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.565,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 56,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "noupfront/s10": {
+   "file": "tpl:lib/noupfront/templates/shot_10.json",
+   "kind": "aep_scene",
+   "source": "No Upfront Payment = No Project no sec  f715-783",
+   "window": [
+    28.6,
+    31.32
+   ],
+   "slots": {
+    "texts": 28,
+    "footage": 52,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.58,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 66,
+    "round": "1080p final (r4 + post pass)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
   }
  },
  "transitions": {
@@ -5905,6 +6143,186 @@
   "brands/ElevenLabs_2025-12-30T14_51_17_Brian - Deep, Resonant and Comforting_pre_sp100_s50_sb75_se0_b_m2.mp3": {
    "file": "tpl:lib/brands/assets/ElevenLabs_2025-12-30T14_51_17_Brian - Deep, Resonant and Comforting_pre_sp100_s50_sb75_se0_b_m2.mp3",
    "source": "Brands Are Beliefs .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/4514639-hd_1920_1012_30fps.mp4": {
+   "file": "tpl:lib/noupfront/assets/4514639-hd_1920_1012_30fps.mp4",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Strong Glitchy Hiss 05.wav": {
+   "file": "tpl:lib/noupfront/assets/Strong Glitchy Hiss 05.wav",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/ChatGPT Image Jan 27, 2026, 07_40_39 PM.png": {
+   "file": "tpl:lib/noupfront/assets/ChatGPT Image Jan 27, 2026, 07_40_39 PM.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/ChatGPT Image Jan 27, 2026, 07_49_38 PM.png": {
+   "file": "tpl:lib/noupfront/assets/ChatGPT Image Jan 27, 2026, 07_49_38 PM.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Dust floating on black background - Free Stock Video.mp4": {
+   "file": "tpl:lib/noupfront/assets/Dust floating on black background - Free Stock Video.mp4",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Falling man green screen, real man falling footage.mp4": {
+   "file": "tpl:lib/noupfront/assets/Falling man green screen, real man falling footage.mp4",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/iphone_16_plus.glb": {
+   "file": "tpl:lib/noupfront/assets/iphone_16_plus.glb",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (20).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (20).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (21).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (21).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (22).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (22).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (23).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (23).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (24).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (24).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (25).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (25).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (27).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (27).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/mouse click (28).png": {
+   "file": "tpl:lib/noupfront/assets/mouse click (28).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/person standing (1).png": {
+   "file": "tpl:lib/noupfront/assets/person standing (1).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/person standing (2).png": {
+   "file": "tpl:lib/noupfront/assets/person standing (2).png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/scam for s tier.mp3": {
+   "file": "tpl:lib/noupfront/assets/scam for s tier.mp3",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/scam for s tier_2.mp3": {
+   "file": "tpl:lib/noupfront/assets/scam for s tier_2.mp3",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-23 at 11.22.35.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-23 at 11.22.35.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-24 at 17.09.20.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-24 at 17.09.20.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-25 at 12.56.47.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-25 at 12.56.47.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-25 at 13.02.02.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-25 at 13.02.02.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-27 at 16.53.14.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-27 at 16.53.14.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-27 at 22.36.26.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-27 at 22.36.26.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-27 at 22.37.08.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-27 at 22.37.08.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-27 at 22.37.56.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-27 at 22.37.56.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Screenshot 2025-09-27 at 22.39.06.png": {
+   "file": "tpl:lib/noupfront/assets/Screenshot 2025-09-27 at 22.39.06.png",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/Sparks_Explode_fhd_1001054.mp4": {
+   "file": "tpl:lib/noupfront/assets/Sparks_Explode_fhd_1001054.mp4",
+   "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "noupfront/speed line loop animation - Download Stock Footage.mp4": {
+   "file": "tpl:lib/noupfront/assets/speed line loop animation - Download Stock Footage.mp4",
+   "source": "No Upfront Payment = No Project .aep footage",
    "status": "approved",
    "license": "Earn Edits template: use only, private"
   }
