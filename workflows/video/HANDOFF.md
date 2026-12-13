@@ -11,9 +11,10 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 4. **Per chat, not in git:** the EarnEdits SFX pack (`earnedits-sfx-pack.zip`, ask the user), music beds, and any reel upload.
 
 ## Planner (live 12 Dec)
-- `/planner` on the library site: Up next, Calendar, Ideas, Library. Reads the idea bank, calendar, `gen/usage.json` and `planner_status.json` live from main; every tap is one commit (`planner: <action> ...`).
+- `/planner` on the library site: Up next, Calendar, Templates, Ideas, Post. UI is Material 3 Expressive (`site/planner/src/m3.tsx` + `index.css`); liquid glass removed 13 Dec (it lagged). Animate only transform/opacity/radius, never blur or filters. Reads the idea bank, calendar, `gen/usage.json` and `planner_status.json` live from main; every tap is one commit (`planner: <action> ...`).
 - Source `site/planner/` (Vite). After UI edits: `cd site/planner && npm ci && npm run build`, then commit `site/public/planner/index.html`. API: `site/app/api/planner/route.ts`, parsing in `site/lib/planner.ts` (`node --test site/lib/planner.test.ts`).
 - Deploy: Vercel project `launchback-library` is linked to this repo (root `site`); every push to `main` auto-deploys to launchback-library.vercel.app.
+- **Post tab** (13 Dec): lists every PostZen post, runs with a caption.md not yet posted, and the next free Mon/Wed/Thu slots. Schedule = pick the mp4 on the phone (uploads straight to PostZen's presigned URL, no size limit), pick a slot, slide to confirm. Move/delete the same way. Each change appends to the run's `posted.md` with "via Planner". API `site/app/api/post/route.ts`, helpers `site/lib/post.ts` (`node --test site/lib/post.test.ts`), PostZen client `site/lib/postzen.ts`. Plan: `docs/superpowers/plans/2026-12-13-studio-hub.md` (phases 2-5 still to plan).
 - Posted / scheduled come live from PostZen (env `POSTZEN_API_KEY` on Vercel; matched to calendar slots by date, PostZen's time wins). Without the key the Planner says so and falls back to the calendar file.
 - Only the user picks ideas (12 Dec): skills and automations set `suggested (proposed <slot>)` at most.
 - `planner_status.json`: template previews, Drive set status (`next` = rescene first), `early` (groups released from cooldown), `scores` (idea fit, written by /gen). Empty scores = Planner shows "Soonest free".

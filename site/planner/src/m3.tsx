@@ -1,6 +1,7 @@
 // Material 3 Expressive pieces for the Planner (replaces the liquid-glass kit).
 // Motion: M3E spring tokens (index.css --m3-spatial / --m3-effects). Shapes morph on press (radius shrinks, width squishes).
 // Everything here animates only transform, opacity and border-radius, so it stays on the compositor.
+import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type MouseEvent, type PointerEvent as RPE } from 'react'
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
@@ -52,10 +53,10 @@ export function Sheet({ open, onOpenChange, children }: { open: boolean; onOpenC
   useEffect(() => { if (open) { setShown(true); setLeaving(false) } else if (shown) { setLeaving(true); const t = setTimeout(() => { setShown(false); setLeaving(false) }, 260); return () => clearTimeout(t) } }, [open])
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onOpenChange(false) }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [open])
   if (!shown) return null
-  return <div className={cx('m3-sheet-wrap', leaving && 'leaving')}>
+  return createPortal(<div className={cx('m3-sheet-wrap', leaving && 'leaving')}>
     <div className="m3-scrim" onClick={() => onOpenChange(false)} />
     <div role="dialog" aria-modal="true" className="m3-sheet"><div className="m3-handle" />{children}</div>
-  </div>
+  </div>, document.body)
 }
 export const SheetTitle = ({ children }: { children: ReactNode }) => <h2 className="t-headline-s px-6">{children}</h2>
 export const SheetDescription = ({ children }: { children: ReactNode }) => <p className="t-body-m l2 mt-1 px-6">{children}</p>

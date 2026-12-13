@@ -26,7 +26,7 @@ async function log(run: string, line: string, logs: Record<string, string>) {
 export async function GET() {
   try {
     const [r, list] = await Promise.all([runs(), listPosts()])
-    const posts = (list ?? []).map(p => ({ id: p._id, at: p.scheduledFor, status: p.status, run: r.owner[p._id] }))
+    const posts = (list ?? []).map(p => ({ id: p._id, at: p.scheduledFor, status: p.status, run: r.owner[p._id], title: (p.content ?? '').split('\n')[0].slice(0, 60) }))
     const taken = posts.filter(p => p.status === 'scheduled' || p.status === 'published').map(p => p.at)
     const done = new Set(Object.values(r.owner))
     return NextResponse.json({ connected: !!list, runs: r.list.map(x => ({ ...x, posted: done.has(x.run) })), posts, slots: nextSlots(new Date().toISOString(), taken, 6) })
