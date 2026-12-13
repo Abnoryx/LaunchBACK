@@ -344,11 +344,12 @@ const SHADERS = {
   // BCC Cross Glitch approx (biz): horizontal bands shifted sideways, some blocks blanked, RGB split; new pattern every frame (uPh)
   xglitch: `${FS_HEAD} uniform float uPh, uAmt; float h(float n){ return fract(sin(n * 91.3458 + uPh * 47.13) * 43758.5453); }
     void main(){ float y = vUV.y; float band = floor(y * 24.0 + h(floor(y * 6.0)) * 3.0); float r = h(band);
-      float sh = r > 0.55 ? (h(band + 7.0) - 0.5) * 0.3 * uAmt : 0.0; vec2 uv = vec2(fract(vUV.x + sh), y);
+      float sh = r > 0.7 ? (h(band + 7.0) - 0.5) * 0.12 * uAmt : 0.0; vec2 uv = vec2(fract(vUV.x + sh), y);
       float sp = 0.012 * uAmt * (h(band + 3.0) - 0.5) * 2.0;
       vec4 c = texture(uTex, uv); float rr = texture(uTex, uv + vec2(sp, 0.0)).r, bb = texture(uTex, uv - vec2(sp, 0.0)).b;
       vec2 blk = floor(vUV * vec2(10.0, 18.0)); float k = h(blk.x * 13.0 + blk.y * 71.0);
-      o = k > 1.0 - 0.06 * uAmt ? vec4(1.0) * c.a : vec4(rr, c.g, bb, c.a); }`,
+      if (k > 1.0 - 0.08 * uAmt) c = texture(uTex, fract(vUV + vec2(h(k * 9.0) - 0.5, h(k * 5.0) - 0.5) * 0.4)); else c = vec4(rr, c.g, bb, c.a);
+      o = c; }`,   // blocks = fragments copied from elsewhere in the frame (reel f236/f261), never a flat colour
   efade: `${FS_HEAD} uniform float uP; void main(){ vec2 q = vUV * uRes; float d = min(min(q.x, q.y), min(uRes.x - q.x, uRes.y - q.y));
     o = texture(uTex, vUV) * smoothstep(0.0, max(uP, 1.0), d); }`,
   mix: `${FS_HEAD} uniform sampler2D uDst, uMask; uniform float uK; uniform int uHasMask;
