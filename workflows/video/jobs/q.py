@@ -71,8 +71,9 @@ def duration(f):
     try: return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True, check=True).stdout.strip())
     except Exception: return 0.0
 def blob_put(f, path):
-    """Vercel Blob upload (random suffix in the URL). Token: env BLOB_READ_WRITE_TOKEN."""
-    tok = os.environ.get('BLOB_READ_WRITE_TOKEN') or sys.exit('BLOB_READ_WRITE_TOKEN not set')
+    """Vercel Blob upload (random suffix in the URL). Token: the cloud environment's network secret for blob.vercel-storage.com
+    (the proxy puts it in the Authorization header), or env BLOB_READ_WRITE_TOKEN elsewhere."""
+    tok = os.environ.get('BLOB_READ_WRITE_TOKEN', 'vercel_blob_rw_proxy_injects_real_token')
     r = urllib.request.Request(f'https://blob.vercel-storage.com/{path}', data=open(f, 'rb').read(), method='PUT',
         headers={'authorization': f'Bearer {tok}', 'x-api-version': '7', 'x-add-random-suffix': '1', 'x-content-type': 'video/mp4'})
     return json.loads(urllib.request.urlopen(r, timeout=600).read())['url']

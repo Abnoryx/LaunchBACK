@@ -41,7 +41,7 @@ The two-try limit and check-twice still apply: never show a try that fails its o
    - Put in one 540p clip per scene, named `s01.mp4`, `s02.mp4`, …, in reel order, plus the stitched `reel.mp4`.
    - Add `summary.md`: a scene table (scene | score | flag | fix), what changed for each user note, and the limits line from the skill.
 2. Run `python3 -m jobs.q preview <id> <round> <dir>`. It uploads the clips to Blob and sets the job to `review`; the user sees it in the app.
-   - Needs `BLOB_READ_WRITE_TOKEN`. If it's missing, `ask` the user to save it, then end the session.
+   - The Blob token is a network secret of this cloud environment for host `blob.vercel-storage.com`. If the upload gets a 401/403, `ask` the user to re-save it, then end the session.
 3. Don't send files in chat: nobody is watching this session. The app is the place they're seen.
 
 ## 6. Stop points: ask, then end the session
