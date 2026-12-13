@@ -16,7 +16,7 @@
 |---|---|---|
 | 1 | Post, schedule, reschedule and delete Instagram reels; see every PostZen post | this file, Tasks 1–4 |
 | 2 | Press "Make reel" / "Rescene next" and get the result back in the app | next plan. Job queue `workflows/video/jobs.json` + a scheduled Claude task that runs queued jobs. Open question for the user: the hourly check, or a button that opens a Claude session |
-| 3 | Voiceover (ElevenLabs, Jack John, v4 tags) and music/SFX pick | later plan. Needs `ELEVENLABS_API_KEY` on Vercel |
+| 3 | Voiceover: upload the user's own take (ElevenLabs free plan can't use library voices like Jack John over the API, checked 13 Dec), and music/SFX pick | later plan. No key needed |
 | 4 | vidIQ ideas, caption + hashtags writer, Instagram stats | later plan. vidIQ has no public REST key; it may have to go through the Phase 2 queue |
 | 5 | Edit Room and the template library as tabs of the same app | later plan |
 

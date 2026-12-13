@@ -34,7 +34,10 @@ class Q(unittest.TestCase):
         q, d = self.mk([job('a', status='running', pending_notes=[pin], prompt='1. Greatness (L1) in s01 at 1.20s: "glow pink"', previews=[{'scene': 's01', 'url': 'u', 'dur': 2.0, 'meta': meta}])])
         p = q.pins('a', d)[0]
         self.assertEqual(p['element'], {'comp': 'scene 2', 'i': 8, 'name': 'Greatness', 'path': [['11 th reel', 1]], 'text': 'Greatness'})
-        self.assertEqual(p['mode'], 'precise'); self.assertEqual(len(p['lasso']), 3); self.assertIn('glow pink', open(os.path.join(d, 'prompt.txt')).read())
+        self.assertEqual(p['mode'], 'precise'); self.assertEqual(len(p['lasso']), 3); self.assertNotIn('elements', p)
+        Q = json.load(open(q.path)); Q[0]['previews'][0]['meta']['layers'].append({'k': 2, 'id': 'L2', 'i': 9, 'name': 'Logo', 'comp': 'scene 2', 'path': []})
+        Q[0]['pending_notes'][0]['layers'] = [{'id': 'L1', 'i': 8, 'name': 'Greatness'}, {'id': 'L2', 'i': 9, 'name': 'Logo'}]; json.dump(Q, open(q.path, 'w'))
+        self.assertEqual([e['name'] for e in q.pins('a', d)[0]['elements']], ['Greatness', 'Logo']); self.assertIn('glow pink', open(os.path.join(d, 'prompt.txt')).read())
         for n in ('s01', 'reel'): open(os.path.join(d, n + '.mp4'), 'wb').write(b'x')
         open(os.path.join(d, 's01.hit.png'), 'wb').write(b'x'); json.dump(meta, open(os.path.join(d, 's01.hit.json'), 'w'))
         e = q.preview('a', 2, d)['previews'][0]
