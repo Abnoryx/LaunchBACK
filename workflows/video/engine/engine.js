@@ -626,7 +626,7 @@ export class Engine {
         }
         case 'PEDG': case 'PEDG2': { // Deep Glow (1 and 2, same Radius/Exposure names) approximation, gamma-correct like the plug-in's default:
           // to linear light, add Glow Iterations blurs from Radius halving down to 1 comp px (each at Exposure * K), back to display gamma
-          const exp = P('Exposure', 0.5), R = P('Radius', 100), rad = R * sx, n = Math.max(5, Math.round(P('Glow Iterations', 8))), K = globalThis.__DGK ?? 0.6;
+          const exp = P('Exposure', 0.5), R = P('Radius', 100), rad = R * sx, n = P('Auto Iterations', 0) ? 64 : Math.max(5, Math.round(P('Glow Iterations', 8))), K = globalThis.__DGK ?? 0.6;
           const lin = g.target(cur.w, cur.h); g.run('gam', lin, { uK: 2.2 }, { uTex: cur });
           let acc = g.target(cur.w, cur.h); g.clear(acc);
           for (let k = 0; k < n; k++) {
@@ -828,6 +828,10 @@ export class Engine {
           g.run('spot', o, { uF: [(F[0] - rect[0]) * sx, (F[1] - rect[1]) * sx], uT: [(T[0] - rect[0]) * sx, (T[1] - rect[1]) * sx], uCone: PM('0004', 20) * 3,
             uSoft: Math.min(1, PM('0005', 0.5)), uI: PM('0007', 100) / 100 * 1.6, uAmb: 0.18, uCol: PM('0006', [1, 1, 1, 1]) }, { uTex: cur });
           swap(o); break;
+        }
+        case 'BCC Cross Glitch': {   // biz: on 3-5 frame adjustment layers; params unreadable (py_aep gives defaults), so a fixed block/RGB glitch while the layer is on
+          const o = g.target(cur.w, cur.h); g.run('xglitch', o, { uPh: Math.floor(t * comp.fps), uAmt: 1 }, { uTex: cur }); swap(o);
+          break;
         }
         case 'BCC3Twirl': case 'BCC Twirl': {   // Radius read as % of half the comp width, strength ~4x the Angle in degrees (fit by eye to noupfront f176-188)
           const R = PM('3615', 0) / 100 * (comp.w / 2) * sx;
