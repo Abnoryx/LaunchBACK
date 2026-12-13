@@ -11,6 +11,8 @@ Work in `workflows/video/`. The code is in `extract/` and the engine in `engine/
 - `../gen/reference/preflight.md`: the 2-5 pass frame check before the first 540p render.
 - `workflows/video/UX.md`: how every reply looks; read it at the start of every run.
 
+**Jobs from the Planner app:** follow `workflows/video/jobs/RUNNER.md` (queue, heartbeat, previews to the app, questions via `jobs.q ask`).
+
 ## Pick the route
 | Input | Route | When |
 |---|---|---|

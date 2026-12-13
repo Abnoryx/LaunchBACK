@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import './index.css'
 import { PostTab } from './post'
+import { ReScenePane } from './rescene'
 import { Button, Card, Tabs, SlideToConfirm, Sheet, SheetTitle, SheetDescription, createToaster, Toaster } from './m3'
 
 /* ---------- live data: GET /api/planner (repo state, read from main) ---------- */
@@ -87,10 +88,11 @@ const TABS = [
   { value: 'cal', label: 'Calendar', icon: IC.cal },
   { value: 'templates', label: 'Templates', icon: IC.play },
   { value: 'ideas', label: 'Ideas', icon: IC.bulb },
+  { value: 'rescene', label: 'Rescene', icon: 'M4 4h16v16H4zM4 9h16M9 4v16' },
   { value: 'post', label: 'Post', icon: 'M22 2 11 13M22 2l-7 20-4-9-9-4z' },
 ] as const
 type Tab = (typeof TABS)[number]['value']
-const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Spare ideas, each with the template that fits it best', post: 'Schedule, move or delete reels on @launch.back' }
+const SUB: Record<Tab, string> = { next: 'What to do next, and what is coming', cal: 'Posts go out Mon 2 PM, Wed and Thu 12:30 PM', templates: 'Videos /gen can copy. Each rests 30 days after use.', ideas: 'Spare ideas, each with the template that fits it best', post: 'Schedule, move or delete reels on @launch.back', rescene: 'Queue a Drive set, review each round, send notes' }
 
 /* ---------- motion ---------- */
 let vtId = 0
@@ -160,6 +162,7 @@ function App({ init }: { init: Data }) {
 
   const screens: Record<Tab, () => ReactNode> = {
     post: () => <PostTab toaster={toaster} />,
+    rescene: () => <ReScenePane toaster={toaster} />,
     next: () => { const todo = future.filter(s => s.status === 'planned' || s.status === 'open'), next = todo.find(s => s.type === 'Reel') ?? todo[0]
       const ni = next && idea(next.idea), nt = next && tplOf(next), needIdea = future.filter(s => s.status === 'open' && s.type === 'Reel').length, broken = S.drive.filter(d => d.state === 'broken').length
       const alerts = [
