@@ -273,3 +273,7 @@ Rules here override defaults in the code until they are folded into it.
   - **Brands results**: the s02 nebula is now black like the reel; the s17 grunge speckle is gone (grunge in 121-208, out 0-189); the s01 bubble clip no longer darkens the frame, so it's back on.
   - **Rule**: every older dump with Levels needs a re-dump, or a re-inject from the .aep, to pick this up.
 - 2026-12-11 brands s01: a 3D layer the camera pushes through ("Products") filled the frame flat for one frame at 7.7 px in front of the camera; AE shows nothing there (it near-clips). Engine now culls a 3D layer when any corner is <= 10 comp px from the camera (was 1). Bounds from this reel: 7.7 px culled, 119 px drawn.
+
+### 2026-12-13 — biz: BCC Cross Glitch + Deep Glow Auto Iterations
+- BCC Cross Glitch (biz, on 3-5 frame adjustment layers) was unsupported -> a pop at the cut. Params are unreadable (py_aep gives defaults), so new op `xglitch`: band shifts, RGB split, a few blanked blocks, new pattern each frame.
+- Deep Glow with Auto Iterations on (biz outro, Radius 2000) stopped at Glow Iterations=6, skipping the small tight levels -> glow far too faint. Auto Iterations now runs every halving level down to 1 comp px.
