@@ -1,7 +1,7 @@
 // The app's job queue (workflows/video/jobs/queue.json). Pure functions: each returns a new queue.
 // A scheduled Claude session runs the jobs (workflows/video/jobs/RUNNER.md); its helper jobs/q.py ports `claimable`.
 export type Pin = { id: string; n?: number; scene: string; t: number; x: number; y: number; mode: 'element' | 'auto' | 'precise' | 'frame'; note: string
-  layer?: { id: string; i: number; name: string }; lasso?: [number, number][]; bbox?: [number, number, number, number] }
+  layer?: { id: string; i: number; name: string }; layers?: { id: string; i: number; name: string }[]; lasso?: [number, number][]; bbox?: [number, number, number, number] }
 export type Preview = { scene: string; url: string; dur: number; hit?: string; meta?: unknown }
 export type Job = {
   id: string; kind: 'rescene'; set: { id: string; name: string }

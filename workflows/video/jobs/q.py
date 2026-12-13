@@ -54,15 +54,17 @@ class Queue:
         j = next(x for x in s.load() if x['id'] == jid); starts, acc = {}, 0.0
         for p in j.get('previews', []): starts[p['scene']] = acc; acc += p['dur']
         metas = {p['scene']: (p.get('meta') or {}) for p in j.get('previews', [])}
-        def element(p):   # the tapped element, as hitmaps.py described it (comp, layer index, precomp path) - no guessing needed
-            L = next((l for l in metas.get(p['scene'], {}).get('layers', []) if l['id'] == (p.get('layer') or {}).get('id')), None)
+        def element(p, ref):   # a tapped element, as hitmaps.py described it (comp, layer index, precomp path) - no guessing needed
+            L = next((l for l in metas.get(p['scene'], {}).get('layers', []) if l['id'] == (ref or {}).get('id')), None)
             return {k: L[k] for k in ('comp', 'i', 'name', 'path', 'text') if k in L} if L else None
         pins = []
         for p in j['pending_notes']:
-            el = element(p)
+            els = [e for e in (element(p, r) for r in (p.get('layers') or [p.get('layer')])) if e]   # a grouped note: one change for all of them
+            el = els[0] if els else None
             pin = {'id': p['id'], 'n': p.get('n'), 't': round(p['t'] + starts.get(p['scene'], 0.0), 3), 'x': p['x'], 'y': p['y'], 'note': p['note'], 'target': p['scene'],
                    'mode': 'precise' if el else ('auto' if p['mode'] == 'element' else p['mode'])}
             if el: pin['element'] = el
+            if len(els) > 1: pin['elements'] = els
             for k in ('lasso', 'bbox'):
                 if p.get(k): pin[k] = p[k]
             pins.append(pin)

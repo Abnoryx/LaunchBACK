@@ -1,6 +1,7 @@
 // Rescene tab: start /rescene on a Drive set, follow the job, watch each round, pin notes (simple Edit Lab), answer questions, ask for full-res.
 // Jobs run in an hourly Claude session (workflows/video/jobs/RUNNER.md). Function first: plain layout.
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Button, Card, createToaster } from './m3'
 import { Annotate, promptOf, type Note, type Scene } from './annotate'
 
@@ -18,22 +19,29 @@ async function call(body?: object): Promise<{ jobs: Job[]; drive?: DSet[] }> {
 const ago = (iso?: string) => { if (!iso) return ''; const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago` }
 const WORD: Record<string, string> = { queued: 'Waiting for the runner (checks every hour)', running: 'Working', review: 'Ready for you to review', needs_you: 'Needs your answer', done: 'Done', failed: 'Failed' }
 
-/** Review a round: Annotate (tap / draw on elements), numbered notes, send; or ask for full-res. */
-function Review({ job, toaster, reload }: { job: Job; toaster: Toaster; reload: (j: Job[]) => void }) {
+/** Review a round, full screen: Annotate (tap / draw / group elements), numbered notes, send; or ask for full-res. */
+function Review({ job, toaster, reload, close }: { job: Job; toaster: Toaster; reload: (j: Job[]) => void; close: () => void }) {
   const [notes, setNotes] = useState<Note[]>([]), [sure, setSure] = useState(false), [busy, setBusy] = useState(false)
+  useEffect(() => { const o = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = o } }, [])
   const go = (body: object, msg: string) => { setBusy(true); call(body).then(r => { toaster(msg); setNotes([]); reload(r.jobs) }, e => toaster('Not sent', { description: e.message, error: true })).finally(() => setBusy(false)) }
-  return <div className="flex flex-col gap-4">
-    {job.summary && <details><summary className="t-title-m cursor-pointer">Round {job.round} summary</summary><pre className="t-body-s mt-2 max-h-48 overflow-auto whitespace-pre-wrap font-[inherit]">{job.summary}</pre></details>}
-    {job.reel && <details><summary className="t-title-m cursor-pointer">Whole reel</summary><video src={job.reel} controls playsInline className="mt-2 aspect-[9/16] w-full rounded-2xl bg-black" /></details>}
-    <Annotate scenes={job.previews} notes={notes} setNotes={setNotes} />
-    {notes.length > 0 && <Card className="p-4"><div className="t-label l2 mb-2">NOTES · what gets sent</div>
-      {notes.map(n => <div key={n.id} className="flex items-start gap-2 py-1"><pre className="t-body-s flex-1 whitespace-pre-wrap font-[inherit]">{promptOf([n])}</pre>
-        <Button size="sm" variant="text" onClick={() => setNotes(notes.filter(x => x !== n))}>Remove</Button></div>)}</Card>}
-    <Button size="lg" variant="filled" disabled={!notes.length || busy} onClick={() => go({ action: 'notes', id: job.id, pins: notes, prompt: promptOf(notes) }, job.demo ? `Test: ${notes.length} note(s) received. Nothing gets re-rendered.` : `${notes.length} note(s) sent, next round queued`)}>Send {notes.length || ''} note{notes.length === 1 ? '' : 's'}</Button>
-    {!sure ? <Button size="lg" disabled={busy || notes.length > 0} onClick={() => setSure(true)}>Looks right, make full-res</Button>
-      : <Card className="p-4"><p className="t-body-m">Full-res render of every scene, then it saves to the library. No more notes after this.</p>
-        <div className="mt-3 flex gap-2"><Button variant="filled" onClick={() => go({ action: 'final', id: job.id }, 'Full-res queued')}>Yes, make full-res</Button><Button variant="text" onClick={() => setSure(false)}>Not yet</Button></div></Card>}
-  </div>
+  const send = () => go({ action: 'notes', id: job.id, pins: notes, prompt: promptOf(notes) }, job.demo ? `Test: ${notes.length} note(s) received. Nothing gets re-rendered.` : `${notes.length} note(s) sent, next round queued`)
+  return createPortal(<div className="fixed inset-0 z-50 flex flex-col bg-black" role="dialog" aria-label="Edit Lab">
+    <div className="flex flex-none items-center gap-2 px-3 py-2">
+      <Button size="sm" variant="text" onClick={() => (!notes.length || confirm('Close and drop your notes?')) && close()}>✕ Close</Button>
+      <div className="min-w-0 flex-1 truncate t-title-m">{job.set.name} · round {job.round}</div>
+      <Button size="sm" variant="filled" disabled={!notes.length || busy} onClick={send}>Send {notes.length || ''}</Button>
+    </div>
+    <Annotate scenes={job.previews} notes={notes} setNotes={setNotes}>
+      {notes.length > 0 && <Card className="p-4"><div className="t-label l2 mb-2">NOTES · what gets sent</div>
+        {notes.map(n => <div key={n.id} className="flex items-start gap-2 py-1"><pre className="t-body-s flex-1 whitespace-pre-wrap font-[inherit]">{promptOf([n])}</pre>
+          <Button size="sm" variant="text" onClick={() => setNotes(notes.filter(x => x !== n))}>Remove</Button></div>)}</Card>}
+      {job.summary && <details><summary className="t-title-m cursor-pointer">Round {job.round} summary</summary><pre className="t-body-s mt-2 max-h-48 overflow-auto whitespace-pre-wrap font-[inherit]">{job.summary}</pre></details>}
+      {job.reel && <details><summary className="t-title-m cursor-pointer">Whole reel</summary><video src={job.reel} controls playsInline className="mt-2 aspect-[9/16] w-full rounded-2xl bg-black" /></details>}
+      {!sure ? <Button size="lg" disabled={busy || notes.length > 0} onClick={() => setSure(true)}>Looks right, make full-res</Button>
+        : <Card className="p-4"><p className="t-body-m">Full-res render of every scene, then it saves to the library. No more notes after this.</p>
+          <div className="mt-3 flex gap-2"><Button variant="filled" onClick={() => go({ action: 'final', id: job.id }, 'Full-res queued')}>Yes, make full-res</Button><Button variant="text" onClick={() => setSure(false)}>Not yet</Button></div></Card>}
+    </Annotate>
+  </div>, document.body)
 }
 
 export function ReScenePane({ toaster }: { toaster: Toaster }) {
@@ -54,8 +62,8 @@ export function ReScenePane({ toaster }: { toaster: Toaster }) {
       {j.status === 'needs_you' && <div className="mt-3"><p className="t-body-m">{j.question}</p>
         <textarea value={ans} onChange={e => setAns(e.target.value)} className="mt-2 block min-h-20 w-full rounded-xl bg-[var(--m3-c-highest)] p-3" placeholder="Your answer" />
         <Button variant="filled" className="mt-2" disabled={!ans.trim()} onClick={() => post({ action: 'answer', id: j.id, text: ans }, 'Answer sent').then(() => setAns(''))}>Send answer</Button></div>}
-      {j.status === 'review' && (open === j.id ? <div className="mt-4"><Review job={j} toaster={toaster} reload={js => { setJobs(js); setOpen('') }} /></div>
-        : <Button variant="filled" className="mt-3" onClick={() => setOpen(j.id)}>Review round {j.round}</Button>)}
+      {j.status === 'review' && <Button variant="filled" className="mt-3" onClick={() => setOpen(j.id)}>Review round {j.round}</Button>}
+      {open === j.id && j.status === 'review' && <Review job={j} toaster={toaster} reload={js => { setJobs(js); setOpen('') }} close={() => setOpen('')} />}
       {j.demo && j.prompt && <details className="mt-3"><summary className="t-label l2 cursor-pointer">What the session would get</summary><pre className="t-body-s mt-1 whitespace-pre-wrap font-[inherit]">{j.prompt}</pre></details>}
       {j.demo && <Button size="sm" variant="text" className="mt-2" onClick={() => post({ action: 'remove', id: j.id }, 'Test job removed')}>Remove test job</Button>}
       <details className="mt-3"><summary className="t-label l2 cursor-pointer">Log</summary><pre className="t-body-s l2 mt-1 whitespace-pre-wrap font-[inherit]">{j.log.slice(-8).join('\n')}</pre></details>
