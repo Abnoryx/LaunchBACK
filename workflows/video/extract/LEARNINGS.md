@@ -276,4 +276,5 @@ Rules here override defaults in the code until they are folded into it.
 
 ### 2026-12-13 — biz: BCC Cross Glitch + Deep Glow Auto Iterations
 - BCC Cross Glitch (biz, on 3-5 frame adjustment layers) was unsupported -> a pop at the cut. Params are unreadable (py_aep gives defaults), so new op `xglitch`: band shifts, RGB split, a few blanked blocks, new pattern each frame.
-- Deep Glow with Auto Iterations on (biz outro, Radius 2000) stopped at Glow Iterations=6, skipping the small tight levels -> glow far too faint. Auto Iterations now runs every halving level down to 1 comp px.
+- Deep Glow Auto Iterations: tried running every halving level when it is on (biz outro glow too faint), then REVERTED: Auto Iterations=1 in every set (gen, sells, brands, hormozi, stop), so it would brighten approved sets. Biz outro glow stays weak (open gap; needs a calibration against a set with a known look).
+- JIM Roundabout 3D rig (biz outro icons): new expression kind `roundabout` (position on a circle from the parent null's pseudo effect Radius/Arc/Start Angle/Tilt, rotation Z when Orient to Center). Icons now orbit out and converge like the reel.

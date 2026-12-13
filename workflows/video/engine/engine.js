@@ -113,6 +113,15 @@ export class Engine {
         const fx = findM(L, 'ADBE Effect Parade');
         return fx?.c?.find((x) => x.n === name)?.c?.find((x) => !x.c);
       },
+      roundabout() {   // JIM Roundabout 3D rig (biz outro): parent null's pseudo effect + this layer's rank among the parent's children
+        const par = comp.layers.find((x) => x.i === L.parent);
+        const e = par && findM(par, 'ADBE Effect Parade')?.c?.find((x) => x.n === 'Roundabout 3D');
+        if (!e) return null;
+        const v = (n, d) => { const q = e.c?.find((x) => x.n === n && !x.c); const r = q ? evalProp(q, self._t) : d; return r ?? d; };
+        const sib = comp.layers.filter((x) => x.parent === L.parent && x.i !== par.i).map((x) => x.i).sort((a, b) => a - b);
+        return { infl: v('Influence', 100) / 100, radius: v('Radius', 0), arc: v('Arc', 360), start: v('Start Angle', 0),
+          tiltX: v('Tilt X', 0), tiltY: v('Tilt Y', 0), orient: v('Orient to Center', 0), idx: Math.max(0, sib.indexOf(L.i)), n: sib.length };
+      },
       ctrl(compName, layerName, effName) {
         const c = self.compsByName.get(compName);
         const l = c?.layers.find((x) => x.name === layerName);
@@ -626,7 +635,7 @@ export class Engine {
         }
         case 'PEDG': case 'PEDG2': { // Deep Glow (1 and 2, same Radius/Exposure names) approximation, gamma-correct like the plug-in's default:
           // to linear light, add Glow Iterations blurs from Radius halving down to 1 comp px (each at Exposure * K), back to display gamma
-          const exp = P('Exposure', 0.5), R = P('Radius', 100), rad = R * sx, n = P('Auto Iterations', 0) ? 64 : Math.max(5, Math.round(P('Glow Iterations', 8))), K = globalThis.__DGK ?? 0.6;
+          const exp = P('Exposure', 0.5), R = P('Radius', 100), rad = R * sx, n = Math.max(5, Math.round(P('Glow Iterations', 8))), K = globalThis.__DGK ?? 0.6;
           const lin = g.target(cur.w, cur.h); g.run('gam', lin, { uK: 2.2 }, { uTex: cur });
           let acc = g.target(cur.w, cur.h); g.clear(acc);
           for (let k = 0; k < n; k++) {

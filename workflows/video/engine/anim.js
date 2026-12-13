@@ -211,6 +211,7 @@ export function classifyExpression(x) {
   if (m) return { kind: 'timeCounter', k: +m[2] };
   m = s.match(/(\w+)\s*=\s*([-\d.]+)\s*;.*Math\.floor\(\s*time\s*\*\s*\1\s*\)\s*%\s*2\s*==\s*0\s*\?\s*([-\d.]+)\s*:\s*([-\d.]+)/);
   if (m) return { kind: 'blink', k: +m[2], a: +m[3], b: +m[4] };
+  if (/effect\("Roundabout 3D"\)/.test(s)) return { kind: 'roundabout', what: /radialPos/.test(s) ? 'pos' : /radialAngle/.test(s) ? 'rotZ' : 'rotXY', tilt: /tiltX/.test(s) && !/radialPos/.test(s) ? 'tiltX' : 'tiltY' };
   if (/^loopOut\(\s*"pingpong"\s*\)/.test(s)) return { kind: 'loopPingpong' };
   if (/^loopOut\(\s*"continue"\s*\)/.test(s)) return { kind: 'loopContinue' };
   return { kind: 'unknown', src: s.slice(0, 80) };
@@ -275,6 +276,20 @@ export function evalProp(prop, t, ctx = {}) {
       const s = (ctx.ctrl?.(e.comp, e.layer, e.effect.replace('x', 'y')) ?? 0);
       const zo = ctx.ctrl?.(e.comp, e.layer, e.effect.replace('x', 'z')) ?? 0;
       return [base[0] + (idx * off) / 10, base[1] + (idx * s) / 10, idx + (idx * zo) / 10];
+    }
+    case 'roundabout': {   // JIM Roundabout 3D: children placed on a circle around the parent null (random offsets/rotations 0 in our projects)
+      const r = ctx.roundabout?.(); if (!r) return base;
+      const blend = Math.max(0, Math.min(1, (r.arc - 270) / 90)), step = r.n > 1 ? r.arc / (r.n - 1 + blend) : 0;
+      const deg = r.start + r.idx * step, lerp = (a, b) => (isArr(a) ? a.map((x, i) => x + (b[i] - x) * r.infl) : a + (b - a) * r.infl);
+      if (e.what === 'pos') {
+        const a = deg * Math.PI / 180, tx = r.tiltX * Math.PI / 180, ty = r.tiltY * Math.PI / 180;
+        const bx = Math.cos(a) * r.radius, by = Math.sin(a) * r.radius;
+        const y1 = by * Math.cos(tx), z1 = by * Math.sin(tx), x2 = bx * Math.cos(ty) + z1 * Math.sin(ty), z2 = -bx * Math.sin(ty) + z1 * Math.cos(ty);
+        const tgt = isArr(base) && base.length > 2 ? [x2, y1, z2] : [x2, y1];
+        return lerp(base, tgt);
+      }
+      if (e.what === 'rotZ') return lerp(base, r.orient == 1 ? deg + 90 + base : base);
+      return lerp(base, base + (r.orient == 1 ? r[e.tilt] : 0));
     }
     case 'ctrlDiv': return (ctx.ctrl?.(e.comp, e.layer, e.effect) ?? 0) / e.div;
     case 'cursorBlink': { // typewriter cursor: solid while typing, else blinks from the last Animation key
