@@ -1,9 +1,9 @@
 {
  "run": "biz",
  "kind": "rescene",
- "step": "Preflight",
- "wait": "glow decision",
- "updated": "2026-12-13T08:51",
+ "step": "Run",
+ "wait": "540p render",
+ "updated": "2026-12-13T09:58",
  "history": [
   [
    "Inputs",
@@ -16,6 +16,10 @@
   [
    "Preflight",
    "2026-12-13T08:51"
+  ],
+  [
+   "Run",
+   "2026-12-13T09:58"
   ]
  ]
 }
