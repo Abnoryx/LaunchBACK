@@ -89,3 +89,10 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
   2) `pick_root` chose `Comp 1` (34.6 s, another reel in the same project: "How long you've been in business", "stop pitching") over the real `11 th reel` (45.4 s, Nike / "They celebrate effort").
      Multi-reel projects break the "most visual layers" score. Caught by reading root text layers vs a reel contact sheet (step 2). Backlog: score roots by text-layer words vs OCR of the reel.
 - 2026-12-11 brands, pass 2: `parity_shots.json` (the render split) is written once and was NOT rebuilt when stage 6 re-ran with `--root`, so passes 1-2 rendered with the wrong root's cuts (16 chunks; frames right, labels/`--only`/scores wrong). FIX: rebuilt whenever shots.json is newer. LUT fit (`engine/fit_luts.py` on the pass-2 proxy frames): 5 Looks LUTs, s17 luma SSIM 0.66 -> 0.82, s15 .84 -> .86, scene 6 .76 -> .84.
+
+### 2026-12-13 — biz (Your Business Doesn't Need You)
+- Drive zip was corrupt twice (same bytes re-uploaded); a fresh download from EarnEdits fixed it. Check md5 against the last bad copy before re-testing.
+- Preflight 5 passes. Engine: BCC Cross Glitch (xglitch op), JIM Roundabout 3D expression rig, optional per-LUT Lens Vignette.
+- Fitted MB Looks LUTs are wrong where the engine's own colours are wrong (purple icons -> dull). The .aep embeds the real LUT (MBL2 `lutr`); decode it first, fit only what is left. Backlog: do this in aep_dump.
+- Deep Glow output bug found (averages glow, all sets) — not fixed, user wants approved sets unchanged for now.
+- Result: mean SSIM 0.896 at 1080p; 11/12 over the bar.

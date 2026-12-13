@@ -2749,6 +2749,283 @@
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "biz/s01": {
+   "file": "tpl:lib/biz/templates/shot_01.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 1 f0-88",
+   "window": [
+    0.0,
+    2.93333
+   ],
+   "slots": {
+    "texts": 13,
+    "footage": 45,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.889,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 88,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s02": {
+   "file": "tpl:lib/biz/templates/shot_02.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 2 f88-151",
+   "window": [
+    2.93333,
+    5.03333
+   ],
+   "slots": {
+    "texts": 15,
+    "footage": 52,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.866,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 63,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s03": {
+   "file": "tpl:lib/biz/templates/shot_03.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 3 f151-263",
+   "window": [
+    5.03333,
+    8.76667
+   ],
+   "slots": {
+    "texts": 9,
+    "footage": 25,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.989,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 112,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s04": {
+   "file": "tpl:lib/biz/templates/shot_04.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 4 f263-361",
+   "window": [
+    8.76667,
+    12.03333
+   ],
+   "slots": {
+    "texts": 23,
+    "footage": 58,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.944,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 98,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s05": {
+   "file": "tpl:lib/biz/templates/shot_05.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 5 f361-424",
+   "window": [
+    12.03333,
+    14.13333
+   ],
+   "slots": {
+    "texts": 10,
+    "footage": 34,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.704,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 63,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s06": {
+   "file": "tpl:lib/biz/templates/shot_06.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You cc jaws f424-434",
+   "window": [
+    14.13333,
+    14.46667
+   ],
+   "slots": {
+    "texts": 10,
+    "footage": 31,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.729,
+    "bar": 0.8,
+    "meets_bar": false,
+    "frames": 10,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Known gap: scores below its bar against the reel (engine gap, see extract/BATCH_LEARNINGS.md)."
+  },
+  "biz/s07": {
+   "file": "tpl:lib/biz/templates/shot_07.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 6 f434-494",
+   "window": [
+    14.46667,
+    16.46667
+   ],
+   "slots": {
+    "texts": 22,
+    "footage": 45,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.966,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 60,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s08": {
+   "file": "tpl:lib/biz/templates/shot_08.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 7 f494-561",
+   "window": [
+    16.46667,
+    18.7
+   ],
+   "slots": {
+    "texts": 17,
+    "footage": 29,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.943,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 67,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s09": {
+   "file": "tpl:lib/biz/templates/shot_09.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 8 f561-633",
+   "window": [
+    18.7,
+    21.1
+   ],
+   "slots": {
+    "texts": 16,
+    "footage": 23,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.975,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 72,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s10": {
+   "file": "tpl:lib/biz/templates/shot_10.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You White Solid 7 f633-708",
+   "window": [
+    21.1,
+    23.6
+   ],
+   "slots": {
+    "texts": 6,
+    "footage": 10,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.992,
+    "bar": 0.8,
+    "meets_bar": true,
+    "frames": 75,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s11": {
+   "file": "tpl:lib/biz/templates/shot_11.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You From KlickPin CF Content Creation By Blankspace in 2025 _ Learn photo editing Easy video editing Cool science facts.mp4 f708-815",
+   "window": [
+    23.6,
+    27.16667
+   ],
+   "slots": {
+    "texts": 5,
+    "footage": 5,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.972,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 107,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "biz/s12": {
+   "file": "tpl:lib/biz/templates/shot_12.json",
+   "kind": "aep_scene",
+   "source": "Your Business Doesn't Need You scene 9 f815-970",
+   "window": [
+    27.16667,
+    32.33333
+   ],
+   "slots": {
+    "texts": 17,
+    "footage": 27,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.783,
+    "bar": 0.7,
+    "meets_bar": true,
+    "frames": 155,
+    "round": "full-res final 2026-12-13 (CPU)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
   }
  },
  "transitions": {
@@ -2772,19 +3049,110 @@
    "status": "draft",
    "note": "currently via solved camera"
   },
-  "gen/blur": {"spec": "transitions/gen/blur.json", "preview": "transitions/gen/blur.mp4", "tag": "blur", "frames": 6, "source": "rescene gen run, 3 uses", "status": "draft"},
-  "gen/dip_black": {"spec": "transitions/gen/dip_black.json", "preview": "transitions/gen/dip_black.mp4", "tag": "dip_black", "frames": 8, "source": "rescene gen run, 1 uses", "status": "draft"},
-  "gen/flash_white": {"spec": "transitions/gen/flash_white.json", "preview": "transitions/gen/flash_white.mp4", "tag": "flash_white", "frames": 3, "source": "rescene gen run, 4 uses", "status": "draft"},
-  "gen/hard_cut": {"spec": "transitions/gen/hard_cut.json", "preview": "transitions/gen/hard_cut.mp4", "tag": "hard_cut", "frames": 1, "source": "rescene gen run, 8 uses", "status": "draft"},
-  "gen/invert": {"spec": "transitions/gen/invert.json", "preview": "transitions/gen/invert.mp4", "tag": "invert", "frames": 2, "source": "rescene gen run, 1 uses", "status": "draft"},
-  "gen/rgb_split": {"spec": "transitions/gen/rgb_split.json", "preview": "transitions/gen/rgb_split.mp4", "tag": "rgb_split", "frames": 3, "source": "rescene gen run, 2 uses", "status": "draft"},
-  "gen/whip": {"spec": "transitions/gen/whip.json", "preview": "transitions/gen/whip.mp4", "tag": "whip", "frames": 4, "source": "rescene gen run, 5 uses", "status": "draft"},
-  "gen/zoom_punch": {"spec": "transitions/gen/zoom_punch.json", "preview": "transitions/gen/zoom_punch.mp4", "tag": "zoom_punch", "frames": 4, "source": "rescene gen run, 3 uses", "status": "draft"},
-  "DVR92iPjRIw/diff_glitch": {"spec": "transitions/DVR92iPjRIw/diff_glitch.json", "preview": "transitions/DVR92iPjRIw/diff_glitch.mp4", "tag": "diff_glitch", "frames": 8, "source": "user transitions reel DVR92iPjRIw (estimates)", "status": "draft"},
-  "DVR92iPjRIw/mask_zoom": {"spec": "transitions/DVR92iPjRIw/mask_zoom.json", "preview": "transitions/DVR92iPjRIw/mask_zoom.mp4", "tag": "mask_zoom", "frames": 16, "source": "user transitions reel DVR92iPjRIw (estimates)", "status": "draft"},
-  "DVR92iPjRIw/match_cut": {"spec": "transitions/DVR92iPjRIw/match_cut.json", "preview": "transitions/DVR92iPjRIw/match_cut.mp4", "tag": "match_cut", "frames": 15, "source": "user transitions reel DVR92iPjRIw (estimates)", "status": "draft"},
-  "DVR92iPjRIw/shape_reveal": {"spec": "transitions/DVR92iPjRIw/shape_reveal.json", "preview": "transitions/DVR92iPjRIw/shape_reveal.mp4", "tag": "shape_reveal", "frames": 16, "source": "user transitions reel DVR92iPjRIw (estimates)", "status": "draft"},
-  "DVR92iPjRIw/swipe": {"spec": "transitions/DVR92iPjRIw/swipe.json", "preview": "transitions/DVR92iPjRIw/swipe.mp4", "tag": "swipe", "frames": 12, "source": "user transitions reel DVR92iPjRIw (estimates)", "status": "draft"}
+  "gen/blur": {
+   "spec": "transitions/gen/blur.json",
+   "preview": "transitions/gen/blur.mp4",
+   "tag": "blur",
+   "frames": 6,
+   "source": "rescene gen run, 3 uses",
+   "status": "draft"
+  },
+  "gen/dip_black": {
+   "spec": "transitions/gen/dip_black.json",
+   "preview": "transitions/gen/dip_black.mp4",
+   "tag": "dip_black",
+   "frames": 8,
+   "source": "rescene gen run, 1 uses",
+   "status": "draft"
+  },
+  "gen/flash_white": {
+   "spec": "transitions/gen/flash_white.json",
+   "preview": "transitions/gen/flash_white.mp4",
+   "tag": "flash_white",
+   "frames": 3,
+   "source": "rescene gen run, 4 uses",
+   "status": "draft"
+  },
+  "gen/hard_cut": {
+   "spec": "transitions/gen/hard_cut.json",
+   "preview": "transitions/gen/hard_cut.mp4",
+   "tag": "hard_cut",
+   "frames": 1,
+   "source": "rescene gen run, 8 uses",
+   "status": "draft"
+  },
+  "gen/invert": {
+   "spec": "transitions/gen/invert.json",
+   "preview": "transitions/gen/invert.mp4",
+   "tag": "invert",
+   "frames": 2,
+   "source": "rescene gen run, 1 uses",
+   "status": "draft"
+  },
+  "gen/rgb_split": {
+   "spec": "transitions/gen/rgb_split.json",
+   "preview": "transitions/gen/rgb_split.mp4",
+   "tag": "rgb_split",
+   "frames": 3,
+   "source": "rescene gen run, 2 uses",
+   "status": "draft"
+  },
+  "gen/whip": {
+   "spec": "transitions/gen/whip.json",
+   "preview": "transitions/gen/whip.mp4",
+   "tag": "whip",
+   "frames": 4,
+   "source": "rescene gen run, 5 uses",
+   "status": "draft"
+  },
+  "gen/zoom_punch": {
+   "spec": "transitions/gen/zoom_punch.json",
+   "preview": "transitions/gen/zoom_punch.mp4",
+   "tag": "zoom_punch",
+   "frames": 4,
+   "source": "rescene gen run, 3 uses",
+   "status": "draft"
+  },
+  "DVR92iPjRIw/diff_glitch": {
+   "spec": "transitions/DVR92iPjRIw/diff_glitch.json",
+   "preview": "transitions/DVR92iPjRIw/diff_glitch.mp4",
+   "tag": "diff_glitch",
+   "frames": 8,
+   "source": "user transitions reel DVR92iPjRIw (estimates)",
+   "status": "draft"
+  },
+  "DVR92iPjRIw/mask_zoom": {
+   "spec": "transitions/DVR92iPjRIw/mask_zoom.json",
+   "preview": "transitions/DVR92iPjRIw/mask_zoom.mp4",
+   "tag": "mask_zoom",
+   "frames": 16,
+   "source": "user transitions reel DVR92iPjRIw (estimates)",
+   "status": "draft"
+  },
+  "DVR92iPjRIw/match_cut": {
+   "spec": "transitions/DVR92iPjRIw/match_cut.json",
+   "preview": "transitions/DVR92iPjRIw/match_cut.mp4",
+   "tag": "match_cut",
+   "frames": 15,
+   "source": "user transitions reel DVR92iPjRIw (estimates)",
+   "status": "draft"
+  },
+  "DVR92iPjRIw/shape_reveal": {
+   "spec": "transitions/DVR92iPjRIw/shape_reveal.json",
+   "preview": "transitions/DVR92iPjRIw/shape_reveal.mp4",
+   "tag": "shape_reveal",
+   "frames": 16,
+   "source": "user transitions reel DVR92iPjRIw (estimates)",
+   "status": "draft"
+  },
+  "DVR92iPjRIw/swipe": {
+   "spec": "transitions/DVR92iPjRIw/swipe.json",
+   "preview": "transitions/DVR92iPjRIw/swipe.mp4",
+   "tag": "swipe",
+   "frames": 12,
+   "source": "user transitions reel DVR92iPjRIw (estimates)",
+   "status": "draft"
+  }
  },
  "camera_moves": {
   "solved_reel_camera": {
@@ -6323,6 +6691,594 @@
   "noupfront/speed line loop animation - Download Stock Footage.mp4": {
    "file": "tpl:lib/noupfront/assets/speed line loop animation - Download Stock Footage.mp4",
    "source": "No Upfront Payment = No Project .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Artwork 2.ai": {
+   "file": "tpl:lib/biz/assets/Artwork 2.ai",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Artwork 40.ai": {
+   "file": "tpl:lib/biz/assets/Artwork 40.ai",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/fortnite_iron_man.glb": {
+   "file": "tpl:lib/biz/assets/fortnite_iron_man.glb",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/sunglass (1).glb": {
+   "file": "tpl:lib/biz/assets/sunglass (1).glb",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/sunglass.glb": {
+   "file": "tpl:lib/biz/assets/sunglass.glb",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/transform.gif": {
+   "file": "tpl:lib/biz/assets/transform.gif",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/7th reel_1.mp4": {
+   "file": "tpl:lib/biz/assets/7th reel_1.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/8th reel_1.mp4": {
+   "file": "tpl:lib/biz/assets/8th reel_1.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/11 th reel.mp4": {
+   "file": "tpl:lib/biz/assets/11 th reel.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/2026-01-04 13-17-19.mp4": {
+   "file": "tpl:lib/biz/assets/2026-01-04 13-17-19.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/2026-01-11 22-17-09.mp4": {
+   "file": "tpl:lib/biz/assets/2026-01-11 22-17-09.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/6892728-uhd_2160_4096_25fps.mp4": {
+   "file": "tpl:lib/biz/assets/6892728-uhd_2160_4096_25fps.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/[Effect] Speedlines Overlay (MP4 and PCF download).mp4": {
+   "file": "tpl:lib/biz/assets/[Effect] Speedlines Overlay (MP4 and PCF download).mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/air long.mp4": {
+   "file": "tpl:lib/biz/assets/air long.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/air wooshh woooshhh.mp4": {
+   "file": "tpl:lib/biz/assets/air wooshh woooshhh.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/camera shutter swoosh.mp4": {
+   "file": "tpl:lib/biz/assets/camera shutter swoosh.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/camera titee digital.mp4": {
+   "file": "tpl:lib/biz/assets/camera titee digital.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/chuu sparkle3.mp4": {
+   "file": "tpl:lib/biz/assets/chuu sparkle3.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Dark Clouds Thunderstorms Sky Background  Premium Video Footage  4K - Premium Footage Planet (1080p, h264).mp4": {
+   "file": "tpl:lib/biz/assets/Dark Clouds Thunderstorms Sky Background  Premium Video Footage  4K - Premium Footage Planet (1080p, h264).mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Data.mp4": {
+   "file": "tpl:lib/biz/assets/Data.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/From KlickPin CF Content Creation By Blankspace in 2025 _ Learn photo editing Easy video editing Cool science facts.mp4": {
+   "file": "tpl:lib/biz/assets/From KlickPin CF Content Creation By Blankspace in 2025 _ Learn photo editing Easy video editing Cool science facts.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/From KlickPin CF Free Resources 3_Easiest Maths.mp4": {
+   "file": "tpl:lib/biz/assets/From KlickPin CF Free Resources 3_Easiest Maths.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/From KlickPin CF Pin by мятная мятная on Космос in 2025 _ Cool pictures Dark nature aesthetic Film texture.mp4": {
+   "file": "tpl:lib/biz/assets/From KlickPin CF Pin by мятная мятная on Космос in 2025 _ Cool pictures Dark nature aesthetic Film texture.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/From KlickPin CF Pin by ezequiel quesada on atomic _ Cool pictures Dark nature aesthetic Film texture.mp4": {
+   "file": "tpl:lib/biz/assets/From KlickPin CF Pin by ezequiel quesada on atomic _ Cool pictures Dark nature aesthetic Film texture.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/glitch.mp4": {
+   "file": "tpl:lib/biz/assets/glitch.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/hard bounce.mp4": {
+   "file": "tpl:lib/biz/assets/hard bounce.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/mechanical ui.mp4": {
+   "file": "tpl:lib/biz/assets/mechanical ui.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/message sent, received.mp4": {
+   "file": "tpl:lib/biz/assets/message sent, received.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/micro whoosh.mp4": {
+   "file": "tpl:lib/biz/assets/micro whoosh.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/sci fi whoosh.mp4": {
+   "file": "tpl:lib/biz/assets/sci fi whoosh.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenrecorder-2026-01-07-19-06-37-218.mp4": {
+   "file": "tpl:lib/biz/assets/Screenrecorder-2026-01-07-19-06-37-218.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/short woosh.mp4": {
+   "file": "tpl:lib/biz/assets/short woosh.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/sound design.mp4": {
+   "file": "tpl:lib/biz/assets/sound design.mp4",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/02fed88c6986e5d3e4e8314b26813eff.jpg": {
+   "file": "tpl:lib/biz/assets/02fed88c6986e5d3e4e8314b26813eff.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/28c44bb9bed566efd48732a237a62456.jpg": {
+   "file": "tpl:lib/biz/assets/28c44bb9bed566efd48732a237a62456.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/actual halftone.jpg": {
+   "file": "tpl:lib/biz/assets/actual halftone.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/afca4c4596c8c63f41b227a0faadfa80.jpg": {
+   "file": "tpl:lib/biz/assets/afca4c4596c8c63f41b227a0faadfa80.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/apple.jpg": {
+   "file": "tpl:lib/biz/assets/apple.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/cursor.jpg": {
+   "file": "tpl:lib/biz/assets/cursor.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/d4642421b9349e5474a48299e4b207bf.jpg": {
+   "file": "tpl:lib/biz/assets/d4642421b9349e5474a48299e4b207bf.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/DownloadGraph_page-0001.jpg": {
+   "file": "tpl:lib/biz/assets/DownloadGraph_page-0001.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/fef14a425027ecad21786b05ab1db424.jpg": {
+   "file": "tpl:lib/biz/assets/fef14a425027ecad21786b05ab1db424.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/hand cursor.jpg": {
+   "file": "tpl:lib/biz/assets/hand cursor.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/led.jpg": {
+   "file": "tpl:lib/biz/assets/led.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/line graph.jpg": {
+   "file": "tpl:lib/biz/assets/line graph.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Texturelabs_Paper_354L.jpg": {
+   "file": "tpl:lib/biz/assets/Texturelabs_Paper_354L.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/windows xp wallpaper.jpg": {
+   "file": "tpl:lib/biz/assets/windows xp wallpaper.jpg",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/cartoon bubble.png": {
+   "file": "tpl:lib/biz/assets/cartoon bubble.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/designer 1.png": {
+   "file": "tpl:lib/biz/assets/designer 1.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/dock.png": {
+   "file": "tpl:lib/biz/assets/dock.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/earnera logo.png": {
+   "file": "tpl:lib/biz/assets/earnera logo.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/editor 1.png": {
+   "file": "tpl:lib/biz/assets/editor 1.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/elon'.png": {
+   "file": "tpl:lib/biz/assets/elon'.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/flying iron man.png": {
+   "file": "tpl:lib/biz/assets/flying iron man.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/frame.png": {
+   "file": "tpl:lib/biz/assets/frame.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/google-drive.png": {
+   "file": "tpl:lib/biz/assets/google-drive.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/icons8-gmail-100.png": {
+   "file": "tpl:lib/biz/assets/icons8-gmail-100.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/icons8-google-calendar-144.png": {
+   "file": "tpl:lib/biz/assets/icons8-google-calendar-144.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/iron man mark 80.png": {
+   "file": "tpl:lib/biz/assets/iron man mark 80.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/led overlay.png": {
+   "file": "tpl:lib/biz/assets/led overlay.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/manager 1.png": {
+   "file": "tpl:lib/biz/assets/manager 1.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/mark 45.png": {
+   "file": "tpl:lib/biz/assets/mark 45.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/pccc.png": {
+   "file": "tpl:lib/biz/assets/pccc.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-05 130750.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-05 130750.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-06 191059.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-06 191059.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-07 195305.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-07 195305.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-09 193820.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-09 193820.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-09 193836.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-09 193836.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-09 193847.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-09 193847.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-09 222118.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-09 222118.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-09 222124.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-09 222124.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-10 150303.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-10 150303.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Screenshot 2026-01-10 151940.png": {
+   "file": "tpl:lib/biz/assets/Screenshot 2026-01-10 151940.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/tony stark.png": {
+   "file": "tpl:lib/biz/assets/tony stark.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/toppng.com-iron-man-front-1108x1329.png": {
+   "file": "tpl:lib/biz/assets/toppng.com-iron-man-front-1108x1329.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/trans apps.png": {
+   "file": "tpl:lib/biz/assets/trans apps.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Twitter-X-App-Icon-PNG.png": {
+   "file": "tpl:lib/biz/assets/Twitter-X-App-Icon-PNG.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Untitled design.png": {
+   "file": "tpl:lib/biz/assets/Untitled design.png",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/166.mp3": {
+   "file": "tpl:lib/biz/assets/166.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/cinematic-whoosh-impact-reveal-4-SBA-300419256.mp3": {
+   "file": "tpl:lib/biz/assets/cinematic-whoosh-impact-reveal-4-SBA-300419256.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/ElevenLabs_2025-12-30T14_51_17_Brian - Deep, Resonant and Comforting_pre_sp100_s50_sb75_se0_b_m2.mp3": {
+   "file": "tpl:lib/biz/assets/ElevenLabs_2025-12-30T14_51_17_Brian - Deep, Resonant and Comforting_pre_sp100_s50_sb75_se0_b_m2.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/flash-whoosh-swoosh-3-SBA-300463407.mp3": {
+   "file": "tpl:lib/biz/assets/flash-whoosh-swoosh-3-SBA-300463407.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/gentle-small-whoosh-rumbling-SBA-300063490.mp3": {
+   "file": "tpl:lib/biz/assets/gentle-small-whoosh-rumbling-SBA-300063490.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Iron_Man.mp3": {
+   "file": "tpl:lib/biz/assets/Iron_Man.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Marker.mp3": {
+   "file": "tpl:lib/biz/assets/Marker.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Typewriter Sound Effect.mp3": {
+   "file": "tpl:lib/biz/assets/Typewriter Sound Effect.mp3",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/impact.aac": {
+   "file": "tpl:lib/biz/assets/impact.aac",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Button Click.wav": {
+   "file": "tpl:lib/biz/assets/Button Click.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Cinematic Boom Medium Fast.wav": {
+   "file": "tpl:lib/biz/assets/Cinematic Boom Medium Fast.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Healing.wav": {
+   "file": "tpl:lib/biz/assets/Healing.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/iPhone Texting Sound Effect [lSBQE1PNJjk].wav": {
+   "file": "tpl:lib/biz/assets/iPhone Texting Sound Effect [lSBQE1PNJjk].wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/iPhone Typing Sound Effect.wav": {
+   "file": "tpl:lib/biz/assets/iPhone Typing Sound Effect.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Reward.wav": {
+   "file": "tpl:lib/biz/assets/Reward.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Riser Dark.wav": {
+   "file": "tpl:lib/biz/assets/Riser Dark.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Riser Swooshy.wav": {
+   "file": "tpl:lib/biz/assets/Riser Swooshy.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Typewriter 4.wav": {
+   "file": "tpl:lib/biz/assets/Typewriter 4.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Whoosh Digital 01.wav": {
+   "file": "tpl:lib/biz/assets/Whoosh Digital 01.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "biz/Whoosh Fast 01.wav": {
+   "file": "tpl:lib/biz/assets/Whoosh Fast 01.wav",
+   "source": "Your Business Doesn't Need You .aep footage",
    "status": "approved",
    "license": "Earn Edits template: use only, private"
   }

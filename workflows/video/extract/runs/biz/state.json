@@ -1,9 +1,9 @@
 {
  "run": "biz",
  "kind": "rescene",
- "step": "Run",
- "wait": "full-res final",
- "updated": "2026-12-13T10:50",
+ "step": "done",
+ "wait": "",
+ "updated": "2026-12-13T11:39",
  "history": [
   [
    "Inputs",
@@ -28,6 +28,10 @@
   [
    "Run",
    "2026-12-13T10:50"
+  ],
+  [
+   "done",
+   "2026-12-13T11:39"
   ]
  ]
 }
