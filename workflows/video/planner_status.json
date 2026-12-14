@@ -20,6 +20,18 @@
   "stop": {
    "name": "Stop",
    "preview": "https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/9fc1631b-f0e3-4f15-9ec1-786774de2a13/free_value_1080p.mp4"
+  },
+  "brands": {
+   "name": "Brands Are Beliefs",
+   "preview": ""
+  },
+  "noupfront": {
+   "name": "No Upfront Payment",
+   "preview": ""
+  },
+  "biz": {
+   "name": "Business Doesn't Need You",
+   "preview": ""
   }
  },
  "drive": [
