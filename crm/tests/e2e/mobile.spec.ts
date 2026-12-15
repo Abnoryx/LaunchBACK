@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { resetData } from "./helpers";
 
-for (const path of ["/", "/leads", "/pipeline", "/deals", "/payments", "/payments?tab=sales"]) {
+for (const path of ["/", "/leads", "/pipeline", "/deals", "/payments", "/payments?tab=sales", "/follow-ups"]) {
   test(`mobile: ${path} loads without sideways scroll`, async ({ page }) => {
     await resetData();
     await page.goto(path);

@@ -2,6 +2,10 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 5 — Follow-up reminders — 2026-12-15
+- Follow-ups page: Overdue / Today / Upcoming (workspace timezone) and a Done view; add (with lead), edit, snooze 1 day / 3 days / 1 week, complete / undo, delete; sidebar badge stays in step.
+- Checks: 3 e2e (grouping, validation, edit, snooze, complete, badge, done view, empty state, timezone change) + mobile no-overflow.
+
 ## Round 4 — Dashboard — 2026-12-15
 - KPI tiles: creator sales (net), you earned, received, owed now, close rate (creators closed ÷ creators DM'd), follow-ups due; % change vs the previous period ("—" when there is nothing to compare).
 - Range switch 7d / 30d / 90d / All, all in the workspace timezone.
