@@ -5,20 +5,26 @@ import { requireUser } from "@/lib/supabase/server";
 import { formObject, zodErrors } from "@/lib/forms";
 import { toCents, formatMoney } from "@/lib/money";
 import { saleStatus } from "@/lib/sales";
+import { isRealDate } from "@/lib/dates";
 import { logActivity } from "@/lib/activity";
 import type { ActionResult } from "@/lib/types";
 
 const money = (label: string, required = false) => z.string().optional().transform((v, ctx) => {
   if (v === undefined) { if (required) { ctx.addIssue({ code: "custom", message: `Enter ${label}` }); return z.NEVER; } return 0; }
-  const c = toCents(v); if (c === null) { ctx.addIssue({ code: "custom", message: `${label[0].toUpperCase() + label.slice(1)} must be a positive amount` }); return z.NEVER; }
+  const c = toCents(v);
+  if (c === null) {
+    const tooBig = /^\$?[\d,\s]+(\.\d+)?$/.test(v.trim());
+    ctx.addIssue({ code: "custom", message: tooBig ? `That's too large for ${label}` : `Enter ${label} as a positive number, like 97.00` });
+    return z.NEVER;
+  }
   return c;
 });
-const date = z.string({ error: "Pick a date" }).regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date");
+const date = z.string({ error: "Pick a date" }).refine(isRealDate, "Pick a real date");
 const uuid = (msg: string) => z.string({ error: msg }).uuid(msg);
 
 const saleSchema = z.object({
   creator_id: uuid("Pick a creator"), deal_id: z.string().uuid().optional(), occurred_on: date,
-  gross: money("the amount", true), fees: money("fees"), tax: money("tax"), refunded: money("refunds"), note: z.string().max(500).optional(),
+  gross: money("the amount", true), fees: money("fees"), tax: money("tax"), refunded: money("refunds"), note: z.string().max(500, "Keep it under 500 characters").optional(),
 }).superRefine((d, ctx) => {
   if (d.gross <= 0) ctx.addIssue({ code: "custom", path: ["gross"], message: "Amount must be more than 0" });
   if (d.fees + d.tax > d.gross) ctx.addIssue({ code: "custom", path: ["fees"], message: "Fees + tax can't exceed the sale" });
@@ -60,7 +66,7 @@ export async function assignSaleDeal(saleId: string, dealId: string): Promise<Ac
   return { ok: true };
 }
 
-const paySchema = z.object({ creator_id: uuid("Pick a creator"), deal_id: z.string().uuid().optional(), amount: money("the amount", true), received_on: date, method: z.string().max(40).optional(), note: z.string().max(500).optional() })
+const paySchema = z.object({ creator_id: uuid("Pick a creator"), deal_id: z.string().uuid().optional(), amount: money("the amount", true), received_on: date, method: z.string().max(40, "Keep it under 40 characters").optional(), note: z.string().max(500, "Keep it under 500 characters").optional() })
   .refine((d) => d.amount > 0, { path: ["amount"], message: "Amount must be more than 0" });
 
 export async function recordPayment(_: unknown, form: FormData): Promise<ActionResult> {
@@ -80,7 +86,7 @@ export async function recordPayment(_: unknown, form: FormData): Promise<ActionR
   return { ok: true };
 }
 
-const expSchema = z.object({ payee: z.string({ error: "Who did you pay?" }).min(1, "Who did you pay?").max(120), category: z.enum(["closer", "percentage", "tools", "other"]), amount: money("the amount", true), paid_on: date, creator_id: z.string().uuid().optional(), note: z.string().max(500).optional() })
+const expSchema = z.object({ payee: z.string({ error: "Who did you pay?" }).min(1, "Who did you pay?").max(120, "Keep it under 120 characters"), category: z.enum(["closer", "percentage", "tools", "other"]), amount: money("the amount", true), paid_on: date, creator_id: z.string().uuid().optional(), note: z.string().max(500, "Keep it under 500 characters").optional() })
   .refine((d) => d.amount > 0, { path: ["amount"], message: "Amount must be more than 0" });
 
 export async function addExpense(_: unknown, form: FormData): Promise<ActionResult> {

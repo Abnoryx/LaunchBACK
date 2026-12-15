@@ -10,22 +10,22 @@ import { addDaysIso, zonedDayBounds } from "@/lib/dates";
 import type { ActionResult, Stage } from "@/lib/types";
 
 const creatorSchema = z.object({
-  name: z.string({ error: "Name is required" }).min(1, "Name is required").max(120),
+  name: z.string({ error: "Name is required" }).min(1, "Name is required").max(120, "Keep it under 120 characters"),
   handle: z.string().optional().transform((v, ctx) => {
     if (!v) return null; const h = normalizeHandle(v);
     if (!h) { ctx.addIssue({ code: "custom", message: "Handle: letters, numbers, dots, underscores (max 30)" }); return z.NEVER; }
     return h;
   }),
   platform: z.string().default("Instagram"),
-  followers: optNum(0, 2_000_000_000, "Followers"),
+  followers: optNum(0, 2_000_000_000, "Followers", { int: true }),
   engagement: optNum(0, 100, "Engagement rate"),
   lead_score: optNum(-1000, 1000, "Lead score"),
-  niche: z.string().max(80).optional(),
+  niche: z.string().max(80, "Keep it under 80 characters").optional(),
   email: z.string().email("Enter a valid email").optional(),
-  profile_url: z.string().url("Enter a full URL (https://…)").optional(),
+  profile_url: z.string().url("Enter a full URL (https://…)").refine((u) => /^https?:\/\//i.test(u), "Enter a full URL (https://…)").optional(),
   stage_id: z.string().uuid().optional(),
-  source_tool: z.string().max(80).optional(),
-  notes: z.string().max(10000).optional(),
+  source_tool: z.string().max(80, "Keep it under 80 characters").optional(),
+  notes: z.string().max(10000, "Keep it under 10,000 characters").optional(),
 });
 
 function toRow(d: z.infer<typeof creatorSchema>) {

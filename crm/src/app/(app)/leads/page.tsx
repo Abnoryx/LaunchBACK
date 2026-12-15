@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Users, Search } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
 import { PageHeader, EmptyState, Avatar, ExportLink } from "@/components/ui/misc";
@@ -36,6 +37,16 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   if (stageFilter === "open") query = query.in("stage_id", stages.filter((s) => s.kind === "open").map((s) => s.id));
   else if (stageFilter !== "all") query = query.eq("stage_id", stageFilter);
   const { data, count } = await query;
+  if (page > 1 && !data?.length) {
+    // past the last page (old link, or the last lead on it was deleted): go to the real last page
+    let c = sb.from("creators").select("id", { count: "exact", head: true });
+    if (q) { const h = q.replace(/^@/, ""); c = c.or(`name.ilike.%${q}%,handle.ilike.%${h}%,niche.ilike.%${q}%`); }
+    if (stageFilter === "open") c = c.in("stage_id", stages.filter((s) => s.kind === "open").map((s) => s.id));
+    else if (stageFilter !== "all") c = c.eq("stage_id", stageFilter);
+    const { count: n } = await c;
+    const last = Math.max(1, Math.ceil((n ?? 0) / PAGE));
+    redirect("/leads?" + new URLSearchParams({ ...(q && { q }), stage: stageFilter, sort: sp.sort ?? "added", ...(last > 1 && { page: String(last) }) }).toString());
+  }
   const creators = (data ?? []) as Creator[];
   const ids = creators.map((c) => c.id);
   const { data: tasks } = ids.length ? await sb.from("tasks").select("creator_id, due_at").in("creator_id", ids).is("done_at", null).order("due_at") : { data: [] };

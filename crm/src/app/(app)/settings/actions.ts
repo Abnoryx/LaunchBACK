@@ -13,12 +13,13 @@ import { importCreators, importFromAirtable, AirtableError, type ImportSummary }
 import type { ActionResult } from "@/lib/types";
 
 const refresh = () => revalidatePath("/", "layout");
+const CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
 const validTz = (tz: string) => { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch { return false; } };
 
 // ---------- business ----------
 const settingsSchema = z.object({
   business_name: z.string({ error: "Enter a name" }).min(1, "Enter a name").max(80, "Keep it under 80 characters"),
-  currency: z.string({ error: "Enter a currency" }).toUpperCase().regex(/^[A-Z]{3}$/, "Use a 3-letter code like USD"),
+  currency: z.string({ error: "Enter a currency" }).toUpperCase().regex(/^[A-Z]{3}$/, "Use a 3-letter code like USD").refine((c) => CURRENCIES.has(c), "Not a currency code. Use one like USD, EUR or GBP"),
   timezone: z.string({ error: "Pick a timezone" }).refine(validTz, "Unknown timezone"),
   default_share_pct: z.coerce.number({ error: "Enter a %" }).min(0, "0 to 100").max(100, "0 to 100"),
   followup_days: z.coerce.number({ error: "Enter days" }).int("Whole days").min(1, "1 to 60").max(60, "1 to 60"),
@@ -27,7 +28,16 @@ const settingsSchema = z.object({
 export async function saveSettings(_: unknown, form: FormData): Promise<ActionResult> {
   const p = settingsSchema.safeParse(formObject(form));
   if (!p.success) return zodErrors(p.error);
-  const { sb, user } = await requireUser();
+  const { sb, user, settings } = await requireUser();
+  if (p.data.currency !== settings.currency) {
+    // amounts are stored as plain cents: changing the code would relabel them, not convert them
+    const [{ count: sales }, { count: pays }, { count: exps }] = await Promise.all([
+      sb.from("sales").select("id", { count: "exact", head: true }),
+      sb.from("creator_payments").select("id", { count: "exact", head: true }),
+      sb.from("expenses").select("id", { count: "exact", head: true }),
+    ]);
+    if (sales || pays || exps) return { error: `You already have money recorded in ${settings.currency}. Changing the currency would relabel it, not convert it.`, fieldErrors: { currency: `Stays ${settings.currency} once money is recorded` } };
+  }
   const { error } = await sb.from("settings").update({ ...p.data, updated_at: new Date().toISOString() }).eq("owner_id", user.id);
   if (error) return { error: error.message };
   refresh();

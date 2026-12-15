@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseRange, periodBounds, delta, localDay, bucketKey, bucketKeys, unitFor } from "./dashboard";
+import { parseRange, periodBounds, delta, localDay, bucketKey, bucketKeys, unitFor, closeRate } from "./dashboard";
 
 describe("dashboard helpers", () => {
   it("parses ranges with a 30-day default", () => {
@@ -26,4 +26,11 @@ describe("dashboard helpers", () => {
     expect(bucketKeys("2026-01-31", "2026-03-02", "month")).toEqual(["2026-01-01", "2026-02-01", "2026-03-01"]);
     expect(unitFor("all", 400)).toBe("month"); expect(unitFor("90", 90)).toBe("week");
   });
+});
+
+describe("closeRate", () => {
+  const dm = (c: string) => ({ type: "dm.sent", creator_id: c }), won = (c: string) => ({ type: "lead.closed", creator_id: c });
+  it("is null with no DMs", () => expect(closeRate([won("a")])).toBeNull());
+  it("ignores closes of leads you didn't DM in the period (never above 100%)", () => expect(closeRate([dm("a"), won("a"), won("b")])).toBe(1));
+  it("counts each creator once", () => expect(closeRate([dm("a"), dm("a"), dm("b"), won("a"), won("a")])).toBe(0.5));
 });

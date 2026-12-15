@@ -20,7 +20,7 @@ export function zonedDayBounds(date: Date, tz: string, addDays = 0): { start: Da
 /** Local "YYYY-MM-DDTHH:mm" (for datetime-local inputs) -> ISO instant, interpreting it in tz. */
 export function localInputToIso(local: string, tz: string): string | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(local);
-  if (!m) return null;
+  if (!m || !isRealDate(local.slice(0, 10)) || +m[4] > 23 || +m[5] > 59) return null;
   const guess = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
   return new Date(guess.getTime() - tzOffsetMinutes(guess, tz) * 60000).toISOString();
 }
@@ -32,4 +32,12 @@ export function isoToLocalInput(iso: string, tz: string): string {
 
 export function addDaysIso(iso: string | Date, days: number): string {
   return new Date(new Date(iso).getTime() + days * 86400000).toISOString();
+}
+
+/** True for a real calendar day "YYYY-MM-DD" (so not 2026-02-31 or 2026-13-01). */
+export function isRealDate(ymd: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+  if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
 }

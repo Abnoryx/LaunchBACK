@@ -4,24 +4,25 @@ import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
 import { formObject, zodErrors } from "@/lib/forms";
 import { logActivity } from "@/lib/activity";
+import { isRealDate } from "@/lib/dates";
 import type { ActionResult } from "@/lib/types";
 
 const schema = z.object({
   creator_id: z.string({ error: "Pick a creator" }).uuid("Pick a creator"),
-  name: z.string({ error: "Name the product" }).min(1, "Name the product").max(120),
-  product_type: z.string().max(40).optional(),
+  name: z.string({ error: "Name the product" }).min(1, "Name the product").max(120, "Keep it under 120 characters"),
+  product_type: z.string().max(40, "Keep it under 40 characters").optional(),
   share_pct: z.string({ error: "Enter the % share" }).transform((v, ctx) => {
     const n = Number(v.replace("%", "")); if (!Number.isFinite(n) || n < 0 || n > 100) { ctx.addIssue({ code: "custom", message: "Share must be 0–100%" }); return z.NEVER; }
     return Math.round(n * 100) / 100;
   }),
   status: z.enum(["building", "live", "paused", "ended"]).default("building"),
-  started_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date").optional(),
+  started_on: z.string().refine(isRealDate, "Pick a real date").optional(),
   whop_product_ids: z.string().optional().transform((v, ctx) => {
     const ids = (v ?? "").split(/[\s,]+/).filter(Boolean);
     if (ids.some((i) => !/^prod_[A-Za-z0-9]+$/.test(i))) { ctx.addIssue({ code: "custom", message: "Whop product ids look like prod_XXXX" }); return z.NEVER; }
     return [...new Set(ids)];
   }),
-  notes: z.string().max(5000).optional(),
+  notes: z.string().max(5000, "Keep it under 5,000 characters").optional(),
 });
 
 export async function saveDeal(id: string | null, _: unknown, form: FormData): Promise<ActionResult> {

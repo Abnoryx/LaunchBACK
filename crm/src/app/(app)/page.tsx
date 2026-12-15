@@ -10,7 +10,7 @@ import { CashChart, type Bucket } from "@/components/dashboard/cash-chart";
 import { LiveActivity } from "@/components/dashboard/live-activity";
 import { formatMoney, formatPct } from "@/lib/money";
 import { zonedDayBounds } from "@/lib/dates";
-import { RANGES, parseRange, rangeLabel, periodBounds, delta, localDay, bucketKey, bucketKeys, bucketLabel, unitFor, spanDays } from "@/lib/dashboard";
+import { closeRate, RANGES, parseRange, rangeLabel, periodBounds, delta, localDay, bucketKey, bucketKeys, bucketLabel, unitFor, spanDays } from "@/lib/dashboard";
 import { cn, formatDate } from "@/lib/utils";
 import type { Activity } from "@/lib/types";
 
@@ -46,17 +46,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const counted = (sales ?? []).filter((s) => COUNTED.has(s.status));
   const [sCur, sPrev] = [counted.filter((s) => inCur(s.occurred_at)), counted.filter((s) => !inCur(s.occurred_at))];
   const [pCur, pPrev] = [(pays ?? []).filter((p) => !start || p.received_on >= curDayStart), (pays ?? []).filter((p) => start && p.received_on < curDayStart)];
-  const rate = (rows: { type: string; creator_id: string | null }[]) => {
-    const dm = new Set(rows.filter((r) => r.type === "dm.sent").map((r) => r.creator_id)), won = new Set(rows.filter((r) => r.type === "lead.closed").map((r) => r.creator_id));
-    return dm.size ? won.size / dm.size : null;
-  };
   const aCur = (acts ?? []).filter((a) => inCur(a.created_at)), aPrev = (acts ?? []).filter((a) => !inCur(a.created_at));
   const hasPrev = range !== "all";
   const k = {
     net: [sum(sCur, (s) => s.net_cents), hasPrev ? sum(sPrev, (s) => s.net_cents) : null],
     earned: [sum(sCur, (s) => s.share_cents), hasPrev ? sum(sPrev, (s) => s.share_cents) : null],
     received: [sum(pCur, (p) => p.amount_cents), hasPrev ? sum(pPrev, (p) => p.amount_cents) : null],
-    close: [rate(aCur), hasPrev ? rate(aPrev) : null],
+    close: [closeRate(aCur), hasPrev ? closeRate(aPrev) : null],
   } as const;
   const owing = (bal ?? []).filter((b) => b.owed_cents > 0);
   const owed = sum(owing, (b) => b.owed_cents);

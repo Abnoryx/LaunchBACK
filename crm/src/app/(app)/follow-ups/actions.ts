@@ -4,10 +4,11 @@ import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
 import { formObject, zodErrors } from "@/lib/forms";
 import { localInputToIso, addDaysIso } from "@/lib/dates";
+import { logActivity } from "@/lib/activity";
 import type { ActionResult } from "@/lib/types";
 
 const schema = z.object({
-  title: z.string({ error: "Write what to do" }).min(1, "Write what to do").max(200),
+  title: z.string({ error: "Write what to do" }).min(1, "Write what to do").max(200, "Keep it under 200 characters"),
   due: z.string({ error: "Pick a date and time" }),
   creator_id: z.string().uuid().optional(),
 });
@@ -27,9 +28,13 @@ export async function saveTask(id: string | null, _: unknown, form: FormData): P
 
 export async function completeTask(id: string, done = true): Promise<ActionResult> {
   const { sb } = await requireUser();
+  const { data: before } = await sb.from("tasks").select("done_at").eq("id", id).maybeSingle();
+  if (!before) return { error: "That follow-up no longer exists." };
+  if (!!before.done_at === done) return { ok: true }; // already in that state (double click, second tab)
   const { data, error } = await sb.from("tasks").update({ done_at: done ? new Date().toISOString() : null }).eq("id", id).select("title, creator_id").single();
   if (error) return { error: error.message };
-  if (done) await sb.from("activities").insert({ type: "task.done", title: "Follow-up done", detail: data.title, creator_id: data.creator_id });
+  // through logActivity so "follow-up done" also reaches Make, like every other event
+  if (done) await logActivity(sb, { type: "task.done", title: "Follow-up done", detail: data.title, creator_id: data.creator_id });
   revalidatePath("/", "layout");
   return { ok: true };
 }

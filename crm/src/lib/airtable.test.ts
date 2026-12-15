@@ -45,7 +45,9 @@ describe("airtable mapping", () => {
     expect(handleOf("https://www.instagram.com/Some.One/?hl=en")).toBe("some.one");
     expect(handleOf("has space")).toBeNull();
     expect(num("80,949")).toBe(80949); expect(num("37.4K")).toBe(37400); expect(num("1.2M")).toBe(1200000);
-    expect(pct("8.22%")).toBeCloseTo(0.0822); expect(pct(2.44)).toBe(2.44); expect(pct("0.05")).toBe(0.05);
+    expect(pct("8.22%")).toBeCloseTo(0.0822); expect(pct("0.05")).toBe(0.05);
+    // a plain number above 1 is a percent, not a fraction: 2.44 means 2.44%, never 244%
+    expect(pct(2.44)).toBeCloseTo(0.0244); expect(pct("5")).toBeCloseTo(0.05);
   });
 
   it("dedupes by airtable id, then Instagram PK, then handle", () => {

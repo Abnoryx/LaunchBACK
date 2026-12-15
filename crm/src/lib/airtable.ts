@@ -39,7 +39,9 @@ export function num(v: unknown): number | null {
 export function pct(v: unknown): number | null {
   if (typeof v === "string" && v.trim().endsWith("%")) { const n = num(v.trim().slice(0, -1)); return n === null ? null : n / 100; }
   const n = num(v);
-  return n === null || n < 0 ? null : Math.min(n, 999);
+  if (n === null || n < 0) return null;
+  // Airtable stores 4.2% as 0.042; a plain number above 1 (e.g. "4.2" in a CSV) is a percent
+  return n > 1 ? Math.min(n / 100, 999) : n;
 }
 export function handleOf(v: unknown): string | null {
   const s = text(v, 200)?.toLowerCase().replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/^@/, "").replace(/[/?#].*$/, "");

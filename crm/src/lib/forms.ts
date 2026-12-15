@@ -14,10 +14,11 @@ export function zodErrors(e: z.ZodError): ActionResult {
   return { error: "Please fix the highlighted fields.", fieldErrors };
 }
 
-export const optNum = (min: number, max: number, label: string) =>
+export const optNum = (min: number, max: number, label: string, opts: { int?: boolean } = {}) =>
   z.string().optional().transform((v, ctx) => {
     if (v === undefined) return null;
     const n = Number(v.replace(/[,%\s]/g, ""));
-    if (!Number.isFinite(n) || n < min || n > max) { ctx.addIssue({ code: "custom", message: `${label} must be between ${min} and ${max}` }); return z.NEVER; }
+    if (!Number.isFinite(n) || n < min || n > max) { ctx.addIssue({ code: "custom", message: `${label} must be between ${min.toLocaleString("en-US")} and ${max.toLocaleString("en-US")}` }); return z.NEVER; }
+    if (opts.int && !Number.isInteger(n)) { ctx.addIssue({ code: "custom", message: `${label} must be a whole number` }); return z.NEVER; }
     return n;
   });

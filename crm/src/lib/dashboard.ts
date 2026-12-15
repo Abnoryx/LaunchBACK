@@ -63,3 +63,11 @@ export function bucketLabel(key: string, unit: Unit): string {
 }
 
 export const spanDays = (a: string, b: string) => Math.round((ms(b) - ms(a)) / 864e5);
+
+/** Close rate: of the creators you DM'd in the period, the share that closed in it. null when nobody was DM'd. Never above 1. */
+export function closeRate(rows: { type: string; creator_id: string | null }[]): number | null {
+  const dm = new Set(rows.filter((r) => r.type === "dm.sent" && r.creator_id).map((r) => r.creator_id));
+  if (!dm.size) return null;
+  const won = new Set(rows.filter((r) => r.type === "lead.closed" && r.creator_id && dm.has(r.creator_id)).map((r) => r.creator_id));
+  return won.size / dm.size;
+}
