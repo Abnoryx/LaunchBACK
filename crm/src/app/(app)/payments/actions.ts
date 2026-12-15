@@ -47,7 +47,7 @@ export async function addSale(_: unknown, form: FormData): Promise<ActionResult>
     currency: settings.currency, gross_cents: d.gross, fees_cents: d.fees, tax_cents: d.tax, refunded_cents: d.refunded,
     status: saleStatus(d.gross, d.refunded), share_pct: pct, note: d.note ?? null,
   }).select("share_cents, net_cents").single();
-  if (error) return { error: error.message };
+  if (error) return { error: error.message.includes("creator not found") ? "That creator no longer exists." : error.message };
   const { data: c } = await sb.from("creators").select("name").eq("id", d.creator_id).single();
   await logActivity(sb, { type: "sale.created", title: "Sale recorded", detail: `${c?.name} · your share ${formatMoney(data.share_cents, settings.currency)}`, amount_cents: data.net_cents, creator_id: d.creator_id });
   revalidatePath("/", "layout");
@@ -60,7 +60,8 @@ export async function assignSaleDeal(saleId: string, dealId: string): Promise<Ac
     sb.from("sales").select("creator_id").eq("id", saleId).single(),
     sb.from("deals").select("creator_id, share_pct").eq("id", dealId).single(),
   ]);
-  if (!sale || !deal || sale.creator_id !== deal.creator_id) return { error: "Deal doesn't belong to this sale's creator." };
+  if (!sale || !deal) return { error: "That sale or deal no longer exists." };
+  if (sale.creator_id !== deal.creator_id) return { error: "Deal doesn't belong to this sale's creator." };
   await sb.from("sales").update({ deal_id: dealId, share_pct: deal.share_pct }).eq("id", saleId);
   revalidatePath("/", "layout");
   return { ok: true };

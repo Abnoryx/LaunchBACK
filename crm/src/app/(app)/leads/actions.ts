@@ -59,8 +59,9 @@ export async function updateCreator(id: string, _: unknown, form: FormData): Pro
   const parsed = creatorSchema.safeParse(formObject(form));
   if (!parsed.success) return zodErrors(parsed.error);
   const row = toRow(parsed.data);
-  const { error } = await sb.from("creators").update({ ...row, additional_info: (form.get("additional_info") as string | null)?.trim() || null }).eq("id", id);
+  const { data: saved, error } = await sb.from("creators").update({ ...row, additional_info: (form.get("additional_info") as string | null)?.trim() || null }).eq("id", id).select("id");
   if (error) return error.code === "23505" ? { error: "Another lead already uses this handle.", fieldErrors: { handle: "Already in your CRM" } } : { error: error.message };
+  if (!saved?.length) return { error: "This lead no longer exists. It may have been deleted in another tab." };
   revalidatePath("/", "layout");
   return { ok: true, id };
 }
@@ -105,8 +106,9 @@ export async function moveStage(creatorId: string, stageId: string): Promise<Act
 export async function logDm(creatorId: string, note?: string): Promise<ActionResult> {
   const { sb, settings } = await requireUser();
   const now = new Date();
-  const { data: c, error } = await sb.from("creators").update({ last_contacted_at: now.toISOString() }).eq("id", creatorId).select("name, stage_id").single();
-  if (error || !c) return { error: error?.message ?? "Lead not found." };
+  const { data: c, error } = await sb.from("creators").update({ last_contacted_at: now.toISOString() }).eq("id", creatorId).select("name, stage_id").maybeSingle();
+  if (error) return { error: error.message };
+  if (!c) return { error: "This lead no longer exists. It may have been deleted in another tab." };
   const endToday = zonedDayBounds(now, settings.timezone).end.toISOString();
   await sb.from("tasks").update({ done_at: now.toISOString() }).eq("creator_id", creatorId).eq("auto", true).is("done_at", null).lt("due_at", endToday);
   await logActivity(sb, { type: "dm.sent", title: "DM sent", detail: note ? `${c.name} · ${note.slice(0, 140)}` : c.name, creator_id: creatorId });

@@ -62,7 +62,9 @@ export async function saveStage(_: unknown, form: FormData): Promise<ActionResul
   let error;
   if (o.id) {
     if (p.data.kind !== "open" && !(await keepsOpenStage(sb, o.id))) return { error: "Keep at least one open stage." };
-    ({ error } = await sb.from("stages").update(p.data).eq("id", o.id));
+    const res = await sb.from("stages").update(p.data).eq("id", o.id).select("id");
+    if (!res.error && !res.data?.length) return { error: "This stage no longer exists. It may have been deleted in another tab." };
+    error = res.error;
   } else {
     const { data: last } = await sb.from("stages").select("position").order("position", { ascending: false }).limit(1).maybeSingle();
     ({ error } = await sb.from("stages").insert({ ...p.data, position: (last?.position ?? -1) + 1 }));

@@ -20,8 +20,9 @@ export async function saveTask(id: string | null, _: unknown, form: FormData): P
   const due_at = localInputToIso(parsed.data.due, settings.timezone);
   if (!due_at) return { error: "Pick a valid date and time.", fieldErrors: { due: "Invalid date" } };
   const row = { title: parsed.data.title, due_at, creator_id: parsed.data.creator_id ?? null };
-  const { error } = id ? await sb.from("tasks").update(row).eq("id", id) : await sb.from("tasks").insert(row);
-  if (error) return { error: error.message };
+  const { data: saved, error } = id ? await sb.from("tasks").update(row).eq("id", id).select("id") : await sb.from("tasks").insert(row).select("id");
+  if (error) return { error: error.message.includes("creator not found") ? "That lead no longer exists." : error.message };
+  if (!saved?.length) return { error: "This follow-up no longer exists. It may have been deleted in another tab." };
   revalidatePath("/", "layout");
   return { ok: true };
 }
