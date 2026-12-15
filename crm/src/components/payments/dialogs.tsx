@@ -56,7 +56,7 @@ export function PaymentDialog({ creators, deals, creatorId, suggested, label = "
         <Field label="Amount *" error={d.fe.amount}><Input name="amount" inputMode="decimal" defaultValue={suggested} aria-invalid={!!d.fe.amount} /></Field>
         <Field label="Received on *" error={d.fe.received_on}><Input name="received_on" type="date" defaultValue={today()} /></Field>
         <Field label="Method"><Select name="method" defaultValue="Whop payout"><option>Whop payout</option><option>Bank transfer</option><option>PayPal</option><option>Cash App</option><option>Wise</option><option>Other</option></Select></Field>
-        <Field label="For deal"><Select name="deal_id" key={creator}><option value="">Any</option>{mine.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</Select></Field>
+        <Field label="For deal"><Select name="deal_id" key={creator} defaultValue={mine.length === 1 ? mine[0].id : ""}><option value="">No specific deal</option>{mine.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</Select></Field>
         <Field label="Note" className="col-span-2"><Input name="note" /></Field>
         <div className="col-span-2"><FormError message={d.state.error} /></div>
         <div className="col-span-2 flex justify-end gap-2"><Button type="button" variant="text" onClick={() => d.setOpen(false)}>Cancel</Button><SubmitButton pendingText="Saving…">Save payment</SubmitButton></div>

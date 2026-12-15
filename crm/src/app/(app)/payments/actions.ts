@@ -68,8 +68,12 @@ export async function recordPayment(_: unknown, form: FormData): Promise<ActionR
   const parsed = paySchema.safeParse(formObject(form));
   if (!parsed.success) return zodErrors(parsed.error);
   const d = parsed.data;
+  if (d.deal_id) {
+    const { data: deal } = await sb.from("deals").select("creator_id").eq("id", d.deal_id).maybeSingle();
+    if (!deal || deal.creator_id !== d.creator_id) return { error: "That deal belongs to another creator.", fieldErrors: { deal_id: "Wrong creator" } };
+  }
   const { error } = await sb.from("creator_payments").insert({ creator_id: d.creator_id, deal_id: d.deal_id ?? null, amount_cents: d.amount, received_on: d.received_on, method: d.method ?? null, note: d.note ?? null });
-  if (error) return { error: error.message.includes("not found") ? "Creator or deal not found." : error.message };
+  if (error) return { error: error.message.includes("another creator") ? "That deal belongs to another creator." : error.message.includes("not found") ? "Creator or deal not found." : error.message };
   const { data: c } = await sb.from("creators").select("name").eq("id", d.creator_id).single();
   await logActivity(sb, { type: "payment.received", title: "Payment received", detail: `${c?.name} paid ${formatMoney(d.amount, settings.currency)}`, amount_cents: d.amount, creator_id: d.creator_id });
   revalidatePath("/", "layout");

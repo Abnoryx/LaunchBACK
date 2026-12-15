@@ -22,7 +22,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { sb, settings } = await requireUser();
-  const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }] = await Promise.all([
+  const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }, { data: untagged }] = await Promise.all([
     sb.from("creators").select("*").eq("id", id).maybeSingle<Creator>(),
     sb.from("stages").select("*").order("position"),
     sb.from("deals").select("*").eq("creator_id", id).order("created_at"),
@@ -30,6 +30,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     sb.from("activities").select("*").eq("creator_id", id).order("created_at", { ascending: false }).limit(30),
     sb.from("creator_balances").select("*").eq("creator_id", id).maybeSingle(),
     sb.from("deal_balances").select("*"),
+    sb.from("creator_payments").select("amount_cents").eq("creator_id", id).is("deal_id", null),
   ]);
   if (!c) notFound();
   const stages = (stagesData ?? []) as Stage[];
@@ -117,6 +118,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             <KV label="Closed">{c.closed_at ? formatDate(c.closed_at, settings.timezone) : "—"}</KV>
             <KV label="Earned (all time)">{formatMoney(bal?.earned_cents ?? 0, cur)}</KV>
             <KV label="Received">{formatMoney(bal?.received_cents ?? 0, cur)}</KV>
+            {(untagged ?? []).length > 0 && <KV label="Received, no deal">{formatMoney((untagged ?? []).reduce((a, p) => a + Number(p.amount_cents), 0), cur)}</KV>}
             {c.airtable_id && <KV label="Airtable">{c.airtable_table}</KV>}
           </dl>
         </Card>

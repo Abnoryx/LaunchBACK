@@ -31,7 +31,12 @@ export async function saveDeal(id: string | null, _: unknown, form: FormData): P
   const d = parsed.data;
   const row = { ...d, product_type: d.product_type ?? null, started_on: d.started_on ?? null, notes: d.notes ?? null };
   if (id) {
-    const { error } = await sb.from("deals").update(row).eq("id", id);
+    // a deal stays with the creator it was made for: its sales and payments belong to that creator
+    const { creator_id: creatorId, ...changes } = row;
+    const { data: before } = await sb.from("deals").select("creator_id").eq("id", id).maybeSingle();
+    if (!before) return { error: "That deal no longer exists." };
+    if (before.creator_id !== creatorId) return { error: "A deal can't move to another creator. Create a new deal instead.", fieldErrors: { creator_id: "Can't change" } };
+    const { error } = await sb.from("deals").update(changes).eq("id", id);
     if (error) return { error: error.message };
   } else {
     const { data, error } = await sb.from("deals").insert(row).select("id").single();
