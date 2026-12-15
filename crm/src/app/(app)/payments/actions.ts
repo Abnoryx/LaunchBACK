@@ -103,7 +103,7 @@ export async function addExpense(_: unknown, form: FormData): Promise<ActionResu
 
 const TABLES = { sale: "sales", payment: "creator_payments", expense: "expenses" } as const;
 export async function deleteRow(kind: keyof typeof TABLES, id: string): Promise<ActionResult> {
-  if (!(kind in TABLES)) return { error: "bad kind" };
+  if (!Object.hasOwn(TABLES, kind)) return { error: "bad kind" };
   const { sb } = await requireUser();
   const { error } = await sb.from(TABLES[kind]).delete().eq("id", id);
   if (error) return { error: error.message };

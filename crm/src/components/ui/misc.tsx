@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, initials } from "@/lib/utils";
 export function PageHeader({ title, sub, actions }: { title: string; sub?: React.ReactNode; actions?: React.ReactNode }) {
   return (
     <header className="flex flex-wrap items-end justify-between gap-3 pb-5">
@@ -19,7 +19,7 @@ export function EmptyState({ icon, title, body, action, className }: { icon?: Re
 }
 export function Avatar({ name, size = 40, className }: { name: string; size?: number; className?: string }) {
   const hue = [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
-  const ini = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "?";
+  const ini = initials(name);
   return <span aria-hidden className={cn("inline-flex shrink-0 items-center justify-center rounded-full font-bold text-white", className)}
     style={{ width: size, height: size, fontSize: size * 0.36, background: `oklch(0.55 0.12 ${hue})` }}>{ini}</span>;
 }

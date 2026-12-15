@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { requireUser } from "@/lib/supabase/server";
 import { secretHints } from "@/lib/secrets";
 import { listModels } from "@/lib/ai/openrouter";
@@ -9,6 +10,7 @@ import { AiKeyForm, ModelPicker } from "@/components/ai/ai-settings";
 import { BusinessForm, StageList, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, type EndpointRow } from "@/components/settings/forms";
 import type { Stage } from "@/lib/types";
 
+export const metadata: Metadata = { title: "Settings" };
 export const maxDuration = 60; // the Airtable import can take a while on big bases
 
 const SECTIONS = [["business", "Business"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["import", "Import"]] as const;

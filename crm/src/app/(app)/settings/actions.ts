@@ -56,6 +56,9 @@ export async function saveStage(_: unknown, form: FormData): Promise<ActionResul
   const p = stageSchema.safeParse(o);
   if (!p.success) return zodErrors(p.error);
   const { sb } = await requireUser();
+  // names differing only in capitals ("Call Booked" / "call booked") count as the same stage
+  const { data: same } = await sb.from("stages").select("id").ilike("name", p.data.name.trim().replace(/[\\%_]/g, "\\$&"));
+  if ((same ?? []).some((s) => s.id !== o.id)) return { error: "A stage with that name already exists.", fieldErrors: { name: "Already used" } };
   let error;
   if (o.id) {
     if (p.data.kind !== "open" && !(await keepsOpenStage(sb, o.id))) return { error: "Keep at least one open stage." };
@@ -224,6 +227,7 @@ export async function removeMakeUrl(): Promise<ActionResult> {
 
 export async function testMake(): Promise<ActionResult> {
   const { user, settings } = await requireUser();
+  if (!(await getSecret(user.id, "make_out"))) return { error: "Save your Make webhook address first." };
   const r = await sendToMake(user.id, { event: "test", title: "Test from launchback", detail: settings.business_name, amount: null, at: new Date().toISOString(), activity_id: null, creator: null });
   return r.sent ? { ok: true } : { error: r.status ? `Make answered ${r.status}. Is the scenario turned on?` : "Couldn't reach Make. Check the address." };
 }

@@ -33,7 +33,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const dOpts = (deals ?? []).map((d) => ({ ...d, share_pct: Number(d.share_pct) }));
   const cName = new Map(cOpts.map((c) => [c.id, c.name]));
   const balances = (bal ?? []).filter((b) => b.earned_cents || b.received_cents || b.on_hold_cents);
-  const t = balances.reduce((a, b) => ({ earned: a.earned + b.earned_cents, received: a.received + b.received_cents, owed: a.owed + Math.max(0, b.owed_cents), hold: a.hold + b.on_hold_cents }), { earned: 0, received: 0, owed: 0, hold: 0 });
+  const t = balances.reduce((a, b) => ({ earned: a.earned + b.earned_cents, received: a.received + b.received_cents, owed: a.owed + Math.max(0, b.owed_cents), credit: a.credit + Math.max(0, -b.owed_cents), hold: a.hold + b.on_hold_cents }), { earned: 0, received: 0, owed: 0, credit: 0, hold: 0 });
   const creatorFilter = sp.creator && cName.has(sp.creator) ? sp.creator : undefined;
   const q = (s: Record<string, string | undefined>) => "?" + new URLSearchParams(Object.entries({ tab, ...s }).filter(([, v]) => v) as [string, string][]).toString();
 
@@ -44,7 +44,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["Earned", t.earned], ["Received", t.received], ["Owed now", t.owed], ["On hold (disputes)", t.hold]].map(([l, v]) => (
-          <Card key={l as string} tone={l === "Owed now" ? "primary" : "low"} className="p-4"><div className="label-md opacity-80">{l}</div><div className="headline-sm tabular-nums">{formatMoney(v as number, cur)}</div></Card>
+          <Card key={l as string} tone={l === "Owed now" ? "primary" : "low"} className="p-4"><div className="label-md opacity-80">{l}</div><div className="headline-sm tabular-nums">{formatMoney(v as number, cur)}</div>{l === "Owed now" && t.credit > 0 && <div className="body-sm opacity-80">Not counting {formatMoney(t.credit, cur)} overpaid</div>}</Card>
         ))}
       </div>
 
@@ -63,7 +63,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           {balances.map((b) => (
             <li key={b.creator_id} className="rounded-xl bg-surface-low p-4">
               <div className="flex items-center gap-3"><Avatar name={cName.get(b.creator_id) ?? "?"} size={36} /><Link href={`/leads/${b.creator_id}`} className="title-md flex-1 truncate">{cName.get(b.creator_id)}</Link>
-                <span className={cn("title-md tabular-nums", b.owed_cents > 0 ? "text-primary" : b.owed_cents < 0 ? "text-error" : "")}>{b.owed_cents < 0 ? `-${formatMoney(-b.owed_cents, cur)}` : formatMoney(b.owed_cents, cur)}</span></div>
+                <span className={cn("title-md tabular-nums", b.owed_cents > 0 ? "text-primary" : b.owed_cents < 0 ? "text-error" : "")}>{b.owed_cents < 0 ? `${formatMoney(-b.owed_cents, cur)} overpaid` : formatMoney(b.owed_cents, cur)}</span></div>
               <div className="mt-2 flex items-center justify-between gap-2 body-sm text-on-surface-variant"><span>Earned {formatMoney(b.earned_cents, cur)} · Received {formatMoney(b.received_cents, cur)}{b.on_hold_cents > 0 ? ` · ${formatMoney(b.on_hold_cents, cur)} on hold` : ""}</span>
                 {b.owed_cents > 0 && <PaymentDialog creators={cOpts} deals={dOpts} creatorId={b.creator_id} suggested={(b.owed_cents / 100).toFixed(2)} label="Record" />}</div>
             </li>

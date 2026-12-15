@@ -3,7 +3,7 @@ import { twMerge } from "tailwind-merge";
 export const cn = (...v: ClassValue[]) => twMerge(clsx(v));
 
 export function initials(name: string): string {
-  return name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "?";
+  return name.trim().split(/\s+/).slice(0, 2).map((w) => Array.from(w)[0]?.toUpperCase() ?? "").join("") || "?"; // whole characters, so emoji stay intact
 }
 
 export function normalizeHandle(h: string | null | undefined): string | null {

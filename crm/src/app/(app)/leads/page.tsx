@@ -14,11 +14,11 @@ import type { Creator, Stage } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Leads" };
 const PAGE = 50;
-const SORTS: Record<string, { col: string; asc: boolean; label: string }> = {
+const SORTS: Record<string, { col: string; asc: boolean; label: string; nullsFirst?: boolean }> = {
   added: { col: "created_at", asc: false, label: "Newest" },
   score: { col: "lead_score", asc: false, label: "Lead score" },
   followers: { col: "followers", asc: false, label: "Followers" },
-  contacted: { col: "last_contacted_at", asc: true, label: "Least recently contacted" },
+  contacted: { col: "last_contacted_at", asc: true, label: "Least recently contacted", nullsFirst: true }, // never contacted = least recent
   name: { col: "name", asc: true, label: "Name" },
 };
 
@@ -29,10 +29,10 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const stages = (stagesData ?? []) as Stage[];
   const sort = SORTS[sp.sort ?? "added"] ?? SORTS.added;
   const page = Math.max(1, Number(sp.page) || 1);
-  const q = (sp.q ?? "").replace(/[^\p{L}\p{N}@._\s-]/gu, "").trim().slice(0, 60);
+  const q = (sp.q ?? "").replace(/[^\p{L}\p{N}\p{Extended_Pictographic}@._\s-]/gu, "").trim().slice(0, 60);
   const stageFilter = sp.stage === "open" || sp.stage === "all" || stages.some((s) => s.id === sp.stage) ? sp.stage! : "open";
 
-  let query = sb.from("creators").select("*", { count: "exact" }).order(sort.col, { ascending: sort.asc, nullsFirst: false }).order("id").range((page - 1) * PAGE, page * PAGE - 1);
+  let query = sb.from("creators").select("*", { count: "exact" }).order(sort.col, { ascending: sort.asc, nullsFirst: sort.nullsFirst ?? false }).order("id").range((page - 1) * PAGE, page * PAGE - 1);
   if (q) { const h = q.replace(/^@/, ""); query = query.or(`name.ilike.%${q}%,handle.ilike.%${h}%,niche.ilike.%${q}%`); }
   if (stageFilter === "open") query = query.in("stage_id", stages.filter((s) => s.kind === "open").map((s) => s.id));
   else if (stageFilter !== "all") query = query.eq("stage_id", stageFilter);
