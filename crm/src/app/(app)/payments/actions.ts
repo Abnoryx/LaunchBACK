@@ -14,7 +14,7 @@ const money = (label: string, required = false) => z.string().optional().transfo
   const c = toCents(v);
   if (c === null) {
     const tooBig = /^\$?[\d,\s]+(\.\d+)?$/.test(v.trim());
-    ctx.addIssue({ code: "custom", message: tooBig ? `That's too large for ${label}` : `Enter ${label} as a positive number, like 97.00` });
+    ctx.addIssue({ code: "custom", message: tooBig ? `That's too large for ${label}` : "Use a positive amount, like 97.00" });
     return z.NEVER;
   }
   return c;

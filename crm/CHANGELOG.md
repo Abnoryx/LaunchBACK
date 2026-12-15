@@ -2,6 +2,20 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 9 — Fixes from the 10-pass check — 2026-12-15
+Found by running `crm/CHECKLIST.md` (results and evidence in `crm/CHECK-RESULTS.md`). Branch `crm-check-results`, not merged.
+- Money: the Deals page no longer shows a per-deal "Unpaid" (it ignored payments with no deal and disagreed with Payments). Each card shows net sales, earned and received on the deal, plus what the creator owes from `creator_balances`. Lead page shows "Received, no deal".
+- Money: a sale, payment or expense can only be tagged to its own creator's deal, and a deal can't move to another creator (new migration `20261216000000_deal_matches_creator.sql`, plus friendly checks in the actions).
+- Money / timezone: a hand-added sale is saved at noon on its day in the workspace timezone (was 12:00 UTC, which is the next day in UTC+12..+14, so a sale for today vanished from today's totals). Sale, payment and expense dialogs default to the workspace's today.
+- Dashboard: close rate counts only closes of leads DM'd in the period (could show 200%).
+- Make: "follow-up done" is now sent (it skipped `logActivity`); completing a follow-up twice logs it once.
+- Settings: currency must be a real ISO code and can't change once money is recorded; stage names that differ only in capitals are duplicates; "Send test event" without an address says so.
+- Bad input: impossible dates (Feb 31, month 13, 24:00) are refused instead of rolled over; every text limit has its own message (was "Name is required" for a 201-character name); followers must be whole; profile URL must be http(s); too-large amounts say so.
+- Import: a plain engagement number above 1 is a percent (2.44 → 2.44%), not 244%.
+- Two tabs: editing, logging a DM on, or assigning something another tab deleted now says so instead of a database error or a silent "saved".
+- Small: leads past the last page redirect to the last page; "Least recently contacted" puts never-contacted leads first; search keeps emoji; in-app and root not-found pages; Settings tab title; avatar initials keep emoji whole; phone shows credit as "overpaid"; Owed now notes credit it leaves out; `deleteRow` only accepts its own kinds.
+- Checks: `npx tsc --noEmit -p .` and `npx eslint src` (0 errors, the 4 old warnings), `npx vitest run` 65 passed (12 new). Playwright not run: no browser on the test machine.
+
 ## Round 8 — Phone app, CSV export, Make.com — 2026-12-15
 - Phone app (PWA): app icon, full-screen start, shortcuts (Leads, Payments, Follow-ups); Settings → Phone app shows an Install button, or the Safari "Add to Home Screen" steps on iPhone. Chrome reports it installable with no errors.
 - CSV export: Leads, Creator sales, Received and Expenses (Payments tabs; "Export sales" on the Owed tab). Dates in your timezone, money as plain numbers, every row (not just the first 1000). Cells that a spreadsheet would run as a formula are made safe.

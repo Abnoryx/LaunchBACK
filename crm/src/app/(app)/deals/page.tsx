@@ -31,7 +31,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="mx-auto max-w-[1400px]">
-      <PageHeader title="Deals" sub={`${list.filter((d) => d.status === "live").length} live · ${formatMoney(totals.earned, cur)} earned from ${formatMoney(totals.net, cur)} net sales`}
+      <PageHeader title="Deals" sub={`${list.filter((d) => d.status === "live").length} live · ${formatMoney(totals.earned, cur)} earned from ${formatMoney(totals.net, cur)} net sales on deals (sales not yet tied to a deal are under Payments)`}
         actions={<DealDialog creators={opts} defaultPct={settings.default_share_pct} initialCreator={initial} key={initial ?? "x"} />} />
       {list.length === 0 ? (
         <EmptyState icon={<Handshake className="size-7" />} title="No deals yet" body="When a creator says yes, create a deal with the product and your % of net sales." />
