@@ -12,6 +12,8 @@ export type MappedCreator = {
   profile_url: string | null; lead_score: number | null; source_tool: string | null; preferred_contact: string[];
   notes: string | null; additional_info: string | null; last_contacted_at: string | null; created_at: string | null;
   lost_reason: string | null; stage: string;
+  /** Things the import changed or dropped, shown as warnings (not saved). */
+  issues?: string[];
 };
 
 const text = (v: unknown, max = 20000): string | null => {
@@ -58,6 +60,11 @@ export function mapRecord(table: SourceTable, f: Fields, recordId?: string, crea
   const handle = handleOf(f["Handle"]);
   const name = text(f["Creator Name"], 120) ?? handle;
   if (!name) return null;
+  const issues: string[] = [];
+  const rawHandle = text(f["Handle"], 60);
+  if (rawHandle && !handle) issues.push(`handle "${rawHandle}" isn't a valid Instagram handle, saved without one`);
+  const rawFollowers = num(f["Followers"]);
+  if (rawFollowers !== null && rawFollowers > 2_000_000_000) issues.push("followers over 2,000,000,000, saved as 2,000,000,000");
   const base = {
     airtable_id: recordId ?? null, airtable_table: table, name, handle,
     instagram_pk: text(f["Instagram PK"], 40)?.replace(/\.0+$/, "") ?? null,
@@ -71,6 +78,7 @@ export function mapRecord(table: SourceTable, f: Fields, recordId?: string, crea
     preferred_contact: multi(f["Preferred Contact Method"]),
     last_contacted_at: date(f["Last Contacted"]),
     created_at: date(f["Date Added"]) ?? date(createdTime),
+    ...(issues.length ? { issues } : {}),
   };
   if (table === "Qualified Leads") return {
     ...base, profile_url: url(f["URL"], f["Profile URL"]), notes: text(f["Notes"], 60000), lost_reason: null,

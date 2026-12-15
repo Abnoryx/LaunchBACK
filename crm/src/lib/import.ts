@@ -21,8 +21,11 @@ export async function importCreators(sb: SupabaseClient, ownerId: string, rows: 
   const inserts: Record<string, unknown>[] = [];
   const updates: { id: string; patch: Record<string, unknown> }[] = [];
 
+  const notes: string[] = [];
+  let merged = 0;
   for (const m of rows) {
-    const { stage, created_at, airtable_id, airtable_table, ...data } = m;
+    const { stage, created_at, airtable_id, airtable_table, issues, ...data } = m;
+    for (const i of issues ?? []) notes.push(`${m.name}: ${i}`);
     const hit = idx.find(m);
     if (hit) {
       // refresh data, never blank out a value you already have, keep the stage
@@ -31,6 +34,7 @@ export async function importCreators(sb: SupabaseClient, ownerId: string, rows: 
       if (hit.instagram_pk && patch.instagram_pk && patch.instagram_pk !== hit.instagram_pk) delete patch.instagram_pk;
       if (hit.handle && patch.handle && patch.handle !== hit.handle) delete patch.handle;
       if (hit.id) updates.push({ id: hit.id, patch }); // id "" = created earlier in this run
+      else merged++;
       continue;
     }
     let st = byName.get(stage.toLowerCase());
@@ -60,7 +64,8 @@ export async function importCreators(sb: SupabaseClient, ownerId: string, rows: 
     const res = await Promise.all(updates.slice(i, i + 20).map((u) => sb.from("creators").update(u.patch).eq("id", u.id)));
     res.forEach((r, j) => (r.error ? warnings.push(`${updates[i + j].patch.name ?? "row"}: ${r.error.message}`) : updated++));
   }
-  return { created, updated, skipped, unknownStages: [...unknown], warnings: warnings.slice(0, 20) };
+  if (merged) warnings.unshift(`${merged} row${merged === 1 ? " was" : "s were"} the same person as another row in this import and ${merged === 1 ? "was" : "were"} merged`);
+  return { created, updated, skipped, unknownStages: [...unknown], warnings: [...warnings, ...notes].slice(0, 20) };
 }
 
 export class AirtableError extends Error {}

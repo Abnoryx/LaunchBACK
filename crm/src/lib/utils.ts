@@ -40,3 +40,10 @@ export function formatDate(iso: string | null | undefined, tz: string, withTime 
     ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}),
   }).format(new Date(iso));
 }
+
+/** Where to go after signing in: only a path on this site (no "//host", "\\host" or scheme), else the dashboard. */
+export function safeNext(next: unknown): string {
+  if (typeof next !== "string" || next.length > 500) return "/";
+  if (!/^\/(?![\/\\])/.test(next) || /[\u0000-\u001f\\]/.test(next) || next.startsWith("/login")) return "/";
+  return next;
+}

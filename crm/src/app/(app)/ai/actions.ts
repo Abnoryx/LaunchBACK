@@ -42,6 +42,7 @@ export async function ask(_: unknown, form: FormData): Promise<ActionResult> {
   const key = await getSecret(user.id, "openrouter");
   if (!key) return { error: "Add your OpenRouter key first." };
   let threadId = parsed.data.thread_id;
+  const isNew = !threadId;
   if (threadId) {
     const { data } = await sb.from("ai_threads").select("id").eq("id", threadId).maybeSingle();
     if (!data) return { error: "That chat no longer exists." };
@@ -51,7 +52,7 @@ export async function ask(_: unknown, form: FormData): Promise<ActionResult> {
     threadId = data.id;
   }
   const { data: history } = await sb.from("ai_messages").select("role, content").eq("thread_id", threadId).order("created_at", { ascending: false }).limit(20);
-  await sb.from("ai_messages").insert({ thread_id: threadId, role: "user", content: parsed.data.q });
+  const { data: asked } = await sb.from("ai_messages").insert({ thread_id: threadId, role: "user", content: parsed.data.q }).select("id").single();
 
   const today = new Intl.DateTimeFormat("en-US", { timeZone: settings.timezone, dateStyle: "full" }).format(new Date());
   const messages: ChatMsg[] = [
@@ -77,8 +78,11 @@ export async function ask(_: unknown, form: FormData): Promise<ActionResult> {
       }
     }
   } catch (e) {
+    // no answer: take the question back out (the box keeps it for a retry), and drop a chat that only held it
+    if (asked) await sb.from("ai_messages").delete().eq("id", asked.id);
+    if (isNew) await sb.from("ai_threads").delete().eq("id", threadId);
     revalidatePath("/ai");
-    return { error: e instanceof AiError ? e.message : "Something went wrong asking the AI.", id: threadId };
+    return { error: e instanceof AiError ? e.message : "Something went wrong asking the AI.", ...(isNew ? {} : { id: threadId }) };
   }
   revalidatePath("/ai");
   return { ok: true, id: threadId };

@@ -20,6 +20,7 @@ export async function middleware(req: NextRequest) {
   if (!user && !PUBLIC.some((r) => r.test(path))) {
     if (path.startsWith("/api/")) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     const url = req.nextUrl.clone(); url.pathname = "/login"; url.search = "";
+    if (path !== "/") url.searchParams.set("next", path + req.nextUrl.search); // come back here after signing in
     return NextResponse.redirect(url);
   }
   if (user && path === "/login") { const url = req.nextUrl.clone(); url.pathname = "/"; return NextResponse.redirect(url); }

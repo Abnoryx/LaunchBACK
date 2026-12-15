@@ -6,6 +6,7 @@ import { formObject, zodErrors } from "@/lib/forms";
 import { toCents, formatMoney } from "@/lib/money";
 import { saleStatus } from "@/lib/sales";
 import { isRealDate, localInputToIso } from "@/lib/dates";
+import { localDay } from "@/lib/dashboard";
 import { logActivity } from "@/lib/activity";
 import type { ActionResult } from "@/lib/types";
 
@@ -36,6 +37,7 @@ export async function addSale(_: unknown, form: FormData): Promise<ActionResult>
   const parsed = saleSchema.safeParse(formObject(form));
   if (!parsed.success) return zodErrors(parsed.error);
   const d = parsed.data;
+  if (d.occurred_on > localDay(new Date(), settings.timezone)) return { error: "Please fix the highlighted fields.", fieldErrors: { occurred_on: "A sale can't be in the future" } };
   let pct = settings.default_share_pct;
   if (d.deal_id) {
     const { data: deal } = await sb.from("deals").select("share_pct, creator_id").eq("id", d.deal_id).single();
@@ -75,6 +77,7 @@ export async function recordPayment(_: unknown, form: FormData): Promise<ActionR
   const parsed = paySchema.safeParse(formObject(form));
   if (!parsed.success) return zodErrors(parsed.error);
   const d = parsed.data;
+  if (d.received_on > localDay(new Date(), settings.timezone)) return { error: "Please fix the highlighted fields.", fieldErrors: { received_on: "Can't be in the future" } };
   if (d.deal_id) {
     const { data: deal } = await sb.from("deals").select("creator_id").eq("id", d.deal_id).maybeSingle();
     if (!deal || deal.creator_id !== d.creator_id) return { error: "That deal belongs to another creator.", fieldErrors: { deal_id: "Wrong creator" } };
@@ -95,6 +98,7 @@ export async function addExpense(_: unknown, form: FormData): Promise<ActionResu
   const parsed = expSchema.safeParse(formObject(form));
   if (!parsed.success) return zodErrors(parsed.error);
   const d = parsed.data;
+  if (d.paid_on > localDay(new Date(), settings.timezone)) return { error: "Please fix the highlighted fields.", fieldErrors: { paid_on: "Can't be in the future" } };
   const { error } = await sb.from("expenses").insert({ payee: d.payee, category: d.category, amount_cents: d.amount, paid_on: d.paid_on, creator_id: d.creator_id ?? null, note: d.note ?? null });
   if (error) return { error: error.message };
   await logActivity(sb, { type: "expense.created", title: "Expense", detail: `${d.payee} · ${formatMoney(d.amount, settings.currency)}`, amount_cents: d.amount, creator_id: d.creator_id ?? null });

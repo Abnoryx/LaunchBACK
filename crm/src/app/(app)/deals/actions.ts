@@ -12,7 +12,9 @@ const schema = z.object({
   name: z.string({ error: "Name the product" }).min(1, "Name the product").max(120, "Keep it under 120 characters"),
   product_type: z.string().max(40, "Keep it under 40 characters").optional(),
   share_pct: z.string({ error: "Enter the % share" }).transform((v, ctx) => {
-    const n = Number(v.replace("%", "")); if (!Number.isFinite(n) || n < 0 || n > 100) { ctx.addIssue({ code: "custom", message: "Share must be 0–100%" }); return z.NEVER; }
+    const t = v.trim().replace(/\s*%$/, "");
+    const n = /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; // plain numbers only: no "1e1", "0x1A" or "Infinity"
+    if (!Number.isFinite(n) || n < 0 || n > 100) { ctx.addIssue({ code: "custom", message: "Share must be 0–100%" }); return z.NEVER; }
     return Math.round(n * 100) / 100;
   }),
   status: z.enum(["building", "live", "paused", "ended"]).default("building"),

@@ -80,15 +80,11 @@ async function keepsOpenStage(sb: Awaited<ReturnType<typeof requireUser>>["sb"],
 }
 
 export async function moveStage(id: string, dir: -1 | 1): Promise<ActionResult> {
+  if (dir !== -1 && dir !== 1) return { error: "Bad direction" };
   const { sb } = await requireUser();
-  const { data: list } = await sb.from("stages").select("id, position").order("position");
-  const all = list ?? [];
-  const i = all.findIndex((s) => s.id === id), j = i + dir;
-  if (i < 0 || j < 0 || j >= all.length) return { ok: true };
-  [all[i], all[j]] = [all[j], all[i]];
-  const res = await Promise.all(all.map((s, k) => sb.from("stages").update({ position: k }).eq("id", s.id)));
-  const err = res.find((r) => r.error)?.error;
-  if (err) return { error: err.message };
+  // one locked transaction in the database, so moves from two tabs can't undo each other
+  const { error } = await sb.rpc("move_stage", { p_id: id, p_dir: dir });
+  if (error) return { error: error.message.includes("not found") ? "This stage no longer exists. It may have been deleted in another tab." : error.message };
   refresh();
   return { ok: true };
 }

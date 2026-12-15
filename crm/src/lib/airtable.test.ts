@@ -71,3 +71,10 @@ describe("airtable mapping", () => {
     expect(mapRecord("Qualified Leads", rows[0])!.engagement_rate).toBeCloseTo(0.045);
   });
 });
+
+it("notes what the import changed: bad handle, capped followers", () => {
+  const m = mapRecord("Qualified Leads", { "Creator Name": "Odd", Handle: "bad handle!", Followers: "3000000000" })!;
+  expect(m.handle).toBeNull(); expect(m.followers).toBe(2_000_000_000);
+  expect(m.issues).toEqual(['handle "bad handle!" isn\'t a valid Instagram handle, saved without one', "followers over 2,000,000,000, saved as 2,000,000,000"]);
+  expect(mapRecord("Qualified Leads", { "Creator Name": "Fine", Handle: "@fine" })!.issues).toBeUndefined();
+});
