@@ -16,8 +16,9 @@ test("review screenshots", async ({ page }, info) => {
   await mk("Leo Lifts", "leolifts", 30, [[29700, 2970, 0]]);
   await a.from("creator_payments").insert({ owner_id: owner, creator_id: c1, amount_cents: 2000, method: "Whop payout" });
   await a.from("expenses").insert({ owner_id: owner, payee: "Closer Sam", category: "closer", amount_cents: 4500 });
+  await a.from("activities").insert([{ owner_id: owner, creator_id: c1, type: "sale.created", title: "New Whop sale", detail: "Maya Fit · your share $24.25", amount_cents: 8730 }, { owner_id: owner, creator_id: c1, type: "dm.sent", title: "DM sent", detail: "Maya Fit" }]);
   for (const p of pages) for (const tab of p === "payments" ? ["owed", "sales"] : [""]) {
-    await page.goto(`/${p}${tab ? `?tab=${tab}` : ""}`);
+    await page.goto(`/${p === "dashboard" ? "" : p}${tab ? `?tab=${tab}` : ""}`);
     await page.waitForLoadState("networkidle");
     await page.screenshot({ path: `test-results/shots/${info.project.name}-${p}${tab ? "-" + tab : ""}.png`, fullPage: true });
   }

@@ -2,6 +2,14 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 4 — Dashboard — 2026-12-15
+- KPI tiles: creator sales (net), you earned, received, owed now, close rate (creators closed ÷ creators DM'd), follow-ups due; % change vs the previous period ("—" when there is nothing to compare).
+- Range switch 7d / 30d / 90d / All, all in the workspace timezone.
+- Earned vs received bar chart (by day / week / month), hover tooltip, legend, "Show table" view; colours checked with the palette validator for light and dark.
+- Recent creators table, Live activity rail (refreshes every 15 s, pause button), Ask-your-AI card.
+- `/api/activity` (signed-in only).
+- Checks: 44 unit + integration tests; 15 e2e incl. dashboard numbers against fixed fixtures, live refresh, signed-out API 401, and 6 mobile pages with no sideways scroll; desktop + mobile screenshots reviewed against the reference (fixed chart width and clipped axis label).
+
 ## Round 3 — Payments (creator sales, money received, expenses, owed) + Whop webhook — 2026-12-15
 - Payments page with tabs: Owed to you · Creator sales · Received · Expenses; totals for earned / received / owed / on hold.
 - Manual sale entry (fees, tax, refunds; share snapshotted from the deal or the default %), "Needs a deal" queue with inline assign.

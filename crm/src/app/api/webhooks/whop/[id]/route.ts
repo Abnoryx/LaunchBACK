@@ -124,6 +124,6 @@ async function onDispute({ db, owner, creator }: Ctx, d: Record<string, unknown>
   else if (s.includes("lost")) patch = { status: "refunded", refunded_cents: sale.gross_cents };
   else patch = { status: "disputed" };
   await db.from("sales").update(patch).eq("id", sale.id);
-  await db.from("activities").insert({ owner_id: owner, creator_id: creator, type: "sale.dispute", title: s.includes("won") ? "Dispute won" : s.includes("lost") ? "Dispute lost" : "Sale disputed", detail: "Disputed sales are on hold and not counted as owed." });
+  await db.from("activities").insert({ owner_id: owner, creator_id: creator, type: "sale.disputed", title: s.includes("won") ? "Dispute won" : s.includes("lost") ? "Dispute lost" : "Sale disputed", detail: "Disputed sales are on hold and not counted as owed." });
   return {};
 }

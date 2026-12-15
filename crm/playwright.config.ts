@@ -12,7 +12,7 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "off", screenshot: "only-on-failure" },
   projects: [
     { name: "setup", testMatch: /auth\.setup\.ts/ },
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, storageState: "tests/.auth/owner.json" }, dependencies: ["setup"], testIgnore: /auth\.setup\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, storageState: "tests/.auth/owner.json" }, dependencies: ["setup"], testIgnore: /auth\.setup\.ts|mobile\.spec\.ts/ },
     { name: "mobile", use: { ...devices["Pixel 7"], storageState: "tests/.auth/owner.json" }, dependencies: ["setup"], testMatch: /mobile\.spec\.ts|smoke\.spec\.ts|shots\.spec\.ts/ },
   ],
   webServer: {
