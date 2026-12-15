@@ -1,6 +1,8 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { randomBytes } from "node:crypto";
+import { sendToMake, validMakeUrl } from "@/lib/make";
 import { requireUser } from "@/lib/supabase/server";
 import { setSecret, deleteSecret, getSecret } from "@/lib/secrets";
 import { formObject, zodErrors } from "@/lib/forms";
@@ -191,4 +193,43 @@ export async function importCsv(_: unknown, form: FormData): Promise<ImportResul
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Import failed." };
   }
+}
+
+// ---------- Make.com ----------
+export async function saveMakeUrl(_: unknown, form: FormData): Promise<ActionResult> {
+  const url = String(form.get("url") ?? "").trim();
+  if (!validMakeUrl(url)) return { error: "Paste the webhook address from Make (it starts with https://hook. and ends in make.com/…).", fieldErrors: { url: "Make → Webhooks → Custom webhook → Copy address" } };
+  const { user } = await requireUser();
+  await setSecret(user.id, "make_out", url);
+  refresh();
+  return { ok: true };
+}
+
+export async function removeMakeUrl(): Promise<ActionResult> {
+  const { user } = await requireUser();
+  await deleteSecret(user.id, "make_out");
+  refresh();
+  return { ok: true };
+}
+
+export async function testMake(): Promise<ActionResult> {
+  const { user, settings } = await requireUser();
+  const r = await sendToMake(user.id, { event: "test", title: "Test from launchback", detail: settings.business_name, amount: null, at: new Date().toISOString(), activity_id: null, creator: null });
+  return r.sent ? { ok: true } : { error: r.status ? `Make answered ${r.status}. Is the scenario turned on?` : "Couldn't reach Make. Check the address." };
+}
+
+/** New key for Make → launchback. Returned once; only its last 4 characters are shown after. */
+export async function newMakeKey(): Promise<ActionResult & { key?: string }> {
+  const { user } = await requireUser();
+  const key = `lbk_${randomBytes(24).toString("base64url")}`;
+  await setSecret(user.id, "make_in", key);
+  refresh();
+  return { ok: true, key };
+}
+
+export async function removeMakeKey(): Promise<ActionResult> {
+  const { user } = await requireUser();
+  await deleteSecret(user.id, "make_in");
+  refresh();
+  return { ok: true };
 }

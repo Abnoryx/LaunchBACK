@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getSecret } from "@/lib/secrets";
 import { verifyWhopSignature, mapWhopPayment, type WhopPayment } from "@/lib/whop";
 import { toCents, formatMoney } from "@/lib/money";
+import { logActivity } from "@/lib/activity";
 import { saleStatus } from "@/lib/sales";
 
 export const runtime = "nodejs";
@@ -72,7 +73,7 @@ async function onPayment({ db, owner, creator }: Ctx, p: WhopPayment) {
   const { data: sale, error } = await db.from("sales").insert({ ...base, owner_id: owner, creator_id: creator, deal_id, source: "whop", external_id: m.external_id, share_pct: pct }).select("share_cents, net_cents").single();
   if (error) { if (error.code === "23505") return { note: "raced" }; throw new Error(error.message); }
   const { data: c } = await db.from("creators").select("name").eq("id", creator).single();
-  await db.from("activities").insert({ owner_id: owner, creator_id: creator, type: "sale.created", title: "New Whop sale", detail: `${c?.name ?? "Creator"} · your share ${formatMoney(sale.share_cents, m.currency)}${deal_id ? "" : " · needs a deal"}`, amount_cents: sale.net_cents });
+  await logActivity(db, { owner_id: owner, creator_id: creator, type: "sale.created", title: "New Whop sale", detail: `${c?.name ?? "Creator"} · your share ${formatMoney(sale.share_cents, m.currency)}${deal_id ? "" : " · needs a deal"}`, amount_cents: sale.net_cents });
   return {};
 }
 
@@ -110,7 +111,7 @@ async function onRefund({ db, owner, creator }: Ctx, d: Record<string, unknown>)
   const refunded = Math.min(sale.gross_cents, await succeededRefunds(db, sale.id));
   const status = sale.status === "disputed" ? "disputed" : saleStatus(sale.gross_cents, refunded);
   await db.from("sales").update({ refunded_cents: refunded, status }).eq("id", sale.id);
-  if (refunded > sale.refunded_cents) await db.from("activities").insert({ owner_id: owner, creator_id: creator, type: "sale.refunded", title: "Refund", detail: `${formatMoney(refunded - sale.refunded_cents, sale.currency)} refunded on a Whop sale`, amount_cents: refunded - sale.refunded_cents });
+  if (refunded > sale.refunded_cents) await logActivity(db, { owner_id: owner, creator_id: creator, type: "sale.refunded", title: "Refund", detail: `${formatMoney(refunded - sale.refunded_cents, sale.currency)} refunded on a Whop sale`, amount_cents: refunded - sale.refunded_cents });
   return {};
 }
 
@@ -124,6 +125,6 @@ async function onDispute({ db, owner, creator }: Ctx, d: Record<string, unknown>
   else if (s.includes("lost")) patch = { status: "refunded", refunded_cents: sale.gross_cents };
   else patch = { status: "disputed" };
   await db.from("sales").update(patch).eq("id", sale.id);
-  await db.from("activities").insert({ owner_id: owner, creator_id: creator, type: "sale.disputed", title: s.includes("won") ? "Dispute won" : s.includes("lost") ? "Dispute lost" : "Sale disputed", detail: "Disputed sales are on hold and not counted as owed." });
+  await logActivity(db, { owner_id: owner, creator_id: creator, type: "sale.disputed", title: s.includes("won") ? "Dispute won" : s.includes("lost") ? "Dispute lost" : "Sale disputed", detail: "Disputed sales are on hold and not counted as owed." });
   return {};
 }

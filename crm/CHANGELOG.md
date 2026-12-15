@@ -2,6 +2,14 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 8 — Phone app, CSV export, Make.com — 2026-12-15
+- Phone app (PWA): app icon, full-screen start, shortcuts (Leads, Payments, Follow-ups); Settings → Phone app shows an Install button, or the Safari "Add to Home Screen" steps on iPhone. Chrome reports it installable with no errors.
+- CSV export: Leads, Creator sales, Received and Expenses (Payments tabs; "Export sales" on the Owed tab). Dates in your timezone, money as plain numbers, every row (not just the first 1000). Cells that a spreadsheet would run as a formula are made safe.
+- Make.com, both ways: every launchback event (new lead, stage change, DM, close, sale, refund, payment, follow-up done) is sent to your Make webhook, with the creator's details; "Send test event" button. Make can add or update leads with the same field names as your Airtable tables, using a key shown once. Leads that came from Make are not sent back out (no loops). Only real `hook.*.make.com` addresses are accepted.
+- Whop sales/refunds/disputes now go through the same activity path, so they reach Make too.
+- Hardening: the import only ever reads your own stages and creators, even when run by the Make hook.
+- Checks: 53 unit/integration (incl. CSV writer round-trip); 27 e2e incl. install check, export downloads + signed-out 401, Make out/in (bad URL, test event, real event, key once, wrong key 401, batch, no loop, turn off); screenshots reviewed.
+
 ## Round 7 — Settings + Airtable import — 2026-12-15
 - Settings page: Business (name, currency, timezone, default %, follow-up days), Pipeline stages (add, rename, type, auto follow-up, move up/down, delete only when empty, always keep one open stage), AI (key + model), Whop (one webhook per creator: copy URL, paste `ws_` secret, status, delete), Import.
 - Airtable import: token + base (paste the base URL or id) → "Import now" reads Qualified Leads, Manual Check, Disqualified & Rejected; summary of new / updated / skipped, unknown stages and missing tables. Safe to re-run: no duplicates, keeps stages changed in launchback.

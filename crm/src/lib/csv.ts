@@ -21,3 +21,14 @@ export function parseCsv(input: string): Record<string, string>[] {
   const keys = head.map((h) => h.trim());
   return body.map((r) => Object.fromEntries(keys.map((k, i) => [k, r[i] ?? ""])));
 }
+
+/** Rows -> CSV (CRLF, quoted when needed). Cells that a spreadsheet would run as a formula (= + - @ tab CR) get a leading ' . */
+export function toCsv(head: string[], rows: (string | number | null | undefined)[][]): string {
+  const cell = (v: string | number | null | undefined) => {
+    if (v === null || v === undefined) return "";
+    let s = String(v);
+    if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [head, ...rows].map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+}

@@ -1,6 +1,7 @@
 // Tiny stand-in for the Airtable REST API used by e2e tests (port 4011). Invented data only, no network.
 // Token "patMockValid0000.mock0000000000000000000000" works on base "appMockBase000001"; anything else 401.
 // "Disqualified & Rejected" is missing on purpose (404) to test the "table not found" warning.
+// Also a fake Make webhook: POST /make-hook/<anything> is recorded; GET /__make lists them, DELETE /__make clears.
 import { createServer } from "node:http";
 
 const TOKEN = "Bearer patMockValid0000.mock0000000000000000000000", BASE = "appMockBase000001";
@@ -17,10 +18,16 @@ const tables = {
   ],
 };
 
-createServer((req, res) => {
+let make = [];
+createServer(async (req, res) => {
   const send = (code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
   const u = new URL(req.url, "http://x");
   if (u.pathname === "/__health") return send(200, { ok: true });
+  if (u.pathname === "/__make") { if (req.method === "DELETE") make = []; return send(200, make); }
+  if (req.method === "POST" && u.pathname.startsWith("/make-hook/")) {
+    let b = ""; for await (const c of req) b += c;
+    make.push(JSON.parse(b)); return send(200, { accepted: true });
+  }
   const [, v0, base, table] = u.pathname.split("/").map(decodeURIComponent);
   if (req.method !== "GET" || v0 !== "v0") return send(404, { error: "NOT_FOUND" });
   if (req.headers.authorization !== TOKEN) return send(401, { error: { type: "AUTHENTICATION_REQUIRED" } });

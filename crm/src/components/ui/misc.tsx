@@ -30,3 +30,12 @@ export function KV({ label, children }: { label: string; children: React.ReactNo
     </div>
   );
 }
+/** Outlined button-styled link that downloads a CSV from /api/export/{kind}. */
+export function ExportLink({ kind, label = "Export CSV" }: { kind: "leads" | "sales" | "received" | "expenses"; label?: string }) {
+  return (
+    <a href={`/api/export/${kind}`} download className="state inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-outline px-5 text-sm font-semibold text-primary">
+      <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+      {label}
+    </a>
+  );
+}

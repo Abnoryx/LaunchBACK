@@ -9,6 +9,7 @@ import { StageChip } from "@/components/ui/chip";
 import {
   saveSettings, saveStage, moveStage, deleteStage, addWhopEndpoint, saveWhopSecret, deleteWhopEndpoint,
   saveAirtable, removeAirtable, runAirtableImport, importCsv, type ImportResult,
+  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey,
 } from "@/app/(app)/settings/actions";
 import type { ActionResult, Stage } from "@/lib/types";
 import type { Settings } from "@/lib/supabase/server";
@@ -93,7 +94,7 @@ function CopyUrl({ url }: { url: string }) {
   return (
     <span className="flex min-w-0 items-center gap-1">
       <code className="min-w-0 flex-1 truncate rounded-sm bg-surface-highest px-2 py-1 font-mono text-xs">{url}</code>
-      <IconButton label="Copy webhook URL" onClick={() => { navigator.clipboard?.writeText(url).then(() => setDone(true), () => setDone(false)); }}>{done ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}</IconButton>
+      <IconButton label={url.startsWith("lbk_") ? "Copy key" : "Copy webhook URL"} onClick={() => { navigator.clipboard?.writeText(url).then(() => setDone(true), () => setDone(false)); }}>{done ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}</IconButton>
     </span>
   );
 }
@@ -208,6 +209,53 @@ export function CsvImport({ tables }: { tables: readonly string[] }) {
         <SubmitButton variant="tonal" className="sm:mt-6" pendingText="Importing…">Import CSV</SubmitButton>
       </ActionForm>
       {!state.fieldErrors && <Summary r={state} />}
+    </div>
+  );
+}
+
+// ---------- Make.com ----------
+export function MakeOut({ hint }: { hint?: string }) {
+  const [state, action, pending] = useActionState<ActionResult, FormData>(saveMakeUrl, {});
+  const [busy, start] = useTransition();
+  const [test, setTest] = useState<ActionResult>({});
+  return (
+    <div className="flex flex-col gap-3">
+      {hint && (
+        <div className="flex flex-wrap items-center gap-2 body-md">
+          <KeyRound className="size-4 text-primary" />Sending to your Make webhook <span className="font-mono text-on-surface-variant">{hint}</span>
+          <Button variant="tonal" size="sm" disabled={busy} onClick={() => start(async () => setTest(await testMake()))}>{busy ? "Sending…" : "Send test event"}</Button>
+          <Button variant="text" size="sm" className="text-error" disabled={busy} onClick={() => start(async () => { await removeMakeUrl(); setTest({}); })}>Stop sending</Button>
+        </div>
+      )}
+      {test.ok && <p role="status" className="body-sm text-primary">Test event sent. Check the scenario in Make.</p>}
+      <FormError message={test.error} />
+      <ActionForm key={state.ok ? "ok" : "edit"} action={action} pending={pending} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+        <Field label={hint ? "Replace webhook address" : "Make webhook address"} error={state.fieldErrors?.url} className="flex-1">
+          <Input name="url" type="url" autoComplete="off" placeholder="https://hook.eu2.make.com/…" aria-invalid={!!state.fieldErrors?.url} />
+        </Field>
+        <SubmitButton variant="tonal" className="sm:mt-6" pendingText="Saving…">Save</SubmitButton>
+      </ActionForm>
+    </div>
+  );
+}
+
+export function MakeIn({ hint, url }: { hint?: string; url: string }) {
+  const [busy, start] = useTransition();
+  const [key, setKey] = useState<string | null>(null);
+  return (
+    <div className="flex flex-col gap-3">
+      <CopyUrl url={url} />
+      {key ? (
+        <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container">
+          <p className="body-md font-semibold">Your key. Copy it now, it won&apos;t be shown again.</p>
+          <CopyUrl url={key} />
+        </div>
+      ) : hint ? <p className="flex items-center gap-2 body-md"><KeyRound className="size-4 text-primary" />Key set <span className="font-mono text-on-surface-variant">{hint}</span></p> : null}
+      <div className="flex flex-wrap gap-2">
+        <Button variant="tonal" size="sm" disabled={busy} onClick={() => start(async () => { const r = await newMakeKey(); setKey(r.key ?? null); })}>{hint ? "Make a new key" : "Create key"}</Button>
+        {hint && <Button variant="text" size="sm" className="text-error" disabled={busy} onClick={() => start(async () => { await removeMakeKey(); setKey(null); })}>Turn off</Button>}
+      </div>
+      <p className="body-sm text-on-surface-variant">In Make, add an HTTP &quot;Make a request&quot; step: POST to the address above, header <code>x-launchback-key</code> = your key, JSON body with the same field names as your Airtable table (Creator Name, Handle, Followers, Lead Stage…). Leads are matched like the import, so nothing is duplicated.</p>
     </div>
   );
 }

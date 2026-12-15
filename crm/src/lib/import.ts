@@ -11,8 +11,8 @@ type Existing = { id: string; airtable_id: string | null; instagram_pk: string |
  * then Instagram PK, then handle) get their data refreshed but keep the stage you set in launchback.
  */
 export async function importCreators(sb: SupabaseClient, ownerId: string, rows: MappedCreator[], skipped = 0): Promise<ImportSummary> {
-  const { data: stages } = await sb.from("stages").select("id, name, kind").order("position");
-  const { data: existing } = await selectAll<Existing>((f, t) => sb.from("creators").select("id, airtable_id, instagram_pk, handle").order("id").range(f, t));
+  const { data: stages } = await sb.from("stages").select("id, name, kind").eq("owner_id", ownerId).order("position"); // owner filter too: the Make hook runs with the admin client
+  const { data: existing } = await selectAll<Existing>((f, t) => sb.from("creators").select("id, airtable_id, instagram_pk, handle").eq("owner_id", ownerId).order("id").range(f, t));
   const byName = new Map((stages ?? []).map((s) => [s.name.toLowerCase(), s]));
   const fallback = byName.get("lead found") ?? (stages ?? []).find((s) => s.kind === "open");
   if (!fallback) throw new Error("Add at least one open pipeline stage first.");

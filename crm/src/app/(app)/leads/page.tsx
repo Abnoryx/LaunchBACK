@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Users, Search } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
-import { PageHeader, EmptyState, Avatar } from "@/components/ui/misc";
+import { PageHeader, EmptyState, Avatar, ExportLink } from "@/components/ui/misc";
 import { StageChip } from "@/components/ui/chip";
 import { Input, Select } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
@@ -48,7 +48,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="mx-auto max-w-[1400px]">
-      <PageHeader title="Leads" sub={`${total} ${total === 1 ? "creator" : "creators"}`} actions={<CreatorDialog stages={stages} />} />
+      <PageHeader title="Leads" sub={`${total} ${total === 1 ? "creator" : "creators"}`} actions={<><ExportLink kind="leads" /><CreatorDialog stages={stages} /></>} />
       <form className="mb-4 flex flex-wrap items-center gap-2" role="search">
         <div className="relative min-w-56 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-on-surface-variant" />

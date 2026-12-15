@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Receipt, Wallet, CreditCard, Users } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
-import { PageHeader, EmptyState, Avatar } from "@/components/ui/misc";
+import { PageHeader, EmptyState, Avatar, ExportLink } from "@/components/ui/misc";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/chip";
 import { SaleDialog, PaymentDialog, ExpenseDialog, DeleteRow, AssignDeal } from "@/components/payments/dialogs";
@@ -40,7 +40,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-[1400px]">
       <PageHeader title="Payments" sub="Your share is calculated on each sale's net (after fees, tax and refunds). Closer and % payouts are tracked as expenses and never reduce it."
-        actions={tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} /> : <PaymentDialog creators={cOpts} deals={dOpts} />} />
+        actions={<><ExportLink kind={tab === "owed" ? "sales" : tab} label={tab === "owed" ? "Export sales" : "Export CSV"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} /> : <PaymentDialog creators={cOpts} deals={dOpts} />}</>} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["Earned", t.earned], ["Received", t.received], ["Owed now", t.owed], ["On hold (disputes)", t.hold]].map(([l, v]) => (

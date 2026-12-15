@@ -4,13 +4,14 @@ import { listModels } from "@/lib/ai/openrouter";
 import { AIRTABLE_TABLES } from "@/lib/airtable";
 import { PageHeader } from "@/components/ui/misc";
 import { Card, CardHeader } from "@/components/ui/card";
+import { InstallApp } from "@/components/pwa/install";
 import { AiKeyForm, ModelPicker } from "@/components/ai/ai-settings";
-import { BusinessForm, StageList, WhopEndpoints, AirtableForm, CsvImport, type EndpointRow } from "@/components/settings/forms";
+import { BusinessForm, StageList, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, type EndpointRow } from "@/components/settings/forms";
 import type { Stage } from "@/lib/types";
 
 export const maxDuration = 60; // the Airtable import can take a while on big bases
 
-const SECTIONS = [["business", "Business"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["import", "Import"]] as const;
+const SECTIONS = [["business", "Business"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["import", "Import"]] as const;
 
 export default async function SettingsPage() {
   const { sb, user, settings } = await requireUser();
@@ -43,6 +44,11 @@ export default async function SettingsPage() {
         <div className="px-5 pb-5"><BusinessForm s={settings} zones={zones} /></div>
       </Card>
 
+      <Card id="app" className="scroll-mt-20">
+        <CardHeader title="Phone app" sub="Install launchback on your phone or computer. It opens full screen, like a normal app." />
+        <div className="px-5 pb-5"><InstallApp /></div>
+      </Card>
+
       <Card id="stages" className="scroll-mt-20">
         <CardHeader title="Pipeline stages" sub="The columns on your pipeline. A stage with creators in it can't be deleted." />
         <div className="px-5 pb-5"><StageList stages={(stages ?? []) as Stage[]} counts={counts} /></div>
@@ -63,6 +69,21 @@ export default async function SettingsPage() {
           </ol>
           <p className="body-sm text-on-surface-variant">The Whop account that receives payouts must be owned by an adult (for you, a parent).</p>
           <WhopEndpoints rows={rows} creators={creators ?? []} />
+        </div>
+      </Card>
+
+      <Card id="make" className="scroll-mt-20">
+        <CardHeader title="Make.com" sub="Connect launchback to your Make scenarios, both ways." />
+        <div className="flex flex-col gap-6 px-5 pb-5">
+          <section aria-label="Send events to Make" className="flex flex-col gap-3">
+            <h3 className="label-lg">Send events to Make</h3>
+            <p className="body-sm text-on-surface-variant">Every new lead, stage change, DM, close, sale, refund, payment and follow-up done is sent as JSON to a Make &quot;Custom webhook&quot;.</p>
+            <MakeOut hint={hints.make_out} />
+          </section>
+          <section aria-label="Add leads from Make" className="flex flex-col gap-3 border-t border-outline-variant pt-5">
+            <h3 className="label-lg">Add leads from Make</h3>
+            <MakeIn hint={hints.make_in} url={`${base}/api/hooks/make/${user.id}`} />
+          </section>
         </div>
       </Card>
 

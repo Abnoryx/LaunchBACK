@@ -19,6 +19,6 @@ export default defineConfig({
     { command: "node tests/mock-airtable.mjs", url: "http://127.0.0.1:4011/__health", reuseExistingServer: true }, {
     command: process.env.E2E_PROD ? `npx next start -p ${PORT}` : `npx next dev -p ${PORT}`,
     url: `http://127.0.0.1:${PORT}/login`, reuseExistingServer: true, timeout: 180_000,
-    env: { OPENROUTER_BASE_URL: "http://127.0.0.1:4010/api/v1", AIRTABLE_API_URL: "http://127.0.0.1:4011/v0" },
+    env: { OPENROUTER_BASE_URL: "http://127.0.0.1:4010/api/v1", AIRTABLE_API_URL: "http://127.0.0.1:4011/v0", MAKE_TEST_HOOK_PREFIX: "http://127.0.0.1:4011/make-hook/" },
   }],
 });

@@ -8,6 +8,7 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/chip";
 import { signOut } from "@/app/login/actions";
+import "@/components/pwa/install"; // catches the browser's install prompt on every page
 
 type Counts = { leads: number; due: number };
 const active = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));

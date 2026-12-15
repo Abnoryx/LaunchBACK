@@ -86,7 +86,7 @@ Sidebar: Dashboard · Leads (open count) · Pipeline · Deals · Payments · Fol
 
 ## Phased plan
 - **Phase 1 (this build):** shell + auth → pipeline/leads → deals → sales/payouts owed (+Whop) → dashboard → follow-ups → Ask AI → Airtable import. Then the check-in.
-- **Phase 2:** Make.com hooks, PWA install (phone app), CSV export, audit log, MCP server for Ask AI, creator portal logins, team roles.
+- **Phase 2:** ~~Make.com hooks~~ (done: events out to a Make custom webhook, leads in via `POST /api/hooks/make/{owner}` with `x-launchback-key`), ~~PWA install~~ (done), ~~CSV export~~ (done: leads, sales, received, expenses), audit log, MCP server for Ask AI, creator portal logins, team roles.
 - **Phase 3 (parity):** Conversations (IG DM, email, SMS), Automations builder, Forms (partial saves), Events/webinars, Students (onboarding, renewals), Ads/website tracking, Calls (dialer, recording, transcripts, AI summaries), Agency multi-workspace.
 
 ## Accounts needing an adult (user is 16)
