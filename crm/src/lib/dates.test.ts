@@ -19,3 +19,8 @@ describe("invalid dates are refused, not rolled over", () => {
   it.each(["2026-13-45T99:99", "2026-02-30T10:00", "2026-12-15T24:00", "2026-12-15T10:60"])("localInputToIso(%s) is null", (v) => expect(localInputToIso(v, "America/New_York")).toBeNull());
   it("real dates", () => { expect(isRealDate("2028-02-29")).toBe(true); expect(isRealDate("2026-02-29")).toBe(false); expect(isRealDate("2026-02-31")).toBe(false); expect(isRealDate("2026-12-15")).toBe(true); expect(isRealDate("15/12/2026")).toBe(false); });
 });
+
+it("a sale added for a day lands on that day in far-east and far-west timezones (noon local)", () => {
+  expect(localInputToIso("2026-12-16T12:00", "Pacific/Kiritimati")).toBe("2026-12-15T22:00:00.000Z");
+  expect(localInputToIso("2026-12-15T12:00", "Pacific/Pago_Pago")).toBe("2026-12-15T23:00:00.000Z");
+});

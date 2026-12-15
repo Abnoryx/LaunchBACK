@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/chip";
 import { SaleDialog, PaymentDialog, ExpenseDialog, DeleteRow, AssignDeal } from "@/components/payments/dialogs";
 import { formatMoney } from "@/lib/money";
 import { cn, formatDate } from "@/lib/utils";
+import { localDay } from "@/lib/dashboard";
 
 export const metadata: Metadata = { title: "Payments" };
 const TABS = [["owed", "Owed to you"], ["sales", "Creator sales"], ["received", "Received"], ["expenses", "Expenses"]] as const;
@@ -24,6 +25,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const tab: Tab = (TABS.find(([t]) => t === sp.tab)?.[0]) ?? "owed";
   const { sb, settings } = await requireUser();
   const cur = settings.currency, tz = settings.timezone;
+  const todayLocal = localDay(new Date(), tz);
   const [{ data: creators }, { data: deals }, { data: bal }] = await Promise.all([
     sb.from("creators").select("id, name, handle").order("name").limit(5000),
     sb.from("deals").select("id, name, creator_id, share_pct").neq("status", "ended").order("name"),
@@ -40,7 +42,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-[1400px]">
       <PageHeader title="Payments" sub="Your share is calculated on each sale's net (after fees, tax and refunds). Closer and % payouts are tracked as expenses and never reduce it."
-        actions={<><ExportLink kind={tab === "owed" ? "sales" : tab} label={tab === "owed" ? "Export sales" : "Export CSV"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} /> : <PaymentDialog creators={cOpts} deals={dOpts} />}</>} />
+        actions={<><ExportLink kind={tab === "owed" ? "sales" : tab} label={tab === "owed" ? "Export sales" : "Export CSV"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} today={todayLocal} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} today={todayLocal} /> : <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} />}</>} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["Earned", t.earned], ["Received", t.received], ["Owed now", t.owed], ["On hold (disputes)", t.hold]].map(([l, v]) => (
@@ -65,7 +67,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
               <div className="flex items-center gap-3"><Avatar name={cName.get(b.creator_id) ?? "?"} size={36} /><Link href={`/leads/${b.creator_id}`} className="title-md flex-1 truncate">{cName.get(b.creator_id)}</Link>
                 <span className={cn("title-md tabular-nums", b.owed_cents > 0 ? "text-primary" : b.owed_cents < 0 ? "text-error" : "")}>{b.owed_cents < 0 ? `${formatMoney(-b.owed_cents, cur)} overpaid` : formatMoney(b.owed_cents, cur)}</span></div>
               <div className="mt-2 flex items-center justify-between gap-2 body-sm text-on-surface-variant"><span>Earned {formatMoney(b.earned_cents, cur)} · Received {formatMoney(b.received_cents, cur)}{b.on_hold_cents > 0 ? ` · ${formatMoney(b.on_hold_cents, cur)} on hold` : ""}</span>
-                {b.owed_cents > 0 && <PaymentDialog creators={cOpts} deals={dOpts} creatorId={b.creator_id} suggested={(b.owed_cents / 100).toFixed(2)} label="Record" />}</div>
+                {b.owed_cents > 0 && <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} creatorId={b.creator_id} suggested={(b.owed_cents / 100).toFixed(2)} label="Record" />}</div>
             </li>
           ))}
         </ul>
@@ -81,7 +83,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                   <td className={cn(td, "text-right tabular-nums")}>{formatMoney(b.earned_cents, cur)}</td>
                   <td className={cn(td, "text-right tabular-nums")}>{formatMoney(b.received_cents, cur)}</td>
                   <td className={cn(td, "text-right tabular-nums font-medium", b.owed_cents > 0 ? "text-primary" : b.owed_cents < 0 ? "text-error" : "")}>{b.owed_cents < 0 ? `${formatMoney(-b.owed_cents, cur)} overpaid` : formatMoney(b.owed_cents, cur)}</td>
-                  <td className={cn(td, "text-right")}>{b.owed_cents > 0 && <PaymentDialog creators={cOpts} deals={dOpts} creatorId={b.creator_id} suggested={(b.owed_cents / 100).toFixed(2)} label="Record" />}</td>
+                  <td className={cn(td, "text-right")}>{b.owed_cents > 0 && <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} creatorId={b.creator_id} suggested={(b.owed_cents / 100).toFixed(2)} label="Record" />}</td>
                 </tr>
               ))}
             </tbody>

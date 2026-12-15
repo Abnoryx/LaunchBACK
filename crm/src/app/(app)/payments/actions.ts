@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/supabase/server";
 import { formObject, zodErrors } from "@/lib/forms";
 import { toCents, formatMoney } from "@/lib/money";
 import { saleStatus } from "@/lib/sales";
-import { isRealDate } from "@/lib/dates";
+import { isRealDate, localInputToIso } from "@/lib/dates";
 import { logActivity } from "@/lib/activity";
 import type { ActionResult } from "@/lib/types";
 
@@ -43,7 +43,7 @@ export async function addSale(_: unknown, form: FormData): Promise<ActionResult>
     pct = deal.share_pct;
   }
   const { data, error } = await sb.from("sales").insert({
-    creator_id: d.creator_id, deal_id: d.deal_id ?? null, source: "manual", occurred_at: new Date(`${d.occurred_on}T12:00:00Z`).toISOString(),
+    creator_id: d.creator_id, deal_id: d.deal_id ?? null, source: "manual", occurred_at: localInputToIso(`${d.occurred_on}T12:00`, settings.timezone)!, // noon on that day in your timezone
     currency: settings.currency, gross_cents: d.gross, fees_cents: d.fees, tax_cents: d.tax, refunded_cents: d.refunded,
     status: saleStatus(d.gross, d.refunded), share_pct: pct, note: d.note ?? null,
   }).select("share_cents, net_cents").single();
