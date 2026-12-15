@@ -2,6 +2,13 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 6 — Ask AI — 2026-12-15
+- OpenRouter key pasted in the app (encrypted, only last 4 characters ever shown), model picker from OpenRouter's public list (tool-capable models, price per million tokens), default `anthropic/claude-sonnet-5.5`.
+- Chat threads with history; the AI answers by calling 6 read-only tools (summary, search leads, one creator, money owed, sales, follow-ups) that run as the signed-in owner, so it only sees your data and cannot change anything.
+- Friendly errors for bad key / no credit / rate limit / unknown model; the question stays in the box after an error. Dashboard box pre-fills the question (never auto-sends).
+- Tests use a local mock of OpenRouter (no key, no cost).
+- Checks: 19 e2e (setup, bad key, no-credit error, tool-backed answer, follow-up in same thread, prefill, delete) + mobile no-overflow; 44 unit/integration.
+
 ## Round 5 — Follow-up reminders — 2026-12-15
 - Follow-ups page: Overdue / Today / Upcoming (workspace timezone) and a Done view; add (with lead), edit, snooze 1 day / 3 days / 1 week, complete / undo, delete; sidebar badge stays in step.
 - Checks: 3 e2e (grouping, validation, edit, snooze, complete, badge, done view, empty state, timezone change) + mobile no-overflow.
