@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Material 3 Expressive tokens mapped into Tailwind utilities */
+@theme inline {
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+  --color-surface: var(--md-surface);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-surface-lowest: var(--md-surface-container-lowest);
+  --color-surface-low: var(--md-surface-container-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-high: var(--md-surface-container-high);
+  --color-surface-highest: var(--md-surface-container-highest);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+  --color-success: #1e8e3e;
+  --color-warning: #b26a00;
+
+  --font-sans: var(--font-roboto-flex), ui-sans-serif, system-ui, sans-serif;
+
+  /* M3 shape scale (expressive leans large) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+
+  /* M3 expressive spring-ish easing */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html { color-scheme: light dark; }
+body {
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Type scale helpers (M3) */
+@utility display-sm { font-size: 36px; line-height: 44px; font-weight: 500; letter-spacing: -0.5px; }
+@utility headline-sm { font-size: 24px; line-height: 32px; font-weight: 500; }
+@utility title-lg { font-size: 22px; line-height: 28px; font-weight: 500; }
+@utility title-md { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.15px; }
+@utility label-lg { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
+@utility label-md { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.5px; }
+@utility body-md { font-size: 14px; line-height: 20px; }
+@utility body-sm { font-size: 12px; line-height: 16px; }
+
+/* state layer for interactive elements */
+@utility state {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor;
+    opacity: 0; transition: opacity 150ms var(--ease-emphasized); pointer-events: none; z-index: -1;
+  }
+  &:hover::after { opacity: 0.08; }
+  &:active::after { opacity: 0.12; }
+}
+
+:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

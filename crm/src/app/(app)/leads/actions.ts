@@ -1,0 +1,123 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { requireUser } from "@/lib/supabase/server";
+import { formObject, zodErrors, optNum } from "@/lib/forms";
+import { normalizeHandle } from "@/lib/utils";
+import { logActivity } from "@/lib/activity";
+import { addDaysIso, zonedDayBounds } from "@/lib/dates";
+import type { ActionResult, Stage } from "@/lib/types";
+
+const creatorSchema = z.object({
+  name: z.string({ error: "Name is required" }).min(1, "Name is required").max(120),
+  handle: z.string().optional().transform((v, ctx) => {
+    if (!v) return null; const h = normalizeHandle(v);
+    if (!h) { ctx.addIssue({ code: "custom", message: "Handle: letters, numbers, dots, underscores (max 30)" }); return z.NEVER; }
+    return h;
+  }),
+  platform: z.string().default("Instagram"),
+  followers: optNum(0, 2_000_000_000, "Followers"),
+  engagement: optNum(0, 100, "Engagement rate"),
+  lead_score: optNum(-1000, 1000, "Lead score"),
+  niche: z.string().max(80).optional(),
+  email: z.string().email("Enter a valid email").optional(),
+  profile_url: z.string().url("Enter a full URL (https://…)").optional(),
+  stage_id: z.string().uuid().optional(),
+  source_tool: z.string().max(80).optional(),
+  notes: z.string().max(10000).optional(),
+});
+
+function toRow(d: z.infer<typeof creatorSchema>) {
+  return {
+    name: d.name, handle: d.handle, platform: d.platform, followers: d.followers,
+    engagement_rate: d.engagement === null ? null : d.engagement / 100, lead_score: d.lead_score,
+    niche: d.niche ?? null, email: d.email ?? null, profile_url: d.profile_url ?? (d.handle && d.platform === "Instagram" ? `https://instagram.com/${d.handle}` : null),
+    source_tool: d.source_tool ?? null, notes: d.notes ?? null,
+  };
+}
+
+export async function createCreator(_: unknown, form: FormData): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const parsed = creatorSchema.safeParse(formObject(form));
+  if (!parsed.success) return zodErrors(parsed.error);
+  let stageId = parsed.data.stage_id;
+  if (!stageId) {
+    const { data } = await sb.from("stages").select("id").eq("kind", "open").order("position").limit(2);
+    stageId = data?.[1]?.id ?? data?.[0]?.id; // default "Lead Found"
+  }
+  const { data, error } = await sb.from("creators").insert({ ...toRow(parsed.data), stage_id: stageId }).select("id").single();
+  if (error) return error.code === "23505" ? { error: "A lead with this handle already exists.", fieldErrors: { handle: "Already in your CRM" } } : { error: error.message };
+  await logActivity(sb, { type: "lead.created", title: "New lead", detail: parsed.data.name, creator_id: data.id });
+  await applyStageRules(data.id, stageId!);
+  revalidatePath("/", "layout");
+  return { ok: true, id: data.id };
+}
+
+export async function updateCreator(id: string, _: unknown, form: FormData): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const parsed = creatorSchema.safeParse(formObject(form));
+  if (!parsed.success) return zodErrors(parsed.error);
+  const row = toRow(parsed.data);
+  const { error } = await sb.from("creators").update({ ...row, additional_info: (form.get("additional_info") as string | null)?.trim() || null }).eq("id", id);
+  if (error) return error.code === "23505" ? { error: "Another lead already uses this handle.", fieldErrors: { handle: "Already in your CRM" } } : { error: error.message };
+  revalidatePath("/", "layout");
+  return { ok: true, id };
+}
+
+/** Stage side-effects: closed_at on won, auto follow-up on stages flagged auto_followup. */
+async function applyStageRules(creatorId: string, stageId: string) {
+  const { sb, settings } = await requireUser();
+  const { data: stage } = await sb.from("stages").select("*").eq("id", stageId).single<Stage>();
+  if (!stage) return;
+  if (stage.auto_followup) {
+    const { count } = await sb.from("tasks").select("id", { count: "exact", head: true }).eq("creator_id", creatorId).is("done_at", null);
+    if (!count) {
+      await sb.from("tasks").insert({ creator_id: creatorId, title: `Follow up (${stage.name})`, due_at: addDaysIso(new Date(), settings.followup_days), auto: true });
+    }
+  }
+}
+
+export async function moveStage(creatorId: string, stageId: string): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const [{ data: stage }, { data: before }] = await Promise.all([
+    sb.from("stages").select("*").eq("id", stageId).single<Stage>(),
+    sb.from("creators").select("stage_id, name").eq("id", creatorId).single(),
+  ]);
+  if (!stage || !before) return { error: "Lead or stage not found." };
+  if (before.stage_id === stageId) return { ok: true };
+  const now = new Date().toISOString();
+  const { error } = await sb.from("creators").update({
+    stage_id: stageId, stage_changed_at: now, closed_at: stage.kind === "won" ? now : null,
+  }).eq("id", creatorId);
+  if (error) return { error: error.message };
+  if (stage.kind !== "open") {
+    // won or lost: open follow-ups no longer apply
+    await sb.from("tasks").update({ done_at: now }).eq("creator_id", creatorId).is("done_at", null).eq("auto", true);
+  }
+  await logActivity(sb, { type: stage.kind === "won" ? "lead.closed" : "lead.stage", title: stage.kind === "won" ? "Closed" : `Moved to ${stage.name}`, detail: before.name, creator_id: creatorId });
+  await applyStageRules(creatorId, stageId);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Record a DM touch: sets last contacted, completes due auto follow-ups, schedules the next one. */
+export async function logDm(creatorId: string, note?: string): Promise<ActionResult> {
+  const { sb, settings } = await requireUser();
+  const now = new Date();
+  const { data: c, error } = await sb.from("creators").update({ last_contacted_at: now.toISOString() }).eq("id", creatorId).select("name, stage_id").single();
+  if (error || !c) return { error: error?.message ?? "Lead not found." };
+  const endToday = zonedDayBounds(now, settings.timezone).end.toISOString();
+  await sb.from("tasks").update({ done_at: now.toISOString() }).eq("creator_id", creatorId).eq("auto", true).is("done_at", null).lt("due_at", endToday);
+  await logActivity(sb, { type: "dm.sent", title: "DM sent", detail: note ? `${c.name} · ${note.slice(0, 140)}` : c.name, creator_id: creatorId });
+  if (c.stage_id) await applyStageRules(creatorId, c.stage_id);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteCreator(id: string) {
+  const { sb } = await requireUser();
+  await sb.from("creators").delete().eq("id", id);
+  revalidatePath("/", "layout");
+  redirect("/leads");
+}
