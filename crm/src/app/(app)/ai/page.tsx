@@ -32,7 +32,7 @@ export default async function AskAI({ searchParams }: { searchParams: Promise<{ 
           </ol>
           <AiKeyForm />
           <ModelPicker value={settings.ai_model} models={models} />
-          <p className="body-sm text-on-surface-variant">The AI can only read your data. It can't change, delete or send anything.</p>
+          <p className="body-sm text-on-surface-variant">The AI can only read your data. It can&apos;t change, delete or send anything.</p>
         </Card>
       </div>
     );

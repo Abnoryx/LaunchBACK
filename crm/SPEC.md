@@ -78,7 +78,7 @@ Sidebar: Dashboard · Leads (open count) · Pipeline · Deals · Payments · Fol
 | Integration | Phase | Notes |
 |---|---|---|
 | Whop | 1 | per-creator webhook endpoint, HMAC verify (Standard Webhooks, `ws_` key raw), 5-min tolerance, idempotent by event id |
-| Airtable | 1 | PAT import + CSV. Maps Qualified Leads / Manual Check / Disqualified & Rejected; dedupe by airtable id → Instagram PK → handle |
+| Airtable | 1 | PAT import + CSV. Maps Qualified Leads / Manual Check / Disqualified & Rejected; dedupe by airtable id → Instagram PK → handle. New rows take the Airtable stage (Lead Stage; Manual Check: Accepted → Lead Found, Rejected → Rejected, else Manual Check; D&R: Disqualified/Rejected); unknown stage names go to Lead Found and are listed. Re-import refreshes data but keeps the stage set in launchback. Lists read every page (the API caps a request at 1000 rows) |
 | OpenRouter | 1 | key in Settings, `POST /api/v1/chat/completions` with tools |
 | Make.com | 2 | inbound `/api/hooks/make` (token) to create leads / log DMs; outbound webhook on stage change |
 | Instagram DM inbox (Meta) | 3 | needs a Meta app + Instagram professional account (adult-owned Meta Business) |

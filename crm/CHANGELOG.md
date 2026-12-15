@@ -2,6 +2,14 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 7 — Settings + Airtable import — 2026-12-15
+- Settings page: Business (name, currency, timezone, default %, follow-up days), Pipeline stages (add, rename, type, auto follow-up, move up/down, delete only when empty, always keep one open stage), AI (key + model), Whop (one webhook per creator: copy URL, paste `ws_` secret, status, delete), Import.
+- Airtable import: token + base (paste the base URL or id) → "Import now" reads Qualified Leads, Manual Check, Disqualified & Rejected; summary of new / updated / skipped, unknown stages and missing tables. Safe to re-run: no duplicates, keeps stages changed in launchback.
+- CSV import of an export of any of the 3 tables (max 5 MB; handles BOM, quotes, "1,200", "3.1%", "@handle").
+- Fix: lists that could exceed 1000 rows now read every page (the API stops at 1000): import matching, dashboard money totals, pipeline board. Settings stage counts are exact.
+- Checked the mapper on 5 real records from your base, imported them into the local database only and removed them; no real data is in the repo or tests.
+- Checks: 52 unit/integration (incl. 7 mapper tests and a 1005-creator matching test that fails on the old code); 24 e2e incl. 3 new settings tests against a local Airtable mock (bad input, refused token, import, re-run, CSV edge cases, Whop secret never shown back) and mobile no-overflow on /settings; production build OK; desktop + mobile screenshots reviewed.
+
 ## Round 6 — Ask AI — 2026-12-15
 - OpenRouter key pasted in the app (encrypted, only last 4 characters ever shown), model picker from OpenRouter's public list (tool-capable models, price per million tokens), default `anthropic/claude-sonnet-5.5`.
 - Chat threads with history; the AI answers by calling 6 read-only tools (summary, search leads, one creator, money owed, sales, follow-ups) that run as the signed-in owner, so it only sees your data and cannot change anything.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Sparkles, Send } from "lucide-react";
+import { selectAll } from "@/lib/supabase/paging";
 import { requireUser } from "@/lib/supabase/server";
 import { PageHeader, Avatar } from "@/components/ui/misc";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -25,13 +26,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sinceDay = prevStart ? localDay(prevStart, tz) : undefined;
   const today = zonedDayBounds(now, tz);
 
-  let salesQ = sb.from("sales").select("occurred_at, net_cents, share_cents, status").limit(20000);
-  let payQ = sb.from("creator_payments").select("received_on, amount_cents").limit(20000);
-  let actQ = sb.from("activities").select("type, creator_id, created_at").in("type", ["dm.sent", "lead.closed"]).limit(20000);
-  if (since) { salesQ = salesQ.gte("occurred_at", since); payQ = payQ.gte("received_on", sinceDay!); actQ = actQ.gte("created_at", since); }
+  // every row in the period, page by page (the API caps a request at 1000 rows)
+  const salesQ = selectAll((f, t) => { const q = sb.from("sales").select("occurred_at, net_cents, share_cents, status"); return (since ? q.gte("occurred_at", since) : q).order("id").range(f, t); });
+  const payQ = selectAll((f, t) => { const q = sb.from("creator_payments").select("received_on, amount_cents"); return (since ? q.gte("received_on", sinceDay!) : q).order("id").range(f, t); });
+  const actQ = selectAll((f, t) => { const q = sb.from("activities").select("type, creator_id, created_at").in("type", ["dm.sent", "lead.closed"]); return (since ? q.gte("created_at", since) : q).order("id").range(f, t); });
   const [{ data: sales }, { data: pays }, { data: acts }, { data: bal }, { count: due }, { count: overdue }, { data: recent }, { data: feed }] = await Promise.all([
     salesQ, payQ, actQ,
-    sb.from("creator_balances").select("owed_cents"),
+    selectAll((f, t) => sb.from("creator_balances").select("owed_cents").order("creator_id").range(f, t)),
     sb.from("tasks").select("id", { count: "exact", head: true }).is("done_at", null).lte("due_at", today.end.toISOString()),
     sb.from("tasks").select("id", { count: "exact", head: true }).is("done_at", null).lt("due_at", today.start.toISOString()),
     sb.from("creators").select("id, name, handle, source_tool, created_at, stages(name, kind), deals(share_pct, status)").order("created_at", { ascending: false }).limit(8),

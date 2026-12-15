@@ -1,0 +1,194 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { requireUser } from "@/lib/supabase/server";
+import { setSecret, deleteSecret, getSecret } from "@/lib/secrets";
+import { formObject, zodErrors } from "@/lib/forms";
+import { logActivity } from "@/lib/activity";
+import { parseCsv } from "@/lib/csv";
+import { AIRTABLE_TABLES, mapRecord, type MappedCreator, type SourceTable } from "@/lib/airtable";
+import { importCreators, importFromAirtable, AirtableError, type ImportSummary } from "@/lib/import";
+import type { ActionResult } from "@/lib/types";
+
+const refresh = () => revalidatePath("/", "layout");
+const validTz = (tz: string) => { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch { return false; } };
+
+// ---------- business ----------
+const settingsSchema = z.object({
+  business_name: z.string({ error: "Enter a name" }).min(1, "Enter a name").max(80, "Keep it under 80 characters"),
+  currency: z.string({ error: "Enter a currency" }).toUpperCase().regex(/^[A-Z]{3}$/, "Use a 3-letter code like USD"),
+  timezone: z.string({ error: "Pick a timezone" }).refine(validTz, "Unknown timezone"),
+  default_share_pct: z.coerce.number({ error: "Enter a %" }).min(0, "0 to 100").max(100, "0 to 100"),
+  followup_days: z.coerce.number({ error: "Enter days" }).int("Whole days").min(1, "1 to 60").max(60, "1 to 60"),
+});
+
+export async function saveSettings(_: unknown, form: FormData): Promise<ActionResult> {
+  const p = settingsSchema.safeParse(formObject(form));
+  if (!p.success) return zodErrors(p.error);
+  const { sb, user } = await requireUser();
+  const { error } = await sb.from("settings").update({ ...p.data, updated_at: new Date().toISOString() }).eq("owner_id", user.id);
+  if (error) return { error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// ---------- pipeline stages ----------
+const stageSchema = z.object({
+  name: z.string({ error: "Enter a name" }).min(1, "Enter a name").max(40, "Keep it under 40 characters"),
+  kind: z.enum(["open", "won", "lost"], { error: "Pick a type" }),
+  auto_followup: z.string().optional().transform((v) => v === "on"),
+});
+
+export async function saveStage(_: unknown, form: FormData): Promise<ActionResult> {
+  const o = formObject(form);
+  const p = stageSchema.safeParse(o);
+  if (!p.success) return zodErrors(p.error);
+  const { sb } = await requireUser();
+  let error;
+  if (o.id) {
+    if (p.data.kind !== "open" && !(await keepsOpenStage(sb, o.id))) return { error: "Keep at least one open stage." };
+    ({ error } = await sb.from("stages").update(p.data).eq("id", o.id));
+  } else {
+    const { data: last } = await sb.from("stages").select("position").order("position", { ascending: false }).limit(1).maybeSingle();
+    ({ error } = await sb.from("stages").insert({ ...p.data, position: (last?.position ?? -1) + 1 }));
+  }
+  if (error) return error.code === "23505" ? { error: "A stage with that name already exists.", fieldErrors: { name: "Already used" } } : { error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+async function keepsOpenStage(sb: Awaited<ReturnType<typeof requireUser>>["sb"], exceptId: string) {
+  const { count } = await sb.from("stages").select("id", { count: "exact", head: true }).eq("kind", "open").neq("id", exceptId);
+  return (count ?? 0) > 0;
+}
+
+export async function moveStage(id: string, dir: -1 | 1): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const { data: list } = await sb.from("stages").select("id, position").order("position");
+  const all = list ?? [];
+  const i = all.findIndex((s) => s.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= all.length) return { ok: true };
+  [all[i], all[j]] = [all[j], all[i]];
+  const res = await Promise.all(all.map((s, k) => sb.from("stages").update({ position: k }).eq("id", s.id)));
+  const err = res.find((r) => r.error)?.error;
+  if (err) return { error: err.message };
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteStage(id: string): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const { count } = await sb.from("creators").select("id", { count: "exact", head: true }).eq("stage_id", id);
+  if (count) return { error: `Move its ${count} creator${count === 1 ? "" : "s"} to another stage first.` };
+  if (!(await keepsOpenStage(sb, id))) return { error: "Keep at least one open stage." };
+  const { error } = await sb.from("stages").delete().eq("id", id);
+  if (error) return { error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+// ---------- Whop webhooks ----------
+const SECRET = /^ws_[A-Za-z0-9_+/=-]{10,300}$/;
+
+export async function addWhopEndpoint(_: unknown, form: FormData): Promise<ActionResult> {
+  const p = z.object({
+    creator_id: z.string({ error: "Pick a creator" }).uuid("Pick a creator"),
+    label: z.string().max(60, "Keep it under 60 characters").optional(),
+  }).safeParse(formObject(form));
+  if (!p.success) return zodErrors(p.error);
+  const { sb } = await requireUser();
+  const { data, error } = await sb.from("whop_endpoints").insert({ creator_id: p.data.creator_id, label: p.data.label ?? "Whop" }).select("id").single();
+  if (error) return { error: error.message.includes("not found") ? "That creator no longer exists." : error.message };
+  refresh();
+  return { ok: true, id: data.id };
+}
+
+export async function saveWhopSecret(_: unknown, form: FormData): Promise<ActionResult> {
+  const id = String(form.get("id") ?? ""), secret = String(form.get("secret") ?? "").trim();
+  if (!SECRET.test(secret)) return { error: "That doesn't look like a Whop webhook secret (it starts with ws_).", fieldErrors: { secret: "Copy it from Whop → Developer → Webhooks" } };
+  const { sb, user } = await requireUser();
+  const { data } = await sb.from("whop_endpoints").select("id").eq("id", id).maybeSingle(); // RLS: only your own
+  if (!data) return { error: "That webhook no longer exists." };
+  await setSecret(user.id, `whop:${id}`, secret);
+  await sb.from("whop_endpoints").update({ has_secret: true }).eq("id", id);
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteWhopEndpoint(id: string): Promise<ActionResult> {
+  const { sb, user } = await requireUser();
+  const { data } = await sb.from("whop_endpoints").delete().eq("id", id).select("id");
+  if (!data?.length) return { error: "That webhook no longer exists." };
+  await deleteSecret(user.id, `whop:${id}`);
+  refresh();
+  return { ok: true };
+}
+
+// ---------- Airtable / CSV import ----------
+export type ImportResult = ActionResult & { summary?: ImportSummary & { tables?: Record<string, number> } };
+const PAT = /^pat[A-Za-z0-9]{10,30}\.[A-Za-z0-9]{20,100}$/;
+const BASE = /^app[A-Za-z0-9]{14}$/;
+
+export async function saveAirtable(_: unknown, form: FormData): Promise<ActionResult> {
+  const pat = String(form.get("pat") ?? "").trim();
+  const raw = String(form.get("base_id") ?? "").trim();
+  const base = raw.match(/app[A-Za-z0-9]{14}/)?.[0] ?? raw; // accept a pasted base URL
+  const fieldErrors: Record<string, string> = {};
+  if (!BASE.test(base)) fieldErrors.base_id = "Starts with app (from the base URL)";
+  const { sb, user } = await requireUser();
+  const hasPat = !!(await getSecret(user.id, "airtable"));
+  if (pat ? !PAT.test(pat) : !hasPat) fieldErrors.pat = "Paste a personal access token (starts with pat)";
+  if (Object.keys(fieldErrors).length) return { error: "Please fix the highlighted fields.", fieldErrors };
+  if (pat) await setSecret(user.id, "airtable", pat);
+  await sb.from("settings").update({ airtable_base_id: base }).eq("owner_id", user.id);
+  refresh();
+  return { ok: true };
+}
+
+export async function removeAirtable(): Promise<ActionResult> {
+  const { sb, user } = await requireUser();
+  await deleteSecret(user.id, "airtable");
+  await sb.from("settings").update({ airtable_base_id: null }).eq("owner_id", user.id);
+  refresh();
+  return { ok: true };
+}
+
+async function finish(sb: Awaited<ReturnType<typeof requireUser>>["sb"], from: string, s: ImportSummary) {
+  await logActivity(sb, { type: "import.done", title: `Imported from ${from}`, detail: `${s.created} new · ${s.updated} updated${s.skipped ? ` · ${s.skipped} skipped` : ""}` });
+  refresh();
+}
+
+export async function runAirtableImport(): Promise<ImportResult> {
+  const { sb, user, settings } = await requireUser();
+  const pat = await getSecret(user.id, "airtable");
+  if (!pat || !settings.airtable_base_id) return { error: "Connect Airtable first." };
+  try {
+    const summary = await importFromAirtable(sb, user.id, pat, settings.airtable_base_id);
+    await finish(sb, "Airtable", summary);
+    return { ok: true, summary };
+  } catch (e) {
+    return { error: e instanceof AirtableError || e instanceof Error ? e.message : "Import failed." };
+  }
+}
+
+const MAX_CSV = 5 * 1024 * 1024;
+export async function importCsv(_: unknown, form: FormData): Promise<ImportResult> {
+  const file = form.get("file"), table = String(form.get("table") ?? "") as SourceTable;
+  if (!AIRTABLE_TABLES.includes(table)) return { error: "Pick which table the file came from.", fieldErrors: { table: "Pick a table" } };
+  if (!(file instanceof File) || file.size === 0) return { error: "Choose a CSV file.", fieldErrors: { file: "Choose a CSV file" } };
+  if (file.size > MAX_CSV) return { error: "That file is over 5 MB.", fieldErrors: { file: "Max 5 MB" } };
+  if (!/\.csv$/i.test(file.name)) return { error: "Only .csv files work.", fieldErrors: { file: "Export the table as CSV" } };
+  const rows = parseCsv(await file.text());
+  if (!rows.length) return { error: "That file has no rows." };
+  if (!("Creator Name" in rows[0] || "Handle" in rows[0])) return { error: "That doesn't look like an export of a lead table (no Creator Name or Handle column)." };
+  const mapped: MappedCreator[] = []; let skipped = 0;
+  for (const r of rows) { const m = mapRecord(table, r); if (m) mapped.push(m); else skipped++; }
+  const { sb, user } = await requireUser();
+  try {
+    const summary = await importCreators(sb, user.id, mapped, skipped);
+    await finish(sb, file.name.slice(0, 80), summary);
+    return { ok: true, summary };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Import failed." };
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { selectAll } from "@/lib/supabase/paging";
 import { requireUser } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui/misc";
 import { Board, type Card } from "@/components/pipeline/board";
@@ -11,7 +12,7 @@ export default async function PipelinePage() {
   const { sb } = await requireUser();
   const [{ data: stages }, { data: creators }, { data: tasks }] = await Promise.all([
     sb.from("stages").select("*").order("position"),
-    sb.from("creators").select("id, name, handle, followers, lead_score, stage_id, stage_changed_at").order("stage_changed_at", { ascending: false }).limit(5000),
+    selectAll((f, t) => sb.from("creators").select("id, name, handle, followers, lead_score, stage_id, stage_changed_at").order("stage_changed_at", { ascending: false }).order("id").range(f, t)),
     sb.from("tasks").select("creator_id, due_at").is("done_at", null).not("creator_id", "is", null).order("due_at"),
   ]);
   const next = new Map<string, string>();
