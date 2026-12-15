@@ -70,7 +70,7 @@ Pass 3: no issues (before and after the fixes). Every screen's empty state reads
 - [medium] Leads — followers `12.7` showed the database error `invalid input syntax for type integer`. → **Fixed**: "Followers must be a whole number".
 - [medium] Deals, Payments — dates like `2026-02-31` showed `date/time field value out of range`, and a sale dated `2026-02-31` was saved as March 3. → **Fixed**: "Pick a real date" everywhere.
 - [medium] Leads — profile URL `javascript:alert(1)` was saved (React blocked it on the page, but the Profile button was dead). → **Fixed**: "Enter a full URL (https://…)".
-- [medium] Settings → Import — CSV engagement `5` showed as **500.0%**. → **Fixed**: a plain number above 1 is a percent (5 → 5%, 2.44 → 2.44%). This changes one test the builder wrote (`pct(2.44)` was expected to stay 2.44, i.e. 244%). **Worth a look**: if your Airtable "Engagement Rate" is a number field holding values under 1 that mean a percent (0.52 = 0.52%), those would still read as 52%. Percent-type fields come through as fractions and are fine.
+- [medium] Settings → Import — CSV engagement `5` showed as **500.0%**. → **Fixed**: a plain number above 1 is a percent (5 → 5%, 2.44 → 2.44%). This changes one test the builder wrote (`pct(2.44)` was expected to stay 2.44, i.e. 244%). Settled Dec 16: "Engagement Rate" is a percent-type field in all three Airtable tables, so values come through as fractions and read correctly (see below).
 - [medium] Payments — an amount like `99999999999999999` said "must be a positive amount". → **Fixed**: "That's too large for the amount".
 - [low] Search — an emoji search ignored the emoji and listed everyone. → **Fixed** (`e74e503`).
 - [low] Avatars — "Zoë 💪🔥" showed a broken character. → **Fixed** (`e74e503`): initials keep whole characters.
@@ -134,9 +134,11 @@ Every figure was worked out by hand first, then compared with the database, Paym
 4. **Two tabs moving stages.** Moving is now one locked database call (new migration `20261216000100_move_stage.sql`, function `move_stage`). Two moves sent at the same moment both apply (Lead Found down and Qualified up → positions 2 and 3, all distinct). Integration test `tests/integration/move-stage.test.ts`.
 5. **Edge inputs.** `1e1`, `0x10`, `Infinity` are refused as numbers. Sales, payments and expenses can't be dated after today in the workspace timezone ("A sale can't be in the future"); today still works. Imports now warn: `Huge Csv: followers over 2,000,000,000, saved as 2,000,000,000`, `<script>x</script>: handle "bad handle!" isn't a valid Instagram handle, saved without one`, and on Airtable `1 row was the same person as another row in this import and was merged`.
 
-## Question for you
+## Engagement Rate (settled Dec 16)
 
-- **Airtable "Engagement Rate":** a plain number above 1 is now read as a percent (2.44 → 2.44%), because 2.44 used to show as 244%. If that field is a number field holding values under 1 that mean a percent (0.52 meaning 0.52%), those still read as 52%. If it's a percent-type field, it's fine as is.
+- Checked in the LaunchBack CRM base: "Engagement Rate" is a **percent-type field** in Qualified Leads, Manual Check and Disqualified & Rejected. The API sends fractions (0.042 = 4.2%), and the import reads them that way. No code change needed.
+- 8 of the stored values are above 1 (5 in Qualified Leads, 1 in Manual Check, 2 in Disqualified & Rejected, for example 2.44 on an 80,949-follower account). In a percent field that means 244%, which doesn't fit those accounts, so they were most likely written as "2.44 meaning 2.44%". The import's rule (above 1 → divide by 100) reads them as 2.44%, which matches.
+- A few older rows from the Datalikers MCP source hold values like 0.99 and 0.53, which read as 99% and 53%. If those were meant as under 1%, they need fixing in Airtable; the CRM can't tell them apart.
 
 ## Left open
 
