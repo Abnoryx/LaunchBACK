@@ -2,6 +2,14 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## Round 10 — Last items from the check — 2026-12-15
+- Sign-in returns you to the page you asked for (only paths on this site).
+- Ask AI: a failed question no longer leaves an empty chat or an unanswered question in a chat.
+- Forms ignore a second click or Enter while saving.
+- Pipeline stages move in one locked database call (migration `20261216000100_move_stage.sql`), so two tabs can't undo each other.
+- Numbers like `1e1` are refused; sales, payments and expenses can't be dated in the future; imports warn about bad handles, capped followers and merged rows.
+- Checks: tsc and eslint 0 errors (4 old warnings), vitest 92 passed, final sweep 35/35. Playwright not run: no browser.
+
 ## Round 9 — Fixes from the 10-pass check — 2026-12-15
 Found by running `crm/CHECKLIST.md` (results and evidence in `crm/CHECK-RESULTS.md`). Branch `crm-check-results`, not merged.
 - Money: the Deals page no longer shows a per-deal "Unpaid" (it ignored payments with no deal and disagreed with Payments). Each card shows net sales, earned and received on the deal, plus what the creator owes from `creator_balances`. Lead page shows "Received, no deal".

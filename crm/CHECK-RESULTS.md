@@ -6,18 +6,18 @@ Tester and fixer: Claude (cloud session), following `crm/CHECKLIST.md`. Started 
 
 | Pass | Angle | Round 1 (before fixes) | Now |
 |---|---|---|---|
-| 1 | Desktop happy path | 1 high, 7 medium, 9 low | Clean except 1 low left (see "Left open") |
+| 1 | Desktop happy path | 1 high, 7 medium, 9 low | Clean |
 | 2 | Phone width | Blocked: no browser | Blocked: no browser |
 | 3 | Empty account | No issues | No issues |
-| 4 | Bad input | 6 medium, 6 low | Clean except 3 low left |
+| 4 | Bad input | 6 medium, 6 low | Clean |
 | 5 | Money maths | 2 low (plus pass 1's high and one medium) | Clean, every total matches by hand |
 | 6 | Keyboard + screen reader | Blocked: no browser | Blocked: no browser |
 | 7 | Dark mode + 200% zoom | Blocked: no browser | Blocked: no browser |
 | 8 | Timezone | 1 high, 1 medium | Clean |
-| 9 | Two tabs, back/refresh, double-click | 2 medium, 4 low | Clean except 2 low left |
+| 9 | Two tabs, back/refresh, double-click | 2 medium, 4 low | Clean (the double-click guard itself needs a browser to see) |
 | 10 | Fresh eyes | 2 low | Clean, no "Nenbase" text anywhere |
 
-Automated checks on the branch: `npx tsc --noEmit -p .` and `npx eslint src` show 0 errors (the same 4 warnings as `main`). `npx vitest run`: **65 passed** (53 before, 12 new). `npx playwright test` **could not run**: this cloud machine has no browser and browser downloads are switched off, so nothing that only happens in a browser was tested (list at the end).
+Automated checks on the branch: `npx tsc --noEmit -p .` and `npx eslint src` show 0 errors (the same 4 warnings as `main`). `npx vitest run`: **92 passed** (53 on `main`, 39 new). A final sweep of 35 checks across passes 1, 3, 4, 5, 8, 9 and 10 against the running app: **35 passed, 0 failed**. `npx playwright test` **could not run**: this cloud machine has no browser and browser downloads are switched off, so nothing that only happens in a browser was tested (list at the end).
 
 ## How this was tested
 
@@ -32,7 +32,9 @@ Setup was exactly section 1 of the checklist (Node 22.23, Docker, `supabase star
 | `e74e503` | Low fixes: sort, search, stage names, Make test message, not-found pages, initials, credit note, `deleteRow` |
 | `d7735f4` | Hand-added sales and dialog dates follow the workspace timezone |
 | `349009e` | Clear messages when another tab already deleted the item |
-| last | Deals header wording, this file, CHANGELOG, SPEC, README |
+| `3f33257` | Deals header wording, this file, CHANGELOG, SPEC, README |
+| `3945f40` | The 5 items left open: sign-in return path, failed AI chats, double submit, stage race (new migration), edge inputs |
+| last | This file and CHANGELOG for that round |
 
 ## Round 1 findings and what happened to each
 
@@ -124,13 +126,21 @@ Every figure was worked out by hand first, then compared with the database, Paym
 - [low] Payments — `deleteRow("constructor", id)` crashed with a 500. → **Fixed** (`e74e503`): "bad kind".
 - [low] Settings → Import — the first Airtable run reports 5 records as "3 new, 0 updated, 1 skipped" (Ava's second record is merged but not counted), and the second run stops listing "Warm Lead" as unknown. → Left open.
 
-## Left open (all low)
+## Round 3: the items left open, now fixed (`3945f40`)
 
-1. Login doesn't return you to the page you asked for. I didn't touch sign-in code overnight. A safe fix is a `next` parameter limited to paths on this site.
-2. A failed Ask AI question leaves a chat holding only the question.
-3. Two identical saves at the same instant both go through. A per-dialog idempotency key would close this for sales and payments.
-4. Two tabs moving stages at once keep only one move.
-5. Small input cases: `1e1` as a %, sales dated far in the future, CSV leads with a bad handle imported silently, the Airtable summary counts.
+1. **Sign-in return path.** Signed out, opening `/payments?tab=sales` now goes to `/login?next=%2Fpayments%3Ftab%3Dsales`, and signing in lands on `/payments?tab=sales`. `//evil.example`, `https://evil.example`, `/\…`, control characters and `/login` all fall back to `/` (`safeNext` in `src/lib/utils.ts`, unit tests). Change to sign-in code: the middleware adds `next`, the login page passes it in a hidden field, `signIn` checks it. Nothing else in auth changed.
+2. **Failed Ask AI question.** With the out-of-credit key, a first question now leaves **0** chats (was 1 holding only the question), and a failed follow-up in an existing chat leaves only the earlier question and answer. The box keeps the question for a retry.
+3. **Double submit.** Forms ignore a second click or Enter until the first save finishes (`ActionForm` remembers the submit, with a 4-second safety release). Needs a browser to see; no automated test possible here.
+4. **Two tabs moving stages.** Moving is now one locked database call (new migration `20261216000100_move_stage.sql`, function `move_stage`). Two moves sent at the same moment both apply (Lead Found down and Qualified up → positions 2 and 3, all distinct). Integration test `tests/integration/move-stage.test.ts`.
+5. **Edge inputs.** `1e1`, `0x10`, `Infinity` are refused as numbers. Sales, payments and expenses can't be dated after today in the workspace timezone ("A sale can't be in the future"); today still works. Imports now warn: `Huge Csv: followers over 2,000,000,000, saved as 2,000,000,000`, `<script>x</script>: handle "bad handle!" isn't a valid Instagram handle, saved without one`, and on Airtable `1 row was the same person as another row in this import and was merged`.
+
+## Question for you
+
+- **Airtable "Engagement Rate":** a plain number above 1 is now read as a percent (2.44 → 2.44%), because 2.44 used to show as 244%. If that field is a number field holding values under 1 that mean a percent (0.52 meaning 0.52%), those still read as 52%. If it's a percent-type field, it's fine as is.
+
+## Left open
+
+Nothing from the checklist that I can run here. Only the browser list below.
 
 ## Still needs a browser (passes 2, 6, 7 and the browser parts of 1 and 9)
 
