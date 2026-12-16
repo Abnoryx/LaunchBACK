@@ -14,6 +14,7 @@ import {
 import type { ActionResult, Stage } from "@/lib/types";
 import type { Settings } from "@/lib/supabase/server";
 import { timeAgo } from "@/lib/utils";
+import { changePassword } from "@/app/(app)/settings/account-actions";
 
 const Saved = ({ show, text = "Saved." }: { show?: boolean; text?: string }) => show ? <p role="status" className="body-sm text-primary">{text}</p> : null;
 
@@ -33,6 +34,25 @@ export function BusinessForm({ s, zones }: { s: Settings; zones: string[] }) {
       <div className="flex items-center gap-3 sm:col-span-2">
         <SubmitButton pendingText="Saving…">Save</SubmitButton>
         <Saved show={state.ok && !pending} />
+        {state.error && !state.fieldErrors && <FormError message={state.error} />}
+      </div>
+    </ActionForm>
+  );
+}
+
+// ---------- account ----------
+export function PasswordForm({ email }: { email: string }) {
+  const [state, action, pending] = useActionState<ActionResult, FormData>(changePassword, {});
+  const fe = state.fieldErrors ?? {};
+  return (
+    <ActionForm key={state.ok ? "done" : "edit"} action={action} pending={pending} className="grid gap-4 sm:grid-cols-2">
+      <input type="text" name="username" autoComplete="username" defaultValue={email} hidden readOnly />
+      <Field label="Current password" error={fe.current} className="sm:col-span-2"><Input name="current" type="password" autoComplete="current-password" aria-invalid={!!fe.current} /></Field>
+      <Field label="New password" error={fe.next} hint="At least 10 characters"><Input name="next" type="password" autoComplete="new-password" aria-invalid={!!fe.next} /></Field>
+      <Field label="New password again" error={fe.confirm}><Input name="confirm" type="password" autoComplete="new-password" aria-invalid={!!fe.confirm} /></Field>
+      <div className="flex items-center gap-3 sm:col-span-2">
+        <SubmitButton pendingText="Changing…">Change password</SubmitButton>
+        <Saved show={state.ok && !pending} text="Password changed. Use it next time you sign in." />
         {state.error && !state.fieldErrors && <FormError message={state.error} />}
       </div>
     </ActionForm>

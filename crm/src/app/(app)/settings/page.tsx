@@ -7,13 +7,13 @@ import { PageHeader } from "@/components/ui/misc";
 import { Card, CardHeader } from "@/components/ui/card";
 import { InstallApp } from "@/components/pwa/install";
 import { AiKeyForm, ModelPicker } from "@/components/ai/ai-settings";
-import { BusinessForm, StageList, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, type EndpointRow } from "@/components/settings/forms";
+import { BusinessForm, PasswordForm, StageList, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, type EndpointRow } from "@/components/settings/forms";
 import type { Stage } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Settings" };
 export const maxDuration = 60; // the Airtable import can take a while on big bases
 
-const SECTIONS = [["business", "Business"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["import", "Import"]] as const;
+const SECTIONS = [["business", "Business"], ["account", "Account"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["import", "Import"]] as const;
 
 export default async function SettingsPage() {
   const { sb, user, settings } = await requireUser();
@@ -44,6 +44,11 @@ export default async function SettingsPage() {
       <Card id="business" className="scroll-mt-20">
         <CardHeader title="Business" sub="Name, money and time settings used everywhere." />
         <div className="px-5 pb-5"><BusinessForm s={settings} zones={zones} /></div>
+      </Card>
+
+      <Card id="account" className="scroll-mt-20">
+        <CardHeader title="Account" sub={`Signed in as ${user.email}.`} />
+        <div className="px-5 pb-5"><PasswordForm email={user.email ?? ""} /></div>
       </Card>
 
       <Card id="app" className="scroll-mt-20">
