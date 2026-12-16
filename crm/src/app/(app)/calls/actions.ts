@@ -6,6 +6,7 @@ import { formObject, zodErrors, optNum } from "@/lib/forms";
 import { localInputToIso } from "@/lib/dates";
 import { logActivity } from "@/lib/activity";
 import type { ActionResult } from "@/lib/types";
+import { outcomeTooEarly } from "@/lib/calls";
 
 const done = () => { revalidatePath("/calls"); revalidatePath("/", "layout"); };
 const CALL_STATUS = ["scheduled", "done", "no_show", "cancelled"] as const;
@@ -25,6 +26,7 @@ export async function saveCall(_: unknown, form: FormData): Promise<ActionResult
   const { sb, settings } = await requireUser();
   const at = localInputToIso(p.data.when, settings.timezone);
   if (!at) return { error: "Please fix the highlighted fields.", fieldErrors: { when: "Pick a real date and time" } };
+  if (outcomeTooEarly(p.data.status, at)) return { error: "Please fix the highlighted fields.", fieldErrors: { when: "This call is still to come, so it can't be Happened or No-show yet" } };
   const row = { creator_id: p.data.creator_id, scheduled_at: at, status: p.data.status, duration_min: p.data.duration_min, notes: p.data.notes ?? null };
   const res = o.id ? await sb.from("calls").update(row).eq("id", o.id).select("id") : await sb.from("calls").insert(row).select("id");
   if (res.error) return { error: res.error.message.includes("creator not found") ? "That lead no longer exists." : res.error.message };
@@ -37,6 +39,9 @@ export async function saveCall(_: unknown, form: FormData): Promise<ActionResult
 export async function setCallStatus(id: string, status: string): Promise<ActionResult> {
   if (!(CALL_STATUS as readonly string[]).includes(status)) return { error: "Unknown status" };
   const { sb } = await requireUser();
+  const { data: c } = await sb.from("calls").select("scheduled_at").eq("id", id).maybeSingle();
+  if (!c) return { error: "That call no longer exists." };
+  if (outcomeTooEarly(status, c.scheduled_at)) return { error: "This call is still to come." };
   const { data } = await sb.from("calls").update({ status }).eq("id", id).select("id");
   if (!data?.length) return { error: "That call no longer exists." };
   done();
@@ -45,7 +50,8 @@ export async function setCallStatus(id: string, status: string): Promise<ActionR
 
 export async function deleteCall(id: string): Promise<ActionResult> {
   const { sb } = await requireUser();
-  await sb.from("calls").delete().eq("id", id);
+  const { error } = await sb.from("calls").delete().eq("id", id);
+  if (error) return { error: error.message };
   done();
   return { ok: true };
 }
@@ -74,7 +80,8 @@ export async function saveEvent(_: unknown, form: FormData): Promise<ActionResul
 
 export async function deleteEvent(id: string): Promise<ActionResult> {
   const { sb } = await requireUser();
-  await sb.from("events").delete().eq("id", id);
+  const { error } = await sb.from("events").delete().eq("id", id);
+  if (error) return { error: error.message };
   done();
   return { ok: true };
 }

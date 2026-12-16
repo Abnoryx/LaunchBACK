@@ -16,11 +16,13 @@ const active = (path: string, href: string) => (href === "/" ? path === "/" : pa
 export function Sidebar({ business, email, counts }: { business: string; email: string; counts: Counts }) {
   const path = usePathname();
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-1 overflow-y-auto bg-surface-low px-3 py-4 lg:flex" aria-label="Main">
+    <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-1 bg-surface-low px-3 py-4 lg:flex" aria-label="Main">
       <div className="mb-3 flex items-center gap-3 px-3"><Logo size={36} /><div className="min-w-0"><p className="title-md truncate leading-tight">{business}</p><p className="body-sm text-on-surface-variant">launchback</p></div></div>
       <Link href="/leads?focus=search" className="state mb-2 flex h-11 items-center gap-3 rounded-full bg-surface-high px-4 text-on-surface-variant">
         <Search className="size-4" /><span className="body-md">Search leads</span>
       </Link>
+      {/* only the links scroll, so Sign out stays in view on short screens */}
+      <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3">
       <nav className="flex flex-col gap-0.5">
         {NAV.map((n) => {
           const on = active(path, n.href); const count = "count" in n ? counts[n.count] : 0;
@@ -40,7 +42,8 @@ export function Sidebar({ business, email, counts }: { business: string; email: 
           <n.icon className="size-5" aria-hidden />{n.label}
         </span>
       ))}
-      <div className="mt-auto flex items-center gap-2 rounded-full bg-surface-container py-1.5 pr-1.5 pl-4">
+      </div>
+      <div className="mt-2 flex shrink-0 items-center gap-2 rounded-full bg-surface-container py-1.5 pr-1.5 pl-4">
         <span className="body-sm min-w-0 flex-1 truncate text-on-surface-variant">{email}</span>
         <form action={signOut}><button className="state flex size-9 items-center justify-center rounded-full" aria-label="Sign out" title="Sign out"><LogOut className="size-4" /></button></form>
       </div>

@@ -1,5 +1,6 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Check, Copy } from "lucide-react";
 import { Button, IconButton } from "@/components/ui/button";
 import { FormError } from "@/components/ui/field";
@@ -7,7 +8,10 @@ import { createPortalLink, revokePortalLink } from "@/app/(app)/leads/actions";
 
 /** Make, replace or turn off the creator's private read-only page. The link is shown once. */
 export function PortalLink({ creatorId, active }: { creatorId: string; active: boolean }) {
-  const [pending, start] = useTransition();
+  // own busy flag (not a transition), so the buttons come back as soon as the action answers
+  const [pending, setPending] = useState(false);
+  const router = useRouter();
+  const run = async (fn: () => Promise<void>) => { setPending(true); try { await fn(); } finally { setPending(false); router.refresh(); } };
   const [url, setUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -23,8 +27,8 @@ export function PortalLink({ creatorId, active }: { creatorId: string; active: b
       )}
       {!url && active && <p className="body-sm">Their page is on.</p>}
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="tonal" disabled={pending} onClick={() => start(async () => { const r = await createPortalLink(creatorId); if (r.error) setErr(r.error); else { setErr(null); setCopied(false); setUrl(r.url ?? null); } })}>{active || url ? "Make a new link" : "Create link"}</Button>
-        {(active || url) && <Button size="sm" variant="text" className="text-error" disabled={pending} onClick={() => start(async () => { const r = await revokePortalLink(creatorId); if (r.error) setErr(r.error); else { setErr(null); setUrl(null); } })}>Turn off</Button>}
+        <Button size="sm" variant="tonal" disabled={pending} onClick={() => run(async () => { const r = await createPortalLink(creatorId); if (r.error) setErr(r.error); else { setErr(null); setCopied(false); setUrl(r.url ?? null); } })}>{active || url ? "Make a new link" : "Create link"}</Button>
+        {(active || url) && <Button size="sm" variant="text" className="text-error" disabled={pending} onClick={() => run(async () => { const r = await revokePortalLink(creatorId); if (r.error) setErr(r.error); else { setErr(null); setUrl(null); } })}>Turn off</Button>}
       </div>
       <FormError message={err} />
     </div>

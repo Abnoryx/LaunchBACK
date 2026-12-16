@@ -1,5 +1,6 @@
 "use client";
 import { useActionState, useState, useTransition } from "react";
+import { ConfirmDelete } from "@/components/ui/confirm";
 import { ArrowDown, ArrowUp, Check, Copy, Pencil, Plus, Trash2, KeyRound } from "lucide-react";
 import { Button, IconButton, SubmitButton } from "@/components/ui/button";
 import { Field, Input, Select, Textarea, FormError } from "@/components/ui/field";
@@ -172,12 +173,12 @@ export function Openers({ list }: { list: Opener[] }) {
 // ---------- Whop ----------
 export type EndpointRow = { id: string; label: string; has_secret: boolean; last_event_at: string | null; creator: string; url: string; has_api_key: boolean; last_check_at: string | null; last_check_note: string | null };
 
-function CopyUrl({ url }: { url: string }) {
+function CopyUrl({ url, label }: { url: string; label?: string }) {
   const [done, setDone] = useState(false);
   return (
     <span className="flex min-w-0 items-center gap-1">
       <code className="min-w-0 flex-1 truncate rounded-sm bg-surface-highest px-2 py-1 font-mono text-xs">{url}</code>
-      <IconButton label={url.startsWith("lbk_") ? "Copy key" : url.startsWith("lbv_") ? "Copy verify token" : "Copy webhook URL"} onClick={() => { navigator.clipboard?.writeText(url).then(() => setDone(true), () => setDone(false)); }}>{done ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}</IconButton>
+      <IconButton label={label ?? (url.startsWith("lbk_") ? "Copy key" : url.startsWith("lbv_") ? "Copy verify token" : "Copy webhook URL")} onClick={() => { navigator.clipboard?.writeText(url).then(() => setDone(true), () => setDone(false)); }}>{done ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}</IconButton>
     </span>
   );
 }
@@ -227,7 +228,6 @@ function WhopCheck({ r }: { r: EndpointRow }) {
 
 export function WhopEndpoints({ rows, creators }: { rows: EndpointRow[]; creators: { id: string; name: string }[] }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(addWhopEndpoint, {});
-  const [del, start] = useTransition();
   return (
     <div className="flex flex-col gap-4">
       {rows.length === 0 && <p className="body-md text-on-surface-variant">No webhooks yet. Add one per creator whose Whop store you track.</p>}
@@ -236,7 +236,7 @@ export function WhopEndpoints({ rows, creators }: { rows: EndpointRow[]; creator
           <div className="flex flex-wrap items-center gap-2">
             <p className="label-lg">{r.creator} · {r.label}</p>
             <span className={r.has_secret ? "body-sm text-primary" : "body-sm text-error"}>{r.has_secret ? (r.last_event_at ? `Last event ${timeAgo(r.last_event_at)}` : "Ready, no events yet") : "Needs its secret"}</span>
-            <IconButton className="ml-auto" label={`Delete webhook for ${r.creator}`} disabled={del} onClick={() => confirm(`Delete the ${r.label} webhook for ${r.creator}? Whop events sent to it will be rejected.`) && start(async () => { await deleteWhopEndpoint(r.id); })}><Trash2 className="size-4" /></IconButton>
+            <span className="ml-auto"><ConfirmDelete label={`Delete webhook for ${r.creator}`} title={`Delete the ${r.label} webhook for ${r.creator}?`} body="Whop events sent to it will be rejected." run={() => deleteWhopEndpoint(r.id)} /></span>
           </div>
           <CopyUrl url={r.url} />
           <SecretForm id={r.id} has={r.has_secret} />
@@ -286,7 +286,7 @@ export function AirtableForm({ hint, baseId }: { hint?: string; baseId: string |
         </div>
       )}
       <ActionForm key={state.ok ? "ok" : "edit"} action={action} pending={pending} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
-        <Field label={hint ? "Replace token (optional)" : "Personal access token"} error={state.fieldErrors?.pat} hint="Scope: data.records:read, this base only">
+        <Field label={hint ? "Replace token (optional)" : "Personal access token"} error={state.fieldErrors?.pat} hint="Scopes: data.records:read and data.records:write (sync writes your edits back), this base only">
           <Input name="pat" type="password" autoComplete="off" placeholder="pat…" aria-invalid={!!state.fieldErrors?.pat} />
         </Field>
         <Field label="Base ID or URL" error={state.fieldErrors?.base_id}><Input name="base_id" defaultValue={baseId ?? ""} placeholder="app…" aria-invalid={!!state.fieldErrors?.base_id} /></Field>
@@ -357,7 +357,7 @@ export function MakeIn({ hint, url }: { hint?: string; url: string }) {
   const [key, setKey] = useState<string | null>(null);
   return (
     <div className="flex flex-col gap-3">
-      <CopyUrl url={url} />
+      <CopyUrl url={url} label="Copy Make address" />
       {key ? (
         <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container">
           <p className="body-md font-semibold">Your key. Copy it now, it won&apos;t be shown again.</p>
@@ -379,7 +379,7 @@ export function McpKey({ hint, url }: { hint?: string; url: string }) {
   const [key, setKey] = useState<string | null>(null);
   return (
     <div className="flex flex-col gap-3">
-      <CopyUrl url={url} />
+      <CopyUrl url={url} label="Copy connector address" />
       {key ? (
         <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container">
           <p className="body-md font-semibold">Your key. Copy it now, it won&apos;t be shown again.</p>
@@ -411,7 +411,7 @@ export function InstagramSettings({ hints, url, stages, replyStage }: { hints: {
       </ol>
       <section aria-label="Webhook" className="flex flex-col gap-2">
         <h3 className="label-lg">Callback URL</h3>
-        <CopyUrl url={url} />
+        <CopyUrl url={url} label="Copy callback URL" />
         {key && (
           <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container">
             <p className="body-md font-semibold">Your verify token. Copy it now, it won&apos;t be shown again.</p>

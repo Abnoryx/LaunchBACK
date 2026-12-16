@@ -1,13 +1,14 @@
 "use client";
 import { ActionForm } from "@/components/ui/action-form";
 import { useActionState, useEffect, useState, useTransition } from "react";
-import { PhoneCall, Pencil, CalendarPlus, Trash2, UserPlus } from "lucide-react";
+import { PhoneCall, Pencil, CalendarPlus, UserPlus } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { Button, SubmitButton, IconButton } from "@/components/ui/button";
 import { Field, Input, Select, Textarea, FormError } from "@/components/ui/field";
 import { saveCall, setCallStatus, deleteCall, saveEvent, deleteEvent, addGuest, setGuest } from "@/app/(app)/calls/actions";
 import type { ActionResult } from "@/lib/types";
-import { CALL_LABEL, type Call } from "@/lib/calls";
+import { CALL_LABEL, outcomeTooEarly, type Call } from "@/lib/calls";
+import { ConfirmDelete } from "@/components/ui/confirm";
 
 
 export function CallDialog({ creatorId, creators, call, defaultWhen, compact }: {
@@ -48,11 +49,11 @@ export function CallControls({ call }: { call: Call }) {
   const { pending, err, run } = useRun();
   return (
     <div className="flex flex-wrap items-center gap-1">
-      {call.status === "scheduled" && <>
+      {call.status === "scheduled" && !outcomeTooEarly("done", call.scheduled_at) && <>
         <Button size="sm" variant="tonal" disabled={pending} onClick={() => run(() => setCallStatus(call.id, "done"))}>Happened</Button>
         <Button size="sm" variant="text" disabled={pending} onClick={() => run(() => setCallStatus(call.id, "no_show"))}>No-show</Button>
       </>}
-      <IconButton label="Delete call" disabled={pending} onClick={() => { if (confirm("Delete this call?")) run(() => deleteCall(call.id)); }}><Trash2 className="size-4" /></IconButton>
+      <ConfirmDelete label="Delete call" title="Delete this call?" run={() => deleteCall(call.id)} />
       {err && <span role="alert" className="body-sm text-error">{err}</span>}
     </div>
   );
@@ -88,7 +89,7 @@ export function EventControls({ eventId, creators }: { eventId: string; creators
     <div className="flex flex-wrap items-center gap-2">
       <Select aria-label="Invite a lead" value={pick} onChange={(e) => setPick(e.target.value)} className="max-w-56"><option value="">Invite a lead…</option>{creators.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select>
       <IconButton label="Add guest" disabled={!pick || pending} onClick={() => run(async () => { const r = await addGuest(eventId, pick); if (r.ok) setPick(""); return r; })}><UserPlus className="size-4" /></IconButton>
-      <IconButton label="Delete event" disabled={pending} onClick={() => { if (confirm("Delete this event and its guest list?")) run(() => deleteEvent(eventId)); }}><Trash2 className="size-4" /></IconButton>
+      <ConfirmDelete label="Delete event" title="Delete this event?" body="Its guest list is deleted too." run={() => deleteEvent(eventId)} />
       {err && <span role="alert" className="body-sm text-error">{err}</span>}
     </div>
   );

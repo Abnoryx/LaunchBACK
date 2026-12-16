@@ -39,9 +39,20 @@ export async function setFormEnabled(id: string, enabled: boolean): Promise<Acti
   return { ok: true };
 }
 
+/** Deletes the form and its answers. Leads it made stay. */
+export async function deleteForm(id: string): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const { data, error } = await sb.from("forms").delete().eq("id", id).select("id");
+  if (error) return { error: error.message };
+  if (!data?.length) return { error: "That form no longer exists." };
+  revalidatePath("/forms");
+  return { ok: true };
+}
+
 export async function deleteResponse(id: string): Promise<ActionResult> {
   const { sb } = await requireUser();
-  await sb.from("form_responses").delete().eq("id", id);
+  const { error } = await sb.from("form_responses").delete().eq("id", id);
+  if (error) return { error: error.message };
   revalidatePath("/forms");
   return { ok: true };
 }

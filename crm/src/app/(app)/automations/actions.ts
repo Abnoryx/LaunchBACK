@@ -52,7 +52,8 @@ export async function toggleAutomation(id: string, enabled: boolean): Promise<Ac
 
 export async function deleteAutomation(id: string): Promise<ActionResult> {
   const { sb } = await requireUser();
-  await sb.from("automations").delete().eq("id", id);
+  const { error } = await sb.from("automations").delete().eq("id", id);
+  if (error) return { error: error.message };
   revalidatePath("/automations");
   return { ok: true };
 }

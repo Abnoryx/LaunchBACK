@@ -23,7 +23,7 @@ export default async function PipelinePage() {
   return (
     <div className="flex h-full flex-col">
       <PageHeader title="Pipeline" sub="Drag a card, or use its menu, to move a creator between stages." actions={<CreatorDialog stages={(stages ?? []) as Stage[]} />} />
-      <Board stages={(stages ?? []) as Stage[]} cards={cards} />
+      <Board stages={(stages ?? []) as Stage[]} cards={cards} tz={settings.timezone} />
     </div>
   );
 }

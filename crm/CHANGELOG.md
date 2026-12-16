@@ -2,6 +2,22 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## 2026-12-16 — Fixes from the live click-test
+Migration `20261216012000_click_test_fixes.sql` (timezone default + forms in the audit log) must be applied on the hosted database; the code works without it.
+- **Times:** the workspace default timezone is now Asia/Kolkata (column default, and the code's fallbacks via `DEFAULT_TZ`); the migration moves a workspace still on the old America/New_York default.
+- **Stale lists:** deleting a sale, payment or expense, saving or switching a form, and making or turning off a creator page link now refresh the page themselves (the creator page buttons no longer wait on a page reload).
+- **Audit log:** stage, lead and deal ids show as names; timestamps show in the workspace timezone; Calls, Forms, Automations and Statements have names and filters; a creator page link's security code (any token/hash/secret field) is never shown.
+- **Dialogs:** the title stays put and only the body scrolls, the button row sticks to the bottom (New lead on desktop and phone), and the cursor starts in the first field instead of on Close.
+- **Leads:** when only closed or lost leads exist, the default view says "No open leads" with Show all stages, not "No leads yet".
+- **Forms:** forms can be deleted (their answers go with them; leads stay).
+- **Pipeline:** cards show the next follow-up date; on phones the board starts at the first stage with leads.
+- **Form fields:** an error stops showing once you edit that field; text like "=1+1" in a number field says it must be a number.
+- **Creator page:** "Message us" links to Instagram DMs.
+- **Calls:** a call still to come can't be marked Happened or No-show (hidden in the list, refused by the server). Deletes of calls, events, form answers, automations and Whop webhooks use the app's dialog instead of the browser popup.
+- **Settings:** the Airtable token hint asks for read and write scopes; copy buttons say what they copy (connector address, Make address, callback URL); the AI model list keeps the main providers only and shows no price where OpenRouter reports a negative one.
+- **Layout:** New deal has no empty grid cells; pages use two widths (1400px lists, 960px single column); Sign out stays in view on short screens (only the links scroll); the current Payments tab scrolls into view on phones; every activity type has an icon; completing a follow-up shows Undo for 7 seconds.
+- Checks: tsc 0 errors, eslint 0 errors (4 warnings, all old), vitest unit 128 passed (new: audit, forms, calls, openrouter), `next build` ok. Integration tests and Playwright not run here (no local Supabase: Docker images couldn't download).
+
 ## 2026-12-16 — Nenbase phases (branch `nenbase-phases`)
 Built one at a time, each with its own tests and live checks against local Supabase. Migrations `20261216001000` through `20261216011000` (11 files) must be applied on the hosted database before this code deploys.
 - **Change password** (Settings > Account): checks the current password first; 10+ characters, at most 72 bytes.

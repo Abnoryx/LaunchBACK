@@ -148,7 +148,7 @@ export async function createPortalLink(creatorId: string): Promise<ActionResult 
   const { data, error } = await sb.from("creators").update({ portal_token_hash: hash, portal_created_at: new Date().toISOString() }).eq("id", creatorId).select("id");
   if (error) return { error: error.message };
   if (!data?.length) return { error: "This lead no longer exists." };
-  revalidatePath(`/leads/${creatorId}`);
+  // no revalidatePath: the button refreshes the page itself, so it isn't held up by the page reload
   return { ok: true, url: `${(process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "")}/c/${token}` };
 }
 
@@ -156,6 +156,5 @@ export async function revokePortalLink(creatorId: string): Promise<ActionResult>
   const { sb } = await requireUser();
   const { data } = await sb.from("creators").update({ portal_token_hash: null, portal_created_at: null }).eq("id", creatorId).select("id");
   if (!data?.length) return { error: "This lead no longer exists." };
-  revalidatePath(`/leads/${creatorId}`);
   return { ok: true };
 }

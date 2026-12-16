@@ -37,7 +37,7 @@ export default async function SettingsPage() {
   if (!zones.includes(settings.timezone)) zones.unshift(settings.timezone);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-5">
+    <div className="mx-auto flex max-w-[960px] flex-col gap-5">
       <PageHeader title="Settings" sub="Your business, pipeline and connections." />
       <nav aria-label="Settings sections" className="-mt-2 flex gap-2 overflow-x-auto pb-1">
         {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`} className="state shrink-0 rounded-lg border border-outline-variant px-3 py-1.5 label-lg text-on-surface-variant">{label}</a>)}

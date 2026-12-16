@@ -50,6 +50,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
     redirect("/leads?" + new URLSearchParams({ ...(q && { q }), stage: stageFilter, sort: sp.sort ?? "added", ...(last > 1 && { page: String(last) }) }).toString());
   }
   const creators = (data ?? []) as Creator[];
+  // the default view hides closed and lost leads; say so instead of "No leads yet" when some exist
+  const { count: hidden } = !creators.length && !q && stageFilter === "open" ? await sb.from("creators").select("id", { count: "exact", head: true }) : { count: 0 };
   const ids = creators.map((c) => c.id);
   const { data: tasks } = ids.length ? await sb.from("tasks").select("creator_id, due_at").in("creator_id", ids).is("done_at", null).order("due_at") : { data: [] };
   const nextDue = new Map<string, string>();
@@ -78,7 +80,11 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
       </form>
 
       {creators.length === 0 ? (
-        <EmptyState icon={<Users className="size-7" />} title={q || stageFilter !== "open" ? "No leads match" : "No leads yet"}
+        hidden ? (
+          <EmptyState icon={<Users className="size-7" />} title="No open leads"
+            body={`${hidden} ${hidden === 1 ? "lead is" : "leads are"} in a closed or lost stage, which this view hides.`}
+            action={<Link href="/leads?stage=all" className="label-lg text-primary">Show all stages</Link>} />
+        ) : <EmptyState icon={<Users className="size-7" />} title={q || stageFilter !== "open" ? "No leads match" : "No leads yet"}
           body={q || stageFilter !== "open" ? "Try another search or stage." : "Add your first creator, or import from Airtable in Settings."}
           action={q || stageFilter !== "open" ? <Link href="/leads" className="label-lg text-primary">Clear filters</Link> : <CreatorDialog stages={stages} />} />
       ) : (
