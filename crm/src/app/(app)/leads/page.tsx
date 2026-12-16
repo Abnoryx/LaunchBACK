@@ -7,7 +7,7 @@ import { autoSyncAirtable } from "@/lib/airtable-sync";
 import { PageHeader, EmptyState, Avatar, ExportLink } from "@/components/ui/misc";
 import { StageChip } from "@/components/ui/chip";
 import { Input, Select } from "@/components/ui/field";
-import { Button } from "@/components/ui/button";
+import { AutoSubmit } from "@/components/ui/auto-submit";
 import { CreatorDialog } from "@/components/leads/creator-form";
 import { compactNumber, formatDate, timeAgo } from "@/lib/utils";
 import { formatPct } from "@/lib/money";
@@ -76,7 +76,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         <Select name="sort" defaultValue={sp.sort ?? "added"} aria-label="Sort" className="w-auto rounded-full">
           {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </Select>
-        <Button variant="tonal" type="submit">Apply</Button>
+        <AutoSubmit />
       </form>
 
       {creators.length === 0 ? (
@@ -99,12 +99,12 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                   <th className="px-3 font-semibold">Last DM</th><th className="px-5 font-semibold">Next follow-up</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="stagger">
                 {creators.map((c) => {
                   const st = c.stage_id ? stageById.get(c.stage_id) : undefined; const due = nextDue.get(c.id);
                   return (
-                    <tr key={c.id} className="border-b border-outline-variant/50 last:border-0 hover:bg-surface-container">
-                      <td className="px-5 py-2.5"><Link href={`/leads/${c.id}`} className="flex items-center gap-3"><Avatar name={c.name} size={32} /><span className="min-w-0"><span className="block truncate font-semibold">{c.name}</span>{c.handle && <span className="body-sm text-on-surface-variant">@{c.handle}</span>}</span></Link></td>
+                    <tr key={c.id} className="relative border-b border-outline-variant/50 transition-colors last:border-0 hover:bg-surface-container">
+                      <td className="px-5 py-2.5"><Link href={`/leads/${c.id}`} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']"><Avatar name={c.name} size={32} /><span className="min-w-0"><span className="block truncate font-semibold">{c.name}</span>{c.handle && <span className="body-sm text-on-surface-variant">@{c.handle}</span>}</span></Link></td>
                       <td className="px-3">{st ? <StageChip name={st.name} kind={st.kind} /> : "—"}</td>
                       <td className="px-3 text-right tabular-nums">{compactNumber(c.followers)}</td>
                       <td className="px-3 text-right tabular-nums">{formatPct(c.engagement_rate)}</td>
@@ -118,7 +118,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               </tbody>
             </table>
           </div>
-          <ul className="flex flex-col gap-2 md:hidden">
+          <ul className="stagger flex flex-col gap-2 md:hidden">
             {creators.map((c) => {
               const st = c.stage_id ? stageById.get(c.stage_id) : undefined; const due = nextDue.get(c.id);
               return (

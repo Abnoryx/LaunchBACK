@@ -49,7 +49,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       <PageHeader title="Payments" sub="Your share is calculated on each sale's net (after fees, tax and refunds). Closer and % payouts are tracked as expenses and never reduce it."
         actions={<><ExportLink kind={tab === "sales" || tab === "received" || tab === "expenses" ? tab : "sales"} label={tab === "sales" || tab === "received" || tab === "expenses" ? "Export CSV" : "Export sales"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} today={todayLocal} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} today={todayLocal} /> : <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} />}</>} />
 
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="stagger mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["Earned", t.earned], ["Received", t.received], ["Owed now", t.owed], ["On hold (disputes)", t.hold]].map(([l, v]) => (
           <Card key={l as string} tone={l === "Owed now" ? "primary" : "low"} className="p-4"><div className="label-md opacity-80">{l}</div><div className="headline-sm tabular-nums">{formatMoney(v as number, cur)}</div>{l === "Owed now" && t.credit > 0 && <div className="body-sm opacity-80">Not counting {formatMoney(t.credit, cur)} overpaid</div>}</Card>
         ))}

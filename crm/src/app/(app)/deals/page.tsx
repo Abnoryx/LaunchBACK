@@ -58,7 +58,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
       {list.length === 0 ? (
         <EmptyState icon={<Handshake className="size-7" />} title="No deals yet" body="When a creator says yes, create a deal with the product and your % of net sales." />
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+        <ul className="stagger grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
           {list.map((d) => { const b = byDeal.get(d.id); const owed = owedBy.get(d.creator_id) ?? 0; return (
             <li key={d.id} className="flex flex-col gap-3 rounded-xl bg-surface-low p-4">
               <div className="flex items-start gap-3">

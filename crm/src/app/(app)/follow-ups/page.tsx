@@ -54,7 +54,7 @@ export default async function FollowUps({ searchParams }: { searchParams: Promis
           {groups.filter(([, g]) => g.length).map(([name, g]) => (
             <section key={name} aria-label={name}>
               <h2 className={cn("mb-2 px-1 title-md", name === "Overdue" && "text-error")}>{name} <span className="body-md text-on-surface-variant">({g.length})</span></h2>
-              <Card className="p-1"><ul>{g.map(row)}</ul></Card>
+              <Card className="p-1"><ul className="stagger">{g.map(row)}</ul></Card>
             </section>
           ))}
         </div>

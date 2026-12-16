@@ -48,7 +48,7 @@ export function Board({ stages, cards, tz }: { stages: Stage[]; cards: Card[]; t
               onDragOver={(e) => { if (drag) { e.preventDefault(); setOver(s.id); } }}
               onDragLeave={() => setOver((o) => (o === s.id ? null : o))}
               onDrop={(e) => { e.preventDefault(); if (drag) doMove(drag, s.id); setDrag(null); setOver(null); }}
-              className={cn("flex shrink-0 snap-start flex-col rounded-xl bg-surface-low transition-[width,background-color]",
+              className={cn("flex shrink-0 snap-start flex-col rounded-xl bg-surface-low transition-[width,background-color,outline-color] duration-200",
                 isCollapsed ? "w-14" : "w-[85vw] max-w-[300px] sm:w-[288px]", over === s.id && "bg-secondary-container/60 outline-2 outline-primary outline-dashed")}>
               <header className={cn("flex items-center gap-2 p-3", isCollapsed && "flex-col")}>
                 <button onClick={() => setCollapsed((c) => ({ ...c, [s.id]: !c[s.id] }))} aria-expanded={!isCollapsed} aria-label={`${isCollapsed ? "Expand" : "Collapse"} ${s.name}`} className="state rounded-full p-1">
@@ -61,7 +61,8 @@ export function Board({ stages, cards, tz }: { stages: Stage[]; cards: Card[]; t
                 <ul className="flex min-h-24 flex-col gap-2 overflow-y-auto px-2 pb-2 lg:max-h-[calc(100dvh-220px)]">
                   {list.slice(0, CAP).map((c) => (
                     <li key={c.id} draggable onDragStart={(e) => { setDrag(c.id); e.dataTransfer.effectAllowed = "move"; }} onDragEnd={() => { setDrag(null); setOver(null); }}
-                      className={cn("group flex cursor-grab items-center gap-2 rounded-lg bg-surface p-2.5 shadow-[0_1px_2px_rgb(0_0_0/0.08)] active:cursor-grabbing", drag === c.id && "opacity-40")}>
+                      data-dragging={drag === c.id || undefined}
+                      className="lead-card group flex cursor-grab items-center gap-2 rounded-lg bg-surface p-2.5 shadow-[0_1px_2px_rgb(0_0_0/0.08)] active:cursor-grabbing">
                       <Avatar name={c.name} size={32} />
                       <Link href={`/leads/${c.id}`} className="min-w-0 flex-1" draggable={false}>
                         <p className="body-md truncate font-semibold">{c.name}</p>

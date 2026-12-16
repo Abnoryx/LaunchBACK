@@ -38,7 +38,7 @@ export default async function ConversationsPage({ searchParams }: { searchParams
       ) : (
         <div className="grid gap-4 md:grid-cols-[320px_1fr]">
           <Card className={cn("h-fit overflow-hidden", open && "hidden md:block")}>
-            <ul aria-label="Conversations">
+            <ul aria-label="Conversations" className="stagger">
               {list.map((c) => (
                 <li key={c.id}>
                   <Link href={`/conversations?c=${c.id}`} aria-current={c.id === open?.id ? "page" : undefined}

@@ -2,6 +2,16 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## 2026-12-16 — UI polish and motion (UIZZE anti-ui-slop, polish playbook)
+Guided by UIZZE's free MIT skill `anti-ui-slop` (reference/polish.md): keep the existing look and tokens, fix missing feedback and states, add quiet motion. The paid UIZZE MCP was not used. No new packages: all motion is CSS, so pages load the same.
+- **Motion:** screens settle in with a short rise (`app/(app)/template.tsx`); dialogs pop in on desktop and slide up as a sheet on phones, and leave faster than they came; menus grow from their button; the undo bar and the phone More sheet rise in; lists and KPI tiles arrive in quick order (`.stagger`).
+- **Pipeline drag:** cards lift on hover, tilt and fade while dragged, and pop into the new column; the drop column's outline fades in.
+- **Loading:** the skeleton waits 150ms before showing, so fast screen changes don't flash grey.
+- **Errors:** a screen that fails to load now shows "This screen didn't load" with Try again inside the app (menu kept), instead of the browser's blank error page (`app/(app)/error.tsx`).
+- **Leads:** the whole row opens the lead (not only the name); changing Stage or Sort applies at once, so the Apply button is gone (search still applies on Enter).
+- Reduced motion: every animation and delay is off when the device asks for less motion.
+- Not done: before/after screenshots (sign-in not available).
+
 ## 2026-12-16 — Fixes from the live click-test
 Migration `20261216012000_click_test_fixes.sql` (timezone default + forms in the audit log) must be applied on the hosted database; the code works without it.
 - **Times:** the workspace default timezone is now Asia/Kolkata (column default, and the code's fallbacks via `DEFAULT_TZ`); the migration moves a workspace still on the old America/New_York default.

@@ -81,8 +81,57 @@ body {
 :focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; animation-delay: 0ms !important; }
 }
+
+/* ---------- Motion: short and quiet, CSS only (no script, nothing added to page loads) ---------- */
+:root {
+  --dur-1: 120ms; --dur-2: 180ms; --dur-3: 240ms;
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);   /* emphasized decelerate */
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);    /* emphasized accelerate */
+}
+@keyframes lb-fade-in { from { opacity: 0; } }
+@keyframes lb-fade-out { to { opacity: 0; } }
+@keyframes lb-rise-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes lb-pop-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes lb-pop-out { to { opacity: 0; transform: scale(0.97); } }
+@keyframes lb-sheet-in { from { transform: translateY(100%); } }
+@keyframes lb-sheet-out { to { transform: translateY(100%); } }
+
+/* a screen settles in when you open it (app/(app)/template.tsx) */
+.page-enter { animation: lb-rise-in var(--dur-3) var(--ease-enter) both; }
+/* loading skeletons only show if the screen takes a moment, so fast taps don't flash grey */
+.skeleton-enter { animation: lb-fade-in var(--dur-2) ease-out 150ms both; }
+/* lists: rows arrive in quick order (first 12 staggered, the rest together) */
+.stagger > * { animation: lb-rise-in var(--dur-2) var(--ease-enter) both; }
+.stagger > :nth-child(2) { animation-delay: 20ms; } .stagger > :nth-child(3) { animation-delay: 40ms; }
+.stagger > :nth-child(4) { animation-delay: 60ms; } .stagger > :nth-child(5) { animation-delay: 80ms; }
+.stagger > :nth-child(6) { animation-delay: 100ms; } .stagger > :nth-child(7) { animation-delay: 120ms; }
+.stagger > :nth-child(8) { animation-delay: 140ms; } .stagger > :nth-child(9) { animation-delay: 160ms; }
+.stagger > :nth-child(10) { animation-delay: 180ms; } .stagger > :nth-child(11) { animation-delay: 200ms; }
+.stagger > :nth-child(n+12) { animation-delay: 220ms; }
+
+/* dialogs: fade the scrim; the panel pops in (desktop) or slides up as a sheet (phone); both leave faster than they came */
+.dialog-overlay[data-state="open"] { animation: lb-fade-in var(--dur-2) ease-out; }
+.dialog-overlay[data-state="closed"] { animation: lb-fade-out var(--dur-1) ease-in; }
+.dialog-content[data-state="open"] { animation: lb-sheet-in var(--dur-3) var(--ease-enter); }
+.dialog-content[data-state="closed"] { animation: lb-sheet-out var(--dur-2) var(--ease-exit); }
+@media (min-width: 640px) {
+  .dialog-content[data-state="open"] { animation: lb-pop-in var(--dur-2) var(--ease-enter); }
+  .dialog-content[data-state="closed"] { animation: lb-pop-out var(--dur-1) var(--ease-exit); }
+}
+/* menus grow from the button that opened them */
+.menu-content { transform-origin: var(--radix-dropdown-menu-content-transform-origin); }
+.menu-content[data-state="open"] { animation: lb-pop-in var(--dur-1) var(--ease-enter); }
+.menu-content[data-state="closed"] { animation: lb-fade-out 80ms ease-in; }
+/* small floating things (undo bar, More sheet) */
+.float-in { animation: lb-rise-in var(--dur-2) var(--ease-enter) both; }
+.fade-in { animation: lb-fade-in var(--dur-2) ease-out both; }
+
+/* pipeline cards: lift on hover, tilt while dragged, settle into the new column */
+.lead-card { transition: box-shadow var(--dur-1) ease-out, transform var(--dur-1) ease-out, opacity var(--dur-1) ease-out; animation: lb-pop-in var(--dur-2) var(--ease-enter); }
+.lead-card:hover { box-shadow: 0 2px 6px rgb(0 0 0 / 0.12); transform: translateY(-1px); }
+.lead-card[data-dragging] { opacity: 0.5; transform: scale(0.97) rotate(-1deg); box-shadow: none; }
 
 /* Chart series (validated categorical slots 1–2; dark steps chosen for the dark surface) */
 :root { --series-1: #257de0; --series-2: #f47230; }

@@ -79,7 +79,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               className={cn("state rounded-full px-3 py-1.5 label-lg", r === range ? "bg-secondary-container text-on-secondary-container" : "text-on-surface-variant")}>{r === "all" ? "All" : `${r}d`}</Link>)}
           </nav>} />
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
+        <div className="stagger grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
           <Kpi label="Creator sales (net)" value={formatMoney(k.net[0], cur)} d={delta(k.net[0], k.net[1])} vs={vs} />
           <Kpi label="You earned" value={formatMoney(k.earned[0], cur)} d={delta(k.earned[0], k.earned[1])} vs={vs} />
           <Kpi label="Received" value={formatMoney(k.received[0], cur)} d={delta(k.received[0], k.received[1])} vs={vs} />
@@ -98,7 +98,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           {(recent ?? []).length === 0 ? <p className="px-4 pb-6 body-md text-on-surface-variant">No creators yet. <Link href="/leads" className="text-primary underline">Add your first lead</Link>.</p> : (
             <table className="w-full min-w-[560px]">
               <thead><tr className="border-b border-outline-variant text-left label-md text-on-surface-variant"><th className="px-4 py-2 font-medium">Creator</th><th className="px-4 py-2 font-medium">Stage</th><th className="px-4 py-2 font-medium">Deal</th><th className="px-4 py-2 font-medium">Source</th><th className="px-4 py-2 font-medium">Added</th></tr></thead>
-              <tbody>{(recent ?? []).map((c) => {
+              <tbody className="stagger">{(recent ?? []).map((c) => {
                 const st = c.stages as unknown as { name: string; kind: StageKind } | null;
                 const deal = (c.deals as unknown as { share_pct: number; status: string }[]).find((d) => d.status !== "ended");
                 return (

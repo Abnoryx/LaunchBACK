@@ -60,8 +60,8 @@ export function BottomBar({ counts }: { counts: Counts }) {
   return (
     <>
       {more && (
-        <div className="fixed inset-0 z-30 lg:hidden" onClick={() => setMore(false)}>
-          <div className="absolute inset-x-3 bottom-24 rounded-xl bg-surface-container p-2 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fade-in fixed inset-0 z-30 bg-[color-mix(in_srgb,var(--md-scrim)_20%,transparent)] lg:hidden" onClick={() => setMore(false)}>
+          <div className="float-in absolute inset-x-3 bottom-24 rounded-xl bg-surface-container p-2 shadow-xl" onClick={(e) => e.stopPropagation()}>
             {rest.map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setMore(false)} className={cn("state flex h-12 items-center gap-3 rounded-full px-4 label-lg", active(path, n.href) && "bg-secondary-container")}>
                 <n.icon className="size-5" />{n.label}{"count" in n && counts[n.count] > 0 && <Badge tone="error" className="ml-auto">{counts[n.count]}</Badge>}

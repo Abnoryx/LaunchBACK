@@ -10,10 +10,10 @@ export function Dialog({ open, onOpenChange, title, description, children, trigg
     <D.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <D.Trigger asChild>{trigger}</D.Trigger>}
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-40 bg-scrim/40 data-[state=open]:animate-in" style={{ background: "color-mix(in srgb, var(--md-scrim) 40%, transparent)" }} />
+        <D.Overlay className="dialog-overlay fixed inset-0 z-40" style={{ background: "color-mix(in srgb, var(--md-scrim) 40%, transparent)" }} />
         {/* the title stays put and only the body scrolls; the form's button row sticks to the bottom (globals.css .dialog-body) */}
         <D.Content onOpenAutoFocus={focusFirstField}
-          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-2xl bg-surface-high shadow-xl sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[min(560px,calc(100vw-32px))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl">
+          className="dialog-content fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-2xl bg-surface-high shadow-xl sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[min(560px,calc(100vw-32px))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl">
           <div className="flex shrink-0 items-start justify-between gap-4 px-6 pt-6 pb-4">
             <div>
               <D.Title className="headline-sm">{title}</D.Title>

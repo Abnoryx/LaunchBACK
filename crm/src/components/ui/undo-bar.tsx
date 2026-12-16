@@ -21,7 +21,7 @@ export function UndoBar() {
   }, []);
   if (!u) return null;
   return (
-    <div role="status" className="fixed inset-x-3 bottom-24 z-40 mx-auto flex max-w-md items-center gap-3 rounded-lg bg-inverse-surface px-4 py-3 text-inverse-on-surface shadow-lg lg:bottom-6">
+    <div role="status" className="float-in fixed inset-x-3 bottom-24 z-40 mx-auto flex max-w-md items-center gap-3 rounded-lg bg-inverse-surface px-4 py-3 text-inverse-on-surface shadow-lg lg:bottom-6">
       <span className="body-md min-w-0 flex-1 truncate">{u.text}</span>
       <button className="label-lg text-inverse-primary" disabled={busy}
         onClick={async () => { setBusy(true); try { await u.undo(); } finally { setBusy(false); setU(null); router.refresh(); } }}>Undo</button>
