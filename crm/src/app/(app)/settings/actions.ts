@@ -12,6 +12,7 @@ import { AIRTABLE_TABLES, mapRecord, type MappedCreator, type SourceTable } from
 import { importCreators, AirtableError, type ImportSummary } from "@/lib/import";
 import { syncAirtable } from "@/lib/airtable-sync";
 import { runWhopCheck } from "@/lib/whop-check";
+import { parsePlan, parseChecklist } from "@/lib/launch";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { igMe } from "@/lib/instagram";
 import type { ActionResult } from "@/lib/types";
@@ -138,6 +139,20 @@ export async function deleteWhopEndpoint(id: string): Promise<ActionResult> {
   if (!data?.length) return { error: "That webhook no longer exists." };
   await deleteSecret(user.id, `whop:${id}`);
   await deleteSecret(user.id, `whop_api:${id}`);
+  refresh();
+  return { ok: true };
+}
+
+// ---------- launch plan + onboarding checklist ----------
+export async function savePlans(_: unknown, form: FormData): Promise<ActionResult> {
+  const plan = parsePlan(String(form.get("launch_plan") ?? "")), list = parseChecklist(String(form.get("onboarding_plan") ?? ""));
+  const fieldErrors: Record<string, string> = {};
+  if ("error" in plan) fieldErrors.launch_plan = plan.error;
+  if ("error" in list) fieldErrors.onboarding_plan = list.error;
+  if (Object.keys(fieldErrors).length) return { error: "Please fix the highlighted fields.", fieldErrors };
+  const { sb, user } = await requireUser();
+  const { error } = await sb.from("settings").update({ launch_plan: "steps" in plan ? plan.steps : [], onboarding_plan: "items" in list ? list.items : [], updated_at: new Date().toISOString() }).eq("owner_id", user.id);
+  if (error) return { error: error.message };
   refresh();
   return { ok: true };
 }

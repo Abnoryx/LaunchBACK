@@ -8,6 +8,7 @@ import { ActionForm } from "@/components/ui/action-form";
 import { saveDeal, deleteDeal } from "@/app/(app)/deals/actions";
 import type { ActionResult, Deal } from "@/lib/types";
 import { TIERS, type Tier } from "@/lib/terms";
+import { STATUSES, STATUS_LABEL } from "@/lib/launch";
 
 const TYPES = ["Course", "Ebook / guide", "Templates", "Coaching program", "Community", "Membership", "Other"];
 
@@ -48,8 +49,10 @@ export function DealDialog({ creators, deal, defaultPct, initialCreator }: {
         <Field label="Your share (%) *" error={fe.share_pct} hint={warn ? "Outside your usual 20–30%" : "Of net sales"}>
           <Input name="share_pct" inputMode="decimal" value={pct} readOnly={tier !== "custom"} onChange={(e) => setPct(e.target.value)} aria-invalid={!!fe.share_pct} className={warn ? "border-warning" : ""} />
         </Field>
-        <Field label="Status"><Select name="status" value={status} onChange={(e) => setStatus(e.target.value as Deal["status"])}><option value="building">Building</option><option value="live">Live</option><option value="paused">Paused</option><option value="ended">Ended</option></Select></Field>
+        <Field label="Status"><Select name="status" value={status} onChange={(e) => setStatus(e.target.value as Deal["status"])}>{STATUSES.map((v) => <option key={v} value={v}>{STATUS_LABEL[v]}</option>)}</Select></Field>
         <Field label="Started" error={fe.started_on} hint="Buyout opens counting from this day"><Input name="started_on" type="date" defaultValue={deal?.started_on ?? ""} /></Field>
+        <Field label="Launch date" error={fe.launch_on} hint={status === "prelaunch" && !deal?.launch_tasks_at ? "Saving adds your launch plan as follow-ups" : deal?.launch_tasks_at ? "Changing it later doesn't move the follow-ups already made" : "When the product goes on sale"}><Input name="launch_on" type="date" defaultValue={deal?.launch_on ?? ""} aria-invalid={!!fe.launch_on} /></Field>
+        <span className="hidden sm:block" />
         <Field label="Buyout multiple" error={fe.buyout_multiple} hint="× their average monthly share"><Input name="buyout_multiple" inputMode="decimal" defaultValue={String(deal?.buyout_multiple ?? 3)} aria-invalid={!!fe.buyout_multiple} /></Field>
         <Field label="Buyout opens after (months)" error={fe.buyout_after_months}><Input name="buyout_after_months" inputMode="numeric" defaultValue={String(deal?.buyout_after_months ?? 12)} aria-invalid={!!fe.buyout_after_months} /></Field>
         <Field label="Non-compete (months)" error={fe.noncompete_months} hint="After the deal ends"><Input name="noncompete_months" inputMode="numeric" defaultValue={String(deal?.noncompete_months ?? 6)} aria-invalid={!!fe.noncompete_months} /></Field>

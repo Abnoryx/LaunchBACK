@@ -34,3 +34,9 @@ export function dealTerms(d: Terms, monthlyShare: number, today: string) {
     noncompeteEnds, noncompeteActive: noncompeteEnds !== null && noncompeteEnds > today,
   };
 }
+
+/** "YYYY-MM-DD" + n days. */
+export function addDays(ymd: string, n: number): string {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}

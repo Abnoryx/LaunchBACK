@@ -5,7 +5,10 @@ import { requireUser } from "@/lib/supabase/server";
 import { PageHeader, EmptyState, Avatar } from "@/components/ui/misc";
 import { DealDialog } from "@/components/deals/deal-dialog";
 import { formatMoney } from "@/lib/money";
-import { cn } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
+import { STATUS_LABEL } from "@/lib/launch";
+import { zonedDayBounds } from "@/lib/dates";
+import { Onboarding } from "@/components/deals/onboarding";
 import { DealTermsLine } from "@/components/deals/deal-terms";
 import { selectAll } from "@/lib/supabase/paging";
 import { localDay } from "@/lib/dashboard";
@@ -13,7 +16,7 @@ import { dealTerms, trailingMonthlyShare } from "@/lib/terms";
 import type { Deal } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Deals" };
-const STATUS: Record<Deal["status"], string> = { building: "bg-tertiary-container text-white", live: "bg-primary-container text-white", paused: "bg-surface-highest text-on-surface-variant", ended: "bg-surface-highest text-on-surface-variant" };
+const STATUS: Record<Deal["status"], string> = { building: "bg-tertiary-container text-white", prelaunch: "bg-tertiary-container text-white", live: "bg-primary-container text-white", evergreen: "bg-primary-container text-white", paused: "bg-surface-highest text-on-surface-variant", ended: "bg-surface-highest text-on-surface-variant" };
 
 export default async function DealsPage({ searchParams }: { searchParams: Promise<{ new?: string }> }) {
   const sp = await searchParams;
@@ -24,6 +27,16 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
     sb.from("deal_balances").select("*"),
     sb.from("creator_balances").select("creator_id, owed_cents"),
   ]);
+  const { data: steps } = await sb.from("deal_steps").select("id, deal_id, title, done_at, position").order("position").limit(5000);
+  // net sales in the 7 days from launch day, to see what each launch did
+  const launched = (deals ?? []).filter((d) => d.launch_on);
+  const { data: launchSales } = launched.length ? await sb.from("sales").select("deal_id, occurred_at, net_cents, status").in("deal_id", launched.map((d) => d.id))
+    .gte("occurred_at", new Date(Date.parse(launched.map((d) => d.launch_on).sort()[0]) - 86400000).toISOString()).limit(10000) : { data: [] };
+  const launchWeek = (d: Deal) => {
+    if (!d.launch_on) return null;
+    const start = zonedDayBounds(new Date(`${d.launch_on}T12:00:00Z`), settings.timezone).start.getTime(), end = start + 7 * 86400000;
+    return (launchSales ?? []).filter((s) => s.deal_id === d.id && (s.status === "paid" || s.status === "partially_refunded") && Date.parse(s.occurred_at) >= start && Date.parse(s.occurred_at) < end).reduce((a, s) => a + Number(s.net_cents), 0);
+  };
   // last 90 days of deal sales for the buyout price (a deal's sales can grow past the 1000-row cap)
   const { data: recent } = await selectAll<{ deal_id: string; occurred_at: string; share_cents: number; status: string }>((from, to) =>
     sb.from("sales").select("deal_id, occurred_at, share_cents, status").not("deal_id", "is", null).gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).order("id").range(from, to));
@@ -55,7 +68,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
                   <Link href={`/leads/${d.creator_id}`} className="body-sm text-primary">{d.creators.name}</Link>
                   <span className="body-sm text-on-surface-variant"> · {d.product_type ?? "Product"}</span>
                 </div>
-                <span className={cn("rounded-md px-2 py-0.5 label-md capitalize", STATUS[d.status])}>{d.status}</span>
+                <span className={cn("rounded-md px-2 py-0.5 label-md", STATUS[d.status])}>{STATUS_LABEL[d.status]}</span>
                 <DealDialog creators={opts} deal={d} defaultPct={settings.default_share_pct} />
               </div>
               <dl className="grid grid-cols-4 gap-2 rounded-lg bg-surface p-3 text-center">
@@ -66,6 +79,8 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
               </dl>
               <p className="body-sm text-on-surface-variant">{owed > 0 ? <>{d.creators.name} owes you <b className="tabular-nums text-error">{formatMoney(owed, cur)}</b> across all deals</> : owed < 0 ? <>{d.creators.name} is <b className="tabular-nums">{formatMoney(-owed, cur)}</b> in credit</> : <>{d.creators.name} owes you nothing right now</>} · <Link href="/payments" className="text-primary">Payments</Link></p>
               <DealTermsLine d={d} t={termsOf(d)} cur={cur} />
+              {d.launch_on && <p className="body-sm text-on-surface-variant">Launch {formatDate(`${d.launch_on}T12:00:00Z`, "UTC")}{d.launch_on <= today ? <> · first 7 days <b className="tabular-nums text-on-surface">{formatMoney(launchWeek(d) ?? 0, cur)}</b> net</> : ""}</p>}
+              <Onboarding dealId={d.id} name={d.name} steps={(steps ?? []).filter((x) => x.deal_id === d.id)} />
               {d.whop_product_ids.length > 0 && <p className="body-sm truncate text-on-surface-variant">Whop: {d.whop_product_ids.join(", ")}</p>}
             </li>); })}
         </ul>

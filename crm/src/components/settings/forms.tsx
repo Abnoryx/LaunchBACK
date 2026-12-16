@@ -9,12 +9,13 @@ import { StageChip } from "@/components/ui/chip";
 import {
   saveSettings, saveStage, moveStage, deleteStage, addWhopEndpoint, saveWhopSecret, deleteWhopEndpoint,
   saveAirtable, removeAirtable, runAirtableImport, importCsv, type ImportResult,
-  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow, saveTemplate, archiveTemplate,
+  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow, saveTemplate, archiveTemplate, savePlans,
   saveInstagram, newIgVerifyToken, removeInstagram, saveDmReplyStage,
 } from "@/app/(app)/settings/actions";
 import type { ActionResult, Stage } from "@/lib/types";
 import type { Settings } from "@/lib/supabase/server";
 import { timeAgo } from "@/lib/utils";
+import { planText } from "@/lib/launch";
 import { changePassword } from "@/app/(app)/settings/account-actions";
 
 const Saved = ({ show, text = "Saved." }: { show?: boolean; text?: string }) => show ? <p role="status" className="body-sm text-primary">{text}</p> : null;
@@ -104,6 +105,23 @@ export function StageList({ stages, counts }: { stages: Stage[]; counts: Record<
       <FormError message={err} />
       <div><StageDialog trigger={<Button variant="tonal" size="sm"><Plus className="size-4" />Add stage</Button>} /></div>
     </div>
+  );
+}
+
+// ---------- launch plan + onboarding ----------
+export function PlansForm({ s }: { s: Settings }) {
+  const [state, action, pending] = useActionState<ActionResult, FormData>(savePlans, {});
+  const fe = state.fieldErrors ?? {};
+  return (
+    <ActionForm action={action} pending={pending} className="flex flex-col gap-4">
+      <Field label="Launch plan" error={fe.launch_plan} hint="One step per line as day | step. Day 0 is launch day, -3 is three days before. Moving a deal to Pre-launch adds these as follow-ups.">
+        <Textarea name="launch_plan" rows={10} defaultValue={planText(s.launch_plan ?? [])} className="font-mono text-xs" aria-invalid={!!fe.launch_plan} />
+      </Field>
+      <Field label="Onboarding checklist" error={fe.onboarding_plan} hint="One item per line. Every new deal gets this checklist.">
+        <Textarea name="onboarding_plan" rows={6} defaultValue={(s.onboarding_plan ?? []).join("\n")} aria-invalid={!!fe.onboarding_plan} />
+      </Field>
+      <div className="flex items-center gap-3"><SubmitButton pendingText="Saving…">Save plans</SubmitButton><Saved show={state.ok && !pending} />{state.error && !state.fieldErrors && <FormError message={state.error} />}</div>
+    </ActionForm>
   );
 }
 
