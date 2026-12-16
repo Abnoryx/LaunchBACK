@@ -11,3 +11,7 @@ export function showRate(calls: { status: string }[]): { rate: number | null; do
 /** Calls still marked booked whose time has passed: they need a Happened or No-show. */
 export const needsOutcome = <T extends { status: string; scheduled_at: string }>(calls: T[], now = Date.now()) =>
   calls.filter((c) => c.status === "scheduled" && new Date(c.scheduled_at).getTime() < now);
+
+/** A call can only be marked Happened or No-show once its time has come. */
+export const outcomeTooEarly = (status: string, scheduledAt: string, now = Date.now()) =>
+  (status === "done" || status === "no_show") && new Date(scheduledAt).getTime() > now;

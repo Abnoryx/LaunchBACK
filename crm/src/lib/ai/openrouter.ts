@@ -42,9 +42,16 @@ export async function listModels(): Promise<ModelOpt[]> {
     const r = await fetch(`${OPENROUTER()}/models`, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return [];
     const { data } = await r.json();
-    return (data as { id: string; name: string; supported_parameters?: string[]; pricing?: { prompt?: string } }[])
-      .filter((m) => m.supported_parameters?.includes("tools") && !m.id.endsWith(":batch"))
-      .map((m) => ({ id: m.id, name: m.name, prompt: Number(m.pricing?.prompt ?? 0) * 1e6 }))
-      .sort((a, b) => a.id.localeCompare(b.id));
+    return pickModels(data);
   } catch { return []; }
+}
+
+type RawModel = { id: string; name: string; supported_parameters?: string[]; pricing?: { prompt?: string } };
+/** The main providers' tool-capable models, so the list stays short. A negative price (OpenRouter's "varies") shows no price. */
+const PROVIDERS = ["anthropic/", "openai/", "google/", "x-ai/", "meta-llama/", "mistralai/", "deepseek/", "qwen/"];
+export function pickModels(data: RawModel[]): ModelOpt[] {
+  return data
+    .filter((m) => m.supported_parameters?.includes("tools") && !m.id.endsWith(":batch") && !m.id.endsWith(":free") && PROVIDERS.some((p) => m.id.startsWith(p)))
+    .map((m) => { const p = Number(m.pricing?.prompt ?? 0) * 1e6; return { id: m.id, name: m.name, prompt: Number.isFinite(p) && p > 0 ? p : 0 }; })
+    .sort((a, b) => a.id.localeCompare(b.id));
 }

@@ -71,7 +71,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   const vs = hasPrev ? `vs previous ${range} days` : "";
   return (
-    <div className="mx-auto grid max-w-[1600px] gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="mx-auto grid max-w-[1400px] gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
         <PageHeader title="Dashboard" sub={`${settings.business_name} · ${rangeLabel(range)}`}
           actions={<nav aria-label="Date range" className="flex rounded-full border border-outline p-1">

@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useEffect, useState, useTransition } from "react";
 import { Plus, Trash2, Wallet } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { Dialog } from "@/components/ui/dialog";
 import { Button, SubmitButton, IconButton } from "@/components/ui/button";
 import { Field, Input, Select, Textarea, FormError } from "@/components/ui/field";
@@ -87,11 +88,14 @@ export function ExpenseDialog({ creators, today }: { creators: Opt[]; today: str
 export function DeleteRow({ kind, id, label }: { kind: "sale" | "payment" | "expense"; id: string; label: string }) {
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  const [err, setErr] = useState<string | null>(null);
+  const router = useRouter();
   return (
     <Dialog open={open} onOpenChange={setOpen} title={`Delete this ${kind}?`} description={label}
       trigger={<IconButton label={`Delete ${kind}: ${label}`}><Trash2 className="size-4" /></IconButton>}>
       <div className="flex justify-end gap-2"><Button variant="text" onClick={() => setOpen(false)}>Cancel</Button>
-        <Button variant="danger" disabled={pending} onClick={() => start(async () => { await deleteRow(kind, id); setOpen(false); })}>{pending ? "Deleting…" : "Delete"}</Button></div>
+        <Button variant="danger" disabled={pending} onClick={() => start(async () => { const r = await deleteRow(kind, id); if (r.error) { setErr(r.error); return; } setOpen(false); router.refresh(); })}>{pending ? "Deleting…" : "Delete"}</Button></div>
+      <FormError message={err} />
     </Dialog>
   );
 }

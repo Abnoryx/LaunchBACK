@@ -1,3 +1,4 @@
+import { DEFAULT_TZ } from "@/lib/dates";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -28,7 +29,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ token:
   ]);
   const ids = (deals ?? []).map((d) => d.id);
   const { data: steps } = ids.length ? await a.from("deal_steps").select("deal_id, title, done_at, position").eq("owner_id", c.owner_id).in("deal_id", ids).order("position") : { data: [] };
-  const cur = s?.currency ?? "USD", tz = s?.timezone ?? "UTC", m = (v: number) => formatMoney(v, cur);
+  const cur = s?.currency ?? "USD", tz = s?.timezone ?? DEFAULT_TZ, m = (v: number) => formatMoney(v, cur);
   const list = (deals ?? []) as Pick<Deal, "id" | "name" | "share_pct" | "status" | "launch_on">[];
   const owed = Number(bal?.owed_cents ?? 0);
   const tile = "rounded-xl bg-surface-low p-4";
@@ -63,7 +64,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ token:
             <tbody>{(sales ?? []).map((x) => <tr key={x.id} className="border-t border-outline-variant/60"><td className="py-1">{formatDate(x.occurred_at, tz)}</td><td className="py-1">{(x.deals as unknown as { name: string } | null)?.name ?? "—"}{x.status === "disputed" ? " (disputed, on hold)" : x.status === "refunded" ? " (refunded)" : ""}</td><td className="py-1 text-right tabular-nums">{m(x.net_cents)}</td><td className="py-1 text-right tabular-nums">{m(x.share_cents)} ({Number(x.share_pct)}%)</td></tr>)}</tbody></table>
         )}
       </section>
-      <p className="body-sm text-on-surface-variant">Questions about a number? Message us and we&apos;ll show you the sale behind it.</p>
+      <p className="body-sm text-on-surface-variant">Questions about a number? <a className="text-primary underline" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener noreferrer">Message us</a> and we&apos;ll show you the sale behind it.</p>
     </main>
   );
 }

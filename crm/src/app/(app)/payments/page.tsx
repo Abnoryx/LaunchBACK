@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ScrollCurrent } from "@/components/ui/scroll-current";
 import Link from "next/link";
 import { Receipt, Wallet, CreditCard, Users } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
@@ -60,6 +61,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
             className={cn("state whitespace-nowrap border-b-2 px-4 py-3 label-lg", tab === k ? "border-primary text-primary" : "border-transparent text-on-surface-variant")}>{l}</Link>
         ))}
       </nav>
+      <ScrollCurrent nav="Payments sections" />
 
       {tab === "owed" && (balances.length === 0 ? (
         <EmptyState icon={<Wallet className="size-7" />} title="Nothing owed yet" body="When a creator's product makes sales (from Whop or added by hand), what they owe you shows up here." />

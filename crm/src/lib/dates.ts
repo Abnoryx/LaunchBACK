@@ -1,4 +1,7 @@
 // Timezone-aware day bounds without a date library.
+
+/** The workspace timezone when none is saved (the owner works from India). */
+export const DEFAULT_TZ = "Asia/Kolkata";
 export function tzOffsetMinutes(date: Date, tz: string): number {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(date);
   const g = (t: string) => Number(parts.find((p) => p.type === t)!.value);

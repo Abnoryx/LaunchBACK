@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useState, useTransition } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { ConfirmDelete } from "@/components/ui/confirm";
+import { Pencil, Plus } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { Button, IconButton, SubmitButton } from "@/components/ui/button";
 import { Field, Input, Select, FormError } from "@/components/ui/field";
@@ -48,7 +49,7 @@ export function RuleControls({ rule, stages }: { rule: Rule; stages: Stage[] }) 
       <label className="flex items-center gap-2 body-sm"><input type="checkbox" className="size-5 accent-[var(--md-primary)]" checked={rule.enabled} disabled={pending} aria-label={`${rule.name} on`}
         onChange={(e) => { const v = e.target.checked; start(async () => { const r = await toggleAutomation(rule.id, v); setErr(r.error ?? null); }); }} />On</label>
       <RuleDialog rule={rule} stages={stages} trigger={<IconButton label={`Edit ${rule.name}`}><Pencil className="size-4" /></IconButton>} />
-      <IconButton label={`Delete ${rule.name}`} disabled={pending} onClick={() => confirm(`Delete "${rule.name}"?`) && start(async () => { await deleteAutomation(rule.id); })}><Trash2 className="size-4" /></IconButton>
+      <ConfirmDelete label={`Delete ${rule.name}`} title={`Delete "${rule.name}"?`} run={() => deleteAutomation(rule.id)} />
       {err && <span role="alert" className="body-sm text-error">{err}</span>}
     </span>
   );

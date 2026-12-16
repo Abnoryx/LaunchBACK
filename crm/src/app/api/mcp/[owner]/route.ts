@@ -1,3 +1,4 @@
+import { DEFAULT_TZ } from "@/lib/dates";
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -37,7 +38,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ owner: 
       case "tools/call": {
         const name = String(m.params?.name ?? ""), args = (m.params?.arguments ?? {}) as Record<string, unknown>;
         if (!mcpTools().some((t) => t.name === name)) return fail(m.id, -32602, `unknown tool ${name}`);
-        const out = await callMcpTool(sb, owner, name, args, { currency: s?.currency ?? "USD", tz: s?.timezone ?? "America/New_York" }).catch(() => ({ error: "tool failed" }));
+        const out = await callMcpTool(sb, owner, name, args, { currency: s?.currency ?? "USD", tz: s?.timezone ?? DEFAULT_TZ }).catch(() => ({ error: "tool failed" }));
         return reply(m.id, { content: [{ type: "text", text: JSON.stringify(out).slice(0, 50000) }], isError: !!(out && typeof out === "object" && "error" in out) });
       }
       default: return m.id === undefined ? null : fail(m.id, -32601, `method not found: ${m.method}`);

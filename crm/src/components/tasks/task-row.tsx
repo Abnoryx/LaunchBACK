@@ -7,6 +7,7 @@ import { IconButton } from "@/components/ui/button";
 import { completeTask, snoozeTask, deleteTask } from "@/app/(app)/follow-ups/actions";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { offerUndo } from "@/components/ui/undo-bar";
 import type { Task } from "@/lib/types";
 
 export function TaskRow({ task, tz, creatorName, editSlot }: { task: Task; tz: string; creatorName?: string | null; editSlot?: React.ReactNode }) {
@@ -15,7 +16,11 @@ export function TaskRow({ task, tz, creatorName, editSlot }: { task: Task; tz: s
   return (
     <li className={cn("flex items-center gap-2 rounded-lg px-2 py-1.5", pending && "opacity-50")}>
       <button aria-label={task.done_at ? `Mark "${task.title}" not done` : `Complete "${task.title}"`} disabled={pending}
-        onClick={() => start(async () => { await completeTask(task.id, !task.done_at); })}
+        onClick={() => start(async () => {
+          const done = !task.done_at;
+          const r = await completeTask(task.id, done);
+          if (done && r.ok) offerUndo({ text: `Done: ${task.title}`, undo: () => completeTask(task.id, false) });
+        })}
         className={cn("state flex size-10 shrink-0 items-center justify-center rounded-full")}>
         <span className={cn("flex size-5 items-center justify-center rounded-[6px] border-2", task.done_at ? "border-primary bg-primary text-on-primary" : "border-on-surface-variant")}>{task.done_at && <Check className="size-3.5" strokeWidth={3} />}</span>
       </button>

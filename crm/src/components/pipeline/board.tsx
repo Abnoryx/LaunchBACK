@@ -1,5 +1,5 @@
 "use client";
-import { useOptimistic, useState, useTransition } from "react";
+import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { MoreVertical, ChevronRight, ChevronDown } from "lucide-react";
 import { moveStage } from "@/app/(app)/leads/actions";
@@ -7,19 +7,27 @@ import { Menu, MenuTrigger, MenuContent, MenuItem, MenuLabel } from "@/component
 import { IconButton } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/misc";
 import { Badge } from "@/components/ui/chip";
-import { cn, compactNumber, timeAgo, relTime } from "@/lib/utils";
+import { cn, compactNumber, timeAgo, formatDate } from "@/lib/utils";
 import type { Stage } from "@/lib/types";
 
 export type Card = { id: string; name: string; handle: string | null; followers: number | null; lead_score: number | null; stage_id: string | null; stage_changed_at: string; next_due: string | null };
 const CAP = 60;
 
-export function Board({ stages, cards }: { stages: Stage[]; cards: Card[] }) {
+export function Board({ stages, cards, tz }: { stages: Stage[]; cards: Card[]; tz: string }) {
   const [optimistic, move] = useOptimistic(cards, (state, m: { id: string; stage: string }) => state.map((c) => (c.id === m.id ? { ...c, stage_id: m.stage, stage_changed_at: new Date().toISOString() } : c)));
   const [, start] = useTransition();
   const [drag, setDrag] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => Object.fromEntries(stages.filter((s) => s.kind === "lost").map((s) => [s.id, true])));
   const [error, setError] = useState<string | null>(null);
+  const row = useRef<HTMLDivElement>(null);
+  // phones show one column at a time: start at the first stage that has leads, not at empty ones
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 639px)").matches) return;
+    const first = stages.find((s) => cards.some((c) => c.stage_id === s.id));
+    const el = first && row.current?.querySelector<HTMLElement>(`[data-stage="${first.id}"]`);
+    if (el && row.current) row.current.scrollLeft = el.offsetLeft - row.current.offsetLeft - 16;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on first view
 
   const doMove = (id: string, stage: string) => {
     const card = optimistic.find((c) => c.id === id);
@@ -31,12 +39,12 @@ export function Board({ stages, cards }: { stages: Stage[]; cards: Card[] }) {
   return (
     <>
       {error && <p role="alert" className="mb-3 rounded-md bg-error-container px-3 py-2 text-on-error-container">{error}</p>}
-      <div className="-mx-4 flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" role="list" aria-label="Pipeline stages">
+      <div ref={row} className="-mx-4 flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" role="list" aria-label="Pipeline stages">
         {stages.map((s) => {
           const list = optimistic.filter((c) => c.stage_id === s.id);
           const isCollapsed = collapsed[s.id];
           return (
-            <section key={s.id} role="listitem" aria-label={`${s.name}, ${list.length} leads`}
+            <section key={s.id} data-stage={s.id} role="listitem" aria-label={`${s.name}, ${list.length} leads`}
               onDragOver={(e) => { if (drag) { e.preventDefault(); setOver(s.id); } }}
               onDragLeave={() => setOver((o) => (o === s.id ? null : o))}
               onDrop={(e) => { e.preventDefault(); if (drag) doMove(drag, s.id); setDrag(null); setOver(null); }}
@@ -61,7 +69,7 @@ export function Board({ stages, cards }: { stages: Stage[]; cards: Card[] }) {
                           {c.handle ? `@${c.handle}` : ""}{c.followers != null ? ` · ${compactNumber(c.followers)}` : ""}{c.lead_score != null ? ` · ${c.lead_score}` : ""}
                         </p>
                         <p className={cn("body-sm", c.next_due && new Date(c.next_due) < new Date() ? "font-semibold text-error" : "text-on-surface-variant")} suppressHydrationWarning>
-                          {c.next_due ? `Follow up ${new Date(c.next_due) < new Date() ? "overdue" : relTime(c.next_due)}` : `${timeAgo(c.stage_changed_at)} in stage`}
+                          {c.next_due ? `Follow up ${formatDate(c.next_due, tz)}${new Date(c.next_due) < new Date() ? " (overdue)" : ""}` : `${timeAgo(c.stage_changed_at)} in stage`}
                         </p>
                       </Link>
                       <Menu>

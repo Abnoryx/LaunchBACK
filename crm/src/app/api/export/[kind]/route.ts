@@ -1,3 +1,4 @@
+import { DEFAULT_TZ } from "@/lib/dates";
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { selectAll } from "@/lib/supabase/paging";
@@ -15,7 +16,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ kind: stri
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const { data: s } = await sb.from("settings").select("timezone").maybeSingle();
-  const tz = s?.timezone ?? "America/New_York";
+  const tz = s?.timezone ?? DEFAULT_TZ;
   const day = (iso: unknown) => (typeof iso === "string" ? new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date(iso)) : "");
 
   let csv: string;

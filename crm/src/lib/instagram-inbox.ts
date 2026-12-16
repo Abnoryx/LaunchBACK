@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { logActivity } from "./activity";
 import { pushLead } from "./airtable-sync";
-import { addDaysIso, zonedDayBounds } from "./dates";
+import { DEFAULT_TZ, addDaysIso, zonedDayBounds } from "./dates";
 import { igUsername, type IgEvent } from "./instagram";
 
 // Service-role code: every query filters by owner_id itself (HANDOVER: admin client rules).
@@ -87,7 +87,7 @@ type St = { dm_reply_stage_id: string | null; followup_days: number; timezone: s
 /** Same as Log DM: finish today's auto follow-ups, then schedule the next one if the stage asks for it. */
 async function followUpsAfterDm(db: SupabaseClient, owner: string, creatorId: string, stage: Stg | null, st: St) {
   const now = new Date();
-  const endToday = zonedDayBounds(now, st?.timezone ?? "America/New_York").end.toISOString();
+  const endToday = zonedDayBounds(now, st?.timezone ?? DEFAULT_TZ).end.toISOString();
   await db.from("tasks").update({ done_at: now.toISOString() }).eq("owner_id", owner).eq("creator_id", creatorId).eq("auto", true).is("done_at", null).lt("due_at", endToday);
   if (stage?.auto_followup) await scheduleFollowUp(db, owner, creatorId, stage.name, st?.followup_days ?? 3);
 }
