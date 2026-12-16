@@ -7,7 +7,7 @@ import { sendToMake } from "./make";
 type Row = { id: string; owner_id: string; type: string; title: string; detail: string | null; creator_id: string | null; amount_cents: number | null; created_at: string };
 
 /** Record an activity and, after the response, forward it to the owner's Make webhook (if one is set). */
-export async function logActivity(sb: SupabaseClient, a: { type: string; title: string; detail?: string | null; creator_id?: string | null; amount_cents?: number | null; owner_id?: string }, opts: { forward?: boolean } = {}) {
+export async function logActivity(sb: SupabaseClient, a: { type: string; title: string; detail?: string | null; creator_id?: string | null; amount_cents?: number | null; owner_id?: string; template_id?: string }, opts: { forward?: boolean } = {}) {
   const { data } = await sb.from("activities").insert(a).select("id, owner_id, type, title, detail, creator_id, amount_cents, created_at").single();
   if (!data || opts.forward === false) return;
   const job = () => forward(data as Row);

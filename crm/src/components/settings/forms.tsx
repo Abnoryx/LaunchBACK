@@ -2,14 +2,14 @@
 import { useActionState, useState, useTransition } from "react";
 import { ArrowDown, ArrowUp, Check, Copy, Pencil, Plus, Trash2, KeyRound } from "lucide-react";
 import { Button, IconButton, SubmitButton } from "@/components/ui/button";
-import { Field, Input, Select, FormError } from "@/components/ui/field";
+import { Field, Input, Select, Textarea, FormError } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { Dialog } from "@/components/ui/dialog";
 import { StageChip } from "@/components/ui/chip";
 import {
   saveSettings, saveStage, moveStage, deleteStage, addWhopEndpoint, saveWhopSecret, deleteWhopEndpoint,
   saveAirtable, removeAirtable, runAirtableImport, importCsv, type ImportResult,
-  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow,
+  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow, saveTemplate, archiveTemplate,
 } from "@/app/(app)/settings/actions";
 import type { ActionResult, Stage } from "@/lib/types";
 import type { Settings } from "@/lib/supabase/server";
@@ -102,6 +102,50 @@ export function StageList({ stages, counts }: { stages: Stage[]; counts: Record<
       </ol>
       <FormError message={err} />
       <div><StageDialog trigger={<Button variant="tonal" size="sm"><Plus className="size-4" />Add stage</Button>} /></div>
+    </div>
+  );
+}
+
+// ---------- openers ----------
+export type Opener = { id: string; name: string; audience: string | null; body: string; archived: boolean };
+function OpenerDialog({ t, trigger }: { t?: Opener; trigger: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [state, action, pending] = useActionState<ActionResult, FormData>(async (p, f) => { const r = await saveTemplate(p, f); if (r.ok) setOpen(false); return r; }, {});
+  const fe = state.fieldErrors ?? {};
+  return (
+    <Dialog open={open} onOpenChange={setOpen} title={t ? "Edit opener" : "Add opener"} trigger={trigger}>
+      <ActionForm action={action} pending={pending} className="flex flex-col gap-4">
+        {t && <input type="hidden" name="id" value={t.id} />}
+        <Field label="Name" error={fe.name}><Input name="name" defaultValue={t?.name} placeholder="e.g. Female fitness v2" aria-invalid={!!fe.name} /></Field>
+        <Field label="For (optional)" error={fe.audience} hint="Who it's written for, e.g. male, female, student"><Input name="audience" defaultValue={t?.audience ?? ""} aria-invalid={!!fe.audience} /></Field>
+        <Field label="Message" error={fe.body}><Textarea name="body" rows={5} defaultValue={t?.body ?? ""} aria-invalid={!!fe.body} /></Field>
+        <FormError message={state.error && !state.fieldErrors ? state.error : null} />
+        <div className="flex justify-end gap-2"><Button type="button" variant="text" onClick={() => setOpen(false)}>Cancel</Button><SubmitButton pendingText="Saving…">Save</SubmitButton></div>
+      </ActionForm>
+    </Dialog>
+  );
+}
+
+export function Openers({ list }: { list: Opener[] }) {
+  const [pending, start] = useTransition();
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <div className="flex flex-col gap-3">
+      {list.length === 0 && <p className="body-md text-on-surface-variant">No openers yet. Add the DMs you send first, then pick one when you log a DM to see which gets replies.</p>}
+      <ul className="flex flex-col">
+        {list.map((t) => (
+          <li key={t.id} className="flex flex-wrap items-center gap-2 border-b border-outline-variant/60 py-2 last:border-0">
+            <span className={t.archived ? "body-md text-on-surface-variant line-through" : "body-md"}>{t.name}</span>
+            {t.audience && <span className="body-sm text-on-surface-variant">· {t.audience}</span>}
+            <span className="ml-auto flex items-center gap-1">
+              <OpenerDialog t={t} trigger={<IconButton label={`Edit ${t.name}`}><Pencil className="size-4" /></IconButton>} />
+              <Button size="sm" variant="text" disabled={pending} onClick={() => start(async () => { const r = await archiveTemplate(t.id, !t.archived); setErr(r.error ?? null); })}>{t.archived ? "Use again" : "Retire"}</Button>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <FormError message={err} />
+      <div><OpenerDialog trigger={<Button variant="tonal" size="sm"><Plus className="size-4" />Add opener</Button>} /></div>
     </div>
   );
 }

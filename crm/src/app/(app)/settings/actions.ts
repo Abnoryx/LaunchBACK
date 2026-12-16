@@ -141,6 +141,34 @@ export async function deleteWhopEndpoint(id: string): Promise<ActionResult> {
   return { ok: true };
 }
 
+// ---------- DM openers ----------
+const templateSchema = z.object({
+  name: z.string({ error: "Name it" }).min(1, "Name it").max(60, "Keep it under 60 characters"),
+  audience: z.string().max(40, "Keep it under 40 characters").optional(),
+  body: z.string().max(2000, "Keep it under 2,000 characters").optional(),
+});
+
+export async function saveTemplate(_: unknown, form: FormData): Promise<ActionResult> {
+  const o = formObject(form);
+  const p = templateSchema.safeParse(o);
+  if (!p.success) return zodErrors(p.error);
+  const { sb } = await requireUser();
+  const row = { name: p.data.name, audience: p.data.audience ?? null, body: p.data.body ?? "" };
+  const res = o.id ? await sb.from("templates").update(row).eq("id", o.id).select("id") : await sb.from("templates").insert(row).select("id");
+  if (res.error) return res.error.code === "23505" ? { error: "Please fix the highlighted fields.", fieldErrors: { name: "You already have an opener with that name" } } : { error: res.error.message };
+  if (!res.data?.length) return { error: "That opener no longer exists." };
+  refresh();
+  return { ok: true };
+}
+
+export async function archiveTemplate(id: string, archived: boolean): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const { data } = await sb.from("templates").update({ archived }).eq("id", id).select("id");
+  if (!data?.length) return { error: "That opener no longer exists." };
+  refresh();
+  return { ok: true };
+}
+
 // ---------- Whop nightly check (read-only API key) ----------
 export async function saveWhopApiKey(_: unknown, form: FormData): Promise<ActionResult> {
   const id = String(form.get("id") ?? ""), key = String(form.get("api_key") ?? "").trim();

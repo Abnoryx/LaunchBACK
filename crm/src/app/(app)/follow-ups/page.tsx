@@ -9,11 +9,13 @@ import { TaskRow } from "@/components/tasks/task-row";
 import { zonedDayBounds, isoToLocalInput, addDaysIso } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/lib/types";
+import { GoneQuiet } from "@/components/followups/quiet";
 
 export const metadata: Metadata = { title: "Follow-ups" };
 
 export default async function FollowUps({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
-  const done = (await searchParams).view === "done";
+  const view = (await searchParams).view;
+  const done = view === "done", quiet = view === "quiet";
   const { sb, settings } = await requireUser();
   const tz = settings.timezone;
   const day = zonedDayBounds(new Date(), tz);
@@ -36,16 +38,15 @@ export default async function FollowUps({ searchParams }: { searchParams: Promis
   );
 
   return (
-    <div className="mx-auto max-w-[960px]">
-      <PageHeader title="Follow-ups" sub={done ? "Recently completed" : `${groups[0][1].length} overdue · ${groups[1]?.[1].length ?? 0} today`}
+    <div className={cn("mx-auto", quiet ? "max-w-[1400px]" : "max-w-[960px]")}>
+      <PageHeader title="Follow-ups" sub={quiet ? "Leads who haven't answered your last DM" : done ? "Recently completed" : `${groups[0][1].length} overdue · ${groups[1]?.[1].length ?? 0} today`}
         actions={<TaskDialog creators={cOpts} defaultDue={defaultDue} />} />
       <nav aria-label="Follow-up views" className="mb-4 flex gap-1 border-b border-outline-variant">
-        {[["", "To do"], ["done", "Done"]].map(([v, l]) => (
-          <Link key={v} href={v ? `/follow-ups?view=${v}` : "/follow-ups"} aria-current={(v === "done") === done ? "page" : undefined}
-            className={cn("state border-b-2 px-4 py-3 label-lg", (v === "done") === done ? "border-primary text-primary" : "border-transparent text-on-surface-variant")}>{l}</Link>
-        ))}
+        {[["", "To do"], ["done", "Done"], ["quiet", "Gone quiet"]].map(([v, l]) => { const on = v === (done ? "done" : quiet ? "quiet" : ""); return (
+          <Link key={v} href={v ? `/follow-ups?view=${v}` : "/follow-ups"} aria-current={on ? "page" : undefined}
+            className={cn("state whitespace-nowrap border-b-2 px-4 py-3 label-lg", on ? "border-primary text-primary" : "border-transparent text-on-surface-variant")}>{l}</Link>); })}
       </nav>
-      {list.length === 0 ? (
+      {quiet ? <GoneQuiet sb={sb} /> : list.length === 0 ? (
         done ? <EmptyState icon={<BellRing className="size-7" />} title="Nothing completed yet" body="Follow-ups you tick off show up here." />
           : <EmptyState icon={<PartyPopper className="size-7" />} title="All caught up" body="No follow-ups waiting. Moving a lead to Outreach Sent schedules one automatically." />
       ) : (

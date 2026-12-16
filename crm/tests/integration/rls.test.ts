@@ -5,7 +5,7 @@ import { admin, resetData } from "../e2e/helpers";
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL!, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const OTHER = { email: "intruder@launchback.test", password: "Intruder-" + Math.random().toString(36).slice(2) + "A1" };
 let owner = "", creator = "", otherId = "";
-const TABLES = ["settings", "stages", "creators", "deals", "sales", "creator_payments", "expenses", "tasks", "activities", "whop_endpoints", "webhook_events", "secrets", "creator_balances", "audit_log", "statements"];
+const TABLES = ["settings", "stages", "creators", "deals", "sales", "creator_payments", "expenses", "tasks", "activities", "whop_endpoints", "webhook_events", "secrets", "creator_balances", "audit_log", "statements", "templates"];
 
 beforeAll(async () => {
   owner = await resetData();

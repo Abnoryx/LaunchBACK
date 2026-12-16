@@ -107,15 +107,25 @@ export async function moveStage(creatorId: string, stageId: string): Promise<Act
 }
 
 /** Record a DM touch: sets last contacted, completes due auto follow-ups, schedules the next one. */
-export async function logDm(creatorId: string, note?: string): Promise<ActionResult> {
+export async function logDm(creatorId: string, note?: string, opts: { replied?: boolean; templateId?: string | null } = {}): Promise<ActionResult> {
   const { sb, settings } = await requireUser();
   const now = new Date();
+  if (opts.replied) {
+    // their reply: goes on the timeline and ends "gone quiet"; it isn't a contact you made, so nothing else changes
+    const { data: c } = await sb.from("creators").select("name").eq("id", creatorId).maybeSingle();
+    if (!c) return { error: "This lead no longer exists. It may have been deleted in another tab." };
+    await logActivity(sb, { type: "dm.received", title: "Reply received", detail: note ? `${c.name} · ${note.slice(0, 140)}` : c.name, creator_id: creatorId });
+    revalidatePath("/", "layout");
+    return { ok: true };
+  }
+  const templateId = opts.templateId && /^[0-9a-f-]{36}$/i.test(opts.templateId)
+    ? (await sb.from("templates").select("id").eq("id", opts.templateId).maybeSingle()).data?.id ?? null : null; // a deleted or foreign opener is dropped, the DM still logs
   const { data: c, error } = await sb.from("creators").update({ last_contacted_at: now.toISOString() }).eq("id", creatorId).select("name, stage_id").maybeSingle();
   if (error) return { error: error.message };
   if (!c) return { error: "This lead no longer exists. It may have been deleted in another tab." };
   const endToday = zonedDayBounds(now, settings.timezone).end.toISOString();
   await sb.from("tasks").update({ done_at: now.toISOString() }).eq("creator_id", creatorId).eq("auto", true).is("done_at", null).lt("due_at", endToday);
-  await logActivity(sb, { type: "dm.sent", title: "DM sent", detail: note ? `${c.name} · ${note.slice(0, 140)}` : c.name, creator_id: creatorId });
+  await logActivity(sb, { type: "dm.sent", title: "DM sent", detail: note ? `${c.name} · ${note.slice(0, 140)}` : c.name, creator_id: creatorId, ...(templateId ? { template_id: templateId } : {}) });
   if (c.stage_id) await applyStageRules(creatorId, c.stage_id);
   await pushLead(creatorId, ["last_contacted_at"]);
   revalidatePath("/", "layout");

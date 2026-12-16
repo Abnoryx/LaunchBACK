@@ -38,6 +38,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     sb.from("creator_payments").select("amount_cents").eq("creator_id", id).is("deal_id", null),
   ]);
   if (!c) notFound();
+  const { data: openers } = await sb.from("templates").select("id, name").eq("archived", false).order("name");
   const { data: recent } = await sb.from("sales").select("deal_id, occurred_at, share_cents, status").eq("creator_id", id).not("deal_id", "is", null)
     .gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).limit(5000);
   const today = localDay(new Date(), settings.timezone);
@@ -63,7 +64,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <LogDmButton creatorId={c.id} />
+              <LogDmButton creatorId={c.id} openers={openers ?? []} />
               <TaskDialog creatorId={c.id} defaultDue={defaultDue} compact />
               <CreatorDialog stages={stages} creator={c} />
               {c.profile_url && <a href={c.profile_url} target="_blank" rel="noopener noreferrer" className="state inline-flex h-9 items-center gap-2 rounded-full border border-outline px-4 label-lg text-primary"><ExternalLink className="size-4" />Profile</a>}
