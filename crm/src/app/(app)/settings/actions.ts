@@ -319,6 +319,21 @@ export async function newMakeKey(): Promise<ActionResult & { key?: string }> {
   return { ok: true, key };
 }
 
+export async function newMcpKey(): Promise<ActionResult & { key?: string }> {
+  const { user } = await requireUser();
+  const key = `lbk_mcp_${randomBytes(24).toString("base64url")}`;
+  await setSecret(user.id, "mcp", key);
+  refresh();
+  return { ok: true, key };
+}
+
+export async function removeMcpKey(): Promise<ActionResult> {
+  const { user } = await requireUser();
+  await deleteSecret(user.id, "mcp");
+  refresh();
+  return { ok: true };
+}
+
 export async function removeMakeKey(): Promise<ActionResult> {
   const { user } = await requireUser();
   await deleteSecret(user.id, "make_in");

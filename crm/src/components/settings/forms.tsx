@@ -9,7 +9,7 @@ import { StageChip } from "@/components/ui/chip";
 import {
   saveSettings, saveStage, moveStage, deleteStage, addWhopEndpoint, saveWhopSecret, deleteWhopEndpoint,
   saveAirtable, removeAirtable, runAirtableImport, importCsv, type ImportResult,
-  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow, saveTemplate, archiveTemplate, savePlans,
+  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow, saveTemplate, archiveTemplate, savePlans, newMcpKey, removeMcpKey,
   saveInstagram, newIgVerifyToken, removeInstagram, saveDmReplyStage,
 } from "@/app/(app)/settings/actions";
 import type { ActionResult, Stage } from "@/lib/types";
@@ -369,6 +369,28 @@ export function MakeIn({ hint, url }: { hint?: string; url: string }) {
         {hint && <Button variant="text" size="sm" className="text-error" disabled={busy} onClick={() => start(async () => { await removeMakeKey(); setKey(null); })}>Turn off</Button>}
       </div>
       <p className="body-sm text-on-surface-variant">In Make, add an HTTP &quot;Make a request&quot; step: POST to the address above, header <code>x-launchback-key</code> = your key, JSON body with the same field names as your Airtable table (Creator Name, Handle, Followers, Lead Stage…). Leads are matched like the import, so nothing is duplicated.</p>
+    </div>
+  );
+}
+
+// ---------- Claude (MCP) ----------
+export function McpKey({ hint, url }: { hint?: string; url: string }) {
+  const [busy, start] = useTransition();
+  const [key, setKey] = useState<string | null>(null);
+  return (
+    <div className="flex flex-col gap-3">
+      <CopyUrl url={url} />
+      {key ? (
+        <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container">
+          <p className="body-md font-semibold">Your key. Copy it now, it won&apos;t be shown again.</p>
+          <CopyUrl url={key} />
+        </div>
+      ) : hint ? <p className="flex items-center gap-2 body-md"><KeyRound className="size-4 text-primary" />Key set <span className="font-mono text-on-surface-variant">{hint}</span></p> : null}
+      <div className="flex flex-wrap gap-2">
+        <Button variant="tonal" size="sm" disabled={busy} onClick={() => start(async () => { const r = await newMcpKey(); setKey(r.key ?? null); })}>{hint ? "Make a new key" : "Create key"}</Button>
+        {hint && <Button variant="text" size="sm" className="text-error" disabled={busy} onClick={() => start(async () => { await removeMcpKey(); setKey(null); })}>Turn off</Button>}
+      </div>
+      <p className="body-sm text-on-surface-variant">In Claude, add a custom connector with the address above and send the key as <code>Authorization: Bearer &lt;key&gt;</code>. Claude can then read your leads, deals and money, and add follow-ups or notes after you confirm. It can&apos;t move stages, delete or send anything.</p>
     </div>
   );
 }

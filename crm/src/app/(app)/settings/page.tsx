@@ -8,13 +8,13 @@ import { PageHeader } from "@/components/ui/misc";
 import { Card, CardHeader } from "@/components/ui/card";
 import { InstallApp } from "@/components/pwa/install";
 import { AiKeyForm, ModelPicker } from "@/components/ai/ai-settings";
-import { BusinessForm, PasswordForm, StageList, Openers, type Opener, PlansForm, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, InstagramSettings, type EndpointRow } from "@/components/settings/forms";
+import { BusinessForm, PasswordForm, StageList, Openers, type Opener, PlansForm, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, McpKey, InstagramSettings, type EndpointRow } from "@/components/settings/forms";
 import type { Stage } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Settings" };
 export const maxDuration = 60; // the Airtable import can take a while on big bases
 
-const SECTIONS = [["business", "Business"], ["account", "Account"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["openers", "DM openers"], ["launch", "Launch plan"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["instagram", "Instagram"], ["import", "Import"]] as const;
+const SECTIONS = [["business", "Business"], ["account", "Account"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["openers", "DM openers"], ["launch", "Launch plan"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["mcp", "Claude (MCP)"], ["instagram", "Instagram"], ["import", "Import"]] as const;
 
 export default async function SettingsPage() {
   const { sb, user, settings } = await requireUser();
@@ -113,6 +113,11 @@ export default async function SettingsPage() {
           <InstagramSettings hints={{ secret: hints.ig_app_secret, verify: hints.ig_verify_token, token: hints.ig_access_token }} url={`${base}/api/webhooks/instagram/${user.id}`}
             stages={(stages ?? []) as Stage[]} replyStage={settings.dm_reply_stage_id} />
         </div>
+      </Card>
+
+      <Card id="mcp" className="scroll-mt-20">
+        <CardHeader title="Claude (MCP)" sub="Let Claude use launchback as a connector, with a key only you hold." />
+        <div className="px-5 pb-5"><McpKey hint={hints.mcp} url={`${base}/api/mcp/${user.id}`} /></div>
       </Card>
 
       <Card id="import" className="scroll-mt-20">
