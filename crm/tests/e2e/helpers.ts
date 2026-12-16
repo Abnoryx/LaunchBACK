@@ -9,7 +9,7 @@ const DEFAULT_STAGES = [["Manual Check", "open", false], ["Lead Found", "open", 
 /** Wipe the owner's business data (resets settings and stages to defaults) so each spec starts clean. */
 export async function resetData() {
   const id = await ownerId(); const a = admin();
-  for (const t of ["automation_runs", "automations", "statements", "templates", "messages", "conversations", "ai_messages", "ai_threads", "activities", "tasks", "refunds", "sales", "creator_payments", "expenses", "whop_endpoints", "deals", "creators", "webhook_events", "secrets"])
+  for (const t of ["form_responses", "forms", "automation_runs", "automations", "statements", "templates", "messages", "conversations", "ai_messages", "ai_threads", "activities", "tasks", "refunds", "sales", "creator_payments", "expenses", "whop_endpoints", "deals", "creators", "webhook_events", "secrets"])
     await a.from(t).delete().eq("owner_id", id);
   await a.from("settings").update({ currency: "USD", timezone: "America/New_York", default_share_pct: 25, followup_days: 3, business_name: "Shadow Op", airtable_base_id: null, airtable_cursor: null, airtable_sync_claimed_at: null, airtable_full_at: null, dm_reply_stage_id: null }).eq("owner_id", id);
   // put the default stages back exactly (settings tests add, rename, move and delete them)
