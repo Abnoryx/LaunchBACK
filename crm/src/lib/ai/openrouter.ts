@@ -3,6 +3,7 @@ import "server-only";
 export const OPENROUTER = () => process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1";
 export type ChatMsg =
   | { role: "system" | "user"; content: string }
+  | { role: "user"; content: ({ type: "text"; text: string } | { type: "image_url"; image_url: { url: string } })[] }
   | { role: "assistant"; content: string | null; tool_calls?: ToolCall[] }
   | { role: "tool"; tool_call_id: string; content: string };
 export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };

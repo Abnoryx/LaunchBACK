@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/supabase/server";
 import { Sidebar, BottomBar } from "@/components/shell/sidebar";
 import { zonedDayBounds } from "@/lib/dates";
+import { RegisterSw } from "@/components/pwa/register-sw";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { sb, user, settings } = await requireUser();
@@ -18,6 +19,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar business={settings.business_name} email={user.email ?? ""} counts={counts} />
       <main className="min-w-0 flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pb-10">{children}</main>
       <BottomBar counts={counts} />
+      <RegisterSw />
     </div>
   );
 }

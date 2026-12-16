@@ -28,6 +28,9 @@ createServer(async (req, res) => {
   if (req.headers.authorization === BROKE) return send(402, { error: { message: "Insufficient credits" } });
   if (req.headers.authorization !== VALID) return send(401, { error: { message: "No auth credentials found" } });
   const msgs = body.messages, lastUser = msgs.map((m) => m.role).lastIndexOf("user");
+  // a DM screenshot (image part): answer like a vision model reading it
+  if (Array.isArray(msgs[lastUser]?.content) && msgs[lastUser].content.some((p) => p.type === "image_url"))
+    return send(200, { choices: [{ message: { role: "assistant", content: '```json\n{"handle":"mock_reader","name":"Mock Reader","last_from":"them","summary":"Asked how much the course would cost","interest":"interested","follow_up_days":2}\n```' } }] });
   const toolMsgs = msgs.slice(lastUser + 1).filter((m) => m.role === "tool");
   if (!toolMsgs.length && body.tools?.length) {
     const [name, args] = pickTool(msgs[lastUser].content);
