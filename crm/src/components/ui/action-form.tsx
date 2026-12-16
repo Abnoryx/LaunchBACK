@@ -8,19 +8,23 @@ export function ActionForm({ action, pending = false, children, ...p }: Omit<Rea
   // submit here too and let the next one through only once this one has finished.
   const busy = useRef(false);
   const seenPending = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (pending) seenPending.current = true;
-    else if (seenPending.current) { busy.current = false; seenPending.current = false; }
+    else if (seenPending.current) {
+      busy.current = false; seenPending.current = false;
+      // the save answered: show its errors (fresh or the same as before) again
+      formRef.current?.querySelectorAll("[data-edited]").forEach((l) => l.removeAttribute("data-edited"));
+    }
   }, [pending]);
   return (
     <PendingCtx.Provider value={pending}>
-      <form {...p} noValidate aria-busy={pending} onInput={(e) => {
+      <form {...p} ref={formRef} noValidate aria-busy={pending} onInput={(e) => {
         // an error stops showing once you change that field (globals.css hides it under data-edited)
         (e.target as HTMLElement).closest("label")?.setAttribute("data-edited", "");
         p.onInput?.(e);
       }} onSubmit={(e) => {
         e.preventDefault();
-        e.currentTarget.querySelectorAll("[data-edited]").forEach((l) => l.removeAttribute("data-edited"));
         if (pending || busy.current) return;
         busy.current = true;
         // safety net: never stay locked if a pending render was somehow missed
