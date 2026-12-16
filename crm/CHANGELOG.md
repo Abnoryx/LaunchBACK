@@ -2,7 +2,15 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
-## 2026-12-16 — Airtable two-way sync
+## 2026-12-16 — Instagram DM inbox (Conversations)
+- New **Conversations** screen (sidebar, unread count): every Instagram DM thread, the messages, a link to the lead, and a reply box. A **Messages** card on the lead page shows the latest DMs.
+- DMs arrive by Meta webhook at `/api/webhooks/instagram/{ownerId}` (GET verify token, POST checked with `X-Hub-Signature-256` HMAC of the app secret, idempotent on the message id). A thread links to a lead by Instagram PK, then by handle (username looked up with the access token); unlinked threads link later once the lead exists.
+- DMs update the CRM: each incoming DM logs "DM received" on the lead and sets Last contacted (also written to Airtable). DMs you send from the Instagram app arrive as echoes, log "DM sent from Instagram" and work like Log DM (today's auto follow-up done, the next one scheduled). Optional: move the lead to a chosen stage when they reply (Settings > Instagram, off by default; only forward, only open stages).
+- Replies go through the Graph API (`POST /me/messages`) and only inside Instagram's 24-hour window after their last message; outside it the reply box is replaced by a clear note. A reply counts as Log DM (follow-ups rescheduled).
+- Settings > Instagram: callback URL, verify token (shown once), app secret and access token (token checked with Instagram on save); only the last 4 characters are ever shown.
+- Migration `20261216000300_instagram_dms.sql`: `conversations`, `messages` (RLS, same-owner triggers), `settings.dm_reply_stage_id`.
+- Tests: `lib/instagram.test.ts` (signature, 24h window, payload parsing), integration `instagram-webhook.test.ts` and `instagram-send.test.ts`, e2e `instagram.spec.ts`; mock Graph API `tests/mock-instagram.mjs` (port 4012).
+
 - Leads always match Airtable: fields and stage come from Airtable (blanks too); new Airtable stage names become pipeline stages.
 - Pull: changed records on every lead screen load (at most once a minute, never blocks over 8s), full sync daily at 09:17 UTC and with Settings > Sync now. A full sync removes leads deleted in Airtable, except leads with deals, sales or payments (kept, with a warning).
 - Push: new leads, edits, stage moves, Log DM and deletes in launchback are written to Airtable. Fields a table doesn't have or can't take (formulas) are dropped automatically. Failures show in Live activity as "Airtable not updated".

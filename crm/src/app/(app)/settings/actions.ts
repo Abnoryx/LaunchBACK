@@ -11,6 +11,7 @@ import { parseCsv } from "@/lib/csv";
 import { AIRTABLE_TABLES, mapRecord, type MappedCreator, type SourceTable } from "@/lib/airtable";
 import { importCreators, AirtableError, type ImportSummary } from "@/lib/import";
 import { syncAirtable } from "@/lib/airtable-sync";
+import { igMe } from "@/lib/instagram";
 import type { ActionResult } from "@/lib/types";
 
 const refresh = () => revalidatePath("/", "layout");
@@ -244,6 +245,55 @@ export async function newMakeKey(): Promise<ActionResult & { key?: string }> {
 export async function removeMakeKey(): Promise<ActionResult> {
   const { user } = await requireUser();
   await deleteSecret(user.id, "make_in");
+  refresh();
+  return { ok: true };
+}
+
+// ---------- Instagram DMs ----------
+/** App secret (signs webhooks) and/or access token (reads names, sends replies). The token is checked with Instagram first. */
+export async function saveInstagram(_: unknown, form: FormData): Promise<ActionResult> {
+  const secret = String(form.get("app_secret") ?? "").trim(), token = String(form.get("access_token") ?? "").trim();
+  if (!secret && !token) return { error: "Paste the app secret, the access token, or both." };
+  if (secret && !/^[A-Za-z0-9]{16,128}$/.test(secret)) return { error: "That doesn't look like an app secret.", fieldErrors: { app_secret: "Meta app → App settings → Basic → App secret" } };
+  if (token && !/^\S{20,}$/.test(token)) return { error: "That doesn't look like an access token.", fieldErrors: { access_token: "Meta app → Instagram → API setup → Generate token" } };
+  const { user } = await requireUser();
+  if (token) {
+    const me = await igMe(token);
+    if (!me.ok) return { error: `Instagram didn't accept that token: ${me.error}`, fieldErrors: { access_token: "Generate a new token and paste it again" } };
+  }
+  if (secret) await setSecret(user.id, "ig_app_secret", secret);
+  if (token) await setSecret(user.id, "ig_access_token", token);
+  refresh();
+  return { ok: true };
+}
+
+/** New verify token to paste into Meta's webhook setup. Returned once; only its last 4 characters are shown after. */
+export async function newIgVerifyToken(): Promise<ActionResult & { key?: string }> {
+  const { user } = await requireUser();
+  const key = `lbv_${randomBytes(18).toString("base64url")}`;
+  await setSecret(user.id, "ig_verify_token", key);
+  refresh();
+  return { ok: true, key };
+}
+
+export async function removeInstagram(): Promise<ActionResult> {
+  const { user } = await requireUser();
+  for (const n of ["ig_app_secret", "ig_verify_token", "ig_access_token"] as const) await deleteSecret(user.id, n);
+  refresh();
+  return { ok: true };
+}
+
+/** Stage a lead moves to when they reply by DM. Empty = don't move (default). Only forward, only open stages. */
+export async function saveDmReplyStage(_: unknown, form: FormData): Promise<ActionResult> {
+  const id = String(form.get("stage_id") ?? "").trim();
+  const { sb, user } = await requireUser();
+  if (id) {
+    const { data: st } = await sb.from("stages").select("kind").eq("id", id).maybeSingle(); // RLS: only your own
+    if (!st) return { error: "That stage no longer exists." };
+    if (st.kind !== "open") return { error: "Pick an open stage. Replies never close or lose a lead." };
+  }
+  const { error } = await sb.from("settings").update({ dm_reply_stage_id: id || null }).eq("owner_id", user.id);
+  if (error) return { error: error.message };
   refresh();
   return { ok: true };
 }

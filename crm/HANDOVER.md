@@ -11,7 +11,7 @@ Internal CRM for Shadow Op (finds Instagram creators, closes them by DM, builds 
 Next.js 15 App Router + React 19 server actions, TypeScript, Tailwind v4, zod v4, Supabase (Postgres + Auth), Vitest, Playwright.
 ```
 src/app/(app)/<screen>/page.tsx      screens (dashboard = (app)/page.tsx), actions.ts = server actions
-src/app/api/                         activity feed, export/[kind], webhooks/whop/[id], hooks/make/[owner], cron/airtable
+src/app/api/                         activity feed, export/[kind], webhooks/whop/[id], webhooks/instagram/[owner], hooks/make/[owner], cron/airtable
 src/app/login, middleware.ts         auth; PUBLIC list in middleware = routes reachable signed out
 src/components/ui/                   M3 primitives (Button, Field, Dialog, Card, ActionForm…)
 src/components/<feature>/            feature components
@@ -69,12 +69,13 @@ See `CHECKLIST.md` §1 for setup (Docker, `npx supabase start`, `.env.local`, `n
 - Every round: add a CHANGELOG entry; update SPEC if behaviour changes.
 
 ## Known gaps
-- Not built yet: audit log, MCP server for Ask AI, creator portal, team roles, and Phase 3 (Instagram DMs, SMS, calls…), which need paid accounts and owner approval.
+- Not built yet: audit log, MCP server for Ask AI, creator portal, team roles, and the rest of Phase 3 (SMS, calls…), which need paid accounts and owner approval.
+- Instagram DMs (built 2026-12-16, tested against `tests/mock-instagram.mjs` only): no access-token refresh yet (Instagram long-lived tokens last 60 days: paste a new one in Settings), no 7-day human-agent tag (needs Meta app review), no attachments (shown as "[attachment]"). Meta webhooks get 401 while Vercel login protection is on.
 - Lint warnings that were already there: unused `_o`/`_a` in `lib/ai/tools.ts`, `cur` in payments page.
 
 ## Deploy
 - Live: https://launchback-crm.vercel.app (Vercel project `launchback-crm`, root `crm/`, auto-deploys from `main`; Vercel login protection on). The `launchback` Vercel project is the website (`site/`): don't touch.
-- DB: hosted Supabase (project in ap-northeast-2), migrations applied through `20261216000200`; sign-ups disabled. New migrations: apply them on the hosted project too.
+- DB: hosted Supabase (project in ap-northeast-2), migrations applied through `20261216000200` (`20261216000300_instagram_dms.sql` still to apply); sign-ups disabled. New migrations: apply them on the hosted project too.
 - Airtable is the source of truth for leads (two-way sync, see SPEC Integrations).
 
 ## Fixed since the check

@@ -10,6 +10,7 @@ import {
   saveSettings, saveStage, moveStage, deleteStage, addWhopEndpoint, saveWhopSecret, deleteWhopEndpoint,
   saveAirtable, removeAirtable, runAirtableImport, importCsv, type ImportResult,
   saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey,
+  saveInstagram, newIgVerifyToken, removeInstagram, saveDmReplyStage,
 } from "@/app/(app)/settings/actions";
 import type { ActionResult, Stage } from "@/lib/types";
 import type { Settings } from "@/lib/supabase/server";
@@ -94,7 +95,7 @@ function CopyUrl({ url }: { url: string }) {
   return (
     <span className="flex min-w-0 items-center gap-1">
       <code className="min-w-0 flex-1 truncate rounded-sm bg-surface-highest px-2 py-1 font-mono text-xs">{url}</code>
-      <IconButton label={url.startsWith("lbk_") ? "Copy key" : "Copy webhook URL"} onClick={() => { navigator.clipboard?.writeText(url).then(() => setDone(true), () => setDone(false)); }}>{done ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}</IconButton>
+      <IconButton label={url.startsWith("lbk_") ? "Copy key" : url.startsWith("lbv_") ? "Copy verify token" : "Copy webhook URL"} onClick={() => { navigator.clipboard?.writeText(url).then(() => setDone(true), () => setDone(false)); }}>{done ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}</IconButton>
     </span>
   );
 }
@@ -256,6 +257,65 @@ export function MakeIn({ hint, url }: { hint?: string; url: string }) {
         {hint && <Button variant="text" size="sm" className="text-error" disabled={busy} onClick={() => start(async () => { await removeMakeKey(); setKey(null); })}>Turn off</Button>}
       </div>
       <p className="body-sm text-on-surface-variant">In Make, add an HTTP &quot;Make a request&quot; step: POST to the address above, header <code>x-launchback-key</code> = your key, JSON body with the same field names as your Airtable table (Creator Name, Handle, Followers, Lead Stage…). Leads are matched like the import, so nothing is duplicated.</p>
+    </div>
+  );
+}
+
+// ---------- Instagram DMs ----------
+export function InstagramSettings({ hints, url, stages, replyStage }: { hints: { secret?: string; verify?: string; token?: string }; url: string; stages: Stage[]; replyStage: string | null }) {
+  const [state, action, pending] = useActionState<ActionResult, FormData>(saveInstagram, {});
+  const [stageState, stageAction, stagePending] = useActionState<ActionResult, FormData>(saveDmReplyStage, {});
+  const [busy, start] = useTransition();
+  const [key, setKey] = useState<string | null>(null);
+  const set = (label: string, hint?: string) => <li className="flex items-center gap-2 body-md"><KeyRound className={hint ? "size-4 text-primary" : "size-4 text-on-surface-variant/50"} />{label}{hint ? <span className="font-mono text-on-surface-variant">{hint}</span> : <span className="text-on-surface-variant">not set</span>}</li>;
+  return (
+    <div className="flex flex-col gap-4">
+      <ol className="body-sm list-decimal pl-5 text-on-surface-variant">
+        <li>In your Meta app: Instagram → API setup with Instagram login. Your Instagram must be a Business or Creator account.</li>
+        <li>Create a verify token below. In Meta&apos;s webhook setup, paste the callback URL and that token, then subscribe to <code>messages</code>.</li>
+        <li>Paste the app secret and a generated access token here and save.</li>
+      </ol>
+      <section aria-label="Webhook" className="flex flex-col gap-2">
+        <h3 className="label-lg">Callback URL</h3>
+        <CopyUrl url={url} />
+        {key && (
+          <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container">
+            <p className="body-md font-semibold">Your verify token. Copy it now, it won&apos;t be shown again.</p>
+            <CopyUrl url={key} />
+          </div>
+        )}
+        <div><Button variant="tonal" size="sm" disabled={busy} onClick={() => start(async () => { const r = await newIgVerifyToken(); setKey(r.key ?? null); })}>{hints.verify ? "Make a new verify token" : "Create verify token"}</Button></div>
+      </section>
+      <ul aria-label="Instagram keys" className="flex flex-col gap-1">{set("Verify token", hints.verify)}{set("App secret", hints.secret)}{set("Access token", hints.token)}</ul>
+      <Saved show={state.ok} />
+      <FormError message={state.error} />
+      <ActionForm key={state.ok ? "ok" : "edit"} action={action} pending={pending} className="flex flex-col gap-3">
+        <Field label={hints.secret ? "Replace app secret" : "App secret"} error={state.fieldErrors?.app_secret}>
+          <Input name="app_secret" type="password" autoComplete="off" aria-invalid={!!state.fieldErrors?.app_secret} />
+        </Field>
+        <Field label={hints.token ? "Replace access token" : "Access token"} error={state.fieldErrors?.access_token}>
+          <Input name="access_token" type="password" autoComplete="off" aria-invalid={!!state.fieldErrors?.access_token} />
+        </Field>
+        <div className="flex flex-wrap gap-2">
+          <SubmitButton variant="tonal" pendingText="Checking…">Save Instagram keys</SubmitButton>
+          {(hints.secret || hints.token || hints.verify) && <Button type="button" variant="text" className="text-error" disabled={busy} onClick={() => start(async () => { await removeInstagram(); setKey(null); })}>Disconnect</Button>}
+        </div>
+      </ActionForm>
+      <section aria-label="When a lead replies" className="flex flex-col gap-2 border-t border-outline-variant pt-4">
+        <h3 className="label-lg">When a lead replies</h3>
+        <p className="body-sm text-on-surface-variant">Every DM logs on the lead and updates Last contacted. You can also move the lead forward when they reply.</p>
+        <Saved show={stageState.ok} />
+        <FormError message={stageState.error} />
+        <ActionForm action={stageAction} pending={stagePending} className="flex flex-col gap-2 sm:flex-row sm:items-end">
+          <Field label="Move them to" className="flex-1">
+            <Select name="stage_id" defaultValue={replyStage ?? ""}>
+              <option value="">Don&apos;t move them</option>
+              {stages.filter((s) => s.kind === "open").map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </Select>
+          </Field>
+          <SubmitButton variant="tonal" pendingText="Saving…">Save</SubmitButton>
+        </ActionForm>
+      </section>
     </div>
   );
 }

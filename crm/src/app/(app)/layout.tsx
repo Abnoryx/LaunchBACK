@@ -4,15 +4,16 @@ import { zonedDayBounds } from "@/lib/dates";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { sb, user, settings } = await requireUser();
-  const [{ data: openStages }, { count: due }] = await Promise.all([
+  const [{ data: openStages }, { count: due }, { count: unread }] = await Promise.all([
     sb.from("stages").select("id").eq("kind", "open"),
     sb.from("tasks").select("id", { count: "exact", head: true }).is("done_at", null).lte("due_at", endOfTodayIso(settings.timezone)),
+    sb.from("conversations").select("id", { count: "exact", head: true }).eq("unread", true),
   ]);
   const ids = (openStages ?? []).map((s) => s.id);
   const { count: leads } = ids.length
     ? await sb.from("creators").select("id", { count: "exact", head: true }).in("stage_id", ids)
     : { count: 0 };
-  const counts = { leads: leads ?? 0, due: due ?? 0 };
+  const counts = { leads: leads ?? 0, due: due ?? 0, unread: unread ?? 0 };
   return (
     <div className="flex min-h-dvh">
       <Sidebar business={settings.business_name} email={user.email ?? ""} counts={counts} />

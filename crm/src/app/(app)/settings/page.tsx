@@ -7,13 +7,13 @@ import { PageHeader } from "@/components/ui/misc";
 import { Card, CardHeader } from "@/components/ui/card";
 import { InstallApp } from "@/components/pwa/install";
 import { AiKeyForm, ModelPicker } from "@/components/ai/ai-settings";
-import { BusinessForm, StageList, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, type EndpointRow } from "@/components/settings/forms";
+import { BusinessForm, StageList, WhopEndpoints, AirtableForm, CsvImport, MakeOut, MakeIn, InstagramSettings, type EndpointRow } from "@/components/settings/forms";
 import type { Stage } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Settings" };
 export const maxDuration = 60; // the Airtable import can take a while on big bases
 
-const SECTIONS = [["business", "Business"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["import", "Import"]] as const;
+const SECTIONS = [["business", "Business"], ["app", "Phone app"], ["stages", "Pipeline stages"], ["ai", "AI"], ["whop", "Whop"], ["make", "Make.com"], ["instagram", "Instagram"], ["import", "Import"]] as const;
 
 export default async function SettingsPage() {
   const { sb, user, settings } = await requireUser();
@@ -86,6 +86,14 @@ export default async function SettingsPage() {
             <h3 className="label-lg">Add leads from Make</h3>
             <MakeIn hint={hints.make_in} url={`${base}/api/hooks/make/${user.id}`} />
           </section>
+        </div>
+      </Card>
+
+      <Card id="instagram" className="scroll-mt-20">
+        <CardHeader title="Instagram DMs" sub="DMs to your Instagram show up in Conversations and update the lead. A parent may need to own the Meta developer app." />
+        <div className="px-5 pb-5">
+          <InstagramSettings hints={{ secret: hints.ig_app_secret, verify: hints.ig_verify_token, token: hints.ig_access_token }} url={`${base}/api/webhooks/instagram/${user.id}`}
+            stages={(stages ?? []) as Stage[]} replyStage={settings.dm_reply_stage_id} />
         </div>
       </Card>
 
