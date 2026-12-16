@@ -11,9 +11,11 @@ import { cn, formatDate } from "@/lib/utils";
 import { localDay } from "@/lib/dashboard";
 import { selectAll } from "@/lib/supabase/paging";
 import { profitRows } from "@/lib/profit";
+import { lastMonth, monthLabel, statementDm } from "@/lib/statements";
+import { FreezeButton, StatusPicker, CopyDm } from "@/components/payments/statements";
 
 export const metadata: Metadata = { title: "Payments" };
-const TABS = [["owed", "Owed to you"], ["sales", "Creator sales"], ["received", "Received"], ["expenses", "Expenses"], ["profit", "Profit"]] as const;
+const TABS = [["owed", "Owed to you"], ["sales", "Creator sales"], ["received", "Received"], ["expenses", "Expenses"], ["profit", "Profit"], ["statements", "Statements"]] as const;
 type Tab = (typeof TABS)[number][0];
 const STATUS: Record<string, { label: string; tone: "good" | "warn" | "error" | "neutral" }> = {
   paid: { label: "Paid", tone: "good" }, partially_refunded: { label: "Part refund", tone: "warn" }, refunded: { label: "Refunded", tone: "neutral" }, disputed: { label: "Disputed · on hold", tone: "error" },
@@ -44,7 +46,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-[1400px]">
       <PageHeader title="Payments" sub="Your share is calculated on each sale's net (after fees, tax and refunds). Closer and % payouts are tracked as expenses and never reduce it."
-        actions={<><ExportLink kind={tab === "owed" || tab === "profit" ? "sales" : tab} label={tab === "owed" || tab === "profit" ? "Export sales" : "Export CSV"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} today={todayLocal} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} today={todayLocal} /> : <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} />}</>} />
+        actions={<><ExportLink kind={tab === "sales" || tab === "received" || tab === "expenses" ? tab : "sales"} label={tab === "sales" || tab === "received" || tab === "expenses" ? "Export CSV" : "Export sales"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} today={todayLocal} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} today={todayLocal} /> : <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} />}</>} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["Earned", t.earned], ["Received", t.received], ["Owed now", t.owed], ["On hold (disputes)", t.hold]].map(([l, v]) => (
@@ -98,6 +100,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       {tab === "received" && <Received sb={sb} cur={cur} tz={tz} cName={cName} />}
       {tab === "expenses" && <Expenses sb={sb} cur={cur} tz={tz} cName={cName} />}
       {tab === "profit" && <Profit sb={sb} cur={cur} cName={cName} balances={bal ?? []} />}
+      {tab === "statements" && <Statements sb={sb} cur={cur} cName={cName} tz={tz} />}
     </div>
   );
 }
@@ -240,5 +243,37 @@ async function Profit({ sb, cur, cName, balances }: { sb: Awaited<ReturnType<typ
         </table>
       </Card>
     </>
+  );
+}
+
+async function Statements({ sb, cur, cName, tz }: { sb: Awaited<ReturnType<typeof requireUser>>["sb"]; cur: string; cName: Map<string, string>; tz: string }) {
+  const [{ data }, { data: deals }] = await Promise.all([
+    sb.from("statements").select("*").order("period", { ascending: false }).order("closing_cents", { ascending: false }).limit(500),
+    sb.from("deals").select("creator_id, share_pct").neq("status", "ended"),
+  ]);
+  const pctOf = (id: string) => [...new Set((deals ?? []).filter((d) => d.creator_id === id).map((d) => `${Number(d.share_pct)}%`))].join(" / ");
+  const rows = data ?? [];
+  const last = monthLabel(lastMonth(new Date(), tz));
+  const m = (c: number) => formatMoney(c, cur);
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <p className="body-sm text-on-surface-variant">A statement freezes one month per creator: sales, your share, what they paid and the balance carried. Made automatically on the 1st; drafts are remade if you press the button again, sent ones are never changed.</p>
+        <FreezeButton label={`Make ${last} statements`} />
+      </div>
+      {rows.length === 0 ? <EmptyState icon={<Receipt className="size-7" />} title="No statements yet" body="Make last month's statements to send each creator a record they can check." /> : (
+        <ul className="flex flex-col gap-2">
+          {rows.map((s) => { const name = cName.get(s.creator_id) ?? "Deleted creator"; return (
+            <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-low p-4">
+              <div className="min-w-0 flex-1">
+                <p className="title-md truncate"><Link href={`/payments/statements/${s.id}`} className="hover:underline">{name} · {monthLabel(s.period)}</Link></p>
+                <p className="body-sm text-on-surface-variant">{s.sales_count} sale{s.sales_count === 1 ? "" : "s"} · share {m(s.share_cents)} · paid {m(s.received_cents)} · {s.closing_cents < 0 ? `${m(-s.closing_cents)} credit` : `balance ${m(s.closing_cents)}`}</p>
+              </div>
+              <CopyDm name={name} text={statementDm(s, pctOf(s.creator_id), m)} />
+              <StatusPicker id={s.id} value={s.status} name={name} />
+            </li>); })}
+        </ul>
+      )}
+    </div>
   );
 }
