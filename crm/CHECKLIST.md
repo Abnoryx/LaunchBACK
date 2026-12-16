@@ -23,6 +23,7 @@ Fake keys for the mocks (never use real ones):
 - AI key: `sk-or-v1-mock-valid-0000000000` (works), `sk-or-v1-mock-broke-0000000000` (out of credit)
 - Airtable: token `patMockValid0000.mock0000000000000000000000`, base `appMockBase000001`
 - Make webhook: `http://127.0.0.1:4011/make-hook/abcdefghij123`
+- Instagram (mock Graph API, `node tests/mock-instagram.mjs &`, port 4012, run the app with `INSTAGRAM_GRAPH_URL=http://127.0.0.1:4012/v23.0`): access token `IGAAmockValid00000000000000000000`, any 32-character app secret; users `9900001` = @mia.mock, `9900002` = @noah.mock
 
 ## 2. The 10 passes
 Each pass covers **every screen** below. Change the angle each time:

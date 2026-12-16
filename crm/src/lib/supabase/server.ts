@@ -18,7 +18,7 @@ export async function supabaseServer() {
 
 export type Settings = {
   owner_id: string; business_name: string; currency: string; timezone: string;
-  default_share_pct: number; followup_days: number; ai_model: string; airtable_base_id: string | null;
+  default_share_pct: number; followup_days: number; ai_model: string; airtable_base_id: string | null; dm_reply_stage_id: string | null;
 };
 
 /** Signed-in user + settings, creating the workspace on first visit. Redirects to /login when signed out. */

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Handshake } from "lucide-react";
+import { ArrowLeft, ExternalLink, Handshake, MessagesSquare } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
 import { autoSyncAirtable } from "@/lib/airtable-sync";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { LogDmButton, DeleteLeadButton } from "@/components/leads/lead-actions";
 import { TaskDialog } from "@/components/tasks/task-dialog";
 import { TaskRow } from "@/components/tasks/task-row";
 import { ActivityList } from "@/components/activity/activity-list";
+import { MessageList, type Msg } from "@/components/conversations/thread";
 import { compactNumber, formatDate, timeAgo } from "@/lib/utils";
 import { formatMoney, formatPct } from "@/lib/money";
 import { addDaysIso, isoToLocalInput } from "@/lib/dates";
@@ -27,7 +28,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { sb, user, settings } = await requireUser();
   await autoSyncAirtable(sb, user.id, settings.airtable_base_id); // keep leads matching Airtable
-  const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }, { data: untagged }] = await Promise.all([
+  const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }, { data: untagged }, { data: conv }] = await Promise.all([
     sb.from("creators").select("*").eq("id", id).maybeSingle<Creator>(),
     sb.from("stages").select("*").order("position"),
     sb.from("deals").select("*").eq("creator_id", id).order("created_at"),
@@ -36,7 +37,9 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     sb.from("creator_balances").select("*").eq("creator_id", id).maybeSingle(),
     sb.from("deal_balances").select("*"),
     sb.from("creator_payments").select("amount_cents").eq("creator_id", id).is("deal_id", null),
+    sb.from("conversations").select("id").eq("creator_id", id).order("last_message_at", { ascending: false, nullsFirst: false }).limit(1).maybeSingle(),
   ]);
+  const { data: dms } = conv ? await sb.from("messages").select("id, direction, text, sent_at").eq("conversation_id", conv.id).order("sent_at", { ascending: false }).limit(5) : { data: [] };
   if (!c) notFound();
   const { data: openers } = await sb.from("templates").select("id, name").eq("archived", false).order("name");
   const { data: recent } = await sb.from("sales").select("deal_id, occurred_at, share_cents, status").eq("creator_id", id).not("deal_id", "is", null)
@@ -108,6 +111,13 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
               </div>
             </Card>
           )}
+
+          <Card>
+            <CardHeader title="Messages" sub="Instagram DMs with this lead" action={conv ? <Link href={`/conversations?c=${conv.id}`} className="label-lg text-primary">Open conversation</Link> : undefined} />
+            {conv
+              ? <div className="pb-2"><MessageList msgs={((dms ?? []) as Msg[]).reverse()} tz={settings.timezone} compact /></div>
+              : <div className="p-4 pt-0"><EmptyState icon={<MessagesSquare className="size-6" />} title="No DMs yet" body="DMs show up here once Instagram is connected in Settings and they message you." className="py-8" /></div>}
+          </Card>
 
           <Card><CardHeader title="Timeline" />
             <div className="px-3 pb-3"><ActivityList items={(acts ?? []) as Activity[]} currency={cur} empty="Nothing yet. Log a DM or move the stage." /></div>

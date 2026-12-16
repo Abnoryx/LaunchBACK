@@ -5,7 +5,7 @@ import { admin, resetData } from "../e2e/helpers";
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL!, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const OTHER = { email: "intruder@launchback.test", password: "Intruder-" + Math.random().toString(36).slice(2) + "A1" };
 let owner = "", creator = "", otherId = "";
-const TABLES = ["settings", "stages", "creators", "deals", "sales", "creator_payments", "expenses", "tasks", "activities", "whop_endpoints", "webhook_events", "secrets", "creator_balances", "audit_log", "statements", "templates"];
+const TABLES = ["settings", "stages", "creators", "deals", "sales", "creator_payments", "expenses", "tasks", "activities", "whop_endpoints", "webhook_events", "secrets", "creator_balances", "conversations", "messages", "audit_log", "statements", "templates"];
 
 beforeAll(async () => {
   owner = await resetData();
@@ -13,6 +13,8 @@ beforeAll(async () => {
   creator = (await a.from("creators").insert({ owner_id: owner, name: "Private", handle: "private1" }).select("id").single()).data!.id;
   await a.from("sales").insert({ owner_id: owner, creator_id: creator, gross_cents: 1000, share_pct: 25 });
   await a.from("secrets").upsert({ owner_id: owner, name: "openrouter", value_enc: "x", hint: "…abcd" });
+  const conv = (await a.from("conversations").insert({ owner_id: owner, ig_user_id: "rls1", creator_id: creator }).select("id").single()).data!.id;
+  await a.from("messages").insert({ owner_id: owner, conversation_id: conv, direction: "in", text: "private dm", ig_mid: "rls-mid-1" });
   const { data } = await a.auth.admin.createUser({ ...OTHER, email_confirm: true });
   otherId = data.user!.id;
 });

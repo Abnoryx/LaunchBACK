@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/chip";
 import { signOut } from "@/app/login/actions";
 import "@/components/pwa/install"; // catches the browser's install prompt on every page
 
-type Counts = { leads: number; due: number };
+type Counts = { leads: number; due: number; unread: number };
 const active = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
 export function Sidebar({ business, email, counts }: { business: string; email: string; counts: Counts }) {

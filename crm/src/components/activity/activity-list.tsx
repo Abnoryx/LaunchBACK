@@ -1,10 +1,10 @@
-import { UserPlus, Send, ArrowRightLeft, Trophy, DollarSign, CheckCircle2, RotateCcw, Wallet, Receipt, AlertTriangle, Circle, Download } from "lucide-react";
+import { UserPlus, Send, MessageCircle, ArrowRightLeft, Trophy, DollarSign, CheckCircle2, RotateCcw, Wallet, Receipt, AlertTriangle, Circle, Download } from "lucide-react";
 import { timeAgo } from "@/lib/utils";
 import { formatMoney } from "@/lib/money";
 import type { Activity } from "@/lib/types";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  "lead.created": UserPlus, "dm.sent": Send, "lead.stage": ArrowRightLeft, "lead.closed": Trophy, "sale.created": DollarSign,
+  "lead.created": UserPlus, "dm.sent": Send, "dm.received": MessageCircle, "lead.stage": ArrowRightLeft, "lead.closed": Trophy, "sale.created": DollarSign,
   "sale.refunded": RotateCcw, "sale.disputed": AlertTriangle, "payment.received": Wallet, "expense.created": Receipt, "task.done": CheckCircle2, "import.done": Download,
 };
 
