@@ -35,7 +35,9 @@ tests/integration, src/lib/*.test.ts Vitest;  tests/e2e Playwright;  tests/mock-
 ## Do not change without the owner
 - **Migrations:** never edit `20261215000000_core.sql`; add a new migration file.
 - **RLS:** every table has `owner_id = auth.uid()` policies. The `assert_same_owner` trigger stops linking rows across owners. Views use `security_invoker`.
-- **Admin client:** code using the service-role client (Whop webhook, Make hook, secrets, Airtable push, cron) must filter by `owner_id` itself.
+- **Admin client:** code using the service-role client (Whop webhook and check, Make hook, secrets, Airtable push, crons, automations, MCP, public form API, creator page) must filter by `owner_id` itself.
+- **Public routes** (no login, listed in `middleware.ts` PUBLIC): `/c/{token}` creator page (token hashed in `creators.portal_token_hash`), `/f/{id}` and `/api/forms/{id}`, `/api/mcp/{owner}` (bearer key, compared in constant time), `/share-target`, `/sw.js`. Keep buyer emails and other creators' data off them.
+- **Audit log:** written by the `write_audit()` trigger, not app code. Add the trigger to any new money or lead table.
 - **Secrets:** the `secrets` table is AES-256-GCM with `APP_ENCRYPTION_KEY`, readable only through the service role (`lib/secrets.ts`). Never send a key or secret back to the browser; show only `hint` (last 4).
 - **Auth:** owner-only login, sign-up disabled. Creator logins and team roles are planned for later (SPEC).
 - **Whop webhook:**
@@ -69,13 +71,15 @@ See `CHECKLIST.md` §1 for setup (Docker, `npx supabase start`, `.env.local`, `n
 - Every round: add a CHANGELOG entry; update SPEC if behaviour changes.
 
 ## Known gaps
-- Not built yet: audit log, MCP server for Ask AI, creator portal, team roles, and the rest of Phase 3 (SMS, calls…), which need paid accounts and owner approval.
+- Not built (owner's call or paid accounts): team roles and multiple workspaces (every RLS policy is `owner_id = auth.uid()`), creator logins (a private link is used instead), Whop revenue split (would flip money flow A), dialer/SMS/call recording, ad-account tracking, webinar hosting, monetization watcher (needs Scrape Creators credits).
+- Playwright couldn't run in the build session for the Nenbase phases (browser download blocked); those features were checked with vitest, signed-in page fetches and server-action calls. Run `npx playwright test` once locally.
 - Instagram DMs (built 2026-12-16, tested against `tests/mock-instagram.mjs` only): no access-token refresh yet (Instagram long-lived tokens last 60 days: paste a new one in Settings), no 7-day human-agent tag (needs Meta app review), no attachments (shown as "[attachment]"). Meta webhooks get 401 while Vercel login protection is on.
-- Lint warnings that were already there: unused `_o`/`_a` in `lib/ai/tools.ts`, `cur` in payments page.
+- Lint warnings: unused `_o`/`_a` in `lib/ai/tools.ts`, `cur` in payments page.
 
 ## Deploy
+- Crons (`vercel.json`): `/api/cron/airtable` daily and `/api/cron/nightly` at 08:41 UTC, both need `CRON_SECRET`.
 - Live: https://launchback-crm.vercel.app (Vercel project `launchback-crm`, root `crm/`, auto-deploys from `main`; Vercel login protection on). The `launchback` Vercel project is the website (`site/`): don't touch.
-- DB: hosted Supabase (project in ap-northeast-2), migrations applied through `20261216000200` (`20261216000300_instagram_dms.sql` still to apply); sign-ups disabled. New migrations: apply them on the hosted project too.
+- DB: hosted Supabase (project in ap-northeast-2), migrations applied through `20261216000200` (`20261216000300_instagram_dms.sql` and `20261216001000`–`20261216011000` still to apply, in file-name order, before deploying the matching code); sign-ups disabled. New migrations: apply them on the hosted project too.
 - Airtable is the source of truth for leads (two-way sync, see SPEC Integrations).
 
 ## Fixed since the check

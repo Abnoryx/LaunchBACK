@@ -12,15 +12,18 @@ import { quietBoard, type Dm } from "@/lib/quiet";
 import { lateMoney } from "@/lib/today";
 import { monthLabel } from "@/lib/statements";
 import { formatMoney } from "@/lib/money";
+import { formatDate } from "@/lib/utils";
+import { CALL_LABEL, type Call } from "@/lib/calls";
 import type { Task } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Today" };
 
-/** One list each morning: follow-ups due, leads gone quiet, statements to send, money over 30 days late. */
+/** One list each morning: calls today, follow-ups due, leads gone quiet, statements to send, money over 30 days late. */
 export default async function TodayPage() {
   const { sb, settings } = await requireUser();
   const tz = settings.timezone, cur = settings.currency, now = new Date();
-  const end = zonedDayBounds(now, tz).end.toISOString();
+  const { start: dayStart, end: dayEnd } = zonedDayBounds(now, tz);
+  const end = dayEnd.toISOString();
   const [{ data: tasks }, { data: dms }, { data: creators }, { data: drafts }, { data: owed }, { data: pays }, { data: sales }] = await Promise.all([
     sb.from("tasks").select("*, creators(name)").is("done_at", null).lte("due_at", end).order("due_at").limit(100),
     selectAll<Dm>((f, t) => sb.from("activities").select("creator_id, type, created_at, template_id").in("type", ["dm.sent", "dm.received"]).order("id").range(f, t)),
@@ -30,6 +33,8 @@ export default async function TodayPage() {
     selectAll<{ creator_id: string; received_on: string }>((f, t) => sb.from("creator_payments").select("creator_id, received_on").order("id").range(f, t)),
     selectAll<{ creator_id: string; occurred_at: string }>((f, t) => sb.from("sales").select("creator_id, occurred_at").in("status", ["paid", "partially_refunded"]).order("id").range(f, t)),
   ]);
+  const { data: callsData } = await sb.from("calls").select("id, creator_id, scheduled_at, status, duration_min, notes").eq("status", "scheduled").gte("scheduled_at", dayStart.toISOString()).lte("scheduled_at", end).order("scheduled_at");
+  const calls = (callsData ?? []) as Call[];
   const name = new Map(creators.map((c) => [c.id, c.name]));
   const open = new Set(creators.filter((c) => ((c.stages as { kind: string } | null)?.kind ?? "open") === "open").map((c) => c.id));
   const board = quietBoard(dms, open, now);
@@ -39,13 +44,17 @@ export default async function TodayPage() {
   for (const s of sales) if (!oldest.has(s.creator_id) || s.occurred_at < oldest.get(s.creator_id)!) oldest.set(s.creator_id, s.occurred_at);
   const late = lateMoney(owed ?? [], lastPaid, oldest, localDay(now, tz), now);
   const list = (tasks ?? []) as (Task & { creators: { name: string } | null })[];
-  const empty = !list.length && !quiet.length && !(drafts ?? []).length && !late.length;
+  const empty = !calls.length && !list.length && !quiet.length && !(drafts ?? []).length && !late.length;
   const link = "label-lg text-primary";
 
   return (
     <div className="mx-auto flex max-w-[960px] flex-col gap-4">
-      <PageHeader title="Today" sub={`${list.length} follow-up${list.length === 1 ? "" : "s"} due · ${quiet.length} gone quiet · ${(drafts ?? []).length} statement${(drafts ?? []).length === 1 ? "" : "s"} to send · ${late.length} late`} />
-      {empty && <EmptyState icon={<Sun className="size-7" />} title="Nothing needs you today" body="Follow-ups, quiet leads, statements and late money show up here." />}
+      <PageHeader title="Today" sub={`${calls.length} call${calls.length === 1 ? "" : "s"} · ${list.length} follow-up${list.length === 1 ? "" : "s"} due · ${quiet.length} gone quiet · ${(drafts ?? []).length} statement${(drafts ?? []).length === 1 ? "" : "s"} to send · ${late.length} late`} />
+      {empty && <EmptyState icon={<Sun className="size-7" />} title="Nothing needs you today" body="Calls, follow-ups, quiet leads, statements and late money show up here." />}
+      {calls.length > 0 && (
+        <Card><CardHeader title="Calls today" action={<Link href="/calls" className={link}>All calls</Link>} />
+          <ul className="px-5 pb-4">{calls.map((k) => <li key={k.id} className="flex justify-between border-b border-outline-variant/60 py-2 last:border-0 body-md"><Link href={`/leads/${k.creator_id}`} className="hover:underline">{name.get(k.creator_id) ?? "Deleted lead"}</Link><span className="text-on-surface-variant">{formatDate(k.scheduled_at, tz, true)} · {CALL_LABEL[k.status]}</span></li>)}</ul></Card>
+      )}
       {list.length > 0 && (
         <Card><CardHeader title="Follow-ups due" action={<Link href="/follow-ups" className={link}>All follow-ups</Link>} />
           <ul className="px-2 pb-2">{list.map((t) => <TaskRow key={t.id} task={t} tz={tz} creatorName={t.creators?.name} />)}</ul></Card>

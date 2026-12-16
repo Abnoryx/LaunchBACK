@@ -53,7 +53,7 @@ Rebuild of Nenbase's functions and screen layout (see RESEARCH.md), adapted to S
 - **Profit** (cash) = Σ creator_payments − Σ expenses. **Earned** (accrual) = Σ share.
 
 ## Screens (shell = left navigation drawer on desktop ≥1024px, bottom navigation bar on mobile; right "Live activity" rail on Dashboard ≥1280px)
-Sidebar: Dashboard · Leads (open count) · Pipeline · Deals · Payments · Conversations (unread count) · Follow-ups (due count) · Ask AI · Settings. Plus a "Coming later" group (Calls, Ads, Students, Events, Automations) shown disabled.
+Sidebar: Dashboard · Today · Leads (open count) · Pipeline · Deals · Payments · Conversations (unread count) · Follow-ups (due count) · DM screenshot · Calls & events · Automations · Forms · Ask AI · Settings. "Coming later": Ads, shown disabled.
 
 | Screen | Contents | Acceptance criteria |
 |---|---|---|
@@ -68,11 +68,21 @@ Sidebar: Dashboard · Leads (open count) · Pipeline · Deals · Payments · Con
 | Ask AI | thread list + chat · tools: get_summary, search_creators, get_creator, list_owed, list_sales, list_followups (read-only, RLS) | without a key: setup card linking Settings; with a mock server in tests: tool call → answer rendered |
 | Settings | Business (name, currency — a real ISO code, locked once money is recorded because amounts aren't converted — TZ, default %, follow-up days) · Pipeline stages (add/rename/reorder/kind; delete only if empty) · AI (OpenRouter key: set/replace/remove, never shown back; model picker) · Whop (endpoints per creator: copy URL, paste `ws_` secret) · Import (Airtable PAT + base → import 3 tables; CSV upload) | secrets are never returned to the browser; import is idempotent (re-run updates, doesn't duplicate) |
 
-## Automations (Phase 1 = built-in rules; Phase 3 = builder)
+| Today | late money (owed, oldest first), follow-ups due, calls today, leads gone quiet | sections empty-state on their own |
+| Calls & events | KPI: booked, 90-day show rate (happened ÷ happened + no-show), no-shows · "Did these happen?" (past booked calls) · coming up · recent · events with guest list (invite a lead, mark came / didn't / remove) | lead must exist; time required; minutes 0–600; event link https only |
+| Automations | rules: trigger (stage, reply, quiet N days, deal, sale) → action (follow-up in N days, move stage, note) · on/off, run count | rules never send DMs; an automation's own changes don't fire other rules |
+| Forms | list, edit (name, up to 10 questions, stage, on/off), copy link, responses (finished and partial) · public `/f/{id}` | partial saves per visitor token; finishing upserts the lead by handle; one finish per token; honeypot |
+| DM screenshot | upload or share-target image → AI reads lead, last message, suggested stage → confirm | nothing changes before Confirm; no duplicate follow-up |
+| Creator page | public `/c/{token}`, read-only | token stored as a hash, revocable; no buyer emails; 404 when revoked |
+| Settings additions | Account (change password, audit log link) · Openers · Launch and onboarding plans · Whop API key per endpoint · MCP key | |
+
+## Automations (Phase 1 = built-in rules; Phase 3 = builder, built 2026-12-16)
 1. Stage with auto_followup on (default: Outreach Sent, Interested, Qualified): create a follow-up in `followup_days` if none is open.
 2. Stage → won: set closed_at, activity "Closed".
 3. Whop `payment.succeeded`: upsert sale (match deal by product id; else the creator's single live deal; else needs assignment), activity "Sale". `refund.*` adds to refunded_cents; `dispute.*` sets status disputed / back.
 4. Logging a DM touch completes today's auto follow-up for that creator.
+5. Builder (`/automations`, `lib/automations.ts`): runs after every logged activity and nightly for "quiet". Actions write directly (not through `logActivity`), so rules can't chain or loop.
+6. Nightly cron `/api/cron/nightly` (08:41 UTC): quiet rules, Whop checks, last month's statements on the owner's local 1st.
 
 ## Integrations
 | Integration | Phase | Notes |
@@ -86,8 +96,8 @@ Sidebar: Dashboard · Leads (open count) · Pipeline · Deals · Payments · Con
 
 ## Phased plan
 - **Phase 1 (this build):** shell + auth → pipeline/leads → deals → sales/payouts owed (+Whop) → dashboard → follow-ups → Ask AI → Airtable import. Then the check-in.
-- **Phase 2:** ~~Make.com hooks~~ (done: events out to a Make custom webhook, leads in via `POST /api/hooks/make/{owner}` with `x-launchback-key`), ~~PWA install~~ (done), ~~CSV export~~ (done: leads, sales, received, expenses), audit log, MCP server for Ask AI, creator portal logins, team roles.
-- **Phase 3 (parity):** Conversations (IG DM, email, SMS), Automations builder, Forms (partial saves), Events/webinars, Students (onboarding, renewals), Ads/website tracking, Calls (dialer, recording, transcripts, AI summaries), Agency multi-workspace.
+- **Phase 2:** ~~Make.com hooks~~ (done: events out to a Make custom webhook, leads in via `POST /api/hooks/make/{owner}` with `x-launchback-key`), ~~PWA install~~ (done), ~~CSV export~~ (done: leads, sales, received, expenses), ~~audit log~~, ~~MCP server~~, ~~creator portal~~ (done as a private read-only link, not a login), team roles (not built: needs RLS rewritten on every table).
+- **Phase 3 (parity):** Conversations (~~IG DM~~; email, SMS), ~~Automations builder~~, ~~Forms (partial saves)~~, ~~Events~~ (webinar hosting not built), Students (~~onboarding checklist~~; renewals), Ads/website tracking (only form `?src` tags built; ad accounts need paid/Meta setup), Calls (~~log + show rate~~; dialer, recording, transcripts need paid accounts), Agency multi-workspace (not built: owner's call).
 
 ## Accounts needing an adult (user is 16)
 Whop payouts (assumed 18+), OpenRouter (paid key; ToS adult), Supabase / Vercel (ToS: legal age to contract), Meta Business (Phase 3), Twilio/Sendblue (Phase 3). Airtable and Make are already in use.

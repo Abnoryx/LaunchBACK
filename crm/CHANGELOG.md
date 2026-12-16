@@ -2,6 +2,26 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## 2026-12-16 — Nenbase phases (branch `nenbase-phases`)
+Built one at a time, each with its own tests and live checks against local Supabase. Migrations `20261216001000` through `20261216011000` (11 files) must be applied on the hosted database before this code deploys.
+- **Change password** (Settings > Account): checks the current password first; 10+ characters, at most 72 bytes.
+- **Deal terms:** rate tier (founding 20% / standard 30%, forces the %), buyout (3× trailing 90-day monthly share), end date, hours logged, launch date. Shown on Deals and the lead page.
+- **Profit** tab on Payments: received minus expenses per creator and deal.
+- **Audit log** (Settings > Audit log): a database trigger records every insert, change and delete on creators, deals, sales, payments, expenses, stages, follow-ups, Whop endpoints and calls, with before/after.
+- **Monthly statements** (Payments > Statements): freeze last month per creator (earned, received, owed), mark sent/paid, printable page, ready-to-send DM text. Made automatically on the 1st by the nightly cron.
+- **Whop check:** optional Whop API key per endpoint; the nightly cron (and Check now) pulls payments and refunds the webhook missed. Webhook and check share `lib/whop-sync.ts`.
+- **Gone quiet + openers:** follow-ups `?view=quiet` lists leads you DM'd who didn't reply; Log DM can record which opener you used and whether they replied; reply rate per opener (Settings > Openers).
+- **DM screenshot:** share a screenshot to the installed app (or upload on `/share`); the AI reads who it is, what they said and the stage, then you confirm before it updates the lead.
+- **Launch and onboarding:** deal statuses add Pre-launch and Evergreen; scheduling a launch adds the launch-plan follow-ups once; each new deal gets the onboarding checklist. Both lists are editable in Settings.
+- **Today** page (late money, due follow-ups, calls, quiet leads) and **Ask AI suggestions**: the AI can propose moving a stage, adding a follow-up or a note; nothing changes until you press Confirm.
+- **MCP server** at `/api/mcp/{owner}` (bearer key from Settings > AI): read tools plus add follow-up and add note, scoped to the owner.
+- **Creator page:** a private read-only link per creator (`/c/{token}`, stored hashed, revocable) with their sales, your share, sent statements and the onboarding checklist. No buyer emails. Instead of creator logins.
+- **Automations builder:** when a lead enters a stage, replies, goes quiet N days, a deal is created or a sale comes in → add a follow-up, move the stage or add a note. Never sends DMs. Rules can't trigger each other.
+- **Application forms:** public link `/f/{id}`, answers saved as they're typed, finishing adds or updates the lead (by handle) and pushes it to Airtable; honeypot for bots; `?src=` / `?utm_source=` tags where the link was shared.
+- **Calls & events:** book or log calls (lead page or `/calls`), mark happened or no-show, 90-day show rate; events with a guest list from your leads and who came. No dialer, no recording.
+- Fixed: the Automations page read its labels from a client component, which crashed on a "replies" rule.
+- Checks: tsc 0 errors, eslint 0 errors (4 warnings, 3 old), vitest 170 passed; every page fetched signed in (200); every server action called over HTTP with good and bad input. Playwright not run here (browser download blocked); specs written for change password.
+
 ## 2026-12-16 — Instagram DM inbox (Conversations)
 - New **Conversations** screen (sidebar, unread count): every Instagram DM thread, the messages, a link to the lead, and a reply box. A **Messages** card on the lead page shows the latest DMs.
 - DMs arrive by Meta webhook at `/api/webhooks/instagram/{ownerId}` (GET verify token, POST checked with `X-Hub-Signature-256` HMAC of the app secret, idempotent on the message id). A thread links to a lead by Instagram PK, then by handle (username looked up with the access token); unlinked threads link later once the lead exists.
