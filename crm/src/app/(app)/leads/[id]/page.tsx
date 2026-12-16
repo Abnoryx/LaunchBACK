@@ -18,6 +18,7 @@ import { formatMoney, formatPct } from "@/lib/money";
 import { addDaysIso, isoToLocalInput } from "@/lib/dates";
 import type { Activity, Creator, Deal, Stage, Task } from "@/lib/types";
 import { DealTermsLine } from "@/components/deals/deal-terms";
+import { PortalLink } from "@/components/leads/portal-link";
 import { dealTerms, trailingMonthlyShare } from "@/lib/terms";
 import { localDay } from "@/lib/dashboard";
 
@@ -117,6 +118,10 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             {conv
               ? <div className="pb-2"><MessageList msgs={((dms ?? []) as Msg[]).reverse()} tz={settings.timezone} compact /></div>
               : <div className="p-4 pt-0"><EmptyState icon={<MessagesSquare className="size-6" />} title="No DMs yet" body="DMs show up here once Instagram is connected in Settings and they message you." className="py-8" /></div>}
+          </Card>
+
+          <Card><CardHeader title="Creator page" />
+            <div className="px-5 pb-5"><PortalLink creatorId={c.id} active={!!(c as Creator & { portal_token_hash?: string | null }).portal_token_hash} /></div>
           </Card>
 
           <Card><CardHeader title="Timeline" />
