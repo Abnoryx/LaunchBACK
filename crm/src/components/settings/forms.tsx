@@ -9,7 +9,7 @@ import { StageChip } from "@/components/ui/chip";
 import {
   saveSettings, saveStage, moveStage, deleteStage, addWhopEndpoint, saveWhopSecret, deleteWhopEndpoint,
   saveAirtable, removeAirtable, runAirtableImport, importCsv, type ImportResult,
-  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey,
+  saveMakeUrl, removeMakeUrl, testMake, newMakeKey, removeMakeKey, saveWhopApiKey, removeWhopApiKey, checkWhopNow,
 } from "@/app/(app)/settings/actions";
 import type { ActionResult, Stage } from "@/lib/types";
 import type { Settings } from "@/lib/supabase/server";
@@ -107,7 +107,7 @@ export function StageList({ stages, counts }: { stages: Stage[]; counts: Record<
 }
 
 // ---------- Whop ----------
-export type EndpointRow = { id: string; label: string; has_secret: boolean; last_event_at: string | null; creator: string; url: string };
+export type EndpointRow = { id: string; label: string; has_secret: boolean; last_event_at: string | null; creator: string; url: string; has_api_key: boolean; last_check_at: string | null; last_check_note: string | null };
 
 function CopyUrl({ url }: { url: string }) {
   const [done, setDone] = useState(false);
@@ -133,6 +133,35 @@ function SecretForm({ id, has }: { id: string; has: boolean }) {
   );
 }
 
+function WhopCheck({ r }: { r: EndpointRow }) {
+  const [state, action, pending] = useActionState<ActionResult, FormData>(saveWhopApiKey, {});
+  const [busy, start] = useTransition();
+  const [msg, setMsg] = useState<{ ok?: string; err?: string }>({});
+  return (
+    <div className="flex flex-col gap-2 border-t border-outline-variant/60 pt-3">
+      <p className="label-lg">Nightly check</p>
+      <p className="body-sm text-on-surface-variant">Optional. With a read-only API key (Whop → Developer → API keys, permission payment:basic:read), launchback re-reads this store&apos;s payments every night and adds or fixes any sale a webhook missed. The first check also loads past sales.</p>
+      {r.has_api_key ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="body-sm text-primary">Key saved{r.last_check_at ? ` · last check ${timeAgo(r.last_check_at)}` : " · not checked yet"}</span>
+          <Button size="sm" variant="tonal" disabled={busy} onClick={() => start(async () => { const x = await checkWhopNow(r.id); setMsg(x.error ? { err: x.error } : { ok: x.note }); })}>{busy ? "Checking…" : "Check now"}</Button>
+          <Button size="sm" variant="text" disabled={busy} onClick={() => start(async () => { const x = await removeWhopApiKey(r.id); setMsg(x.error ? { err: x.error } : {}); })}>Remove key</Button>
+        </div>
+      ) : null}
+      {(msg.ok ?? r.last_check_note) && !msg.err && <p role="status" className="body-sm text-on-surface-variant">{msg.ok ?? r.last_check_note}</p>}
+      <FormError message={msg.err} />
+      <ActionForm key={state.ok ? "ok" : "edit"} action={action} pending={pending} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+        <input type="hidden" name="id" value={r.id} />
+        <Field label={r.has_api_key ? "Replace API key" : "Read-only API key"} error={state.fieldErrors?.api_key} className="flex-1">
+          <Input name="api_key" type="password" autoComplete="off" aria-invalid={!!state.fieldErrors?.api_key} />
+        </Field>
+        <SubmitButton variant="tonal" className="sm:mt-6" pendingText="Saving…">Save key</SubmitButton>
+        {state.error && !state.fieldErrors && <FormError message={state.error} />}
+      </ActionForm>
+    </div>
+  );
+}
+
 export function WhopEndpoints({ rows, creators }: { rows: EndpointRow[]; creators: { id: string; name: string }[] }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(addWhopEndpoint, {});
   const [del, start] = useTransition();
@@ -148,6 +177,7 @@ export function WhopEndpoints({ rows, creators }: { rows: EndpointRow[]; creator
           </div>
           <CopyUrl url={r.url} />
           <SecretForm id={r.id} has={r.has_secret} />
+          <WhopCheck r={r} />
         </section>
       ))}
       {creators.length ? (

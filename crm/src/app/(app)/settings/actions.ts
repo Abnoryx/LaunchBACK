@@ -11,6 +11,8 @@ import { parseCsv } from "@/lib/csv";
 import { AIRTABLE_TABLES, mapRecord, type MappedCreator, type SourceTable } from "@/lib/airtable";
 import { importCreators, AirtableError, type ImportSummary } from "@/lib/import";
 import { syncAirtable } from "@/lib/airtable-sync";
+import { runWhopCheck } from "@/lib/whop-check";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { ActionResult } from "@/lib/types";
 
 const refresh = () => revalidatePath("/", "layout");
@@ -134,8 +136,40 @@ export async function deleteWhopEndpoint(id: string): Promise<ActionResult> {
   const { data } = await sb.from("whop_endpoints").delete().eq("id", id).select("id");
   if (!data?.length) return { error: "That webhook no longer exists." };
   await deleteSecret(user.id, `whop:${id}`);
+  await deleteSecret(user.id, `whop_api:${id}`);
   refresh();
   return { ok: true };
+}
+
+// ---------- Whop nightly check (read-only API key) ----------
+export async function saveWhopApiKey(_: unknown, form: FormData): Promise<ActionResult> {
+  const id = String(form.get("id") ?? ""), key = String(form.get("api_key") ?? "").trim();
+  if (!/^[A-Za-z0-9_\-.]{20,300}$/.test(key)) return { error: "That doesn't look like a Whop API key.", fieldErrors: { api_key: "Paste the key Whop shows once when you create it" } };
+  const { sb, user } = await requireUser();
+  const { data } = await sb.from("whop_endpoints").select("id").eq("id", id).maybeSingle(); // RLS: only your own
+  if (!data) return { error: "That webhook no longer exists." };
+  await setSecret(user.id, `whop_api:${id}`, key);
+  await sb.from("whop_endpoints").update({ has_api_key: true }).eq("id", id);
+  refresh();
+  return { ok: true };
+}
+
+export async function removeWhopApiKey(id: string): Promise<ActionResult> {
+  const { sb, user } = await requireUser();
+  const { data } = await sb.from("whop_endpoints").update({ has_api_key: false, last_check_note: null }).eq("id", id).select("id");
+  if (!data?.length) return { error: "That webhook no longer exists." };
+  await deleteSecret(user.id, `whop_api:${id}`);
+  refresh();
+  return { ok: true };
+}
+
+export async function checkWhopNow(id: string): Promise<ActionResult & { note?: string }> {
+  const { sb } = await requireUser();
+  const { data: ep } = await sb.from("whop_endpoints").select("id, owner_id, creator_id, last_check_at").eq("id", id).maybeSingle(); // RLS: only your own
+  if (!ep) return { error: "That webhook no longer exists." };
+  const r = await runWhopCheck(supabaseAdmin(), ep);
+  refresh();
+  return r.error ? { error: r.error } : { ok: true, note: r.note };
 }
 
 // ---------- Airtable / CSV import ----------

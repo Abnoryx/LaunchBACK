@@ -2,7 +2,7 @@ import "server-only";
 import { supabaseAdmin } from "./supabase/admin";
 import { decrypt, encrypt, hintOf } from "./crypto";
 
-export type SecretName = "openrouter" | "airtable" | "make_out" | "make_in" | `whop:${string}`;
+export type SecretName = "openrouter" | "airtable" | "make_out" | "make_in" | `whop:${string}` | `whop_api:${string}`;
 
 export async function setSecret(ownerId: string, name: SecretName, value: string) {
   const { error } = await supabaseAdmin().from("secrets").upsert({

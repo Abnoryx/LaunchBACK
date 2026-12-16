@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getSecret } from "@/lib/secrets";
-import { verifyWhopSignature, mapWhopPayment, type WhopPayment } from "@/lib/whop";
+import { verifyWhopSignature, type WhopPayment } from "@/lib/whop";
+import { upsertWhopPayment, succeededRefunds } from "@/lib/whop-sync";
 import { toCents, formatMoney } from "@/lib/money";
 import { logActivity } from "@/lib/activity";
 import { saleStatus } from "@/lib/sales";
@@ -57,36 +58,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 }
 
 async function onPayment({ db, owner, creator }: Ctx, p: WhopPayment) {
-  if (!p?.id) return { note: "no payment id" };
-  if (p.status && p.status !== "paid") return { note: `status ${p.status} ignored` };
-  const m = mapWhopPayment(p);
-  const { data: existing } = await db.from("sales").select("id, deal_id, share_pct, status").eq("owner_id", owner).eq("source", "whop").eq("external_id", m.external_id).maybeSingle();
-  const refunded = existing ? Math.max(m.refunded_cents, await succeededRefunds(db, existing.id)) : m.refunded_cents;
-  const status = existing?.status === "disputed" ? "disputed" : saleStatus(m.gross_cents, refunded, m.status === "disputed");
-  const base = { gross_cents: m.gross_cents, fees_cents: m.fees_cents, tax_cents: m.tax_cents, refunded_cents: Math.min(refunded, m.gross_cents), status, currency: m.currency, occurred_at: m.occurred_at, customer_email: m.customer_email, raw: p };
-  if (existing) {
-    const { error } = await db.from("sales").update(base).eq("id", existing.id);
-    if (error) throw new Error(error.message);
-    return { note: "updated" };
-  }
-  const { deal_id, pct } = await pickDeal(db, owner, creator, m.product_id);
-  const { data: sale, error } = await db.from("sales").insert({ ...base, owner_id: owner, creator_id: creator, deal_id, source: "whop", external_id: m.external_id, share_pct: pct }).select("share_cents, net_cents").single();
-  if (error) { if (error.code === "23505") return { note: "raced" }; throw new Error(error.message); }
-  const { data: c } = await db.from("creators").select("name").eq("id", creator).single();
-  await logActivity(db, { owner_id: owner, creator_id: creator, type: "sale.created", title: "New Whop sale", detail: `${c?.name ?? "Creator"} · your share ${formatMoney(sale.share_cents, m.currency)}${deal_id ? "" : " · needs a deal"}`, amount_cents: sale.net_cents });
-  return {};
-}
-
-async function pickDeal(db: Admin, owner: string, creator: string, productId: string | null) {
-  const [{ data: deals }, { data: st }] = await Promise.all([
-    db.from("deals").select("id, share_pct, status, whop_product_ids").eq("owner_id", owner).eq("creator_id", creator),
-    db.from("settings").select("default_share_pct").eq("owner_id", owner).single(),
-  ]);
-  const list = deals ?? [];
-  const byProduct = productId ? list.find((d) => (d.whop_product_ids ?? []).includes(productId)) : undefined;
-  const live = list.filter((d) => d.status !== "ended");
-  const pick = byProduct ?? (live.length === 1 ? live[0] : undefined);
-  return { deal_id: pick?.id ?? null, pct: Number(pick?.share_pct ?? st?.default_share_pct ?? 25) };
+  const r = await upsertWhopPayment(db, owner, creator, p);
+  return r.note ? { note: r.note } : {};
 }
 
 const amt = (v: unknown) => typeof v === "object" && v ? toCents(String((v as { amount?: unknown }).amount ?? "")) ?? 0 : v == null ? 0 : toCents(String(v)) ?? 0;
@@ -97,11 +70,6 @@ async function findSale(db: Admin, owner: string, paymentId: string | undefined)
   const { data } = await db.from("sales").select("id, gross_cents, refunded_cents, status, currency").eq("owner_id", owner).eq("source", "whop").eq("external_id", paymentId).maybeSingle();
   return data;
 }
-async function succeededRefunds(db: Admin, saleId: string) {
-  const { data } = await db.from("refunds").select("amount_cents, status").eq("sale_id", saleId);
-  return (data ?? []).filter((r) => r.status === "succeeded").reduce((a, r) => a + Number(r.amount_cents), 0);
-}
-
 async function onRefund({ db, owner, creator }: Ctx, d: Record<string, unknown>) {
   const sale = await findSale(db, owner, paymentIdOf(d));
   if (!sale) return { retry: "payment not seen yet" };

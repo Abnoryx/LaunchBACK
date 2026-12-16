@@ -20,7 +20,7 @@ export default async function SettingsPage() {
   const { sb, user, settings } = await requireUser();
   const [{ data: stages }, { data: eps }, { data: creators }, hints, models] = await Promise.all([
     sb.from("stages").select("id, name, position, kind, auto_followup").order("position"),
-    sb.from("whop_endpoints").select("id, label, has_secret, last_event_at, creators(name)").order("created_at"),
+    sb.from("whop_endpoints").select("id, label, has_secret, last_event_at, has_api_key, last_check_at, last_check_note, creators(name)").order("created_at"),
     sb.from("creators").select("id, name").order("name").limit(1000),
     secretHints(user.id),
     listModels(),
@@ -29,7 +29,7 @@ export default async function SettingsPage() {
     [s.id, (await sb.from("creators").select("id", { count: "exact", head: true }).eq("stage_id", s.id)).count ?? 0] as const)));
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const rows: EndpointRow[] = (eps ?? []).map((e) => ({
-    id: e.id, label: e.label, has_secret: e.has_secret, last_event_at: e.last_event_at,
+    id: e.id, label: e.label, has_secret: e.has_secret, last_event_at: e.last_event_at, has_api_key: e.has_api_key, last_check_at: e.last_check_at, last_check_note: e.last_check_note,
     creator: (e.creators as unknown as { name: string } | null)?.name ?? "Deleted creator", url: `${base}/api/webhooks/whop/${e.id}`,
   }));
   const zones = Intl.supportedValuesOf("timeZone");
