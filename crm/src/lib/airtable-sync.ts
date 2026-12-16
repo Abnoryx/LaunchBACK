@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "./supabase/admin";
 import { getSecret } from "./secrets";
@@ -31,12 +32,15 @@ export async function syncAirtable(sb: SupabaseClient, ownerId: string, opts: { 
   return s;
 }
 
-/** Called by screens that show leads: quick pull of recent Airtable changes, never blocks the page for long or fails it. */
+/** Called by screens that show leads: quick pull of recent Airtable changes after the page is sent, so it never slows the page.
+ *  Changes it pulls show on the next load. */
 export async function autoSyncAirtable(sb: SupabaseClient, ownerId: string, baseId: string | null) {
   if (!baseId) return;
-  const { data } = await sb.from("settings").select("airtable_cursor").eq("owner_id", ownerId).maybeSingle();
-  if (!data?.airtable_cursor) return; // first sync is the full one from Settings
-  try { await Promise.race([syncAirtable(sb, ownerId), new Promise((r) => setTimeout(r, 8000))]); } catch { /* shown next time in Settings */ }
+  after(async () => {
+    const { data } = await sb.from("settings").select("airtable_cursor").eq("owner_id", ownerId).maybeSingle();
+    if (!data?.airtable_cursor) return; // first sync is the full one from Settings
+    try { await syncAirtable(sb, ownerId); } catch { /* shown next time in Settings */ }
+  });
 }
 
 // ---------- push: launchback -> Airtable ----------
