@@ -3,7 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { formatMoney } from "@/lib/money";
 import { zonedDayBounds } from "@/lib/dates";
 
-/** Read-only tools the assistant can call. Every query runs as the signed-in owner, so RLS limits it to their data. */
+/** Tools the assistant can call. Every query runs as the signed-in owner, so RLS limits it to their data.
+ *  The read tools answer; the propose_ tools only describe a change, which the user must confirm in the chat. */
 export const TOOLS = [
   { name: "get_summary", description: "Business totals: leads per stage, deals, money earned/received/owed, follow-ups due.", parameters: { type: "object", properties: {}, additionalProperties: false } },
   { name: "search_creators", description: "Find creators (leads) by name, handle or niche, optionally by stage name.", parameters: { type: "object", properties: { query: { type: "string" }, stage: { type: "string", description: "Stage name, e.g. 'Interested'" }, limit: { type: "integer", minimum: 1, maximum: 50 } }, additionalProperties: false } },
@@ -11,7 +12,45 @@ export const TOOLS = [
   { name: "list_owed", description: "Creators who owe the business money, largest first.", parameters: { type: "object", properties: {}, additionalProperties: false } },
   { name: "list_sales", description: "Recent creator sales with net and the business's share.", parameters: { type: "object", properties: { creator_id: { type: "string" }, days: { type: "integer", minimum: 1, maximum: 3650 }, limit: { type: "integer", minimum: 1, maximum: 100 } }, additionalProperties: false } },
   { name: "list_followups", description: "Open follow-ups: overdue, due today, or upcoming.", parameters: { type: "object", properties: { when: { type: "string", enum: ["overdue", "today", "upcoming", "all"] } }, additionalProperties: false } },
+  { name: "propose_move_stage", description: "Suggest moving a creator to another pipeline stage. Nothing changes until the user presses Confirm.", parameters: { type: "object", properties: { creator_id: { type: "string" }, handle: { type: "string" }, stage: { type: "string", description: "Stage name" } }, required: ["stage"], additionalProperties: false } },
+  { name: "propose_follow_up", description: "Suggest a follow-up reminder for a creator. Nothing changes until the user presses Confirm.", parameters: { type: "object", properties: { creator_id: { type: "string" }, handle: { type: "string" }, title: { type: "string" }, days: { type: "integer", minimum: 0, maximum: 60, description: "Due in this many days" } }, required: ["title"], additionalProperties: false } },
+  { name: "propose_note", description: "Suggest adding a note to a creator's timeline. Nothing changes until the user presses Confirm.", parameters: { type: "object", properties: { creator_id: { type: "string" }, handle: { type: "string" }, note: { type: "string" } }, required: ["note"], additionalProperties: false } },
 ] as const;
+
+export type Proposal =
+  | { kind: "move_stage"; creator_id: string; creator: string; stage_id: string; stage: string; label: string }
+  | { kind: "follow_up"; creator_id: string; creator: string; title: string; days: number; label: string }
+  | { kind: "note"; creator_id: string; creator: string; note: string; label: string };
+export const isProposalTool = (n: string) => n.startsWith("propose_");
+
+async function findCreator(sb: SupabaseClient, args: Args) {
+  const id = str(args.id ?? args.creator_id), handle = str(args.handle)?.replace(/^@/, "").toLowerCase();
+  let q = sb.from("creators").select("id, name");
+  if (id && UUID.test(id)) q = q.eq("id", id); else if (handle) q = q.eq("handle", handle); else return null;
+  return (await q.maybeSingle()).data as { id: string; name: string } | null;
+}
+
+/** Work out exactly what a propose_ tool would do, without doing it. */
+export async function buildProposal(sb: SupabaseClient, name: string, args: Args): Promise<Proposal | { error: string }> {
+  const c = await findCreator(sb, args);
+  if (!c) return { error: "Creator not found. Search first and pass creator_id." };
+  if (name === "propose_move_stage") {
+    const stage = str(args.stage, 40);
+    const { data: st } = stage ? await sb.from("stages").select("id, name").ilike("name", stage.replace(/[\\%_]/g, "\\$&")).maybeSingle() : { data: null };
+    if (!st) return { error: `No stage called "${stage ?? ""}"` };
+    return { kind: "move_stage", creator_id: c.id, creator: c.name, stage_id: st.id, stage: st.name, label: `Move ${c.name} to ${st.name}` };
+  }
+  if (name === "propose_follow_up") {
+    const title = str(args.title, 200)?.trim(); if (!title) return { error: "Give the follow-up a title" };
+    const days = int(args.days, 3, 0, 60);
+    return { kind: "follow_up", creator_id: c.id, creator: c.name, title, days, label: `Follow-up for ${c.name} in ${days} day${days === 1 ? "" : "s"}: ${title}` };
+  }
+  if (name === "propose_note") {
+    const note = str(args.note, 1000)?.trim(); if (!note) return { error: "The note is empty" };
+    return { kind: "note", creator_id: c.id, creator: c.name, note, label: `Note on ${c.name}: ${note.slice(0, 120)}` };
+  }
+  return { error: `Unknown tool ${name}` };
+}
 
 export const toolSpecs = () => TOOLS.map((t) => ({ type: "function" as const, function: t }));
 type Args = Record<string, unknown>;

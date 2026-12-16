@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ConfirmProposal } from "@/components/ai/confirm";
 import Link from "next/link";
 import { Sparkles, MessageSquare, Plus, Wrench } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
@@ -11,7 +12,7 @@ import { Composer, DeleteThreadButton } from "@/components/ai/composer";
 import { cn, timeAgo } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Ask AI" };
-const LABEL: Record<string, string> = { get_summary: "business summary", search_creators: "leads", get_creator: "a creator", list_owed: "money owed", list_sales: "sales", list_followups: "follow-ups" };
+const LABEL: Record<string, string> = { get_summary: "business summary", search_creators: "leads", get_creator: "a creator", list_owed: "money owed", list_sales: "sales", list_followups: "follow-ups", propose_move_stage: "a stage change", propose_follow_up: "a follow-up", propose_note: "a note" };
 
 export default async function AskAI({ searchParams }: { searchParams: Promise<{ t?: string; q?: string }> }) {
   const sp = await searchParams;
@@ -32,7 +33,7 @@ export default async function AskAI({ searchParams }: { searchParams: Promise<{ 
           </ol>
           <AiKeyForm />
           <ModelPicker value={settings.ai_model} models={models} />
-          <p className="body-sm text-on-surface-variant">The AI can only read your data. It can&apos;t change, delete or send anything.</p>
+          <p className="body-sm text-on-surface-variant">The AI reads your data. It can suggest moving a stage, a follow-up or a note, and nothing changes until you press Confirm. It never sends or deletes anything.</p>
         </Card>
       </div>
     );
@@ -73,6 +74,8 @@ export default async function AskAI({ searchParams }: { searchParams: Promise<{ 
           ) : (
             <div key={m.id} className="max-w-[92%]">
               <div className="rounded-2xl rounded-bl-md bg-surface-low px-4 py-3 body-md whitespace-pre-wrap">{m.content}</div>
+              {Array.isArray(m.tool_calls) && (m.tool_calls as { proposal?: { label: string }; done_at?: string }[]).map((t, i) => t.proposal ? (
+                <div key={i} className="mt-2"><ConfirmProposal messageId={m.id} index={i} label={t.proposal.label} done={!!t.done_at} /></div>) : null)}
               {Array.isArray(m.tool_calls) && m.tool_calls.length > 0 && (
                 <p className="mt-1 flex items-center gap-1 px-2 body-sm text-on-surface-variant"><Wrench className="size-3.5" />Looked at {[...new Set((m.tool_calls as { name: string }[]).map((t) => LABEL[t.name] ?? t.name))].join(", ")}</p>
               )}

@@ -12,6 +12,7 @@ const models = { data: [
 
 function pickTool(q) {
   q = q.toLowerCase();
+  if (q.startsWith("move ")) return ["propose_move_stage", { handle: q.split(" ")[1], stage: "Interested" }];
   if (q.includes("owe")) return ["list_owed", {}];
   if (q.includes("follow")) return ["list_followups", { when: "overdue" }];
   if (q.includes("summary")) return ["get_summary", {}];

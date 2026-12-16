@@ -4,7 +4,9 @@ import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
 import { getSecret, setSecret, deleteSecret } from "@/lib/secrets";
 import { chat, AiError, type ChatMsg } from "@/lib/ai/openrouter";
-import { runTool, toolSpecs } from "@/lib/ai/tools";
+import { runTool, toolSpecs, isProposalTool, buildProposal, type Proposal } from "@/lib/ai/tools";
+import { moveStage } from "../leads/actions";
+import { logActivity } from "@/lib/activity";
 import type { ActionResult } from "@/lib/types";
 
 const KEY = /^sk-or-[A-Za-z0-9_-]{16,200}$/;
@@ -56,11 +58,11 @@ export async function ask(_: unknown, form: FormData): Promise<ActionResult> {
 
   const today = new Intl.DateTimeFormat("en-US", { timeZone: settings.timezone, dateStyle: "full" }).format(new Date());
   const messages: ChatMsg[] = [
-    { role: "system", content: `You are the assistant inside launchback, the CRM of ${settings.business_name}. The business finds Instagram creators, closes them by DM, builds their digital products and takes a % of each sale's net (after fees, tax and refunds). Creators collect the money and owe the business its share. Today is ${today} (${settings.timezone}); money is in ${settings.currency}. Use the tools for every number and never guess; if the data doesn't say, say so. You can only read data, not change it. Answer briefly with plain text and short lists.` },
+    { role: "system", content: `You are the assistant inside launchback, the CRM of ${settings.business_name}. The business finds Instagram creators, closes them by DM, builds their digital products and takes a % of each sale's net (after fees, tax and refunds). Creators collect the money and owe the business its share. Today is ${today} (${settings.timezone}); money is in ${settings.currency}. Use the tools for every number and never guess; if the data doesn't say, say so. You can read data. To change something (move a stage, add a follow-up, add a note), call a propose_ tool: the user sees a Confirm button and nothing changes until they press it, so say it is waiting for their confirmation. Never write DMs for the user. Answer briefly with plain text and short lists.` },
     ...((history ?? []).reverse() as ChatMsg[]),
     { role: "user", content: parsed.data.q },
   ];
-  const used: { name: string; args: unknown }[] = [];
+  const used: { name: string; args: unknown; proposal?: Proposal; done_at?: string }[] = [];
   try {
     for (let round = 0; ; round++) {
       const msg = await chat(key, settings.ai_model, messages, round < MAX_ROUNDS ? toolSpecs() : []);
@@ -72,8 +74,15 @@ export async function ask(_: unknown, form: FormData): Promise<ActionResult> {
       for (const call of msg.tool_calls) {
         let args: Record<string, unknown> = {};
         try { args = JSON.parse(call.function.arguments || "{}"); } catch { /* bad JSON -> empty args */ }
-        const out = await runTool(sb, call.function.name, args, { currency: settings.currency, tz: settings.timezone }).catch(() => ({ error: "tool failed" }));
-        used.push({ name: call.function.name, args });
+        let out: unknown;
+        if (isProposalTool(call.function.name)) {
+          const p = await buildProposal(sb, call.function.name, args).catch(() => ({ error: "tool failed" }));
+          if ("kind" in p) { used.push({ name: call.function.name, args, proposal: p }); out = { waiting_for_user_confirmation: p.label }; }
+          else { used.push({ name: call.function.name, args }); out = p; }
+        } else {
+          out = await runTool(sb, call.function.name, args, { currency: settings.currency, tz: settings.timezone }).catch(() => ({ error: "tool failed" }));
+          used.push({ name: call.function.name, args });
+        }
         messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(out).slice(0, 20000) });
       }
     }
@@ -92,5 +101,31 @@ export async function deleteThread(id: string): Promise<ActionResult> {
   const { sb } = await requireUser();
   await sb.from("ai_threads").delete().eq("id", id);
   revalidatePath("/ai");
+  return { ok: true };
+}
+
+/** The user pressed Confirm on a change the AI proposed. Runs once; the button then shows it as done. */
+export async function confirmProposal(messageId: string, index: number): Promise<ActionResult> {
+  const { sb } = await requireUser();
+  const { data: m } = await sb.from("ai_messages").select("id, tool_calls").eq("id", messageId).eq("role", "assistant").maybeSingle();
+  const calls = (m?.tool_calls ?? []) as { name: string; proposal?: Proposal; done_at?: string }[];
+  const p = calls[index]?.proposal;
+  if (!m || !p) return { error: "That suggestion no longer exists." };
+  if (calls[index].done_at) return { ok: true };
+  // mark it done first, so a second press finds it done
+  calls[index] = { ...calls[index], done_at: new Date().toISOString() };
+  await sb.from("ai_messages").update({ tool_calls: calls }).eq("id", messageId);
+  let r: ActionResult = { ok: true };
+  if (p.kind === "move_stage") r = await moveStage(p.creator_id, p.stage_id);
+  else if (p.kind === "follow_up") {
+    const { error } = await sb.from("tasks").insert({ creator_id: p.creator_id, title: p.title, due_at: new Date(Date.now() + p.days * 86400000).toISOString() });
+    if (error) r = { error: error.message.includes("creator not found") ? "That creator no longer exists." : error.message };
+  } else if (p.kind === "note") {
+    const { data: c } = await sb.from("creators").select("id").eq("id", p.creator_id).maybeSingle();
+    if (!c) r = { error: "That creator no longer exists." };
+    else await logActivity(sb, { type: "note.added", title: "Note", detail: p.note.slice(0, 1000), creator_id: p.creator_id });
+  }
+  if (r.error) { calls[index] = { ...calls[index], done_at: undefined }; await sb.from("ai_messages").update({ tool_calls: calls }).eq("id", messageId); return r; }
+  revalidatePath("/", "layout");
   return { ok: true };
 }

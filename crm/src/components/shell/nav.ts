@@ -1,6 +1,7 @@
-import { LayoutDashboard, Users, Columns3, Handshake, Wallet, BellRing, Sparkles, Settings, ImageUp, Phone, MessagesSquare, Megaphone, GraduationCap, CalendarDays, Workflow } from "lucide-react";
+import { Sun, LayoutDashboard, Users, Columns3, Handshake, Wallet, BellRing, Sparkles, Settings, ImageUp, Phone, MessagesSquare, Megaphone, GraduationCap, CalendarDays, Workflow } from "lucide-react";
 export const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, mobile: true },
+  { href: "/today", label: "Today", icon: Sun },
   { href: "/leads", label: "Leads", icon: Users, count: "leads", mobile: true },
   { href: "/pipeline", label: "Pipeline", icon: Columns3, mobile: true },
   { href: "/deals", label: "Deals", icon: Handshake },
