@@ -24,7 +24,7 @@ export default async function TodayPage() {
   const tz = settings.timezone, cur = settings.currency, now = new Date();
   const { start: dayStart, end: dayEnd } = zonedDayBounds(now, tz);
   const end = dayEnd.toISOString();
-  const [{ data: tasks }, { data: dms }, { data: creators }, { data: drafts }, { data: owed }, { data: pays }, { data: sales }] = await Promise.all([
+  const [{ data: tasks }, { data: dms }, { data: creators }, { data: drafts }, { data: owed }, { data: pays }, { data: sales }, { data: callsData }] = await Promise.all([
     sb.from("tasks").select("*, creators(name)").is("done_at", null).lte("due_at", end).order("due_at").limit(100),
     selectAll<Dm>((f, t) => sb.from("activities").select("creator_id, type, created_at, template_id").in("type", ["dm.sent", "dm.received"]).order("id").range(f, t)),
     selectAll<{ id: string; name: string; stages: unknown }>((f, t) => sb.from("creators").select("id, name, stages(kind)").order("id").range(f, t)),
@@ -32,8 +32,8 @@ export default async function TodayPage() {
     sb.from("creator_balances").select("creator_id, owed_cents").gt("owed_cents", 0),
     selectAll<{ creator_id: string; received_on: string }>((f, t) => sb.from("creator_payments").select("creator_id, received_on").order("id").range(f, t)),
     selectAll<{ creator_id: string; occurred_at: string }>((f, t) => sb.from("sales").select("creator_id, occurred_at").in("status", ["paid", "partially_refunded"]).order("id").range(f, t)),
+    sb.from("calls").select("id, creator_id, scheduled_at, status, duration_min, notes").eq("status", "scheduled").gte("scheduled_at", dayStart.toISOString()).lte("scheduled_at", end).order("scheduled_at"),
   ]);
-  const { data: callsData } = await sb.from("calls").select("id, creator_id, scheduled_at, status, duration_min, notes").eq("status", "scheduled").gte("scheduled_at", dayStart.toISOString()).lte("scheduled_at", end).order("scheduled_at");
   const calls = (callsData ?? []) as Call[];
   const name = new Map(creators.map((c) => [c.id, c.name]));
   const open = new Set(creators.filter((c) => ((c.stages as { kind: string } | null)?.kind ?? "open") === "open").map((c) => c.id));

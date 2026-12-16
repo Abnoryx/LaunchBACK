@@ -1,3 +1,4 @@
 {
+  "regions": ["icn1"],
   "crons": [{ "path": "/api/cron/airtable", "schedule": "17 9 * * *" }, { "path": "/api/cron/nightly", "schedule": "41 8 * * *" }]
 }

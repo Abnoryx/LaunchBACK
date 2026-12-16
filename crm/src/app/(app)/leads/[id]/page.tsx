@@ -31,7 +31,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { sb, user, settings } = await requireUser();
   await autoSyncAirtable(sb, user.id, settings.airtable_base_id); // keep leads matching Airtable
-  const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }, { data: untagged }, { data: conv }] = await Promise.all([
+  const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }, { data: untagged }, { data: conv }, { data: calls }, { data: openers }, { data: recent }] = await Promise.all([
     sb.from("creators").select("*").eq("id", id).maybeSingle<Creator>(),
     sb.from("stages").select("*").order("position"),
     sb.from("deals").select("*").eq("creator_id", id).order("created_at"),
@@ -41,13 +41,13 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     sb.from("deal_balances").select("*"),
     sb.from("creator_payments").select("amount_cents").eq("creator_id", id).is("deal_id", null),
     sb.from("conversations").select("id").eq("creator_id", id).order("last_message_at", { ascending: false, nullsFirst: false }).limit(1).maybeSingle(),
+    sb.from("calls").select("id, creator_id, scheduled_at, status, duration_min, notes").eq("creator_id", id).order("scheduled_at", { ascending: false }).limit(10),
+    sb.from("templates").select("id, name").eq("archived", false).order("name"),
+    sb.from("sales").select("deal_id, occurred_at, share_cents, status").eq("creator_id", id).not("deal_id", "is", null)
+      .gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).limit(5000),
   ]);
   const { data: dms } = conv ? await sb.from("messages").select("id, direction, text, sent_at").eq("conversation_id", conv.id).order("sent_at", { ascending: false }).limit(5) : { data: [] };
   if (!c) notFound();
-  const { data: calls } = await sb.from("calls").select("id, creator_id, scheduled_at, status, duration_min, notes").eq("creator_id", id).order("scheduled_at", { ascending: false }).limit(10);
-  const { data: openers } = await sb.from("templates").select("id, name").eq("archived", false).order("name");
-  const { data: recent } = await sb.from("sales").select("deal_id, occurred_at, share_cents, status").eq("creator_id", id).not("deal_id", "is", null)
-    .gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).limit(5000);
   const today = localDay(new Date(), settings.timezone);
   const stages = (stagesData ?? []) as Stage[];
   const stage = stages.find((s) => s.id === c.stage_id);

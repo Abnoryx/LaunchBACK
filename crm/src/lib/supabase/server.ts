@@ -25,9 +25,10 @@ export type Settings = {
 /** Signed-in user + settings, creating the workspace on first visit. Redirects to /login when signed out. */
 export const requireUser = cache(async () => {
   const sb = await supabaseServer();
-  const { data: { user } } = await sb.auth.getUser();
+  // both at once: settings is RLS-scoped, so it returns nothing when signed out
+  const [{ data: { user } }, first] = await Promise.all([sb.auth.getUser(), sb.from("settings").select("*").maybeSingle()]);
   if (!user) redirect("/login");
-  let { data: settings } = await sb.from("settings").select("*").maybeSingle();
+  let settings = first.data;
   if (!settings) {
     await sb.rpc("ensure_workspace");
     ({ data: settings } = await sb.from("settings").select("*").single());
