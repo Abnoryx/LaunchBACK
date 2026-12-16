@@ -6,6 +6,10 @@ import { PageHeader, EmptyState, Avatar } from "@/components/ui/misc";
 import { DealDialog } from "@/components/deals/deal-dialog";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { DealTermsLine } from "@/components/deals/deal-terms";
+import { selectAll } from "@/lib/supabase/paging";
+import { localDay } from "@/lib/dashboard";
+import { dealTerms, trailingMonthlyShare } from "@/lib/terms";
 import type { Deal } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Deals" };
@@ -20,6 +24,11 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
     sb.from("deal_balances").select("*"),
     sb.from("creator_balances").select("creator_id, owed_cents"),
   ]);
+  // last 90 days of deal sales for the buyout price (a deal's sales can grow past the 1000-row cap)
+  const { data: recent } = await selectAll<{ deal_id: string; occurred_at: string; share_cents: number; status: string }>((from, to) =>
+    sb.from("sales").select("deal_id, occurred_at, share_cents, status").not("deal_id", "is", null).gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).order("id").range(from, to));
+  const today = localDay(new Date(), settings.timezone);
+  const termsOf = (d: Deal) => dealTerms(d, trailingMonthlyShare(recent.filter((s) => s.deal_id === d.id), new Date()), today);
   const opts = (creators ?? []).map((c) => ({ id: c.id, name: c.name, won: (c.stages as unknown as { kind: string } | null)?.kind === "won" }));
   const byDeal = new Map((bal ?? []).map((b) => [b.deal_id, b]));
   // What a creator owes is per creator (Payments → Owed), not per deal: payments don't have to name a deal.
@@ -56,6 +65,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
                 <div><dt className="body-sm text-on-surface-variant">Received</dt><dd className="title-md tabular-nums">{formatMoney(b?.received_cents ?? 0, cur)}</dd></div>
               </dl>
               <p className="body-sm text-on-surface-variant">{owed > 0 ? <>{d.creators.name} owes you <b className="tabular-nums text-error">{formatMoney(owed, cur)}</b> across all deals</> : owed < 0 ? <>{d.creators.name} is <b className="tabular-nums">{formatMoney(-owed, cur)}</b> in credit</> : <>{d.creators.name} owes you nothing right now</>} · <Link href="/payments" className="text-primary">Payments</Link></p>
+              <DealTermsLine d={d} t={termsOf(d)} cur={cur} />
               {d.whop_product_ids.length > 0 && <p className="body-sm truncate text-on-surface-variant">Whop: {d.whop_product_ids.join(", ")}</p>}
             </li>); })}
         </ul>
@@ -63,3 +73,4 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
     </div>
   );
 }
+

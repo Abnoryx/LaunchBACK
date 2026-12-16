@@ -16,6 +16,9 @@ import { compactNumber, formatDate, timeAgo } from "@/lib/utils";
 import { formatMoney, formatPct } from "@/lib/money";
 import { addDaysIso, isoToLocalInput } from "@/lib/dates";
 import type { Activity, Creator, Deal, Stage, Task } from "@/lib/types";
+import { DealTermsLine } from "@/components/deals/deal-terms";
+import { dealTerms, trailingMonthlyShare } from "@/lib/terms";
+import { localDay } from "@/lib/dashboard";
 
 export const metadata: Metadata = { title: "Lead" };
 
@@ -35,6 +38,9 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     sb.from("creator_payments").select("amount_cents").eq("creator_id", id).is("deal_id", null),
   ]);
   if (!c) notFound();
+  const { data: recent } = await sb.from("sales").select("deal_id, occurred_at, share_cents, status").eq("creator_id", id).not("deal_id", "is", null)
+    .gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).limit(5000);
+  const today = localDay(new Date(), settings.timezone);
   const stages = (stagesData ?? []) as Stage[];
   const stage = stages.find((s) => s.id === c.stage_id);
   const cur = settings.currency;
@@ -87,6 +93,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
                   <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/60 py-3 last:border-0">
                     <div><p className="font-semibold">{d.name}</p><p className="body-sm text-on-surface-variant">{d.share_pct}% of net · {d.status}</p></div>
                     <div className="text-right body-sm"><p>Net sales <b className="tabular-nums">{formatMoney(b?.net_sales_cents ?? 0, cur)}</b></p><p>Earned <b className="tabular-nums">{formatMoney(b?.earned_cents ?? 0, cur)}</b></p></div>
+                    <div className="w-full"><DealTermsLine d={d} t={dealTerms(d, trailingMonthlyShare((recent ?? []).filter((s) => s.deal_id === d.id), new Date()), today)} cur={cur} /></div>
                   </li>); })}
               </ul>
             )}

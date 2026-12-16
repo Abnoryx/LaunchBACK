@@ -7,6 +7,7 @@ import { Field, Input, Select, Textarea, FormError } from "@/components/ui/field
 import { ActionForm } from "@/components/ui/action-form";
 import { saveDeal, deleteDeal } from "@/app/(app)/deals/actions";
 import type { ActionResult, Deal } from "@/lib/types";
+import { TIERS, type Tier } from "@/lib/terms";
 
 const TYPES = ["Course", "Ebook / guide", "Templates", "Coaching program", "Community", "Membership", "Other"];
 
@@ -15,6 +16,8 @@ export function DealDialog({ creators, deal, defaultPct, initialCreator }: {
 }) {
   const [open, setOpen] = useState(!!initialCreator && !deal);
   const [pct, setPct] = useState(String(deal?.share_pct ?? defaultPct));
+  const [tier, setTier] = useState<Tier>(deal?.rate_tier ?? "custom");
+  const [status, setStatus] = useState<Deal["status"]>(deal?.status ?? "building");
   const [creator, setCreator] = useState(deal?.creator_id ?? initialCreator ?? "");
   const [state, action, pending] = useActionState<ActionResult, FormData>(saveDeal.bind(null, deal?.id ?? null), {});
   const [delErr, setDelErr] = useState<string | null>(null);
@@ -37,11 +40,20 @@ export function DealDialog({ creators, deal, defaultPct, initialCreator }: {
         </Field>
         <Field label="Product name *" error={fe.name} className="sm:col-span-2"><Input name="name" defaultValue={deal?.name} placeholder="e.g. 30-day glute program" aria-invalid={!!fe.name} /></Field>
         <Field label="Type"><Select name="product_type" defaultValue={deal?.product_type ?? "Course"}>{TYPES.map((t) => <option key={t}>{t}</option>)}</Select></Field>
-        <Field label="Your share (%) *" error={fe.share_pct} hint={warn ? "Outside your usual 20–30%" : "Of net sales"}>
-          <Input name="share_pct" inputMode="decimal" value={pct} onChange={(e) => setPct(e.target.value)} aria-invalid={!!fe.share_pct} className={warn ? "border-warning" : ""} />
+        <Field label="Rate tier" hint="Founding and standard set the share for you">
+          <Select name="rate_tier" value={tier} onChange={(e) => { const t = e.target.value as Tier; setTier(t); if (t !== "custom") setPct(String(TIERS[t])); }}>
+            <option value="founding">Founding ({TIERS.founding}%)</option><option value="standard">Standard ({TIERS.standard}%)</option><option value="custom">Custom</option>
+          </Select>
         </Field>
-        <Field label="Status"><Select name="status" defaultValue={deal?.status ?? "building"}><option value="building">Building</option><option value="live">Live</option><option value="paused">Paused</option><option value="ended">Ended</option></Select></Field>
-        <Field label="Started" error={fe.started_on}><Input name="started_on" type="date" defaultValue={deal?.started_on ?? ""} /></Field>
+        <Field label="Your share (%) *" error={fe.share_pct} hint={warn ? "Outside your usual 20–30%" : "Of net sales"}>
+          <Input name="share_pct" inputMode="decimal" value={pct} readOnly={tier !== "custom"} onChange={(e) => setPct(e.target.value)} aria-invalid={!!fe.share_pct} className={warn ? "border-warning" : ""} />
+        </Field>
+        <Field label="Status"><Select name="status" value={status} onChange={(e) => setStatus(e.target.value as Deal["status"])}><option value="building">Building</option><option value="live">Live</option><option value="paused">Paused</option><option value="ended">Ended</option></Select></Field>
+        <Field label="Started" error={fe.started_on} hint="Buyout opens counting from this day"><Input name="started_on" type="date" defaultValue={deal?.started_on ?? ""} /></Field>
+        <Field label="Buyout multiple" error={fe.buyout_multiple} hint="× their average monthly share"><Input name="buyout_multiple" inputMode="decimal" defaultValue={String(deal?.buyout_multiple ?? 3)} aria-invalid={!!fe.buyout_multiple} /></Field>
+        <Field label="Buyout opens after (months)" error={fe.buyout_after_months}><Input name="buyout_after_months" inputMode="numeric" defaultValue={String(deal?.buyout_after_months ?? 12)} aria-invalid={!!fe.buyout_after_months} /></Field>
+        <Field label="Non-compete (months)" error={fe.noncompete_months} hint="After the deal ends"><Input name="noncompete_months" inputMode="numeric" defaultValue={String(deal?.noncompete_months ?? 6)} aria-invalid={!!fe.noncompete_months} /></Field>
+        {status === "ended" ? <Field label="Ended on" error={fe.ended_on} hint="Blank = today"><Input name="ended_on" type="date" defaultValue={deal?.ended_on ?? ""} aria-invalid={!!fe.ended_on} /></Field> : <span className="hidden sm:block" />}
         <Field label="Whop product ids" error={fe.whop_product_ids} hint="Matches incoming Whop sales to this deal" className="sm:col-span-2">
           <Input name="whop_product_ids" defaultValue={deal?.whop_product_ids.join(", ") ?? ""} placeholder="prod_abc123, prod_def456" aria-invalid={!!fe.whop_product_ids} />
         </Field>

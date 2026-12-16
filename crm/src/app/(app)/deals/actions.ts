@@ -2,7 +2,8 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
-import { formObject, zodErrors } from "@/lib/forms";
+import { formObject, zodErrors, optNum } from "@/lib/forms";
+import { TIERS } from "@/lib/terms";
 import { logActivity } from "@/lib/activity";
 import { isRealDate } from "@/lib/dates";
 import type { ActionResult } from "@/lib/types";
@@ -25,14 +26,22 @@ const schema = z.object({
     return [...new Set(ids)];
   }),
   notes: z.string().max(5000, "Keep it under 5,000 characters").optional(),
-});
+  rate_tier: z.enum(["founding", "standard", "custom"], { error: "Pick a tier" }).default("custom"),
+  buyout_multiple: optNum(0, 20, "Buyout multiple"),
+  buyout_after_months: optNum(0, 120, "Months", { int: true }),
+  noncompete_months: optNum(0, 60, "Months", { int: true }),
+  ended_on: z.string().refine(isRealDate, "Pick a real date").optional(),
+}).transform((d) => ({ ...d, share_pct: d.rate_tier === "custom" ? d.share_pct : TIERS[d.rate_tier] }));
 
 export async function saveDeal(id: string | null, _: unknown, form: FormData): Promise<ActionResult> {
   const { sb } = await requireUser();
   const parsed = schema.safeParse(formObject(form));
   if (!parsed.success) return zodErrors(parsed.error);
   const d = parsed.data;
-  const row = { ...d, product_type: d.product_type ?? null, started_on: d.started_on ?? null, notes: d.notes ?? null };
+  const row = { ...d, product_type: d.product_type ?? null, started_on: d.started_on ?? null, notes: d.notes ?? null,
+    buyout_multiple: d.buyout_multiple ?? 3, buyout_after_months: d.buyout_after_months ?? 12, noncompete_months: d.noncompete_months ?? 6,
+    ended_on: d.status === "ended" ? d.ended_on : null };
+  if (row.ended_on === undefined) delete row.ended_on; // ended with no date: keep the saved one, or the database stamps today
   if (id) {
     // a deal stays with the creator it was made for: its sales and payments belong to that creator
     const { creator_id: creatorId, ...changes } = row;
