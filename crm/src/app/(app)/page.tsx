@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Sparkles, Send } from "lucide-react";
 import { selectAll } from "@/lib/supabase/paging";
 import { requireUser } from "@/lib/supabase/server";
+import { autoSyncAirtable } from "@/lib/airtable-sync";
 import { PageHeader, Avatar } from "@/components/ui/misc";
 import { Card, CardHeader } from "@/components/ui/card";
 import { StageChip, type StageKind } from "@/components/ui/chip";
@@ -19,7 +20,8 @@ const COUNTED = new Set(["paid", "partially_refunded"]);
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
   const range = parseRange((await searchParams).range);
-  const { sb, settings } = await requireUser();
+  const { sb, user, settings } = await requireUser();
+  await autoSyncAirtable(sb, user.id, settings.airtable_base_id); // keep leads matching Airtable
   const cur = settings.currency, tz = settings.timezone, now = new Date();
   const { start, prevStart } = periodBounds(range, now, tz);
   const since = prevStart?.toISOString();

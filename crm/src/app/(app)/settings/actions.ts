@@ -9,7 +9,8 @@ import { formObject, zodErrors } from "@/lib/forms";
 import { logActivity } from "@/lib/activity";
 import { parseCsv } from "@/lib/csv";
 import { AIRTABLE_TABLES, mapRecord, type MappedCreator, type SourceTable } from "@/lib/airtable";
-import { importCreators, importFromAirtable, AirtableError, type ImportSummary } from "@/lib/import";
+import { importCreators, AirtableError, type ImportSummary } from "@/lib/import";
+import { syncAirtable } from "@/lib/airtable-sync";
 import type { ActionResult } from "@/lib/types";
 
 const refresh = () => revalidatePath("/", "layout");
@@ -176,7 +177,8 @@ export async function runAirtableImport(): Promise<ImportResult> {
   const pat = await getSecret(user.id, "airtable");
   if (!pat || !settings.airtable_base_id) return { error: "Connect Airtable first." };
   try {
-    const summary = await importFromAirtable(sb, user.id, pat, settings.airtable_base_id);
+    const summary = await syncAirtable(sb, user.id, { full: true, force: true });
+    if (!summary) return { error: "Connect Airtable first." };
     await finish(sb, "Airtable", summary);
     return { ok: true, summary };
   } catch (e) {

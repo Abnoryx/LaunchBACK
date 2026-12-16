@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Users, Search } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
+import { autoSyncAirtable } from "@/lib/airtable-sync";
 import { PageHeader, EmptyState, Avatar, ExportLink } from "@/components/ui/misc";
 import { StageChip } from "@/components/ui/chip";
 import { Input, Select } from "@/components/ui/field";
@@ -24,7 +25,8 @@ const SORTS: Record<string, { col: string; asc: boolean; label: string; nullsFir
 
 export default async function LeadsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const { sb, settings } = await requireUser();
+  const { sb, user, settings } = await requireUser();
+  await autoSyncAirtable(sb, user.id, settings.airtable_base_id); // keep leads matching Airtable
   const { data: stagesData } = await sb.from("stages").select("*").order("position");
   const stages = (stagesData ?? []) as Stage[];
   const sort = SORTS[sp.sort ?? "added"] ?? SORTS.added;

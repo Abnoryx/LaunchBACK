@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { selectAll } from "@/lib/supabase/paging";
 import { requireUser } from "@/lib/supabase/server";
+import { autoSyncAirtable } from "@/lib/airtable-sync";
 import { PageHeader } from "@/components/ui/misc";
 import { Board, type Card } from "@/components/pipeline/board";
 import { CreatorDialog } from "@/components/leads/creator-form";
@@ -9,7 +10,8 @@ import type { Stage } from "@/lib/types";
 export const metadata: Metadata = { title: "Pipeline" };
 
 export default async function PipelinePage() {
-  const { sb } = await requireUser();
+  const { sb, user, settings } = await requireUser();
+  await autoSyncAirtable(sb, user.id, settings.airtable_base_id); // keep leads matching Airtable
   const [{ data: stages }, { data: creators }, { data: tasks }] = await Promise.all([
     sb.from("stages").select("*").order("position"),
     selectAll((f, t) => sb.from("creators").select("id, name, handle, followers, lead_score, stage_id, stage_changed_at").order("stage_changed_at", { ascending: false }).order("id").range(f, t)),

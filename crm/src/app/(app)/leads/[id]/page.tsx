@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Handshake } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
+import { autoSyncAirtable } from "@/lib/airtable-sync";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Avatar, KV, EmptyState } from "@/components/ui/misc";
 import { CreatorDialog } from "@/components/leads/creator-form";
@@ -21,7 +22,8 @@ export const metadata: Metadata = { title: "Lead" };
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const { sb, settings } = await requireUser();
+  const { sb, user, settings } = await requireUser();
+  await autoSyncAirtable(sb, user.id, settings.airtable_base_id); // keep leads matching Airtable
   const [{ data: c }, { data: stagesData }, { data: deals }, { data: tasks }, { data: acts }, { data: bal }, { data: dealBal }, { data: untagged }] = await Promise.all([
     sb.from("creators").select("*").eq("id", id).maybeSingle<Creator>(),
     sb.from("stages").select("*").order("position"),

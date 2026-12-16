@@ -17,3 +17,16 @@ it("matches existing creators beyond the API's 1000-row page (no duplicates on b
   expect(data).toEqual([{ name: "Bulk Last", followers: 5000, airtable_id: "recBulkLast000001" }]);
   await resetData();
 }, 60_000);
+
+it("Airtable sync (authoritative): Airtable's values win, blanks included; new stage names become stages; first table wins", async () => {
+  const owner = await resetData(); const a = admin();
+  const closed = (await a.from("stages").select("id").eq("owner_id", owner).eq("name", "Closed").single()).data!.id;
+  await a.from("creators").insert({ owner_id: owner, name: "Old Name", handle: "sam.sync", email: "old@example.com", niche: "Golf", stage_id: closed, airtable_id: "recSam0000000001", airtable_table: "Qualified Leads" });
+  const q = mapRecord("Qualified Leads", { "Creator Name": "Sam Sync", Handle: "sam.sync", "Lead Stage": "Hot Lead" }, "recSam0000000001")!;
+  const m = mapRecord("Manual Check", { "Creator Name": "Sam Elsewhere", Handle: "sam.sync", "Check Status": "Pending" }, "recSam0000000002")!;
+  const s = await importCreators(a, owner, [q, m], 0, { authoritative: true });
+  expect([s.created, s.updated]).toEqual([0, 1]);
+  const { data } = await a.from("creators").select("name, email, niche, closed_at, stages(name, kind)").eq("owner_id", owner).eq("handle", "sam.sync").single();
+  expect(data).toEqual({ name: "Sam Sync", email: null, niche: null, closed_at: null, stages: { name: "Hot Lead", kind: "open" } });
+  await resetData();
+});

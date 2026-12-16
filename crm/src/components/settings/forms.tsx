@@ -151,7 +151,7 @@ function Summary({ r }: { r: ImportResult }) {
   const s = r.summary;
   return (
     <div role="status" className="flex flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 body-md text-on-secondary-container">
-      <p className="font-semibold">Import done: {s.created} new, {s.updated} updated{s.skipped ? `, ${s.skipped} skipped (no name)` : ""}.</p>
+      <p className="font-semibold">Import done: {s.created} new, {s.updated} updated{s.skipped ? `, ${s.skipped} skipped (no name)` : ""}{s.removed ? `, ${s.removed} removed (deleted in Airtable)` : ""}.</p>
       {s.tables && <p className="body-sm">{Object.entries(s.tables).map(([t, n]) => `${t}: ${n}`).join(" · ")}</p>}
       {s.unknownStages.length > 0 && <p className="body-sm">Stages not in your pipeline, put in Lead Found: {s.unknownStages.join(", ")}</p>}
       {s.warnings.map((w) => <p key={w} className="body-sm text-error">{w}</p>)}
@@ -183,8 +183,8 @@ export function AirtableForm({ hint, baseId }: { hint?: string; baseId: string |
       {state.error && !state.fieldErrors && <FormError message={state.error} />}
       {connected && (
         <div className="flex flex-col gap-3">
-          <div><Button disabled={busy} aria-busy={busy} onClick={() => start(async () => setRes(await runAirtableImport()))}>{busy ? "Importing…" : "Import now"}</Button></div>
-          <p className="body-sm text-on-surface-variant">Reads Qualified Leads, Manual Check and Disqualified &amp; Rejected. Safe to run again: matches by Airtable id, Instagram PK, then handle, and keeps stages you changed here.</p>
+          <div><Button disabled={busy} aria-busy={busy} onClick={() => start(async () => setRes(await runAirtableImport()))}>{busy ? "Syncing…" : "Sync now"}</Button></div>
+          <p className="body-sm text-on-surface-variant">Airtable is the source of truth: leads match Qualified Leads, Manual Check and Disqualified &amp; Rejected, stages included. Changes sync when you open a lead screen and fully once a day; edits made here are written back to Airtable. Leads deleted in Airtable are removed here unless they have deals or payments.</p>
           <Summary r={res} />
         </div>
       )}

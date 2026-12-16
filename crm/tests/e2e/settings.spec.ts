@@ -114,31 +114,33 @@ test("settings: Airtable import (bad input, wrong token, import, safe re-run) an
   await imp.getByLabel("Base ID or URL").fill(`https://airtable.com/${BASE}/tblX/viwY`);
   await imp.getByRole("button", { name: "Save" }).click();
   await expect(imp.getByText(`Connected to ${BASE}`)).toBeVisible();
-  await imp.getByRole("button", { name: "Import now" }).click();
+  await imp.getByRole("button", { name: "Sync now" }).click();
   await expect(imp.getByText(/Airtable refused the token/)).toBeVisible();
 
   await imp.getByLabel("Replace token (optional)").fill(PAT);
   await imp.getByRole("button", { name: "Save" }).click();
   await expect(imp.getByText("Airtable saved.")).toBeVisible();
-  await imp.getByRole("button", { name: "Import now" }).click();
+  await imp.getByRole("button", { name: "Sync now" }).click();
   await expect(imp.getByText("Import done: 3 new, 0 updated, 1 skipped (no name).")).toBeVisible();
   await expect(imp.getByText("Qualified Leads: 3 · Manual Check: 2")).toBeVisible();
-  await expect(imp.getByText(/put in Lead Found: Warm Lead/)).toBeVisible();
   await expect(imp.getByText("Table not found, skipped: Disqualified & Rejected")).toBeVisible();
   expect(await page.content()).not.toContain(PAT);
 
   const { data: rows } = await a.from("creators").select("name, handle, followers, engagement_rate, stages(name)").eq("owner_id", owner).order("name");
   expect(rows!.map((r) => [r.name, r.handle, (r.stages as unknown as { name: string }).name])).toEqual([
-    ["Ava Airtable", "ava.at", "Interested"], ["Ben Base", "benbase", "Lead Found"], ["Cara Check", "cara.check", "Manual Check"]]);
+    ["Ava Airtable", "ava.at", "Interested"], ["Ben Base", "benbase", "Warm Lead"], ["Cara Check", "cara.check", "Manual Check"]]);
   expect(Number(rows![0].engagement_rate)).toBeCloseTo(0.042);
 
-  // move Ava on in launchback, re-run: nothing duplicated, her stage kept
+  // Airtable's stage names become pipeline stages
+  expect((await a.from("stages").select("kind").eq("owner_id", owner).eq("name", "Warm Lead").single()).data?.kind).toBe("open");
+
+  // move Ava on in launchback only, re-sync: nothing duplicated, Airtable's stage wins
   await a.from("creators").update({ stage_id: await stageId("Closed") }).eq("owner_id", owner).eq("handle", "ava.at");
-  await imp.getByRole("button", { name: "Import now" }).click();
-  await expect(imp.getByText("Import done: 0 new, 4 updated, 1 skipped (no name).")).toBeVisible();
+  await imp.getByRole("button", { name: "Sync now" }).click();
+  await expect(imp.getByText("Import done: 0 new, 3 updated, 1 skipped (no name).")).toBeVisible();
   const { data: again } = await a.from("creators").select("name, stages(name)").eq("owner_id", owner).eq("handle", "ava.at");
   expect(again).toHaveLength(1);
-  expect((again![0].stages as unknown as { name: string }).name).toBe("Closed");
+  expect((again![0].stages as unknown as { name: string }).name).toBe("Interested");
   await page.goto("/leads");
   await expect(page.getByText("Cara Check").first()).toBeVisible();
 
@@ -167,7 +169,7 @@ test("settings: Airtable import (bad input, wrong token, import, safe re-run) an
   const dan = (await a.from("creators").select("followers, engagement_rate, lost_reason, stages(name)").eq("owner_id", owner).eq("handle", "dandrop").single()).data!;
   expect([dan.followers, Number(dan.engagement_rate), dan.lost_reason, (dan.stages as unknown as { name: string }).name]).toEqual([1200, 0.031, 'Not a fit, "too small"', "Rejected"]);
   // Ben matched by handle: data refreshed, his stage kept
-  expect(((await a.from("creators").select("stages(name)").eq("handle", "benbase").single()).data!.stages as unknown as { name: string }).name).toBe("Lead Found");
+  expect(((await a.from("creators").select("stages(name)").eq("handle", "benbase").single()).data!.stages as unknown as { name: string }).name).toBe("Warm Lead");
 
   // activity logged, then disconnect removes the token
   await page.goto("/");

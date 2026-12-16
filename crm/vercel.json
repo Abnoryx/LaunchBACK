@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/cron/airtable", "schedule": "17 9 * * *" }]
+}

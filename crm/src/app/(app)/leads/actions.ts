@@ -7,6 +7,7 @@ import { formObject, zodErrors, optNum } from "@/lib/forms";
 import { normalizeHandle } from "@/lib/utils";
 import { logActivity } from "@/lib/activity";
 import { addDaysIso, zonedDayBounds } from "@/lib/dates";
+import { pushLead, deleteInAirtable } from "@/lib/airtable-sync";
 import type { ActionResult, Stage } from "@/lib/types";
 
 const creatorSchema = z.object({
@@ -50,6 +51,7 @@ export async function createCreator(_: unknown, form: FormData): Promise<ActionR
   if (error) return error.code === "23505" ? { error: "A lead with this handle already exists.", fieldErrors: { handle: "Already in your CRM" } } : { error: error.message };
   await logActivity(sb, { type: "lead.created", title: "New lead", detail: parsed.data.name, creator_id: data.id });
   await applyStageRules(data.id, stageId!);
+  await pushLead(data.id, "all");
   revalidatePath("/", "layout");
   return { ok: true, id: data.id };
 }
@@ -62,6 +64,7 @@ export async function updateCreator(id: string, _: unknown, form: FormData): Pro
   const { data: saved, error } = await sb.from("creators").update({ ...row, additional_info: (form.get("additional_info") as string | null)?.trim() || null }).eq("id", id).select("id");
   if (error) return error.code === "23505" ? { error: "Another lead already uses this handle.", fieldErrors: { handle: "Already in your CRM" } } : { error: error.message };
   if (!saved?.length) return { error: "This lead no longer exists. It may have been deleted in another tab." };
+  await pushLead(id, Object.keys(row));
   revalidatePath("/", "layout");
   return { ok: true, id };
 }
@@ -98,6 +101,7 @@ export async function moveStage(creatorId: string, stageId: string): Promise<Act
   }
   await logActivity(sb, { type: stage.kind === "won" ? "lead.closed" : "lead.stage", title: stage.kind === "won" ? "Closed" : `Moved to ${stage.name}`, detail: before.name, creator_id: creatorId });
   await applyStageRules(creatorId, stageId);
+  await pushLead(creatorId, ["stage"]);
   revalidatePath("/", "layout");
   return { ok: true };
 }
@@ -113,13 +117,15 @@ export async function logDm(creatorId: string, note?: string): Promise<ActionRes
   await sb.from("tasks").update({ done_at: now.toISOString() }).eq("creator_id", creatorId).eq("auto", true).is("done_at", null).lt("due_at", endToday);
   await logActivity(sb, { type: "dm.sent", title: "DM sent", detail: note ? `${c.name} · ${note.slice(0, 140)}` : c.name, creator_id: creatorId });
   if (c.stage_id) await applyStageRules(creatorId, c.stage_id);
+  await pushLead(creatorId, ["last_contacted_at"]);
   revalidatePath("/", "layout");
   return { ok: true };
 }
 
 export async function deleteCreator(id: string) {
-  const { sb } = await requireUser();
-  await sb.from("creators").delete().eq("id", id);
+  const { sb, user } = await requireUser();
+  const { data: rec } = await sb.from("creators").delete().eq("id", id).select("airtable_id, airtable_table").maybeSingle();
+  if (rec) await deleteInAirtable(user.id, rec);
   revalidatePath("/", "layout");
   redirect("/leads");
 }

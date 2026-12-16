@@ -2,6 +2,13 @@
 
 Every build round, newest first. "Checks" = what was run and passed in that round.
 
+## 2026-12-16 — Airtable two-way sync
+- Leads always match Airtable: fields and stage come from Airtable (blanks too); new Airtable stage names become pipeline stages.
+- Pull: changed records on every lead screen load (at most once a minute, never blocks over 8s), full sync daily at 09:17 UTC and with Settings > Sync now. A full sync removes leads deleted in Airtable, except leads with deals, sales or payments (kept, with a warning).
+- Push: new leads, edits, stage moves, Log DM and deletes in launchback are written to Airtable. Fields a table doesn't have or can't take (formulas) are dropped automatically. Failures show in Live activity as "Airtable not updated".
+- Needs the token to have `data.records:write` for write-back.
+- Tests: integration (authoritative sync), e2e `airtable-sync.spec.ts` (pull on load, PATCH, move to Qualified Leads, create, delete). Mock records writes at `/__writes`.
+
 ## Round 10 — Last items from the check — 2026-12-15
 - Sign-in returns you to the page you asked for (only paths on this site).
 - Ask AI: a failed question no longer leaves an empty chat or an unanswered question in a chat.

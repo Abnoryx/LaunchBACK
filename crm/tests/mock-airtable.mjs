@@ -1,6 +1,7 @@
 // Tiny stand-in for the Airtable REST API used by e2e tests (port 4011). Invented data only, no network.
 // Token "patMockValid0000.mock0000000000000000000000" works on base "appMockBase000001"; anything else 401.
 // "Disqualified & Rejected" is missing on purpose (404) to test the "table not found" warning.
+// Writes (POST/PATCH/DELETE on a table) are recorded, not applied: GET /__writes lists them, DELETE /__writes clears.
 // Also a fake Make webhook: POST /make-hook/<anything> is recorded; GET /__make lists them, DELETE /__make clears.
 import { createServer } from "node:http";
 
@@ -18,7 +19,7 @@ const tables = {
   ],
 };
 
-let make = [];
+let make = [], writes = [], seq = 0; // seq: record ids stay unique across /__writes clears
 createServer(async (req, res) => {
   const send = (code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
   const u = new URL(req.url, "http://x");
@@ -28,8 +29,17 @@ createServer(async (req, res) => {
     let b = ""; for await (const c of req) b += c;
     make.push(JSON.parse(b)); return send(200, { accepted: true });
   }
-  const [, v0, base, table] = u.pathname.split("/").map(decodeURIComponent);
-  if (req.method !== "GET" || v0 !== "v0") return send(404, { error: "NOT_FOUND" });
+  if (u.pathname === "/__writes") { if (req.method === "DELETE") writes = []; return send(200, writes); }
+  const [, v0, base, table, rec] = u.pathname.split("/").map(decodeURIComponent);
+  if (v0 !== "v0") return send(404, { error: "NOT_FOUND" });
+  if (req.method !== "GET") {
+    if (req.headers.authorization !== TOKEN) return send(401, { error: { type: "AUTHENTICATION_REQUIRED" } });
+    let b = ""; for await (const c of req) b += c;
+    const fields = b ? JSON.parse(b).fields : undefined;
+    if (fields && "Lead Score" in fields) return send(422, { error: { type: "INVALID_VALUE_FOR_COLUMN", message: 'Field "Lead Score" cannot accept a value because the field is computed' } });
+    writes.push({ method: req.method, table, rec: rec ?? null, fields: fields ?? null });
+    return send(200, { id: rec ?? `recMockNew${String(++seq).padStart(6, "0")}`, fields: fields ?? {} });
+  }
   if (req.headers.authorization !== TOKEN) return send(401, { error: { type: "AUTHENTICATION_REQUIRED" } });
   if (base !== BASE || !tables[table]) return send(404, { error: "NOT_FOUND" });
   // two per page so the client has to follow `offset`
