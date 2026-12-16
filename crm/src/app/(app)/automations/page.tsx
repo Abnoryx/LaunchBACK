@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Workflow } from "lucide-react";
 import { requireUser } from "@/lib/supabase/server";
 import { PageHeader, EmptyState } from "@/components/ui/misc";
-import { NewRule, RuleControls, TRIGGERS, ACTIONS, type Rule } from "@/components/automations/automations";
+import { NewRule, RuleControls, type Rule } from "@/components/automations/automations";
+import { TRIGGERS, ACTIONS } from "@/lib/automation-labels";
 import { timeAgo } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Automations" };

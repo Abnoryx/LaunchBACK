@@ -5,7 +5,7 @@ import { admin, resetData } from "../e2e/helpers";
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL!, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const OTHER = { email: "intruder@launchback.test", password: "Intruder-" + Math.random().toString(36).slice(2) + "A1" };
 let owner = "", creator = "", otherId = "";
-const TABLES = ["settings", "stages", "creators", "deals", "sales", "creator_payments", "expenses", "tasks", "activities", "whop_endpoints", "webhook_events", "secrets", "creator_balances", "conversations", "messages", "audit_log", "statements", "templates", "deal_steps", "automations", "automation_runs", "forms", "form_responses"];
+const TABLES = ["settings", "stages", "creators", "deals", "sales", "creator_payments", "expenses", "tasks", "activities", "whop_endpoints", "webhook_events", "secrets", "creator_balances", "conversations", "messages", "audit_log", "statements", "templates", "deal_steps", "automations", "automation_runs", "forms", "form_responses", "calls", "events", "event_guests"];
 
 beforeAll(async () => {
   owner = await resetData();
@@ -39,6 +39,10 @@ describe("row level security", () => {
     // linking a row of theirs to the owner's creator is refused by the same-owner trigger
     const { error } = await other.from("deals").insert({ creator_id: creator, name: "steal", share_pct: 10 });
     expect(error).not.toBeNull();
+    expect((await other.from("calls").insert({ creator_id: creator, scheduled_at: new Date().toISOString() })).error).not.toBeNull();
+    const ev = (await admin().from("events").insert({ owner_id: owner, title: "Owner live", starts_at: new Date().toISOString() }).select("id").single()).data!;
+    const mine = (await other.from("creators").insert({ name: "Theirs" }).select("id").single()).data!;
+    expect((await other.from("event_guests").insert({ event_id: ev.id, creator_id: mine.id })).error).not.toBeNull(); // not their event
     const upd = await other.from("creators").update({ name: "pwned" }).eq("id", creator).select();
     expect(upd.data ?? []).toHaveLength(0);
     const { data: still } = await admin().from("creators").select("name").eq("id", creator).single();

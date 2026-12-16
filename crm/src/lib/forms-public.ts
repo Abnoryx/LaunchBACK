@@ -18,6 +18,13 @@ export function cleanAnswers(raw: unknown, questions: number): Record<string, st
   return out;
 }
 
+/** Where the visitor came from (?src= or ?utm_source= on the form link): a short tag, or null. */
+export function srcTag(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const t = raw.trim().toLowerCase().slice(0, 40);
+  return /^[a-z0-9._-]+$/.test(t) ? t : null;
+}
+
 /** What a finished form needs, or the first problem, by field. */
 export function checkFinished(a: Record<string, string>): Record<string, string> {
   const e: Record<string, string> = {};

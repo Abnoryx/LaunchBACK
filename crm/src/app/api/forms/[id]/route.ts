@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { cleanAnswers, checkFinished, followersNumber } from "@/lib/forms-public";
+import { cleanAnswers, checkFinished, followersNumber, srcTag } from "@/lib/forms-public";
 import { logActivity } from "@/lib/activity";
 import { pushLead } from "@/lib/airtable-sync";
 
@@ -15,7 +15,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!UUID.test(id)) return json(404, { error: "This form doesn't exist." });
   const raw = await req.text();
   if (raw.length > 40_000) return json(413, { error: "That's too long." });
-  let body: { token?: unknown; answers?: unknown; finish?: unknown; website?: unknown };
+  let body: { token?: unknown; answers?: unknown; finish?: unknown; website?: unknown; src?: unknown };
   try { body = JSON.parse(raw); } catch { return json(400, { error: "Bad request." }); }
   const token = typeof body.token === "string" && /^[A-Za-z0-9_-]{32}$/.test(body.token) ? body.token : null;
   if (!token) return json(400, { error: "Bad request." });
@@ -39,7 +39,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (Object.keys(fieldErrors).length) return json(422, { error: "Please check the highlighted fields.", fieldErrors });
   const handle = answers.handle.replace(/^@/, "").toLowerCase();
   const qa = questions.map((q, i) => (answers[`q${i}`] ? `${q}\n${answers[`q${i}`]}` : null)).filter(Boolean).join("\n\n");
-  const info = `Form "${form.name}" (${now.slice(0, 10)})${qa ? `\n${qa}` : ""}`.slice(0, 5000);
+  const src = srcTag(body.src);
+  const info = `Form "${form.name}" (${now.slice(0, 10)}${src ? `, from ${src}` : ""})${qa ? `\n${qa}` : ""}`.slice(0, 5000);
   const { data: existing } = await a.from("creators").select("id, additional_info, email, followers, niche").eq("owner_id", owner).eq("handle", handle).maybeSingle();
   let creatorId: string;
   if (existing) {
@@ -51,7 +52,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   } else {
     let stage = form.stage_id as string | null;
     if (!stage) stage = (await a.from("stages").select("id").eq("owner_id", owner).eq("kind", "open").order("position").limit(1).maybeSingle()).data?.id ?? null;
-    const { data: c, error: ce } = await a.from("creators").insert({ owner_id: owner, name: answers.name, handle, email: answers.email || null, followers: followersNumber(answers.followers), niche: answers.niche || null, stage_id: stage, source_tool: `Form: ${form.name}`.slice(0, 120), additional_info: info }).select("id").single();
+    const { data: c, error: ce } = await a.from("creators").insert({ owner_id: owner, name: answers.name, handle, email: answers.email || null, followers: followersNumber(answers.followers), niche: answers.niche || null, stage_id: stage, source_tool: `Form: ${form.name}${src ? ` · ${src}` : ""}`.slice(0, 120), additional_info: info }).select("id").single();
     if (ce || !c) return json(500, { error: "Couldn't send. Try again." });
     creatorId = c.id;
   }

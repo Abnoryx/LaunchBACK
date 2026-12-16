@@ -31,6 +31,13 @@ it("saves partial answers, then a finished form makes the lead", async () => {
   expect(all).toEqual([{ name: "Form Flo", email: "flo@example.com" }]);
 });
 
+it("tags the lead with where the form link was shared", async () => {
+  expect((await send({ token: "d".repeat(32), answers: { name: "Src Sam", handle: "src.sam" }, finish: true, src: "IG-Bio" })).status).toBe(200);
+  expect((await send({ token: "e".repeat(32), answers: { name: "Bad Src", handle: "bad.src" }, finish: true, src: "<b>x</b>" })).status).toBe(200);
+  const rows = (await admin().from("creators").select("handle, source_tool").eq("owner_id", owner).in("handle", ["src.sam", "bad.src"]).order("handle")).data!;
+  expect(rows).toEqual([{ handle: "bad.src", source_tool: "Form: Work with us" }, { handle: "src.sam", source_tool: "Form: Work with us · ig-bio" }]);
+});
+
 it("ignores bots and refuses closed, unknown or tokenless requests", async () => {
   const a = admin();
   expect((await send({ token: T3, answers: { name: "Bot", handle: "bot" }, finish: true, website: "spam.example" })).status).toBe(200);

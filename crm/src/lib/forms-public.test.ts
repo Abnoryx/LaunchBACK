@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanAnswers, checkFinished, followersNumber } from "./forms-public";
+import { cleanAnswers, checkFinished, followersNumber, srcTag } from "./forms-public";
 
 describe("public forms", () => {
   it("keeps only known fields, trimmed and capped", () => {
@@ -19,4 +19,15 @@ describe("public forms", () => {
     expect(followersNumber("lots")).toBeNull();
     expect(followersNumber(undefined)).toBeNull();
   });
+});
+
+describe("srcTag", () => {
+  it("keeps short plain tags, lowercased", () => expect(srcTag(" IG-Bio ")).toBe("ig-bio"));
+  it("drops anything else", () => {
+    expect(srcTag("<script>")).toBeNull();
+    expect(srcTag("a b")).toBeNull();
+    expect(srcTag(5)).toBeNull();
+    expect(srcTag("")).toBeNull();
+  });
+  it("caps the length", () => expect(srcTag("x".repeat(60))).toHaveLength(40));
 });

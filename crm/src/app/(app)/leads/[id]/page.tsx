@@ -10,6 +10,8 @@ import { CreatorDialog } from "@/components/leads/creator-form";
 import { StageMenu } from "@/components/leads/stage-menu";
 import { LogDmButton, DeleteLeadButton } from "@/components/leads/lead-actions";
 import { TaskDialog } from "@/components/tasks/task-dialog";
+import { CallDialog, CallControls } from "@/components/calls/calls";
+import { CALL_LABEL, type Call } from "@/lib/calls";
 import { TaskRow } from "@/components/tasks/task-row";
 import { ActivityList } from "@/components/activity/activity-list";
 import { MessageList, type Msg } from "@/components/conversations/thread";
@@ -42,6 +44,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   ]);
   const { data: dms } = conv ? await sb.from("messages").select("id, direction, text, sent_at").eq("conversation_id", conv.id).order("sent_at", { ascending: false }).limit(5) : { data: [] };
   if (!c) notFound();
+  const { data: calls } = await sb.from("calls").select("id, creator_id, scheduled_at, status, duration_min, notes").eq("creator_id", id).order("scheduled_at", { ascending: false }).limit(10);
   const { data: openers } = await sb.from("templates").select("id, name").eq("archived", false).order("name");
   const { data: recent } = await sb.from("sales").select("deal_id, occurred_at, share_cents, status").eq("creator_id", id).not("deal_id", "is", null)
     .gte("occurred_at", new Date(Date.now() - 90 * 86400000).toISOString()).limit(5000);
@@ -70,6 +73,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             <div className="mt-4 flex flex-wrap gap-2">
               <LogDmButton creatorId={c.id} openers={openers ?? []} />
               <TaskDialog creatorId={c.id} defaultDue={defaultDue} compact />
+              <CallDialog creatorId={c.id} defaultWhen={defaultDue} compact />
               <CreatorDialog stages={stages} creator={c} />
               {c.profile_url && <a href={c.profile_url} target="_blank" rel="noopener noreferrer" className="state inline-flex h-9 items-center gap-2 rounded-full border border-outline px-4 label-lg text-primary"><ExternalLink className="size-4" />Profile</a>}
               <DeleteLeadButton creatorId={c.id} name={c.name} />
@@ -85,6 +89,16 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           {(tasks ?? []).length > 0 && (
             <Card><CardHeader title="Next follow-ups" />
               <ul className="px-2 pb-2">{(tasks as Task[]).map((t) => <TaskRow key={t.id} task={t} tz={settings.timezone} />)}</ul>
+            </Card>
+          )}
+
+          {(calls ?? []).length > 0 && (
+            <Card><CardHeader title="Calls" action={<Link href="/calls" className="label-lg text-primary">All calls</Link>} />
+              <ul className="px-5 pb-3">{(calls as Call[]).map((k) => (
+                <li key={k.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/60 py-2 last:border-0">
+                  <div><p className="font-semibold">{formatDate(k.scheduled_at, settings.timezone, true)} · {CALL_LABEL[k.status]}</p>{k.notes && <p className="body-sm text-on-surface-variant">{k.notes}</p>}</div>
+                  <CallControls call={k} />
+                </li>))}</ul>
             </Card>
           )}
 

@@ -7,11 +7,10 @@ import { Field, Input, Select, FormError } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { saveAutomation, toggleAutomation, deleteAutomation } from "@/app/(app)/automations/actions";
 import type { ActionResult } from "@/lib/types";
+import { TRIGGERS, ACTIONS } from "@/lib/automation-labels";
 
 export type Rule = { id: string; name: string; trigger: string; trigger_stage_id: string | null; trigger_days: number | null; action: string; action_stage_id: string | null; action_text: string | null; action_days: number | null; enabled: boolean; runs: number; last_run_at: string | null };
 type Stage = { id: string; name: string };
-export const TRIGGERS: Record<string, string> = { stage: "A lead enters a stage", reply: "A lead replies to a DM", quiet: "A lead goes quiet after your DM", deal: "A deal is created", sale: "A creator makes a sale" };
-export const ACTIONS: Record<string, string> = { follow_up: "Add a follow-up", move_stage: "Move the lead to a stage", note: "Add a note to the timeline" };
 
 export function RuleDialog({ rule, stages, trigger }: { rule?: Rule; stages: Stage[]; trigger: React.ReactNode }) {
   const [open, setOpen] = useState(false);

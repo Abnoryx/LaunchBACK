@@ -25,7 +25,7 @@ export function PublicForm({ formId, questions }: { formId: string; questions: s
     } catch { setToken(newToken()); }
   }, [key]);
 
-  const post = (a: Record<string, string>, finish: boolean) => fetch(`/api/forms/${formId}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, answers: a, finish, website: honey.current?.value ?? "" }) });
+  const post = (a: Record<string, string>, finish: boolean) => fetch(`/api/forms/${formId}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, answers: a, finish, website: honey.current?.value ?? "", src: (() => { const q = new URLSearchParams(window.location.search); return q.get("src") ?? q.get("utm_source") ?? undefined; })() }) });
   const change = (k: string, v: string) => {
     const a = { ...answers, [k]: v }; setAnswers(a); setFe({ ...fe, [k]: "" });
     localStorage.setItem(key, JSON.stringify({ token, answers: a }));
