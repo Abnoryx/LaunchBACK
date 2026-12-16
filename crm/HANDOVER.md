@@ -79,7 +79,7 @@ See `CHECKLIST.md` §1 for setup (Docker, `npx supabase start`, `.env.local`, `n
 ## Deploy
 - Crons (`vercel.json`): `/api/cron/airtable` daily and `/api/cron/nightly` at 08:41 UTC, both need `CRON_SECRET`.
 - Live: https://launchback-crm.vercel.app (Vercel project `launchback-crm`, root `crm/`, auto-deploys from `main`; Vercel login protection on). The `launchback` Vercel project is the website (`site/`): don't touch.
-- DB: hosted Supabase (project in ap-northeast-2), migrations applied through `20261216000200` (`20261216000300_instagram_dms.sql` and `20261216001000`–`20261216011000` still to apply, in file-name order, before deploying the matching code); sign-ups disabled. New migrations: apply them on the hosted project too.
+- DB: hosted Supabase (project in ap-northeast-2), migrations applied through `20261216011000` (2026-12-16). Apply new ones in file-name order before deploying the code that needs them; sign-ups disabled. New migrations: apply them on the hosted project too.
 - Airtable is the source of truth for leads (two-way sync, see SPEC Integrations).
 
 ## Fixed since the check
