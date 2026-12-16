@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireUser } from "@/lib/supabase/server";
 import { secretHints } from "@/lib/secrets";
 import { listModels } from "@/lib/ai/openrouter";
@@ -48,7 +49,8 @@ export default async function SettingsPage() {
 
       <Card id="account" className="scroll-mt-20">
         <CardHeader title="Account" sub={`Signed in as ${user.email}.`} />
-        <div className="px-5 pb-5"><PasswordForm email={user.email ?? ""} /></div>
+        <div className="flex flex-col gap-4 px-5 pb-5"><PasswordForm email={user.email ?? ""} />
+          <Link href="/settings/audit" className="self-start label-lg text-primary">See the audit log of every change</Link></div>
       </Card>
 
       <Card id="app" className="scroll-mt-20">
