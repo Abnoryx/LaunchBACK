@@ -9,9 +9,11 @@ import { SaleDialog, PaymentDialog, ExpenseDialog, DeleteRow, AssignDeal } from 
 import { formatMoney } from "@/lib/money";
 import { cn, formatDate } from "@/lib/utils";
 import { localDay } from "@/lib/dashboard";
+import { selectAll } from "@/lib/supabase/paging";
+import { profitRows } from "@/lib/profit";
 
 export const metadata: Metadata = { title: "Payments" };
-const TABS = [["owed", "Owed to you"], ["sales", "Creator sales"], ["received", "Received"], ["expenses", "Expenses"]] as const;
+const TABS = [["owed", "Owed to you"], ["sales", "Creator sales"], ["received", "Received"], ["expenses", "Expenses"], ["profit", "Profit"]] as const;
 type Tab = (typeof TABS)[number][0];
 const STATUS: Record<string, { label: string; tone: "good" | "warn" | "error" | "neutral" }> = {
   paid: { label: "Paid", tone: "good" }, partially_refunded: { label: "Part refund", tone: "warn" }, refunded: { label: "Refunded", tone: "neutral" }, disputed: { label: "Disputed · on hold", tone: "error" },
@@ -42,7 +44,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-[1400px]">
       <PageHeader title="Payments" sub="Your share is calculated on each sale's net (after fees, tax and refunds). Closer and % payouts are tracked as expenses and never reduce it."
-        actions={<><ExportLink kind={tab === "owed" ? "sales" : tab} label={tab === "owed" ? "Export sales" : "Export CSV"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} today={todayLocal} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} today={todayLocal} /> : <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} />}</>} />
+        actions={<><ExportLink kind={tab === "owed" || tab === "profit" ? "sales" : tab} label={tab === "owed" || tab === "profit" ? "Export sales" : "Export CSV"} />{tab === "sales" ? <SaleDialog creators={cOpts} deals={dOpts} today={todayLocal} /> : tab === "expenses" ? <ExpenseDialog creators={cOpts} today={todayLocal} /> : <PaymentDialog creators={cOpts} deals={dOpts} today={todayLocal} />}</>} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["Earned", t.earned], ["Received", t.received], ["Owed now", t.owed], ["On hold (disputes)", t.hold]].map(([l, v]) => (
@@ -95,6 +97,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       {tab === "sales" && <Sales sb={sb} cur={cur} tz={tz} creatorFilter={creatorFilter} unassigned={sp.unassigned === "1"} cOpts={cOpts} dOpts={dOpts} cName={cName} q={q} />}
       {tab === "received" && <Received sb={sb} cur={cur} tz={tz} cName={cName} />}
       {tab === "expenses" && <Expenses sb={sb} cur={cur} tz={tz} cName={cName} />}
+      {tab === "profit" && <Profit sb={sb} cur={cur} cName={cName} balances={bal ?? []} />}
     </div>
   );
 }
@@ -203,5 +206,39 @@ async function Expenses({ sb, cur, tz, cName }: { sb: SB; cur: string; tz: strin
         <tfoot><tr><td className={cn(td, "label-lg")} colSpan={2}>Total ({list.length})</td><td className="hidden sm:table-cell" /><td className={cn(td, "text-right tabular-nums label-lg")}>{formatMoney(total, cur)}</td><td /></tr></tfoot>
       </table>
     </Card>
+  );
+}
+
+async function Profit({ sb, cur, cName, balances }: { sb: Awaited<ReturnType<typeof requireUser>>["sb"]; cur: string; cName: Map<string, string>; balances: { creator_id: string; earned_cents: number; received_cents: number }[] }) {
+  const [{ data: exp }, { data: deals }] = await Promise.all([
+    selectAll<{ creator_id: string | null; amount_cents: number }>((f, t) => sb.from("expenses").select("creator_id, amount_cents").order("id").range(f, t)),
+    selectAll<{ creator_id: string; hours_logged: number }>((f, t) => sb.from("deals").select("creator_id, hours_logged").order("id").range(f, t)),
+  ]);
+  const rows = profitRows(balances, exp, deals);
+  if (!rows.length) return <EmptyState icon={<Wallet className="size-7" />} title="No profit to show yet" body="Profit is what creators paid you minus expenses tied to them. Log hours on a deal to see earnings per hour." />;
+  const money = (c: number) => <span className={cn("tabular-nums", c < 0 && "text-error")}>{formatMoney(c, cur)}</span>;
+  return (
+    <>
+      <p className="mb-3 body-sm text-on-surface-variant">Profit = received − expenses tied to the creator (cash, not what&apos;s still owed). Hours come from each deal.</p>
+      <ul className="flex flex-col gap-2 md:hidden">
+        {rows.map((r) => (
+          <li key={r.creator_id} className="rounded-xl bg-surface-low p-4">
+            <div className="flex items-center gap-3"><Link href={`/leads/${r.creator_id}`} className="title-md flex-1 truncate">{cName.get(r.creator_id) ?? "Deleted creator"}</Link><span className="title-md">{money(r.profit)}</span></div>
+            <p className="mt-1 body-sm text-on-surface-variant">Received {formatMoney(r.received, cur)} · Expenses {formatMoney(r.expenses, cur)} · {r.hours}h{r.perHour !== null ? ` · ${formatMoney(r.perHour, cur)}/h` : ""}</p>
+          </li>
+        ))}
+      </ul>
+      <Card className="hidden overflow-x-auto p-0 md:block">
+        <table className="w-full min-w-[720px]">
+          <thead><tr className="border-b border-outline-variant">{["Creator", "Earned", "Received", "Expenses", "Profit", "Hours", "Per hour"].map((h, i) => <th key={h} className={cn(th, i && "text-right")}>{h}</th>)}</tr></thead>
+          <tbody>{rows.map((r) => (
+            <tr key={r.creator_id} className="border-b border-outline-variant last:border-0">
+              <td className={td}><Link href={`/leads/${r.creator_id}`} className="hover:underline">{cName.get(r.creator_id) ?? "Deleted creator"}</Link></td>
+              <td className={cn(td, "text-right")}>{money(r.earned)}</td><td className={cn(td, "text-right")}>{money(r.received)}</td><td className={cn(td, "text-right")}>{money(r.expenses)}</td>
+              <td className={cn(td, "text-right font-semibold")}>{money(r.profit)}</td><td className={cn(td, "text-right tabular-nums")}>{r.hours}</td><td className={cn(td, "text-right")}>{r.perHour === null ? "—" : money(r.perHour)}</td>
+            </tr>))}</tbody>
+        </table>
+      </Card>
+    </>
   );
 }

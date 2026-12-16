@@ -54,6 +54,8 @@ export function DealDialog({ creators, deal, defaultPct, initialCreator }: {
         <Field label="Buyout opens after (months)" error={fe.buyout_after_months}><Input name="buyout_after_months" inputMode="numeric" defaultValue={String(deal?.buyout_after_months ?? 12)} aria-invalid={!!fe.buyout_after_months} /></Field>
         <Field label="Non-compete (months)" error={fe.noncompete_months} hint="After the deal ends"><Input name="noncompete_months" inputMode="numeric" defaultValue={String(deal?.noncompete_months ?? 6)} aria-invalid={!!fe.noncompete_months} /></Field>
         {status === "ended" ? <Field label="Ended on" error={fe.ended_on} hint="Blank = today"><Input name="ended_on" type="date" defaultValue={deal?.ended_on ?? ""} aria-invalid={!!fe.ended_on} /></Field> : <span className="hidden sm:block" />}
+        <Field label="Hours you've spent" error={fe.hours_logged} hint="For profit per hour (Payments → Profit)"><Input name="hours_logged" inputMode="decimal" defaultValue={String(deal?.hours_logged ?? 0)} aria-invalid={!!fe.hours_logged} /></Field>
+        <span className="hidden sm:block" />
         <Field label="Whop product ids" error={fe.whop_product_ids} hint="Matches incoming Whop sales to this deal" className="sm:col-span-2">
           <Input name="whop_product_ids" defaultValue={deal?.whop_product_ids.join(", ") ?? ""} placeholder="prod_abc123, prod_def456" aria-invalid={!!fe.whop_product_ids} />
         </Field>

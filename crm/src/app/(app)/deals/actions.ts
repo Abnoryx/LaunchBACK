@@ -31,6 +31,7 @@ const schema = z.object({
   buyout_after_months: optNum(0, 120, "Months", { int: true }),
   noncompete_months: optNum(0, 60, "Months", { int: true }),
   ended_on: z.string().refine(isRealDate, "Pick a real date").optional(),
+  hours_logged: optNum(0, 100000, "Hours"),
 }).transform((d) => ({ ...d, share_pct: d.rate_tier === "custom" ? d.share_pct : TIERS[d.rate_tier] }));
 
 export async function saveDeal(id: string | null, _: unknown, form: FormData): Promise<ActionResult> {
@@ -39,7 +40,7 @@ export async function saveDeal(id: string | null, _: unknown, form: FormData): P
   if (!parsed.success) return zodErrors(parsed.error);
   const d = parsed.data;
   const row = { ...d, product_type: d.product_type ?? null, started_on: d.started_on ?? null, notes: d.notes ?? null,
-    buyout_multiple: d.buyout_multiple ?? 3, buyout_after_months: d.buyout_after_months ?? 12, noncompete_months: d.noncompete_months ?? 6,
+    buyout_multiple: d.buyout_multiple ?? 3, buyout_after_months: d.buyout_after_months ?? 12, noncompete_months: d.noncompete_months ?? 6, hours_logged: d.hours_logged ?? 0,
     ended_on: d.status === "ended" ? d.ended_on : null };
   if (row.ended_on === undefined) delete row.ended_on; // ended with no date: keep the saved one, or the database stamps today
   if (id) {
