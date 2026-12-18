@@ -31,8 +31,8 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 | Slot (ET) | Run | Idea | Group (proposed) | Length | State |
 |---|---|---|---|---|---|
 | Mon 21 Dec 2:00 pm | `save_vs_like` | I-087 MOFU | noupfront s01-s09 | 28.6 s | scenes built (sv_* stand-ins, build.py); preflight proxy rendering on CPU (render_chunks.py, resumable); waiting on the user's VO take. Kaggle tpl v21-v23 lack lib/noupfront + lib/stop: restore, then pull them from dataset v20 (run log.md) |
-| Wed 23 Dec 12:30 pm | `barber_chair` | I-086 TOFU | brands s01-s13 | 29.9 s | script drafted |
-| Thu 24 Dec 12:30 pm (optional) | `one_comment` | I-088 MOFU | biz s01-s11 | 27.2 s | script drafted |
+| Wed 23 Dec 12:30 pm | `barber_chair` | I-086 TOFU | brands s01-s13 | 29.9 s | waiting on user VO: 540p silent preview + Edit Lab (https://claude.ai/artifact/Sn3yvQqp5g5sCLQDbJiqYs) done 18 Dec, preflight 3 passes clean; caption = user-approved draft (vidIQ 0 credits till 2 Jan) |
+| Thu 24 Dec 12:30 pm (optional) | `one_comment` | I-088 MOFU | biz s01-s11 | 27.2 s | r1 540p + Edit Lab (Utk3KD5MRZSrd6PDd7xEL1) sent 18 Dec, qc PASS; waiting on user VO + review |
 - Each run has `plan_context.md` (5 hooks, fixes applied), `script.txt` (v4 tags), `script_scenes.json` (one line per scene, timed from `library/catalog.json`), `caption.md` (DRAFT, not vidIQ), `brief.json`.
 - **Blocked in the 18 Dec session:** network did not allow www.kaggle.com (template restore), api.elevenlabs.io, blob.vercel-storage.com, so no `gen.groups/score/slots`, selects, renders or uploads. vidIQ had 1 credit (renews Sat 2 Jan), so no vidIQ captions or analytics. Metricool not connected: nothing scheduled.
 - Next session: restore tpl, score the three groups (`gen.score`), re-time `script_scenes.json` with `gen.slots` if the scene starts differ, send selects, then VO (user records) and build.

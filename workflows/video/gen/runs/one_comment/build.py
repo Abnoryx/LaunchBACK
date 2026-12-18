@@ -37,7 +37,7 @@ TXT = {
     'scene 6/26': 'not one more tip, and not just one reply.', 'scene 6/27': 'not one more tip, and not just one reply.',
     'scene 6/29': 'Example comment:', 'scene 6/30': '“Can you do a full breakdown of this?”', 'scene 6/31': '(EXAMPLE, not a real comment)',
     'scene 6/32': 'December 24, 2026 at 12:30',
-    'scene 7/3': 'launch.back', 'scene 7/14': 'What they want:', 'scene 7/15': 'What they want:', 'scene 7/10': 'the whole', 'scene 7/11': 'path',
+    'scene 7/3': 'launch.back', 'scene 7/14': 'They want the', 'scene 7/15': 'They want the', 'scene 7/10': 'whole', 'scene 7/11': 'path',   # r1 qc: 'the whole' pushed 'path' out of the safe zone
     # s09 (But one comment proves nothing.)
     'scene 8/12': 'Does one comment prove it?', 'scene 8/9': 'one proves', 'scene 8/7': 'nothing', 'scene 8/0': '!',
     'designer/2': 'Viewer 1', 'editor 2/2': 'Viewer 2', 'manager/2': 'Viewer 3',
