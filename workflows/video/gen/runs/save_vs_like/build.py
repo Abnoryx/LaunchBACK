@@ -61,7 +61,9 @@ def _addx(p, dx):
 # preflight p1: the hook words are left-aligned where the wider 'video editors' started; the camera pan then crops 'Yo' of 'Your likes'
 # -> centre ours on the original words' centre (half the width difference; textfit widths). Same layers live in every scene.
 NUDGE = {('scam for s tier', 52): 230, ('scam for s tier', 38): 268}
-SIZE = {}    # (scene, text id) -> font size, set from preflight findings
+# (scene, text id) -> font size, set from preflight findings. p1: 'one' (was 'small accounts', 2 styles in AE, one script run in
+# our engine) read as a scribble on the profile card -> bigger
+SIZE = {(n, 'Screenshot 2025-09-23 at 11.22.35.png Comp 1/0'): 250 for n in (5, 6)}
 OFF = {}     # scene -> [(comp, layer)] layers that only made sense with the original words
 ZOOM = {}    # scene -> [(comp, layer, factor)] stills standing in for moving clips -> slow push-in
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}
