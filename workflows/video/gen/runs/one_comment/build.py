@@ -53,7 +53,7 @@ TXT = {
 SWAP = {fid: os.path.join(RED, f'sw_{fid}.png') for fid in ('403', '202', '331', '333', '204', '64', '739', '758', '777', '452', '1397', '913', '978', '1472', '446')}
 SWAP['418'] = os.path.join(RED, 'kb_418.mp4')   # keyboard clip: typed words + suggestions painted out
 KEYED = {'822', '1440'}   # green-screen cursors (Keylight): keep their green
-OFF_SRC = {'253'}   # sunglasses glb drops on the film hero's face: no face here -> off
+OFF_SRC = {'253', '327'}   # 253 sunglasses glb (no face here); 327 transform.gif = pixel film character on the poster top -> off
 def fitted(fid, src, w, h):   # stand-in -> original footage size (cover), so the slot's scale doesn't stretch or oversize it
     if src.endswith('.mp4'): return src
     o = os.path.join(RED, f'fit_{fid}.png')

@@ -1,1 +1,17 @@
-[{"from": 340, "to": 362, "why": "s04 end: keyboard suggestion row painted out (it spelled the template's words); the original shows a faint keyboard there"}]
+[
+ {
+  "from": 340,
+  "to": 362,
+  "why": "s04 end: keyboard suggestion row painted out (it spelled the template's words); the original shows a faint keyboard there"
+ },
+ {
+  "from": 54,
+  "to": 60,
+  "why": "s01 template: the emoji badge snaps in on one frame in the original too (same frame, checked side by side)"
+ },
+ {
+  "from": 363,
+  "to": 369,
+  "why": "s05 template: the second window snaps in on one frame in the original too (same frame, checked side by side)"
+ }
+]

@@ -44,12 +44,11 @@ def comment_card(w, scale=1.0):
     d.text((pad + tw_ + int(24 * s), y + int(16 * s)), 'not a real comment', font=g, fill=(130, 130, 135))
     return im
 
-def poster(w=736, h=1308):   # 403: the film poster behind s02 -> a red-on-cream EXAMPLE poster with the comment card
+def poster(w=736, h=1308):   # 403: the film poster behind s02 -> a red-on-cream EXAMPLE poster (no card: the s02 overlay words sit on its middle; the card is its own layer)
     im = Image.new('RGBA', (w, h), (244, 238, 228, 255)); d = ImageDraw.Draw(im)
     f = font('black', 170); t = 'EXAMPLE'; tw_ = d.textlength(t, font=f); k = min(1, (w - 60) / tw_); f = font('black', int(170 * k))
     d.text(((w - d.textlength(t, font=f)) / 2, 60), t, font=f, fill=RED_C)
     d.text((40, 60 + int(200 * k)), 'ONE COMMENT · THREE READINGS', font=font('bold', 30), fill=INK)
-    card = comment_card(w - 80, 0.92); im.alpha_composite(card, (40, h // 2 - card.size[1] // 2))
     for i, (ic, lab) in enumerate((('heart', 'PRAISE'), ('question', 'QUESTION'), ('cart', 'BUYING SIGNAL'))):
         x = 40 + i * (w - 80) // 3; y = h - 300; e = tw('heart' if ic == 'heart' else ic).resize((120, 120), Image.LANCZOS)
         im.alpha_composite(e, (x + ((w - 80) // 3 - 120) // 2, y)); lf = font('bold', 24)

@@ -1,3 +1,4 @@
 # one_comment preflight log
 
 - pass 1 (all 11 scenes, 270 px, ref = biz 0-27.17 s) | FAIL 3 flags: f56 extra cut + f366 pop = green-screen cursors/💬 unkeyed (greens_to_red swapped Keylight's screen colour to red); f348 black = our painted-out suggestion row (intended). Eye pass: s02 top line ran off the right edge; s05-s07 "buying signal." cut at the window edge; rest OK | fix: skip Keylight nodes in greens_to_red, drop "EXAMPLE: " from s02/2 (poster + card keep EXAMPLE), browser/1 size 145, allow f340-362 in qc_allow.json
+- pass 2 (scenes 01 02 04 05 06 07 09 re-rendered) | cursors + 💬 now keyed, s02/s05 text fits; flags f57 + f366 = template snaps (the original has the same one-frame snap, side by side) -> allowed; f138 eye pass: s02 overlay words "NOT A REAL COMMENT" sat on the poster's own comment card (unreadable) and the template's pixel film character (transform.gif) still showed on the poster top | fix: poster without card, transform.gif off (OFF_SRC 327)
