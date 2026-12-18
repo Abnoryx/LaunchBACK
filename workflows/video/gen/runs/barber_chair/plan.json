@@ -1,0 +1,326 @@
+{
+ "group": "brands",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "brands/s01",
+   "seconds": 3.23,
+   "original": [
+    "VALUES",
+    "Products",
+    "Marketing",
+    "isn\u2019t",
+    "about",
+    "people \nwon\u2019t",
+    "YOU",
+    "MUCH ABOUT",
+    "REMEMBER",
+    "loud",
+    "world"
+   ],
+   "text": "You teach like"
+  },
+  {
+   "scene": "brands/s01",
+   "seconds": 3.23,
+   "original": [
+    "VALUES",
+    "Products",
+    "Marketing",
+    "isn\u2019t",
+    "about",
+    "people \nwon\u2019t",
+    "YOU",
+    "MUCH ABOUT",
+    "REMEMBER",
+    "loud",
+    "world"
+   ],
+   "text": "a barber"
+  },
+  {
+   "scene": "brands/s02",
+   "seconds": 3.43,
+   "original": [
+    "people \nwon\u2019t",
+    "YOU",
+    "MUCH ABOUT",
+    "REMEMBER",
+    "loud",
+    "world"
+   ],
+   "text": "with no bookings."
+  },
+  {
+   "scene": "brands/s03",
+   "seconds": 2.8,
+   "original": [
+    "people \nwon\u2019t",
+    "A B C",
+    "2",
+    "D E F",
+    "3",
+    "#",
+    "G H I",
+    "4",
+    "M N O",
+    "6",
+    "P Q R S",
+    "7",
+    "T U V",
+    "8",
+    "1",
+    "*",
+    "YOU",
+    "MUCH ABOUT",
+    "REMEMBER",
+    "loud",
+    "world",
+    "you stand for",
+    "thing",
+    "about",
+    "Clear",
+    "have to be",
+    "so"
+   ],
+   "text": "Best cuts on the street. Free, every day."
+  },
+  {
+   "scene": "brands/s04",
+   "seconds": 2.8,
+   "original": [
+    "Air Jordan",
+    "Jan 1,2026",
+    "A B C",
+    "2",
+    "D E F",
+    "3",
+    "#",
+    "G H I",
+    "4",
+    "M N O",
+    "6",
+    "P Q R S",
+    "7",
+    "T U V",
+    "8",
+    "1",
+    "*",
+    "you stand for",
+    "thing",
+    "about",
+    "Clear",
+    "have to be",
+    "so",
+    ".",
+    "we sell shoes",
+    "s ago",
+    "Nike",
+    "Look at"
+   ],
+   "text": "Behind him there's a chair. He's never asked anyone to sit."
+  },
+  {
+   "scene": "brands/s05",
+   "seconds": 1.9,
+   "original": [
+    "That\u2019s it.",
+    "just a basic product",
+    "Air Jordan",
+    "Jan 1,2026",
+    ".",
+    "we sell shoes",
+    "s ago",
+    "Nike",
+    "Look at"
+   ],
+   "text": "That's your feed."
+  },
+  {
+   "scene": "brands/s06",
+   "seconds": 1.03,
+   "original": [
+    "YOU THINK",
+    "BUT WHEN",
+    "Nike",
+    "That\u2019s it.",
+    "just a basic product"
+   ],
+   "text": "Great lessons, and people learn,"
+  },
+  {
+   "scene": "brands/s07",
+   "seconds": 2.77,
+   "original": [
+    "You don\u2019t think about",
+    "Features",
+    "Material",
+    "Sole",
+    "CONCEPT PRODUCT"
+   ],
+   "text": ""
+  },
+  {
+   "scene": "brands/s08",
+   "seconds": 2.03,
+   "original": [
+    "You don\u2019t think about",
+    "Features",
+    "Material",
+    "Sole",
+    "CONCEPT PRODUCT",
+    "earnera.co",
+    "WINNING",
+    "DISCIPLINE",
+    "driiivve:",
+    "You feel"
+   ],
+   "text": "then book someone else."
+  },
+  {
+   "scene": "brands/s09",
+   "seconds": 0.63,
+   "original": [
+    "Because",
+    "11:40 am",
+    "Why ?"
+   ],
+   "text": ""
+  },
+  {
+   "scene": "brands/s10",
+   "seconds": 0.9,
+   "original": [
+    "11:40 am",
+    "Because",
+    "Nike",
+    "Why ?"
+   ],
+   "text": "Someone who asked."
+  },
+  {
+   "scene": "brands/s11",
+   "seconds": 1.3,
+   "original": [
+    "They honor athletes",
+    "11:41 am",
+    "About the product",
+    "11:40 am",
+    "never talks.",
+    "Because",
+    "Nike",
+    "Why ?"
+   ],
+   "text": "You"
+  },
+  {
+   "scene": "brands/s12",
+   "seconds": 4.23,
+   "original": [
+    "Greatness",
+    "Struggle",
+    "They celebrate effort",
+    "They honor athletes",
+    "11:41 am",
+    "About the product",
+    "11:40 am",
+    "never talks.",
+    "Because",
+    "Nike",
+    "Why ?"
+   ],
+   "text": "stay the free show."
+  },
+  {
+   "scene": "brands/s13",
+   "seconds": 2.87,
+   "original": [
+    "Greatness",
+    "And",
+    "That\u2019s",
+    "the",
+    "lesson",
+    "earnera.co",
+    "THATS WHO",
+    "FOR",
+    "THEY STAND",
+    "THAT\u2019S WHAT",
+    "THEY ARE"
+   ],
+   "text": "Free teaching, no next step:"
+  },
+  {
+   "scene": "brands/s14",
+   "seconds": 1.13,
+   "original": [
+    "And",
+    "That\u2019s",
+    "the",
+    "lesson"
+   ],
+   "text": ""
+  },
+  {
+   "scene": "brands/s15",
+   "seconds": 4.07,
+   "original": [
+    "And",
+    "That\u2019s",
+    "the",
+    "lesson",
+    "earnera.co",
+    "That\u2019s who they are.",
+    "That\u2019s what they stand for.",
+    "And that\u2019s the lesson:",
+    "People don\u2019t remember",
+    "what you sell.",
+    "They remember what",
+    "you believe in.",
+    "you",
+    "What",
+    "SELL",
+    "PEOPLE",
+    "DON\u2019T",
+    "REMEMBER",
+    "FULL",
+    "OPEN",
+    "FILE",
+    "\u201cJust for editors\u201d"
+   ],
+   "text": "a shop nobody can book. Follow. We help"
+  },
+  {
+   "scene": "brands/s16",
+   "seconds": 2.7,
+   "original": [
+    "FULL",
+    "OPEN",
+    "FILE",
+    "\u201cJust for editors\u201d",
+    "we\u2019ll",
+    "send",
+    "comment \u201cLink\u201d",
+    "earnedits.com",
+    "it",
+    "&",
+    "."
+   ],
+   "text": "put out"
+  },
+  {
+   "scene": "brands/s17",
+   "seconds": 3.07,
+   "original": [
+    "we\u2019ll",
+    "send",
+    "comment \u201cLink\u201d",
+    "earnedits.com",
+    "it",
+    "&",
+    "."
+   ],
+   "text": "the chair."
+  }
+ ]
+}
