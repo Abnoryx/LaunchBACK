@@ -39,19 +39,21 @@ CLOSE = frame(7697084, 4.5, 'a2.png')                   # same, closer on the cl
 BARBER = cutout(frame(3998439, 1.0, 'b.png'), 'b_cut.png', blur=(770, 1220, 1080, 1540))   # bearded barber + client, cut out
 CLIENT = cutout(CLOSE, 'a2_cut.png')                    # the client's head, cut out
 MIRROR = cutout(frame(3998507, 10, 'd.png'), 'd_cut.png', blur=(80, 700, 290, 910))   # barber + client in the mirror, cut out
-def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside a circle matte) -> the shop photo filling the whole 1536x1024 canvas
-    o = os.path.join(RED, 'planet.png')
+def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside a circle matte) -> the shop photo filling the 1536x1024 canvas,
+    o = os.path.join(RED, 'planet.png')   # its right 300 px cross-faded into the left so the tile wraps without a hard seam
     if not os.path.exists(o):
-        im = Image.open(SHOP).convert('RGB'); w, h = im.size; k = max(1536 / w, 1024 / h)
-        im = im.resize((round(w * k), round(h * k)), Image.LANCZOS); x, y = (im.width - 1536) // 2, (im.height - 1024) // 2
-        im.crop((x, y, x + 1536, y + 1024)).save(o)
+        B = 300; im = Image.open(SHOP).convert('RGB'); w, h = im.size; k = max((1536 + B) / w, 1024 / h)
+        im = im.resize((round(w * k), round(h * k)), Image.LANCZOS); x, y = (im.width - 1536 - B) // 2, (im.height - 1024) // 2
+        a = np.asarray(im.crop((x, y, x + 1536 + B, y + 1024))).astype(float); t = np.linspace(0, 1, B)[None, :, None]
+        out = a[:, :1536].copy(); out[:, :B] = a[:, 1536:] * (1 - t) + a[:, :B] * t
+        Image.fromarray(out.round().astype(np.uint8)).save(o)
     return o
 def clip590():   # the template's football montage (s12, 720x1280 @30, layer starts 22.4 s) -> a barber montage cut on the same source frames
     o = os.path.join(RED, 'barber_590.mp4')
     if not os.path.exists(o):   # (clip, first source frame, punch-in); cuts at src frames 25,38,44,50,72,86,102 = reel frames 697..774 like the original
-        cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]
-        shots = [('7697084', 0, 1), ('7697055', 15, 1), ('7697084', 60, 1.5), ('7697055', 150, 1.3),
-                 ('7697084', 30, 1), ('7697055', 186, 1), ('7697084', 150, 1.4), ('7697084', 102, 1)]
+        cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]   # 7697055 is 24->30 pulldown (a held frame every ~8): its windows 24-36, 150-155, 174-187 have none
+        shots = [('7697084', 0, 1), ('7697055', 24, 1), ('7697084', 60, 1.5), ('7697055', 150, 1.3),
+                 ('7697084', 30, 1), ('7697055', 174, 1), ('7697084', 150, 1.4), ('7697084', 102, 1)]
         ins, fl = [], []
         for i, (clip, f0, k) in enumerate(shots):
             ins += ['-i', os.path.join(REAL, f'px_{clip}.mp4')]; n = cuts[i + 1] - cuts[i]
@@ -72,6 +74,9 @@ SWAP = {'1574': (MARK, 'contain', 0.6),                 # earnera logo on the fl
 OFF = {1: [('caption', 1), ('scene 1', 13)],     # the falling iPhone glb (Apple logo on its back); the template's own 'Marketing isn't about' line (not a param)
        2: [('astro', 4), ('scene 2', 26), (1472, 0), (1472, 1), (1472, 2)]}   # flag logo; eye-roll gif (hue shift + Keylight cut an eye hole in the photo); earth's red shading shapes
 FXOFF = {2: [(1445, 0, 'ADBE Extract')]}
+FXSET = {}
+BOXW = {7: {('scene 6', 17): 1.6}}   # s07 label box: sized from a text-width estimate that came out short for ELSEWHERE; widen, left edge kept
+SPIN = {2: (1472, 3, -800)}   # the planet's scroll starts at x -800 (was 49): the precomp edge seam never enters the circle; slow drift to -879, face centred
 FILL = {2: {(1472, 4): [0.08, 0.08, 0.08, 1]}}   # the planet's circle (shows at the Motion Tile seam): red -> near-black   # earth.png's blue-channel key ate the photo's light areas
 BANDS = {1: []}   # s01 stays the template's blue water (red turned the water behind the words into a pink box); hook words go white
 TXT = {1: {('caption', 12): dict(fill_color=[1, 1, 1], leading=80), ('caption', 11): dict(fill_color=[1, 1, 1]), ('caption', 10): dict(fill_color=[1, 1, 1])}}   # leading 54 made the 3 hook lines collide
@@ -132,7 +137,7 @@ slots = json.load(open(os.path.join(HERE, 'slots.json')))
 # same template word in different places -> per layer (text id)
 IDOVR = {'scene 4/18': 'Barber', 'scene 4/19': 'Barber', '11 th reel/57': 'LESSONS', '11 th reel/58': 'LESSONS', '11 th reel/38': 'show.',
          'caption/14': ' ', 'caption/13': ' '}   # s01's 'isn’t about' (s03's keypad 'about' is a word of our line)
-SIZE = {'caption/12': 74}   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
+SIZE = {'caption/12': 74, 'scene 6/16': 75}   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
 entries = []; unmapped = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
     n = int(re.search(r'shot_(\d+)', f).group(1))
@@ -191,6 +196,33 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
         elif isinstance(o, list):
             for v in o: setfill(v, rgba)
     if n not in BANDS: greens_to_red(pd['comps'])
+    for cn, li, em, pm, v in FXSET.get(n, []):
+        for c in pd['comps']:
+            for l in c['layers']:
+                if cn in (c['name'], c['id']) and l['i'] == li:
+                    for e in next(p for p in l['props'] if p.get('m') == 'ADBE Effect Parade')['c']:
+                        for q in e.get('c', []) if e['m'] == em else []:
+                            if q['m'] == pm: q['v'] = v
+    for (cn, li), k in BOXW.get(n, {}).items():
+        for c in pd['comps']:
+            for l in c['layers']:
+                if cn in (c['name'], c['id']) and l['i'] == li:
+                    def walk(o):
+                        if isinstance(o, dict):
+                            if o.get('m') == 'ADBE Vector Shape - Rect':
+                                sz = next(q for q in o['c'] if q['m'] == 'ADBE Vector Rect Size'); ps = next(q for q in o['c'] if q['m'] == 'ADBE Vector Rect Position')
+                                w = sz['v'][0]; sz['v'][0] = w * k; ps['v'][0] += w * (k - 1) / 2
+                            for v in o.values(): walk(v)
+                        elif isinstance(o, list):
+                            for v in o: walk(v)
+                    walk(l['props'])
+    if n in SPIN:
+        cn, li, x0 = SPIN[n]
+        for c in pd['comps']:
+            for l in c['layers']:
+                if cn in (c['name'], c['id']) and l['i'] == li:
+                    pos = next(q for pr in l['props'] if pr.get('m') == 'ADBE Transform Group' for q in pr['c'] if q['m'] == 'ADBE Position')
+                    pos['k'][0]['v'][0] = x0
     for (cn, li), rgba in FILL.get(n, {}).items():
         for c in pd['comps']:
             for l in c['layers']:
