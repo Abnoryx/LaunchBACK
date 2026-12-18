@@ -112,6 +112,12 @@ Existing posts are grandfathered. **New** reels use only Mon/Wed/Thu.
 - **Profile:** pin 3 reels (best TOFU, Teardown #1, "What happens when you DM BUILD"). Check launchback.online matches the bio promise.
 - **Daily (10 min):** useful comments on posts by ICP creators. Engage first, follow slowly (10–20 a day).
 - **DM protocol:** answer `BUILD` with one specific question (their niche, their audience's top question), not a pitch. Run the ICP score from there (Playbook steps 4–8).
+- **Profile audit (Fri 18 Dec, public profile read):** 0 followers, 37 following, 6 posts. Name "Launch Back", category Digital creator, link `http://launchback.online`. Bio: "You bring the expertise. We build the product together. / Digital-product partnerships for creators. / DM "BUILD" to explore yours." No price or income claims, so it passes the hard rules.
+  - P1 (data): pin DgxsaRViz29 (monkey jar, 122 of 155 views) and the carousel DhDuDSGlKri (comment = signal). Third pin: the barber reel after Wed 23. Teardown #1 and the "DM BUILD" reel don't exist yet.
+  - P2 (hypothesis): name field "Launch Back | Creator products". The name field is searchable; the handle alone says nothing.
+  - P3 (hypothesis): add a follow reason to the bio, the same as E6, e.g. "Weekly: what your comments are asking for."
+  - P4 (check): set the link to https and confirm launchback.online matches the bio promise. Not checked; this session can't reach the site.
+  - P5 (routine): 10 min of ICP comments a day and 10–20 slow follows a day. Log any `BUILD` DM with the reel that drove it.
 
 ## 11. Risks
 | Risk | Mitigation |

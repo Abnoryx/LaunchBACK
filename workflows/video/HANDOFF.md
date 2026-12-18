@@ -37,6 +37,9 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 - **Blocked in the 18 Dec session:** network did not allow www.kaggle.com (template restore), api.elevenlabs.io, blob.vercel-storage.com, so no `gen.groups/score/slots`, selects, renders or uploads. vidIQ had 1 credit (renews Sat 2 Jan), so no vidIQ captions or analytics. Metricool not connected: nothing scheduled.
 - Next session: restore tpl, score the three groups (`gen.score`), re-time `script_scenes.json` with `gen.slots` if the scene starts differ, send selects, then VO (user records) and build.
 - Job 1 fixes (account review): `content/calendar/cycle-01_2026-12-07.md` "Account review Fri 18 Dec"; rules in `.claude/skills/content-plan/reference/monthly.md` (reel shape) and `research.md` (Account data, E1/E2/E6).
+- **Build sessions (LaunchBACK env, started 18 Dec):** save_vs_like session_011miDLwHBH6RDQ29wxZKHvB, barber_chair session_011miDLxuA1tgU5VgRxtNxiu, one_comment session_011miDLuCipzhvY6o68YLpCP. Each logs its steps to `gen/runs/<run>/log.md`. Resume checks run every 2 h and each turns itself off when its final is delivered.
+- **Profile audit (18 Dec):** pins and bio/name/link fixes P1-P5 are in strategy spec §10. The user does these by hand in the app.
+- **Friday content brief routine:** its 18 Dec run (W52 brief + bank I-086..I-100, commit 656ded1) could not push, because abnoryx/launchback isn't in the routine's sources. Its Mon 21 / Wed 23 / Thu 24 picks (I-010..I-012) are stale: the user picked I-086..I-088 in chat. Its idea IDs collide with those. Add the repo to the routine's sources before the 25 Dec run.
 
 ## Instagram @launch.back (posted through PostZen before 18 Dec; all published; media copies in Blob `posted/`)
 | When (ET) | Reel / run | Post id | State |
