@@ -13,5 +13,10 @@
   "from": 363,
   "to": 369,
   "why": "s05 template: the second window snaps in on one frame in the original too (same frame, checked side by side)"
+ },
+ {
+  "from": 136,
+  "to": 140,
+  "why": "s02: no new element; thin text edges step 1 px at the slow end of the template's ease (270-px proxy aliasing; diff 2.8 vs original 2.0). Re-check at 540p in gen.qc"
  }
 ]

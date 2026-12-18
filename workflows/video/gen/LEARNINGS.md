@@ -58,3 +58,11 @@
 - **A word that animates in before its VO line** reads as a glitch ('one tip' at the s08 'smaller' slot): blank slots whose line is said in the next scene.
 - **Stacked faint word + big word** (s16 'doesn't make you' / 'successful'): don't put the same words in both ('now use it' + 'use it.').
 - s15->s16 is another cut inside one clip (slot 2219): needs its own still (tighter crop of the same photo works).
+
+## 2026-12-18 one_comment (autopilot build)
+- **greens_to_red swapped Keylight's screen colour** (biz s05/s07 cursors + 💬 came out unkeyed). Skip any effect whose match name starts with `Keylight` when recolouring.
+- **Engine has no Deep Glow (PEDG):** gen.qc against the real AE reel flags black where the glow lit the frame (biz s04 "job."). The template's own engine preview is just as dark, so run gen.qc without --ref (template previews) and note it.
+- **biz s02 transform.gif (src 327) is a pixel film-character figure:** turn it off (OFF_SRC) for brand-safe posts.
+- textfit.fit measures the joined multi-line text; set a size by hand (dict text) when a two-line slot overflows.
+- After a template restore, re-harvest biz assets before building. jsdelivr is blocked but the npm Twemoji package works (needs cairosvg for SVG -> PNG; credits in library/assets/tw_CREDITS.md).
+- Without a VO, `gen.master` lifts music + SFX to -14 LUFS: fine for a timing preview, but say so; the final re-mixes under the voice.
