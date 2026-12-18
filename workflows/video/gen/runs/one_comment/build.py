@@ -20,7 +20,7 @@ TXT = {
     'scene 1/5': 'ONE', 'scene 1/29': 'COUNTS. ',
     # s02 (Take this example.) poster = EXAMPLE, the card carries an EXAMPLE tag
     'scene 2/30': 'TAKE', 'scene 2/32': 'THIS', 'scene 2/34': 'EXAMPLE', 'scene 2/28': 'NOT A REAL', 'scene 2/26': 'COMMENT',
-    'scene 2/2': 'EXAMPLE: “Can you do a full breakdown of this?”',
+    'scene 2/2': '“Can you do a full breakdown of this?”',   # poster + card already say EXAMPLE; the longer line ran off the right edge
     # s03 (Two of these readings waste your time.) bubbles are fixed outlines: words kept near the template's lengths
     'scene 3/25': 'launch.back', 'scene 3/4': 'Read 12:30PM', 'scene 3/10': 'Today 12:29PM', 'scene 3/11': 'iMessage',
     'scene 3/12': 'Just praise?', 'scene 3/13': 'A question?', 'scene 3/15': 'A buying signal?', 'scene 3/14': '2 OF 3', 'scene 3/5': 'WASTE',
@@ -30,7 +30,7 @@ TXT = {
     # s05-s07 desktop (Two: a question. One reply. / Three: a buying signal.)
     'scene 5/11': 'Two:', 'scene 5/18': 'a question.', 'scene 5/27': 'One reply.', 'scene 5/7': 'comments', 'scene 5/6': 'replies',
     'frame/0': 'praise.jpg', 'frame 2/0': 'question.jpg', 'frame 3/0': 'signal.jpg',
-    'browser/1': 'Three: a\nbuying signal.', 'browser/2': 'launch.back',
+    'browser/1': {'text': 'Three: a\nbuying signal.', 'size': 145}, 'browser/2': 'launch.back',   # browser/1: widest line = template's 'themselves,' width
     # s07-s08 notes (They want the whole path.)
     'scene 6/17': 'One comment, three readings.', 'scene 6/19': '1. Praise: nothing to do.', 'scene 6/20': '2. Question: one reply.',
     'scene 6/21': '3. Buying signal: they', 'scene 6/22': 'want the whole path,', 'scene 6/24': 'step by step, from the start to the end.',
@@ -84,6 +84,7 @@ def greens_to_red(node):
             node[0], node[1] = node[1], node[0]; return 1
         return sum(greens_to_red(v) for v in node)
     if isinstance(node, dict):
+        if str(node.get('m', '')).startswith('Keylight'): return 0   # keep the key's screen colour green, or the green screen shows
         if node.get('_gradient'):
             n = 0
             for st in node.get('colors', []):
@@ -135,6 +136,7 @@ for n in SCENES:
     for x in t['params']['texts']:
         if x['id'] in TXT: texts[x['id']] = TXT[x['id']]
         else: texts[x['id']] = ' '; unmapped.setdefault(n, set()).add(f"{x['id']}={x['text'].strip()[:30]}")
+        if isinstance(texts[x['id']], dict): continue   # size set by hand
         if x['id'] in rowids: texts[x['id']] = {'text': texts[x['id']], 'size': x['size']}; continue
         sz = x['size'] if x['id'] in box else textfit.fit(x['font'], x['size'], x['text'], texts[x['id']])
         if sz != x['size']: texts[x['id']] = {'text': texts[x['id']], 'size': sz}
