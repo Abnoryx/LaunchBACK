@@ -1,8 +1,8 @@
 [
  {
   "scene": "01",
-  "start": 0.0,
-  "dur": 3.23,
+  "start": 0,
+  "dur": 3.233,
   "line": "[direct, no lead-in] You teach like a barber with no bookings.",
   "onscreen": "YOU TEACH LIKE A BARBER WITH NO BOOKINGS",
   "beat": "hook: spoken from frame 0, text fully on by 0.3 s",
@@ -10,8 +10,8 @@
  },
  {
   "scene": "02",
-  "start": 3.23,
-  "dur": 3.43,
+  "start": 3.233,
+  "dur": 3.434,
   "line": "Best cuts on the street. Free, every day.",
   "onscreen": "BEST CUTS. FREE. EVERY DAY.",
   "beat": "barber, concrete",
@@ -19,7 +19,7 @@
  },
  {
   "scene": "03",
-  "start": 6.66,
+  "start": 6.667,
   "dur": 2.8,
   "line": "[lower, curious] Behind him there's a chair.",
   "onscreen": "THE CHAIR",
@@ -28,7 +28,7 @@
  },
  {
   "scene": "04",
-  "start": 9.46,
+  "start": 9.467,
   "dur": 2.8,
   "line": "He's never asked anyone to sit.",
   "onscreen": "NEVER ASKED",
@@ -37,7 +37,7 @@
  },
  {
   "scene": "05",
-  "start": 12.26,
+  "start": 12.267,
   "dur": 1.9,
   "line": "[warmer] That's your feed.",
   "onscreen": "YOUR FEED",
@@ -46,8 +46,8 @@
  },
  {
   "scene": "06",
-  "start": 14.16,
-  "dur": 1.03,
+  "start": 14.167,
+  "dur": 1.033,
   "line": "Great lessons,",
   "onscreen": "GREAT LESSONS",
   "beat": "",
@@ -55,8 +55,8 @@
  },
  {
   "scene": "07",
-  "start": 15.19,
-  "dur": 2.77,
+  "start": 15.2,
+  "dur": 2.767,
   "line": "and people learn, then book someone else.",
   "onscreen": "BOOK SOMEONE ELSE",
   "beat": "the cost",
@@ -64,8 +64,8 @@
  },
  {
   "scene": "08",
-  "start": 17.96,
-  "dur": 2.03,
+  "start": 17.967,
+  "dur": 2.033,
   "line": "[beat] Someone who asked.",
   "onscreen": "WHO ASKED",
   "beat": "the cost",
@@ -73,8 +73,8 @@
  },
  {
   "scene": "09",
-  "start": 19.99,
-  "dur": 0.63,
+  "start": 20.0,
+  "dur": 0.633,
   "line": "You stay",
   "onscreen": "",
   "beat": "",
@@ -82,7 +82,7 @@
  },
  {
   "scene": "10",
-  "start": 20.62,
+  "start": 20.633,
   "dur": 0.9,
   "line": "the free",
   "onscreen": "",
@@ -91,7 +91,7 @@
  },
  {
   "scene": "11",
-  "start": 21.52,
+  "start": 21.533,
   "dur": 1.3,
   "line": "show.",
   "onscreen": "THE FREE SHOW",
@@ -100,8 +100,8 @@
  },
  {
   "scene": "12",
-  "start": 22.82,
-  "dur": 4.23,
+  "start": 22.833,
+  "dur": 4.234,
   "line": "[slower, flat] Free teaching, no next step: a shop nobody can book.",
   "onscreen": "A SHOP NOBODY CAN BOOK",
   "beat": "the line that lands",
@@ -109,8 +109,8 @@
  },
  {
   "scene": "13",
-  "start": 27.05,
-  "dur": 2.87,
+  "start": 27.067,
+  "dur": 2.866,
   "line": "[warm] Follow. We help put out the chair.",
   "onscreen": "FOLLOW",
   "beat": "CTA + callback to the chair",
