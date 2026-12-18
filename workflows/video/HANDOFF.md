@@ -30,7 +30,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 ## Next week's reels (Fri 18 Dec; the user picked all three in chat)
 | Slot (ET) | Run | Idea | Group (proposed) | Length | State |
 |---|---|---|---|---|---|
-| Mon 21 Dec 2:00 pm | `save_vs_like` | I-087 MOFU | noupfront s01-s09 | 28.6 s | script drafted |
+| Mon 21 Dec 2:00 pm | `save_vs_like` | I-087 MOFU | noupfront s01-s09 | 28.6 s | scenes built (sv_* stand-ins, build.py); preflight proxy rendering on CPU (render_chunks.py, resumable); waiting on the user's VO take. Kaggle tpl v21-v23 lack lib/noupfront + lib/stop: restore, then pull them from dataset v20 (run log.md) |
 | Wed 23 Dec 12:30 pm | `barber_chair` | I-086 TOFU | brands s01-s13 | 29.9 s | script drafted |
 | Thu 24 Dec 12:30 pm (optional) | `one_comment` | I-088 MOFU | biz s01-s11 | 27.2 s | script drafted |
 - Each run has `plan_context.md` (5 hooks, fixes applied), `script.txt` (v4 tags), `script_scenes.json` (one line per scene, timed from `library/catalog.json`), `caption.md` (DRAFT, not vidIQ), `brief.json`.
