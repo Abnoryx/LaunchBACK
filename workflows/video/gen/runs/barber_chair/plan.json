@@ -5,58 +5,40 @@
  "scenes": [
   {
    "scene": "brands/s01",
-   "seconds": 3.23,
+   "seconds": 3.233,
    "original": [
     "VALUES",
     "Products",
     "Marketing",
-    "isn\u2019t",
+    "isn’t",
     "about",
-    "people \nwon\u2019t",
+    "people \nwon’t",
     "YOU",
     "MUCH ABOUT",
     "REMEMBER",
     "loud",
     "world"
    ],
-   "text": "You teach like"
-  },
-  {
-   "scene": "brands/s01",
-   "seconds": 3.23,
-   "original": [
-    "VALUES",
-    "Products",
-    "Marketing",
-    "isn\u2019t",
-    "about",
-    "people \nwon\u2019t",
-    "YOU",
-    "MUCH ABOUT",
-    "REMEMBER",
-    "loud",
-    "world"
-   ],
-   "text": "a barber"
+   "text": "You teach like a barber with no bookings."
   },
   {
    "scene": "brands/s02",
-   "seconds": 3.43,
+   "seconds": 3.434,
    "original": [
-    "people \nwon\u2019t",
+    "people \nwon’t",
     "YOU",
     "MUCH ABOUT",
     "REMEMBER",
     "loud",
     "world"
    ],
-   "text": "with no bookings."
+   "text": "Best cuts on the street. Free, every day."
   },
   {
    "scene": "brands/s03",
    "seconds": 2.8,
    "original": [
-    "people \nwon\u2019t",
+    "people \nwon’t",
     "A B C",
     "2",
     "D E F",
@@ -84,7 +66,7 @@
     "have to be",
     "so"
    ],
-   "text": "Best cuts on the street. Free, every day."
+   "text": "Behind him there's a chair."
   },
   {
    "scene": "brands/s04",
@@ -119,13 +101,13 @@
     "Nike",
     "Look at"
    ],
-   "text": "Behind him there's a chair. He's never asked anyone to sit."
+   "text": "He's never asked anyone to sit."
   },
   {
    "scene": "brands/s05",
    "seconds": 1.9,
    "original": [
-    "That\u2019s it.",
+    "That’s it.",
     "just a basic product",
     "Air Jordan",
     "Jan 1,2026",
@@ -139,33 +121,33 @@
   },
   {
    "scene": "brands/s06",
-   "seconds": 1.03,
+   "seconds": 1.033,
    "original": [
     "YOU THINK",
     "BUT WHEN",
     "Nike",
-    "That\u2019s it.",
+    "That’s it.",
     "just a basic product"
    ],
-   "text": "Great lessons, and people learn,"
+   "text": "Great lessons,"
   },
   {
    "scene": "brands/s07",
-   "seconds": 2.77,
+   "seconds": 2.767,
    "original": [
-    "You don\u2019t think about",
+    "You don’t think about",
     "Features",
     "Material",
     "Sole",
     "CONCEPT PRODUCT"
    ],
-   "text": ""
+   "text": "and people learn, then book someone else."
   },
   {
    "scene": "brands/s08",
-   "seconds": 2.03,
+   "seconds": 2.033,
    "original": [
-    "You don\u2019t think about",
+    "You don’t think about",
     "Features",
     "Material",
     "Sole",
@@ -176,17 +158,17 @@
     "driiivve:",
     "You feel"
    ],
-   "text": "then book someone else."
+   "text": "Someone who asked."
   },
   {
    "scene": "brands/s09",
-   "seconds": 0.63,
+   "seconds": 0.633,
    "original": [
     "Because",
     "11:40 am",
     "Why ?"
    ],
-   "text": ""
+   "text": "You stay"
   },
   {
    "scene": "brands/s10",
@@ -197,7 +179,7 @@
     "Nike",
     "Why ?"
    ],
-   "text": "Someone who asked."
+   "text": "the free"
   },
   {
    "scene": "brands/s11",
@@ -212,11 +194,11 @@
     "Nike",
     "Why ?"
    ],
-   "text": "You"
+   "text": "show."
   },
   {
    "scene": "brands/s12",
-   "seconds": 4.23,
+   "seconds": 4.234,
    "original": [
     "Greatness",
     "Struggle",
@@ -230,97 +212,25 @@
     "Nike",
     "Why ?"
    ],
-   "text": "stay the free show."
+   "text": "Free teaching, no next step: a shop nobody can book."
   },
   {
    "scene": "brands/s13",
-   "seconds": 2.87,
+   "seconds": 2.866,
    "original": [
     "Greatness",
     "And",
-    "That\u2019s",
+    "That’s",
     "the",
     "lesson",
     "earnera.co",
     "THATS WHO",
     "FOR",
     "THEY STAND",
-    "THAT\u2019S WHAT",
+    "THAT’S WHAT",
     "THEY ARE"
    ],
-   "text": "Free teaching, no next step:"
-  },
-  {
-   "scene": "brands/s14",
-   "seconds": 1.13,
-   "original": [
-    "And",
-    "That\u2019s",
-    "the",
-    "lesson"
-   ],
-   "text": ""
-  },
-  {
-   "scene": "brands/s15",
-   "seconds": 4.07,
-   "original": [
-    "And",
-    "That\u2019s",
-    "the",
-    "lesson",
-    "earnera.co",
-    "That\u2019s who they are.",
-    "That\u2019s what they stand for.",
-    "And that\u2019s the lesson:",
-    "People don\u2019t remember",
-    "what you sell.",
-    "They remember what",
-    "you believe in.",
-    "you",
-    "What",
-    "SELL",
-    "PEOPLE",
-    "DON\u2019T",
-    "REMEMBER",
-    "FULL",
-    "OPEN",
-    "FILE",
-    "\u201cJust for editors\u201d"
-   ],
-   "text": "a shop nobody can book. Follow. We help"
-  },
-  {
-   "scene": "brands/s16",
-   "seconds": 2.7,
-   "original": [
-    "FULL",
-    "OPEN",
-    "FILE",
-    "\u201cJust for editors\u201d",
-    "we\u2019ll",
-    "send",
-    "comment \u201cLink\u201d",
-    "earnedits.com",
-    "it",
-    "&",
-    "."
-   ],
-   "text": "put out"
-  },
-  {
-   "scene": "brands/s17",
-   "seconds": 3.07,
-   "original": [
-    "we\u2019ll",
-    "send",
-    "comment \u201cLink\u201d",
-    "earnedits.com",
-    "it",
-    "&",
-    "."
-   ],
-   "text": "the chair."
+   "text": "Follow. We help put out the chair."
   }
  ]
 }
