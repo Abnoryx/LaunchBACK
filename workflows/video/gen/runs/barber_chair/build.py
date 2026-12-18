@@ -39,18 +39,26 @@ CLOSE = frame(7697084, 4.5, 'a2.png')                   # same, closer on the cl
 BARBER = cutout(frame(3998439, 1.0, 'b.png'), 'b_cut.png', blur=(770, 1220, 1080, 1540))   # bearded barber + client, cut out
 CLIENT = cutout(CLOSE, 'a2_cut.png')                    # the client's head, cut out
 MIRROR = cutout(frame(3998507, 10, 'd.png'), 'd_cut.png', blur=(80, 700, 290, 910))   # barber + client in the mirror, cut out
-def planet():   # the cartoon earth (s01-s03 'world' orbit) -> a round barbershop photo, same canvas
+def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside a circle matte) -> the shop photo filling the whole 1536x1024 canvas
     o = os.path.join(RED, 'planet.png')
     if not os.path.exists(o):
-        im = Image.open(SHOP).convert('RGBA'); s = 900; x0, y0 = 90, 420; im = im.crop((x0, y0, x0 + s, y0 + s)).resize((980, 980), Image.LANCZOS)
-        m = Image.new('L', (980, 980), 0); ImageDraw.Draw(m).ellipse((0, 0, 979, 979), fill=255); im.putalpha(m)
-        c = Image.new('RGBA', (1536, 1024), (0, 0, 0, 0)); c.alpha_composite(im, ((1536 - 980) // 2, (1024 - 980) // 2)); c.save(o)
+        im = Image.open(SHOP).convert('RGB'); w, h = im.size; k = max(1536 / w, 1024 / h)
+        im = im.resize((round(w * k), round(h * k)), Image.LANCZOS); x, y = (im.width - 1536) // 2, (im.height - 1024) // 2
+        im.crop((x, y, x + 1536, y + 1024)).save(o)
     return o
-def clip590():   # the template's football clip (s12, 720x1280, source 0.43-4.67 s) -> the barber clip conformed to 720x1280 @30
+def clip590():   # the template's football montage (s12, 720x1280 @30, layer starts 22.4 s) -> a barber montage cut on the same source frames
     o = os.path.join(RED, 'barber_590.mp4')
-    if not os.path.exists(o):
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(REAL, 'px_7697084.mp4'), '-vf', 'scale=720:1280,fps=30',
-                        '-an', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', o], check=True)
+    if not os.path.exists(o):   # (clip, first source frame, punch-in); cuts at src frames 25,38,44,50,72,86,102 = reel frames 697..774 like the original
+        cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]
+        shots = [('7697084', 0, 1), ('7697055', 15, 1), ('7697084', 60, 1.5), ('7697055', 150, 1.3),
+                 ('7697084', 30, 1), ('7697055', 186, 1), ('7697084', 150, 1.4), ('7697084', 102, 1)]
+        ins, fl = [], []
+        for i, (clip, f0, k) in enumerate(shots):
+            ins += ['-i', os.path.join(REAL, f'px_{clip}.mp4')]; n = cuts[i + 1] - cuts[i]
+            fl.append(f'[{i}:v]trim=start_frame={f0}:end_frame={f0 + n},setpts=PTS-STARTPTS,crop=iw/{k}:ih/{k},scale=720:1280,setsar=1,fps=30[v{i}]')
+        fl.append(''.join(f'[v{i}]' for i in range(len(shots))) + f'concat=n={len(shots)}:v=1:a=0[out]')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]',
+                        '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', o], check=True)
     return o
 # fid -> (source, fit mode, fill). cover = photo crop to the slot's w x h; contain = cutout centred on transparent at that fill
 SWAP = {'1574': (MARK, 'contain', 0.6),                 # earnera logo on the flag
@@ -61,9 +69,12 @@ SWAP = {'1574': (MARK, 'contain', 0.6),                 # earnera logo on the fl
         '2607': (BARBER, 'contain', 0.9),                  # Nike shoe on the concept sheet -> the barber
         '2730': (BARBER, 'contain', 0.8), '2734': (MIRROR, 'contain', 0.8), '2732': (BARBER, 'contain', 0.8),   # flying Nike shoes
         '3087': (clip590(), 'raw', 1)}                     # football clip -> barber clip
-OFF = {1: [('caption', 1)]}     # the falling iPhone glb (Apple logo on its back)
+OFF = {1: [('caption', 1), ('scene 1', 13)],     # the falling iPhone glb (Apple logo on its back); the template's own 'Marketing isn't about' line (not a param)
+       2: [('astro', 4), ('scene 2', 26), (1472, 0), (1472, 1), (1472, 2)]}   # flag logo; eye-roll gif (hue shift + Keylight cut an eye hole in the photo); earth's red shading shapes
+FXOFF = {2: [(1445, 0, 'ADBE Extract')]}
+FILL = {2: {(1472, 4): [0.08, 0.08, 0.08, 1]}}   # the planet's circle (shows at the Motion Tile seam): red -> near-black   # earth.png's blue-channel key ate the photo's light areas
 BANDS = {1: []}   # s01 stays the template's blue water (red turned the water behind the words into a pink box); hook words go white
-TXT = {1: {('caption', 12): dict(fill_color=[1, 1, 1], leading=80), ('caption', 11): dict(fill_color=[1, 1, 1])}}   # leading 54 made the 3 hook lines collide
+TXT = {1: {('caption', 12): dict(fill_color=[1, 1, 1], leading=80), ('caption', 11): dict(fill_color=[1, 1, 1]), ('caption', 10): dict(fill_color=[1, 1, 1])}}   # leading 54 made the 3 hook lines collide
 
 def fitted(fid, src, mode, k, w, h):
     o = os.path.join(RED, f'fit_{fid}.png')
@@ -158,7 +169,13 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
     for cn, li in OFF.get(n, []):
         for c in pd['comps']:
             for l in c['layers']:
-                if c['name'] == cn and l['i'] == li: l['enabled'] = False
+                if cn in (c['name'], c['id']) and l['i'] == li: l['enabled'] = False
+    for cn, li, mn in FXOFF.get(n, []):
+        for c in pd['comps']:
+            for l in c['layers']:
+                if cn in (c['name'], c['id']) and l['i'] == li:
+                    for e in next(p for p in l['props'] if p.get('m') == 'ADBE Effect Parade')['c']:
+                        if e['m'] == mn: e['off'] = True
     for (cn, li), kv in TXT.get(n, {}).items():
         for c in pd['comps']:
             for l in c['layers']:
@@ -167,7 +184,17 @@ for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
                     for q in next(p for p in l['props'] if p.get('m') == 'ADBE Text Properties')['c']:   # the Source Text document's fill wins in the engine
                         for d in (q['k'] if q.get('k') else [q]) if q.get('m') == 'ADBE Text Document' else []:
                             if isinstance(d.get('v'), dict) and 'fill_color' in kv: d['v']['fill'] = kv['fill_color']
+    def setfill(o, rgba):
+        if isinstance(o, dict):
+            if o.get('m') == 'ADBE Vector Fill Color': o['v'] = rgba
+            for v in o.values(): setfill(v, rgba)
+        elif isinstance(o, list):
+            for v in o: setfill(v, rgba)
     if n not in BANDS: greens_to_red(pd['comps'])
+    for (cn, li), rgba in FILL.get(n, {}).items():
+        for c in pd['comps']:
+            for l in c['layers']:
+                if cn in (c['name'], c['id']) and l['i'] == li: setfill(l['props'], rgba)
     if n not in BANDS: greens_to_red([q.get('color') for q in pd['footage'] if q.get('color')])
     open(out, 'w').write(json.dumps(pd).replace('KODAK PORTRA 400', 'LAUNCH.BACK 400'))
     a, b = t['window']; entries.append(dict(project=out, comp=t['root'], **{'from': a, 'to': b}, label=f'{n:02d}', footage=['brands', 'red'],
