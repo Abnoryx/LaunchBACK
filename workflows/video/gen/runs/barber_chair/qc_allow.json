@@ -1,0 +1,8 @@
+[
+ {"from": 10, "to": 22, "why": "s01 hook words wobble under the template's Turbulent Displace (same rig as the original's first line); pops 13/17/20 checked frame by frame, Fri 18 Dec"},
+ {"from": 28, "to": 32, "why": "s01 the hook zooms through the camera into 'Barber' - the template's own move; the original makes the same zoom at frame 30 over its words, Fri 18 Dec"},
+ {"from": 140, "to": 162, "why": "s02 barber cutouts fly in over the moon in the astronauts' slots; the original's astronauts enter the same way, so the 'extra cuts' 142/160 are the new content, Fri 18 Dec"},
+ {"from": 488, "to": 516, "why": "s07 side labels and the cutout animate in like the original's sneaker labels ('Material', 'Features'), side by side frames 489-517, Fri 18 Dec"},
+ {"from": 688, "to": 697, "why": "s12 start: the template's light-leak overlay over the clip; ours matches the original frame for frame (pops 690-693, hitch 692, cut 693), Fri 18 Dec"},
+ {"from": 850, "to": 890, "why": "s13 end card colour cycle: the original goes red -> teal -> green; our accent maps green to the same red, so its frame-880 colour cut lands on red (no visible change) and the 2 teal frames read as a cut at 882; 'WE HELP' animates like 'THATS', Fri 18 Dec"}
+]

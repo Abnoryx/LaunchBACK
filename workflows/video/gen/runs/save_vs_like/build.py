@@ -56,6 +56,11 @@ def greens_to_red(node):   # dark/desaturated greens the accent band skips: swap
     return 0
 def _tr(l, m):
     g = next(x for x in l['props'] if x.get('m') == 'ADBE Transform Group'); return next(x for x in g['c'] if x['m'] == m)
+def _addx(p, dx):
+    for q in (p['k'] if p.get('k') else [p]): q['v'] = [q['v'][0] + dx] + list(q['v'][1:])
+# preflight p1: the hook words are left-aligned where the wider 'video editors' started; the camera pan then crops 'Yo' of 'Your likes'
+# -> centre ours on the original words' centre (half the width difference; textfit widths). Same layers live in every scene.
+NUDGE = {('scam for s tier', 52): 230, ('scam for s tier', 38): 268}
 SIZE = {}    # (scene, text id) -> font size, set from preflight findings
 OFF = {}     # scene -> [(comp, layer)] layers that only made sense with the original words
 ZOOM = {}    # scene -> [(comp, layer, factor)] stills standing in for moving clips -> slow push-in
@@ -85,6 +90,10 @@ for n in SCENES:
     r = subprocess.run([sys.executable, '-m', 'extract.aep_template', 'apply', f, pj, out], cwd=VID, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr)
     pd = json.load(open(out))
+    for (cn, li), dx in NUDGE.items():
+        for c in pd['comps']:
+            for l in c['layers']:
+                if c['name'] == cn and l['i'] == li: _addx(_tr(l, 'ADBE Position'), dx)
     for cn, li, fz in ZOOM.get(n, []):
         L = next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li); sc = _tr(L, 'ADBE Scale')
         if 'v' not in sc: print(f'  s{n:02d} zoom skipped: layer {li} scale is keyframed'); continue
