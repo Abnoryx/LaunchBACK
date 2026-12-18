@@ -64,6 +64,8 @@ NUDGE = {('scam for s tier', 52): 230, ('scam for s tier', 38): 268}
 # (scene, text id) -> font size, set from preflight findings. p1: 'one' (was 'small accounts', 2 styles in AE, one script run in
 # our engine) read as a scribble on the profile card -> bigger
 SIZE = {(n, 'Screenshot 2025-09-23 at 11.22.35.png Comp 1/0'): 250 for n in (5, 6)}
+# p1: the camera push carries 'one step further' (was 'The work') and 'comments' (was 'Blocked') past the right edge -> smaller
+SIZE.update({(n, 'work delivered /6'): 112 for n in (7, 8)}); SIZE[(8, 'get ghosted/21')] = 120
 OFF = {}     # scene -> [(comp, layer)] layers that only made sense with the original words
 ZOOM = {}    # scene -> [(comp, layer, factor)] stills standing in for moving clips -> slow push-in
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}
