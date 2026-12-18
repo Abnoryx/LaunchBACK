@@ -1,0 +1,188 @@
+{
+ "group": "noupfront",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "noupfront/s01",
+   "seconds": 0.96,
+   "original": [
+    "and entrepreneurs",
+    "video editors"
+   ],
+   "text": "Your likes are polite."
+  },
+  {
+   "scene": "noupfront/s02",
+   "seconds": 0.76,
+   "original": [
+    "and entrepreneurs",
+    "LOSE",
+    "video editors"
+   ],
+   "text": ""
+  },
+  {
+   "scene": "noupfront/s03",
+   "seconds": 0.2,
+   "original": [
+    "and entrepreneurs",
+    "video editors"
+   ],
+   "text": ""
+  },
+  {
+   "scene": "noupfront/s04",
+   "seconds": 2.4,
+   "original": [
+    "?",
+    "and entrepreneurs",
+    "reason",
+    "simple",
+    "1",
+    "Money",
+    "of this",
+    "because",
+    "hell of",
+    "video editors"
+   ],
+   "text": "Your saves are plans."
+  },
+  {
+   "scene": "noupfront/s05",
+   "seconds": 3.68,
+   "original": [
+    "SCENE B\nThis is a guide layer. It won\u2019t be appear \noutside this composition.",
+    "SCENE A\nThis is a guide layer. It won\u2019t be appear \noutside this composition.",
+    "with",
+    "pages",
+    "big",
+    "don\u2019t just come",
+    "scams",
+    "you see..",
+    "?",
+    "and entrepreneurs",
+    "reason",
+    "simple",
+    "1",
+    "Money",
+    "of this",
+    "because",
+    "hell of",
+    "video editors",
+    "small accounts",
+    "112",
+    "motivation"
+   ],
+   "text": "Our ranking: a like costs one tap."
+  },
+  {
+   "scene": "noupfront/s06",
+   "seconds": 6.44,
+   "original": [
+    "can pull this off",
+    "700K+ followers",
+    "trust worthy",
+    "seems",
+    "leverage.money",
+    "SCENE B\nThis is a guide layer. It won\u2019t be appear \noutside this composition.",
+    "SCENE A\nThis is a guide layer. It won\u2019t be appear \noutside this composition.",
+    "with",
+    "pages",
+    "big",
+    "don\u2019t just come",
+    "scams",
+    "you see..",
+    "?",
+    "and entrepreneurs",
+    "video editors",
+    "small accounts",
+    "112",
+    "motivation",
+    "718K",
+    "had a \n  contract"
+   ],
+   "text": "A save means \"I'll need this later.\" Someone planning to return. A share vouches for you."
+  },
+  {
+   "scene": "noupfront/s07",
+   "seconds": 1.92,
+   "original": [
+    "can pull this off",
+    "700K+ followers",
+    "trust worthy",
+    "seems",
+    "leverage.money",
+    "and entrepreneurs",
+    "video editors",
+    "718K",
+    "had a \n  contract",
+    "The work",
+    "I delivered"
+   ],
+   "text": "Operators look one step further."
+  },
+  {
+   "scene": "noupfront/s08",
+   "seconds": 10.0,
+   "original": [
+    "payment",
+    "before getting",
+    "Take",
+    "Started",
+    "50% upfront",
+    "can pull this off",
+    "700K+ followers",
+    "trust worthy",
+    "seems",
+    "leverage.money",
+    "nowadays",
+    "most professional",
+    "protect yourself",
+    "what should you do to",
+    "Entrepreneurs",
+    "Blocked",
+    "ghosted",
+    "you get",
+    "Save",
+    "this video",
+    "and entrepreneurs",
+    "video editors",
+    "718K",
+    "had a \n  contract",
+    "The work",
+    "I delivered"
+   ],
+   "text": "Your replies to your own comments. A follow-up question shows what they'd come back for. That's the cheapest research you have."
+  },
+  {
+   "scene": "noupfront/s09",
+   "seconds": 2.24,
+   "original": [
+    "payment",
+    "before getting",
+    "Take",
+    "Started",
+    "50% upfront",
+    "nowadays",
+    "most professional",
+    "protect yourself",
+    "what should you do to",
+    "Entrepreneurs",
+    "Blocked",
+    "ghosted",
+    "you get",
+    "Remember",
+    "to always",
+    "Save",
+    "this video",
+    "and entrepreneurs",
+    "video editors",
+    "The work",
+    "I delivered"
+   ],
+   "text": "Save this. Check your own replies."
+  }
+ ],
+ "note": "s01-s09 per the approved script_scenes.json (s10 = creator outro, cut from the end)"
+}
