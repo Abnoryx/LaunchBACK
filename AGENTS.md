@@ -11,7 +11,7 @@ Entry point for any AI agent (Codex, Cursor, Gemini CLI, Copilot, Jules, Amp, â€
 ## Skills
 - Live in `.claude/skills/<name>/SKILL.md` (also reachable as `.agents/skills`). Open Agent Skills format.
 - When the user types `/<name>` or the task matches a skill's `description`, read that SKILL.md and follow it, reading its `reference/` files at the step that needs them.
-- Main ones: `rescene` (reel -> templates), `gen` (script -> reel), `postzen` (posting), `content-plan` (what to post).
+- Main ones: `rescene` (reel -> templates), `gen` (script -> reel), `metricool` (posting + analytics via the Metricool connector), `content-plan` (what to post).
 
 ## Rules that never change
 - Replies: short, structured, status block at the end.

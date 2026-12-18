@@ -45,6 +45,6 @@ One line: `⚠️ <what broke>`, then buttons with the fixes from the skill's "W
 - **End card** (final approved / posted):
   ```
   🎬 <title> · <length>s · QC PASS
-  Slot: <weekday date time ET> · PostZen <id>
+  Slot: <weekday date time ET> · Metricool <id>
   ```
   plus the frame strip, and one stats line from the home screen (reels posted, template sets).

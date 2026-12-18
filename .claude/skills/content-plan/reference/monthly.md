@@ -25,9 +25,9 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 
 ## Type rules
 - **Reel:** about 30-45 s, one template group, built with `/gen`. Real screenshots go in as assets (comment proof: blur handles, log the URL).
-- **Carousel (rare):** PostZen `postType: "carousel"`, 2-10 images. 6-8 slides built by `/gen` carousel mode (`gen/reference/carousel.md`). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
+- **Carousel (rare):** Metricool carousel post, 2-10 images. 6-8 slides built by `/gen` carousel mode (`gen/reference/carousel.md`). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
 - **Not in the schedule (needs the user's OK):** Stories.
-- **Trial reels:** PostZen `trialParams` on public accounts. Eligibility unclear (200 vs 1,000 followers). Check before using.
+- **Trial reels:** Instagram trial reels (check whether Metricool's connector can set them; else post them by hand in Instagram). Eligibility unclear (200 vs 1,000 followers). Check before using.
 
 ## Building the next cycle
 1. Read last cycle's Review table and the Experiment log in `research.md`.
@@ -38,4 +38,4 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 
 ## Review (fill each Monday)
 | Date | Stage | Type | Reach | Non-follower % | Skip rate | Avg watch time / length | Sends | Saves | Follows | DMs "BUILD" | Note |
-Source: Instagram Insights, or the PostZen/vidIQ analytics tools (check the credit cost first). No numeric targets in cycle 1; compare each post to the account's own median.
+Source: Instagram Insights, or the Metricool connector's analytics or vidIQ (check the credit cost first). No numeric targets in cycle 1; compare each post to the account's own median.

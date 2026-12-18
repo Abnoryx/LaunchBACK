@@ -1,7 +1,7 @@
 ---
 name: gen
 model: opusplan
-description: "Turn a full video script or an idea into a finished LaunchBack reel: vidIQ idea + script fitted to ONE group of rescened template scenes, voice-over (Jack John via ElevenLabs or the user's own take), EarnEdits SFX, music, QC gate, Edit Lab, post via PostZen, and learn from every note. Use whenever the user types /gen, pastes a script and asks for a video/reel/short, or asks to make a video from a script or idea — even if they don't say 'gen'."
+description: "Turn a full video script or an idea into a finished LaunchBack reel: vidIQ idea + script fitted to ONE group of rescened template scenes, voice-over (Jack John via ElevenLabs or the user's own take), EarnEdits SFX, music, QC gate, Edit Lab, post via Metricool, and learn from every note. Use whenever the user types /gen, pastes a script and asks for a video/reel/short, or asks to make a video from a script or idea — even if they don't say 'gen'."
 ---
 # /gen: script in, finished reel out
 
@@ -44,14 +44,14 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 | A | Brief | Copy the latest `gen/runs/*/brief.json` into `gen/runs/<run>/` and ask (AskUserQuestion) only what is new: voice, pacing, SFX, music, posting slot. | only if new |
 | B | Ideas | If the plan row already has a picked or recommended idea, show it with its stage and CTA and ask yes or swap. Otherwise run `vidiq_instagram_tiktok_outlier_search` (5 credits) with the WHOLE `gen/vidiq_context.md`, `plan_context.md` and the ICP as audienceQuery, for THIS stage only. Rank the top 5 (hook, message, evidence, CTA). Add the ideas to the bank. | **yes: pick one** |
 | C | Group + slots | `python3 -m gen.groups <script or idea> --out <run>/plan.json`, then `python3 -m gen.score <run>/plan.json`, then `python3 -m gen.slots <group> <first>-<last> <run>`. This gives `slots_brief.md`, `slots.json` and `scene_starts.json`. Then `python3 -m gen.selects <run>/plan.json` makes `selects.mp4`. | **yes: send selects.mp4 + scene table** |
-| C2 | Script | Run `vidiq_before_scripts_outlines_and_edits` with the context pack, `slots_brief.md` and the duration. Write one line per scene that uses its slots, at about 2.45 words/s. Check it with `vidiq_before_stating_script_length`. Save `script.txt` and `script_scenes.json`, and fill `slots.json`. Pass `plan_context.md` with the context pack. The script's CTA is the plan row's CTA (DM BUILD on BOFU). Draft the caption and first comment in the same pass (see the postzen skill). | **yes: script in a code block** with v4 [directions] inline. Ask: "record it, or generate with Jack John?" |
+| C2 | Script | Run `vidiq_before_scripts_outlines_and_edits` with the context pack, `slots_brief.md` and the duration. Write one line per scene that uses its slots, at about 2.45 words/s. Check it with `vidiq_before_stating_script_length`. Save `script.txt` and `script_scenes.json`, and fill `slots.json`. Pass `plan_context.md` with the context pack. The script's CTA is the plan row's CTA (DM BUILD on BOFU). Draft the caption and first comment in the same pass (see the metricool skill). | **yes: script in a code block** with v4 [directions] inline. Ask: "record it, or generate with Jack John?" |
 | D | Voice | First read `<run>/audio.json` (Planner **Audio** tab): `take` = the user's uploaded take to use (`<run>/takeN.mp3`). Then run `gen.voice` or `gen.voice align` (see `build_audio.md`). | user's take, if they record |
 | E0 | Preflight | After the build, before any 540p: proxy render (270 px, 30 fps, same flags), `python3 -m gen.preflight <proxy> --ref <original> --out <run>/preflight/pass_N`, then the eye pass on its sheets. Fix, repeat. 2-5 passes; stop at the first pass ≥ 2 that needed no fix (`reference/preflight.md`). | only if pass 5 still fails |
 | E | Build + audio | Build each scene, run E0, then render, `gen.vo_plan`, `vo_place`, `sfx_mix`, `gen.master`, and mux (see `build_audio.md`). | no |
 | F | Gate | Run `python3 -m gen.qc <reel> --run <run> --ref <original> --vo placement.json --words words.json --script script_scenes.json --caption caption.md` (add `--final` for the 1080p). It must say PASS. A flag that is template design goes in `qc_allow.json` with its reason. Then look at a frame strip per scene against its line. | no |
 | F2 | Virality (user, 2026-12-13) | Every reel: run the Higgsfield virality predictor on the QC-passed reel. Check `mcp__Higgsfield__balance` first; it has no price quote, so say the balance and that the cost is unknown until the first run, then log the real cost here. Upload the mp4 (`media_upload`, PUT, `media_confirm`), then `virality_predictor` `create` with `model: virality_predictor`, `medias:[{role:video,id}]`. Save the score, hook strength, retention risks and job id in `<run>/virality.md` and show them with the reel in step G. If credits run out or it fails, say so and carry on: it never blocks the review. | no |
 | G | Send | Send the reel with `SendUserFile` (display render), plus the Edit Lab link on every version except the final full-res. | **yes: notes, or approve** |
-| H | Learn + post | See below. Post only on the user's yes, through the postzen skill. | **yes before posting** |
+| H | Learn + post | See below. Post only on the user's yes, through the metricool skill. | **yes before posting** |
 
 **Not built yet** (say so when it matters): a taste model, a pixel-exact overlap lint, OCR and font-ID for video-only /rescene, and a second GPU backend.
 
@@ -62,8 +62,8 @@ Work in `workflows/video/` (`gen/` holds this skill's code). The detail lives in
 - **Verdicts:** `gen.learn shot <run> <template> approved|rejected` and `gen.learn outcome <run> approved|rejected`.
 - **Before changing /gen code:** `python3 -m gen.check`. It needs `/home/user/tpl`.
 - **When the final is approved, once:** `python3 -m gen.usage record <group> <run>`. Posting doesn't record it again.
-- **Close the plan loop:** when the reel is posted or scheduled, set its bank row to `used` and its cycle row's Status to `scheduled` (with the PostZen id in `posted.md`).
-- **Keep the final:** don't commit it. Its PostZen `publicUrl` in `posted.md` is the durable copy.
+- **Close the plan loop:** when the reel is posted or scheduled, set its bank row to `used` and its cycle row's Status to `scheduled` (with the Metricool id in `posted.md`).
+- **Keep the final:** don't commit it. Its Blob URL in `posted.md` (uploaded for Metricool) is the durable copy.
 - Commit and push `gen/runs/<run>/` (no bought media), `rules.json` and `LEARNINGS.md`.
 
 ## When things go wrong

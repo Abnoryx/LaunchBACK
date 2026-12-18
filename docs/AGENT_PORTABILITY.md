@@ -16,9 +16,9 @@ Skills are written with Claude Code tool names. Other agents: use your equivalen
 ## Services and keys
 | Service | Used by | Host | Auth |
 |---|---|---|---|
-| PostZen | `postzen`, `gen` | `api.postzen.dev` | API key in your env |
+| Metricool | `metricool`, `gen`, `content-plan` | Metricool MCP connector | Metricool account (free plan) |
 | ElevenLabs | `gen` (VO, word timings) | `api.elevenlabs.io` | `xi-api-key` |
-| vidIQ | `content-plan`, `gen`, `postzen` | vidIQ MCP | vidIQ account |
+| vidIQ | `content-plan`, `gen`, `metricool` | vidIQ MCP | vidIQ account |
 | Higgsfield | `gen` (asset fallback) | Higgsfield MCP | Higgsfield account |
 | Google Drive | `rescene` | Drive MCP / public download links | Google account |
 | Kaggle | template backup (`kgl`) | `www.kaggle.com` | Kaggle API token |

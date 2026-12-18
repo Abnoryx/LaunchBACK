@@ -6,7 +6,9 @@ usage (from workflows/video):
   python3 -m jobs.q pins <id> <out_dir>           -> <out_dir>/pins/reel.json for edit_room/resolve_pins.py (the notes of this round)
   python3 -m jobs.q preview <id> <round> <dir>    -> uploads <dir>/sNN.mp4 + reel.mp4 to Vercel Blob, reads <dir>/summary.md, status review
   python3 -m jobs.q done <id> "<summary>" | fail <id> "<why>"
-Same claim rule as site/lib/jobs.ts `claimable`: nothing while another job runs with a heartbeat under 3 h; a stale one is taken back."""
+  python3 -m jobs.q posts                         -> claims every queued post request (jobs/post_requests.json): prints them, marks them running
+  python3 -m jobs.q post-done <id> "<result>" | post-fail <id> "<why>"   -> closes one post request (do the Metricool step first)
+Post requests are their own lane: never blocked by a running rescene. Same claim rule as site/lib/jobs.ts `claimable`: nothing while another job runs with a heartbeat under 3 h; a stale one is taken back."""
 import json, os, re, subprocess, sys, urllib.request, glob
 from datetime import datetime, timezone
 
@@ -87,6 +89,20 @@ class Queue:
     def end(s, jid, status, text):
         t = now(); return s.edit(jid, lambda j: (j.update(status=status, step=text), j['log'].append(f'{t} {status}: {text}')), status)
 
+class Posts(Queue):
+    """jobs/post_requests.json: what the app asked to post / move / delete (site/lib/posts.ts). The runner does each through Metricool."""
+    def __init__(s, path=None, git=True): super().__init__(path or os.path.join(VID, 'jobs/post_requests.json'), git)
+    def claim_all(s, t=None):
+        t = t or now(); q = s.load(); todo = [r for r in q if r['status'] == 'queued']
+        if not todo: return []
+        for r in todo: r['status'] = 'running'; r['log'].append(f'{t} claimed by runner')
+        s.save(q, 'post requests claimed'); return todo
+    def close(s, rid, status, result):
+        t = now(); q = s.load(); r = next((x for x in q if x['id'] == rid), None)
+        if not r: raise SystemExit(f'no post request {rid}')
+        r.update(status=status, result=result); r['log'].append(f'{t} {status}: {result}'); s.save(q, f'{rid} {status}'); return r
+
+
 def duration(f):
     try: return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True, check=True).stdout.strip())
     except Exception: return 0.0
@@ -101,6 +117,7 @@ def blob_put(f, path, ctype='video/mp4'):
 if __name__ == '__main__':
     a = sys.argv[1:]; Q = Queue(); cmd = a[0] if a else ''
     out = {'claim': lambda: Q.claim(), 'beat': lambda: Q.beat(a[1], a[2]), 'ask': lambda: Q.ask(a[1], a[2]), 'pins': lambda: Q.pins(a[1], a[2]),
-           'preview': lambda: Q.preview(a[1], a[2], a[3]), 'done': lambda: Q.end(a[1], 'done', a[2]), 'fail': lambda: Q.end(a[1], 'failed', a[2])}.get(cmd)
+           'preview': lambda: Q.preview(a[1], a[2], a[3]), 'done': lambda: Q.end(a[1], 'done', a[2]), 'fail': lambda: Q.end(a[1], 'failed', a[2]),
+           'posts': lambda: Posts().claim_all(), 'post-done': lambda: Posts().close(a[1], 'done', a[2]), 'post-fail': lambda: Posts().close(a[1], 'failed', a[2])}.get(cmd)
     if not out: sys.exit(__doc__)
     print(json.dumps(out(), indent=1))

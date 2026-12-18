@@ -1,4 +1,4 @@
-// Posting helpers for the Planner's Post tab. Rules: .claude/skills/postzen/SKILL.md (slots Mon 2 pm, Wed/Thu 12:30 pm ET only).
+// Posting helpers for the Planner's Post tab. Rules: .claude/skills/metricool/SKILL.md (slots Mon 2 pm, Wed/Thu 12:30 pm ET only).
 const OFF = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' })
 const pad = (n: number) => String(n).padStart(2, '0')
 /** ET wall time on a date -> ISO with that date's offset (-05:00 EST, -04:00 EDT). */
@@ -34,11 +34,4 @@ const LBL = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', wee
 export function label(iso: string): string {
   const p = Object.fromEntries(LBL.formatToParts(new Date(iso)).map(x => [x.type, x.value]))
   return `${p.weekday} ${p.day} ${p.month}, ${p.hour}:${p.minute} ${p.dayPeriod.toLowerCase()} ET`
-}
-/** PostZen POST /posts body. No title (internal to PostZen); a reel needs postType. */
-export function postBody(url: string, at: string, cap: Caption, accountId: string, mode: 'schedule' | 'draft') {
-  return {
-    content: cap.caption, mediaItems: [{ url }], ...(mode === 'draft' ? { isDraft: true } : { scheduledFor: at }),
-    platforms: [{ platform: 'instagram', accountId, settings: { postType: 'reel', shareToFeed: true, firstComment: cap.firstComment } }],
-  }
 }

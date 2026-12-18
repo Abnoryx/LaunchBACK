@@ -18,9 +18,9 @@ Grades: **PROVEN** = official platform statement or the API spec. **SUPPORTED** 
 | 9 | 3 posts/week is a floor for a new account | SUPPORTED | Buffer (2M posts): 3-5 a week; slot rule caps us at 3 | Keep |
 | 10 | Weekday roles (Mon MOFU, Wed TOFU, Thu BOFU) | **HYPOTHESIS** | Posting-day studies are mixed; no study maps funnel stage to weekday | Keep for planning only; E5 compares stages irrespective of weekday |
 | 11 | Hook formulas (contrast, "X is a purchase signal", named method) | **HYPOTHESIS** (outlier-supported) | vidIQ outliers: contrast and named-framework hooks repeat (@wealthhrealm, @bennettccoyne, @insightsocialmm), but their audiences are mostly side-hustle seekers aged 18-35, not our ICP | Tag each reel's hook type; test E4 |
-| 12 | Plain "DM BUILD", no automation | **HYPOTHESIS** | Meta allows comment-to-DM only via private replies (1 per comment, 7 days); no conversion benchmark exists. PostZen offers comment automation, so a comment keyword is available | Test E3 in cycle 2 (compliance check first) |
+| 12 | Plain "DM BUILD", no automation | **HYPOTHESIS** | Meta allows comment-to-DM only via private replies (1 per comment, 7 days); no conversion benchmark exists. Metricool's free plan has no comment automation, so replies stay manual | Test E3 in cycle 2 (compliance check first) |
 | 13 | Comments are signals, tests and purchases are stronger evidence | PROVEN (our Playbook) | Playbook operating principle | Keep: "signal" language, point to a test |
-| 14 | Carousel: 2-10 images, first comment supported; reel trial params | PROVEN | PostZen API spec | Keep |
+| 14 | Carousel: 2-10 images, first comment supported; reel trial params | PROVEN | Instagram limits (posting now via Metricool) | Keep |
 | 15 | Trial reels show to non-followers first | PROVEN, eligibility unclear | [Meta](https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first/); 200 vs 1,000 followers conflicts | Check eligibility, then consider for TOFU reels |
 | 16 | New-account habits (daily niche comments, slow follows, first 9 tiles) | **HYPOTHESIS** (anecdotal) | Growth guides, [Buffer](https://buffer.com/library/instagram-growth/) | Cheap to do; track follows from profile visits |
 

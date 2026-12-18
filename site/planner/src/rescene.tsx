@@ -1,5 +1,5 @@
 // Rescene tab: start /rescene on a Drive set, follow the job, watch each round, pin notes (simple Edit Lab), answer questions, ask for full-res.
-// Jobs run in an hourly Claude session (workflows/video/jobs/RUNNER.md). Function first: plain layout.
+// Jobs run in a Claude session the app wakes when a job lands (workflows/video/jobs/RUNNER.md). Function first: plain layout.
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Button, Card, createToaster } from './m3'

@@ -68,9 +68,9 @@ Copy
 
 ## 5. Posting
 
-- Caption from the final script (§3 Copy); slot from PostZen best-time once there's history, else Tue–Thu 12:30 ET (postzen skill).
+- Caption from the final script (§3 Copy); slot from Metricool best times once there's history, else Mon 2 pm / Wed, Thu 12:30 ET (metricool skill).
 - Say the exact date back ("Wednesday 9 Dec, 12:30 ET") before scheduling when the user names a weekday.
-- Ship as a PostZen **draft** + one tap to approve until 5 reels in a row are approved with no notes; then auto-schedule with a veto window
+- Ship as a Metricool **draft** + one tap to approve until 5 reels in a row are approved with no notes; then auto-schedule with a veto window
   (research: AI video production keeps a human sign-off before publish; judges flag, humans decide).
 
 ## 6. Speed (fewer rounds also means faster rounds)

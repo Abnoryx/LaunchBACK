@@ -1,7 +1,7 @@
 # vidIQ context pack (give ALL of this to vidIQ on every /gen idea and script call)
 
 Paste the three blocks into vidIQ's `request` / `userGoal` / `sources` (kind "text") so it never works from a one-line topic.
-Keep it current: when the brand, offer or ICP changes, change it here (and in `.claude/skills/postzen/icp.md`).
+Keep it current: when the brand, offer or ICP changes, change it here (and in `.claude/skills/metricool/icp.md`).
 
 ## MISSION
 LaunchBack (Instagram @launch.back) makes short, premium motion-design reels that make expert creators feel seen and want help turning
@@ -23,7 +23,7 @@ any money terms in a reel (DMs only).
 - Hook: line 1 speaks to a creator who already teaches; on-screen hook of 9 words or fewer; one idea; end loops back to the hook. No "make money online" bait.
 
 ## CONTEXT
-- Audience (ICP, full doc: `.claude/skills/postzen/icp.md`): English-speaking creators (US, UK, CA, AU, NZ, IE, ZA), 20k-100k followers,
+- Audience (ICP, full doc: `.claude/skills/metricool/icp.md`): English-speaking creators (US, UK, CA, AU, NZ, IE, ZA), 20k-100k followers,
   teach a skill, comments full of "can you teach this?", post 3+/week, engagement > 3.5%, no course/product yet.
 - Platform: Instagram Reels, 9:16, ~30-45 s, no on-screen face; kinetic-type motion graphics from bought After Effects templates
   (EarnEdits sets: sells, gen, stop, psych, hormozi, more coming; `python3 -m gen.groups` lists them), red accent #E10600, handle launch.back.

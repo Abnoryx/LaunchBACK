@@ -1,6 +1,6 @@
 import json, os, tempfile, unittest
 from datetime import datetime, timedelta, timezone
-from jobs.q import Queue
+from jobs.q import Queue, Posts
 
 T = '2026-12-13T12:00:00.000Z'
 def ago(m): return (datetime(2026, 12, 13, 12, tzinfo=timezone.utc) - timedelta(minutes=m)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
@@ -42,5 +42,15 @@ class Q(unittest.TestCase):
         open(os.path.join(d, 's01.hit.png'), 'wb').write(b'x'); json.dump(meta, open(os.path.join(d, 's01.hit.json'), 'w'))
         e = q.preview('a', 2, d)['previews'][0]
         self.assertEqual(e['hit'], 'https://blob.test/rescene/a/r2/s01.hit.png'); self.assertEqual(e['meta']['layers'][0]['id'], 'L1')
+
+
+
+class P(unittest.TestCase):
+    def test_posts_lane(self):
+        d = tempfile.mkdtemp(); p = os.path.join(d, 'post_requests.json')
+        json.dump([{'id': 'a', 'status': 'queued', 'log': []}, {'id': 'b', 'status': 'done', 'log': []}], open(p, 'w'))
+        q = Posts(p, git=False); self.assertEqual([r['id'] for r in q.claim_all(T)], ['a']); self.assertEqual(q.claim_all(T), [])
+        q.close('a', 'done', 'metricool 123'); self.assertEqual(json.load(open(p))[0]['status'], 'done')
+
 
 if __name__ == '__main__': unittest.main()

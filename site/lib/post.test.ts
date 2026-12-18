@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { etIso, nextSlots, parseCaption, label, postBody } from './post.ts'
+import { etIso, nextSlots, parseCaption, label } from './post.ts'
 
 const cap = (tags: string, first = '## First comment\nHi?') => `# x\n\n## Caption\nHook line.\n\nBody.\n\n${tags}\n\n${first}\n`
 
@@ -21,13 +21,4 @@ test('parseCaption flags 6 hashtags and a missing first comment', () => {
 test('label reads weekday date time ET', () => {
   assert.equal(label('2026-12-16T12:30:00-05:00'), 'Wed 16 Dec, 12:30 pm ET')
   assert.equal(label('2026-12-14T14:00:00-05:00'), 'Mon 14 Dec, 2:00 pm ET')
-})
-test('postBody: reel, no title, draft has no time', () => {
-  const c = { caption: 'C', firstComment: 'F', tags: 1 }
-  const b = postBody('u', '2026-12-17T12:30:00-05:00', c, 'acc', 'schedule') as any
-  assert.equal('title' in b, false); assert.equal(b.scheduledFor, '2026-12-17T12:30:00-05:00')
-  assert.deepEqual(b.platforms[0].settings, { postType: 'reel', shareToFeed: true, firstComment: 'F' })
-  assert.deepEqual(b.mediaItems, [{ url: 'u' }])
-  const d = postBody('u', '', c, 'acc', 'draft') as any
-  assert.equal(d.isDraft, true); assert.equal('scheduledFor' in d, false)
 })

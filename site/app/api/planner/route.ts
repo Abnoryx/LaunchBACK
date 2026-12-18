@@ -1,7 +1,7 @@
 // Planner API. GET: everything the Planner shows, read live from main. POST: one action = one commit.
 import { NextResponse } from 'next/server'
 import { text, commit, listDir, type Change } from '@/lib/gh'
-import { listPosts } from '@/lib/postzen'
+import type { PostsFile } from '@/lib/posts'
 import { parseBank, parseCalendar, applyPosts, schedule, unschedule, setBankStatus, shortDate, type Post } from '@/lib/planner'
 export const dynamic = 'force-dynamic'
 
@@ -17,10 +17,10 @@ async function load(): Promise<Texts> {
 }
 const ET = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 const et = (iso: string) => { const p = Object.fromEntries(ET.formatToParts(new Date(iso)).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}` }
-/** Instagram posts from PostZen (POSTZEN_API_KEY on Vercel). null if not set or unreachable: the Planner then shows the calendar file. */
+/** Instagram posts from workflows/video/posts.json (kept by Claude sessions from Metricool). null if never synced: the Planner then shows the calendar file. */
 async function posts(): Promise<Post[] | null> {
-  const list = await listPosts()
-  return list && list.filter(p => p.status === 'published' || p.status === 'scheduled').map(p => ({ at: et(p.scheduledFor), status: p.status === 'published' ? 'posted' : 'scheduled' }))
+  const f: PostsFile = JSON.parse(await text('workflows/video/posts.json'))
+  return f.synced ? f.posts.filter(p => p.status === 'published' || p.status === 'scheduled').map(p => ({ at: et(p.at), status: p.status === 'published' ? 'posted' : 'scheduled' })) : null
 }
 function view(t: Texts, pz: Post[] | null) {
   const st: Status = JSON.parse(t.status), use: { group: string; run: string; date: string }[] = JSON.parse(t.usage), d = today()
@@ -28,7 +28,7 @@ function view(t: Texts, pz: Post[] | null) {
   const slots = applyPosts(Object.entries(t.cal).flatMap(([f, md]) => parseCalendar(md, f, runs, ideas, d)), pz)
   const videos = Object.entries(st.templates).map(([id, v]) => { const last = use.filter(u => u.group === id).sort((a, b) => a.date.localeCompare(b.date)).pop()
     return { id, name: v.name, preview: v.preview ?? '', used: last?.date ?? '2000-01-01', run: last?.run ?? '', early: st.early.includes(id) } })
-  return { today: d, postzen: !!pz, videos, drive: st.drive, ideas: ideas.map(({ raw, ...i }) => i), slots, scores: st.scores, runTpl: Object.fromEntries(use.map(u => [u.run, u.group])) }
+  return { today: d, posts: !!pz, videos, drive: st.drive, ideas: ideas.map(({ raw, ...i }) => i), slots, scores: st.scores, runTpl: Object.fromEntries(use.map(u => [u.run, u.group])) }
 }
 export async function GET() {
   try { const [t, pz] = await Promise.all([load(), posts()]); return NextResponse.json(view(t, pz)) } catch (e) { return NextResponse.json({ error: String(e) }, { status: 502 }) }

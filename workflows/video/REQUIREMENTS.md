@@ -1,6 +1,6 @@
 # Video workflow: the user's standing rules
 
-These rules came from the user; dates are when each was said. Keep this file current. Where two rules clashed, the later one is kept and the clash is noted. Skills: `.claude/skills/{gen,rescene,postzen}`.
+These rules came from the user; dates are when each was said. Keep this file current. Where two rules clashed, the later one is kept and the clash is noted. Skills: `.claude/skills/{gen,rescene,metricool}`.
 
 ## Before anything
 - Read every rule and instruction properly before acting: CLAUDE.md, this file, HANDOFF.md, the skill's SKILL.md and the reference file for the step. Re-check the rule for each step, not from memory (12-12). Example of the miss: after approval of the round-1 540p the next step is the full-res final, not an Edit Lab.
@@ -33,7 +33,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - Their files, fonts and renders of their scenes **never go in git** (use, not redistribution). They live in `/home/user/tpl`, backed up privately to Kaggle (`kgl.tpl_backup`).
   - Start of any video chat: if `/home/user/tpl` is missing, run `restore`.
   - After a rescene changes it, run `backup`. `backup` refuses in a container that never restored.
-- Our own small generated assets, code, run files and learnings go in git. Finished reels are kept as the PostZen `publicUrl` noted in `posted.md`.
+- Our own small generated assets, code, run files and learnings go in git. Finished reels are kept as the Blob URL noted in `posted.md` (the file Metricool posts from; reels posted through PostZen before 18 Dec were copied to Blob `posted/`).
 - The Kaggle user name comes from the environment's `KAGGLE_USER`; never write it in the repo.
 - No AutoAE preset renders (they carry watermarks, and we don't remove watermarks).
 - Other creators' reels are reference only: measure them, never copy their pixels.
@@ -113,8 +113,8 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - Never publish, schedule, change or delete without the user's ask in that turn.
   - Show exactly what goes out, and repeat the exact weekday and date (12-04 lesson).
   - Every post gets a caption, 3–5 ICP hashtags and a first comment, written with vidIQ and the fullest context (12-02).
-  - No Instagram title: PostZen's `title` is internal (12-05).
-  - Targeting comes from the ICP in `.claude/skills/postzen/icp.md`.
+  - No Instagram title (12-05).
+  - Targeting comes from the ICP in `.claude/skills/metricool/icp.md`.
 
 ## Models and agents
 - The user runs video chats with `/model opusplan` (12-04). Claude can't switch models itself; if the session is on something else, say so once.
@@ -130,6 +130,8 @@ These rules came from the user; dates are when each was said. Keep this file cur
 
 - **Texturing (2026-12-06):** dropped by the user ("Forget texturing"); the 12-05 method in `library/texturing.md` is archived, not to be used.
 - **Transitions execution (2026-12-06):** box cuts + heavy motion blur on all transitions, depth effect rule: `library/transitions_motion.md`.
-- **Posting slots (user 2026-12-06):** ONLY Mon 2:00 pm ET, Wed 12:30 pm ET, Thu 12:30 pm ET (Friday dropped, Thursday researched replacement). Never post any other day or time. Details + sources: `.claude/skills/postzen/SKILL.md` "When to post".
+- **Posting tool: Metricool (user 2026-12-18).** PostZen is gone. Post, schedule and read analytics only through the Metricool connector (free plan: no API, 20 posts a month, Instagram Business/Creator via Facebook). Reels carry their audio inside the mp4 and never use interactive stickers, so Metricool auto-publishes them. The app queues post requests; the job runner does them. Leave PostZen's old posts alone. Rules: `.claude/skills/metricool/SKILL.md`.
+- **Job runner fires on events (user 2026-12-18):** no hourly schedule. The app wakes the runner through its API trigger when it adds a job (`site/lib/fire.ts`).
+- **Posting slots (user 2026-12-06):** ONLY Mon 2:00 pm ET, Wed 12:30 pm ET, Thu 12:30 pm ET (Friday dropped, Thursday researched replacement). Never post any other day or time. Details + sources: `.claude/skills/metricool/SKILL.md` "When to post".
 
 - **SFX pack in git (12-08):** the EarnEdits SFX pack lives in `library/sfx/` (private repo; user asked to save it so no chat asks again). Exception to 'bought media never in git' for SFX only; templates, fonts and renders still stay out.

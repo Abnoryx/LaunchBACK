@@ -44,8 +44,8 @@ export function parseCalendar(md: string, file: string, runs: string[], ideas: P
 }
 
 export type Post = { at: string; status: 'posted' | 'scheduled' }
-/** PostZen is the truth for what is posted or scheduled: a post sets its day's slot (and its real time); a slot the calendar
- *  calls scheduled/posted but PostZen doesn't have falls back to planned/open. null = PostZen unreachable: calendar as is. */
+/** posts.json (synced from Metricool) is the truth for what is posted or scheduled: a post sets its day's slot (and its real time);
+ *  a slot the calendar calls scheduled/posted but posts.json doesn't have falls back to planned/open. null = never synced: calendar as is. */
 export function applyPosts(slots: PSlot[], posts: Post[] | null): PSlot[] {
   if (!posts) return slots
   return slots.map(s => {

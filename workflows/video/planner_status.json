@@ -3,23 +3,23 @@
  "templates": {
   "gen": {
    "name": "Gen",
-   "preview": "https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/98d6ff26-70cc-450c-a0bb-da7dba67766a/michelin_newvoice_1080p.mp4"
+   "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posted/michelin_newvoice_1080p.mp4"
   },
   "sells": {
    "name": "Sells",
-   "preview": "https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/12db4350-5faa-48b0-9f5b-6e4d1ca67383/forty_hours_newvoice_1080p.mp4"
+   "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posted/forty_hours_newvoice_1080p.mp4"
   },
   "hormozi": {
    "name": "Hormozi",
-   "preview": "https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/aa821f72-d3a1-4c28-8e13-c2e0dbb1edee/monkey_jar_deepvoice_1080p.mp4"
+   "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posted/monkey_jar_deepvoice_1080p.mp4"
   },
   "psych": {
    "name": "Psychology Trick",
-   "preview": "https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/2f991a14-7c4f-4551-8f64-af21ff513ce5/wrong_views_newvoice_1080p.mp4"
+   "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posted/wrong_views_newvoice_1080p.mp4"
   },
   "stop": {
    "name": "Stop",
-   "preview": "https://media.postzen.dev/users/m979w2caq2gxmy1a516cdvxht18gy03s/media/9fc1631b-f0e3-4f15-9ec1-786774de2a13/free_value_1080p.mp4"
+   "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posted/free_value_1080p.mp4"
   },
   "brands": {
    "name": "Brands Are Beliefs",

@@ -38,15 +38,15 @@ test('links only user-picked ideas by date', () => {
   assert.deepEqual([at(PICKED).idea, at(PICKED).status], ['I-010', 'planned'])
 })
 
-test('PostZen wins over the calendar', () => {
+test('posts.json wins over the calendar', () => {
   const s = parseCalendar(C1, 'c1.md', RUNS, parseBank(BANK), TODAY)
   const out = applyPosts(s, [{ at: '2026-12-16T12:30', status: 'scheduled' }, { at: '2026-12-07T14:00', status: 'posted' }])
   const st = (k: string) => out.find(x => x.key.includes(k))!.status
   assert.equal(st('Wed 16 Dec'), 'scheduled')          // calendar said building
-  assert.equal(st('Mon 14 Dec'), 'planned')            // calendar said scheduled, PostZen has nothing that day
-  assert.deepEqual([st('Mon 7 Dec'), out.find(x => x.key.includes('Mon 7 Dec'))!.at], ['posted', '2026-12-07T14:00'])   // PostZen's time wins (calendar said 6 pm)
+  assert.equal(st('Mon 14 Dec'), 'planned')            // calendar said scheduled, posts.json has nothing that day
+  assert.deepEqual([st('Mon 7 Dec'), out.find(x => x.key.includes('Mon 7 Dec'))!.at], ['posted', '2026-12-07T14:00'])   // the post's real time wins (calendar said 6 pm)
   assert.equal(st('Thu 17 Dec'), s.find(x => x.key.includes('Thu 17 Dec'))!.status)
-  assert.deepEqual(applyPosts(s, null), s)              // PostZen unreachable: calendar as is
+  assert.deepEqual(applyPosts(s, null), s)              // posts never synced: calendar as is
 })
 
 test('year rollover', () => {

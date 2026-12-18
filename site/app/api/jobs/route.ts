@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server'
 import { text, commit } from '@/lib/gh'
 import { addRescene, addNotes, answer, approveFinal, removeDemo, type Job } from '@/lib/jobs'
+import { fireRunner } from '@/lib/fire'
 export const dynamic = 'force-dynamic'
 
 const Q = 'workflows/video/jobs/queue.json', STATUS = 'workflows/video/planner_status.json'
@@ -28,7 +29,9 @@ export async function POST(req: Request) {
   for (let k = 0; k < 2; k++) {
     let r: { q: Job[]; id: string }
     try { r = await apply(await read()) } catch (e) { return err(e instanceof Error ? e.message : String(e)) }
-    try { await commit([{ path: Q, content: JSON.stringify(r.q, null, 1) + '\n' }], `jobs: ${r.id} ${b.action}`); return NextResponse.json({ jobs: r.q }) }
+    try { await commit([{ path: Q, content: JSON.stringify(r.q, null, 1) + '\n' }], `jobs: ${r.id} ${b.action}`)
+      const j = r.q.find(x => x.id === r.id), fired = j && j.status === 'queued' && !j.demo ? await fireRunner(`Job ${r.id} (${b.action}) queued from the app.`) : 'not needed'
+      return NextResponse.json({ jobs: r.q, fired }) }
     catch (e) { console.error(e) }   // someone else moved main: read fresh and try once more
   }
   return err('Someone saved at the same time, try again', 502)

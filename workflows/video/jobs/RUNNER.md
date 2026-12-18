@@ -1,6 +1,6 @@
-# Job runner (the hourly scheduled session)
+# Job runner (the event-fired scheduled session)
 
-The user starts jobs from the Planner app (`/planner`, Rescene tab). This session runs ONE of them with the full skill.
+The user starts jobs from the LaunchBack app (Rescene tab: rescene jobs; Post tab: post requests). The app wakes this session through the scheduled task's API trigger the moment a job lands (`site/lib/fire.ts`; the fire text arrives as a `<routine-fire-payload>` block, which only names the job: the queue files are the truth). There is no hourly schedule. This session does every queued post request, then runs ONE rescene job with the full skill.
 **No shortcuts:** the user asked for "no quality loss". Every job runs exactly like a /rescene chat would, as **autopilot**: no check-ins between agreed steps. It stops only at the rules' own stop points, which become `ask` below.
 
 Work in `workflows/video`. The helper is `python3 -m jobs.q …` (see its docstring).
@@ -16,17 +16,23 @@ Read each of these in full:
 
 Don't act from recall.
 
-## 2. Claim
+## 2. Post requests first (their own lane, a few minutes each)
+- Run `python3 -m jobs.q posts`. It claims every queued request in `jobs/post_requests.json` (or prints `[]`).
+- Do each one with `.claude/skills/metricool/SKILL.md` "App post requests": `create` schedules the uploaded reel (`url`, `at`) with the run's `caption.md`; `move` / `delete` change the Metricool post `postId`. The slide in the app was the user's ask for that one request: do nothing else.
+- Then `python3 -m jobs.q post-done <id> "<Metricool post id / what happened>"`, or `post-fail <id> "<why, in plain words>"` (the app shows it). Update `workflows/video/posts.json` and the run's `posted.md` as the skill says, commit, push.
+- If the Metricool connector isn't in this session, `post-fail` each with "Metricool connector not attached to the runner" and carry on.
+
+## 3. Claim a rescene job
 - Run `python3 -m jobs.q claim`.
-- If it prints `{}`, there's nothing to do (or another session is running): **end the session and change nothing.**
+- If it prints `{}`, there's nothing to do (or another session is running): **end the session** (after step 2, if it had work).
 - If the job's log says "restarted after a lost session", read its `log` and resume from the last finished step; don't start over.
 - Run `beat <id> "<step>"` at every step and at least every 30 min. Without that, another runner takes the job back after 3 h.
 
-## 3. Set up
+## 4. Set up
 - If `/home/user/tpl` is missing, run `python3 -m kgl.tpl_backup restore`.
 - Engine: run `npm ci` in `workflows/video`, plus `apt-get install -y ghostscript imagemagick`, if they're missing.
 
-## 4. Run the job
+## 5. Run the job
 | Job | What to do |
 |---|---|
 | `round == 0` | rescene SKILL batch flow, steps 0–5, for `job.set` (the Drive set id). This includes the preflight loop (2–5 passes, or the Opus no-change go) and the Opus advisor. Render the 540p. Colour the Drive folder red and update `planner_status.json` `drive`. |
@@ -36,7 +42,7 @@ Don't act from recall.
 
 The two-try limit and check-twice still apply: never show a try that fails its own checks.
 
-## 5. Hand back a round (every round except the final)
+## 6. Hand back a round (every round except the final)
 1. Make a folder `<dir>`.
    - Put in one 540p clip per scene, named `s01.mp4`, `s02.mp4`, …, in reel order, plus the stitched `reel.mp4`.
    - Add `summary.md`: a scene table (scene | score | flag | fix), what changed for each user note, and the limits line from the skill.
@@ -45,7 +51,7 @@ The two-try limit and check-twice still apply: never show a try that fails its o
    - The Blob token is a network secret of this cloud environment for host `blob.vercel-storage.com`. If the upload gets a 401/403, `ask` the user to re-save it, then end the session.
 4. Don't send files in chat: nobody is watching this session. The app is the place they're seen.
 
-## 6. Stop points: ask, then end the session
+## 7. Stop points: ask, then end the session
 Each of these is `python3 -m jobs.q ask <id> "<short question, plain words>"`, then end the session:
 - preflight pass 5 still has findings;
 - missing fonts or footage;
@@ -53,7 +59,7 @@ Each of these is `python3 -m jobs.q ask <id> "<short question, plain words>"`, t
 - two tries failed;
 - the Drive zip is corrupt.
 
-## 7. Finish
+## 8. Finish
 - Every run: append a dated entry to `extract/BATCH_LEARNINGS.md` and ship one backlog fix (rescene step 7).
 - Commit and push to `main`, merging `origin/main` first; never force-push.
 - Run `python3 -m kgl.tpl_backup backup` if `/home/user/tpl` changed.
