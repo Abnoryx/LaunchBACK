@@ -1,13 +1,17 @@
 {
  "run": "one_comment",
  "kind": "gen",
- "step": "Preflight",
- "wait": "VO: you record at the end (Planner Audio tab)",
- "updated": "2026-12-18T15:59",
+ "step": "Review",
+ "wait": "VO: you record at the end (Planner Audio tab); r1 notes in the Edit Lab",
+ "updated": "2026-12-18T17:02",
  "history": [
   [
    "Preflight",
    "2026-12-18T15:59"
+  ],
+  [
+   "Review",
+   "2026-12-18T17:02"
   ]
  ]
 }
