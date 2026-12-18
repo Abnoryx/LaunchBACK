@@ -1,0 +1,227 @@
+{
+ "group": "biz",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "biz/s01",
+   "seconds": 2.93,
+   "original": [
+    "BUSINESS",
+    "HATING THEIR",
+    "HERE\u2019S",
+    "WHY",
+    "OWNERS",
+    "MOST",
+    "Genius, billionaire, playboy, philanthropist",
+    "THEM",
+    "DEPEND ON",
+    "BECUASE",
+    "THE"
+   ],
+   "text": "One comment. Three readings. Only one counts.",
+   "onscreen": "ONE COMMENT. THREE READINGS."
+  },
+  {
+   "scene": "biz/s02",
+   "seconds": 2.1,
+   "original": [
+    "Genius, billionaire, playboy, philanthropist",
+    "THEM",
+    "DEPEND ON",
+    "BECUASE",
+    "THE",
+    "BUSINESS",
+    "Read 11:40PM",
+    "YOU!",
+    "Today 11:11PM",
+    "iMessage",
+    "If you can\u2019t",
+    "Step away..",
+    "NEEDS",
+    "if every decision",
+    "earnera"
+   ],
+   "text": "Take this example.",
+   "onscreen": "EXAMPLE \u00b7 \"Can you do a full breakdown of this?\""
+  },
+  {
+   "scene": "biz/s03",
+   "seconds": 3.73,
+   "original": [
+    "Read 11:40PM",
+    "YOU!",
+    "Today 11:11PM",
+    "iMessage",
+    "If you can\u2019t",
+    "Step away..",
+    "NEEDS",
+    "if every decision",
+    "earnera"
+   ],
+   "text": "Two of these readings waste your time.",
+   "onscreen": "2 OF 3 WASTE YOUR TIME"
+  },
+  {
+   "scene": "biz/s04",
+   "seconds": 3.27,
+   "original": [
+    "around \nthemselves,",
+    "earnedits.com",
+    "billgates.jpg",
+    "steve.jpg",
+    "mark.jpg",
+    "Read 11:40PM",
+    "YOU!",
+    "Today 11:11PM",
+    "iMessage",
+    "If you can\u2019t",
+    "Step away..",
+    "NEEDS",
+    "if every decision",
+    "earnera",
+    "You own a stressful job.",
+    "You don\u2019t own a business",
+    "folder_2",
+    "folder_1",
+    "Most",
+    "Founders",
+    "build everything"
+   ],
+   "text": "One: praise. Nice, nothing to act on.",
+   "onscreen": "1 \u00b7 PRAISE"
+  },
+  {
+   "scene": "biz/s05",
+   "seconds": 2.1,
+   "original": [
+    "around \nthemselves,",
+    "earnedits.com",
+    "billgates.jpg",
+    "steve.jpg",
+    "mark.jpg",
+    "folder_2",
+    "folder_1",
+    "Most",
+    "Founders",
+    "build everything"
+   ],
+   "text": "Two: a question. One reply.",
+   "onscreen": "2 \u00b7 QUESTION"
+  },
+  {
+   "scene": "biz/s06",
+   "seconds": 0.33,
+   "original": [
+    "around \nthemselves,",
+    "earnedits.com",
+    "billgates.jpg",
+    "steve.jpg",
+    "mark.jpg",
+    "folder_2",
+    "folder_1",
+    "Most",
+    "Founders",
+    "build everything"
+   ],
+   "text": "",
+   "onscreen": ""
+  },
+  {
+   "scene": "biz/s07",
+   "seconds": 2.0,
+   "original": [
+    "around \nthemselves,",
+    "earnedits.com",
+    "billgates.jpg",
+    "steve.jpg",
+    "mark.jpg",
+    "folder_2",
+    "folder_1",
+    "Most",
+    "Founders",
+    "build everything",
+    "Instead of building systems.",
+    "If you can\u2019t step away,",
+    "if every decision needs you,",
+    "you don\u2019t own a business \u2014",
+    "you own a stressful job.",
+    "Most founders build everything around themselves,",
+    "instead of building systems that work without them.",
+    "The solution is simple:",
+    "build systems.",
+    "hire professionals who can run things without you.",
+    "January 11, 2026 at 11:40"
+   ],
+   "text": "Three: a buying signal.",
+   "onscreen": "3 \u00b7 BUYING SIGNAL"
+  },
+  {
+   "scene": "biz/s08",
+   "seconds": 2.23,
+   "original": [
+    "Instead of building systems.",
+    "If you can\u2019t step away,",
+    "if every decision needs you,",
+    "you don\u2019t own a business \u2014",
+    "you own a stressful job.",
+    "Most founders build everything around themselves,",
+    "instead of building systems that work without them.",
+    "The solution is simple:",
+    "build systems.",
+    "hire professionals who can run things without you.",
+    "January 11, 2026 at 11:40",
+    "earnera.co",
+    "Build",
+    "system",
+    "The Solution is Simple"
+   ],
+   "text": "They want the whole path.",
+   "onscreen": "THE WHOLE PATH"
+  },
+  {
+   "scene": "biz/s09",
+   "seconds": 2.4,
+   "original": [
+    "Editors transform raw footage into clarity.\nEvery cut has a purpose",
+    "Lios the designer",
+    "Hire",
+    "Reject",
+    "Steve the editor",
+    "Max the manager",
+    "!",
+    "things without you",
+    "who can run",
+    "Whom do you want to hire ?"
+   ],
+   "text": "But one comment proves nothing.",
+   "onscreen": "ONE PROVES NOTHING"
+  },
+  {
+   "scene": "biz/s10",
+   "seconds": 2.5,
+   "original": [
+    "That\u2019s how a",
+    "becomes an assets",
+    "Business",
+    "Not",
+    "a",
+    "Trap"
+   ],
+   "text": "It counts only when it repeats.",
+   "onscreen": "IT HAS TO REPEAT"
+  },
+  {
+   "scene": "biz/s11",
+   "seconds": 3.57,
+   "original": [
+    "If the \nbusiness can\u2019t run.",
+    "YOU",
+    "It owns",
+    "without you"
+   ],
+   "text": "Follow. We read comments like this every week.",
+   "onscreen": "FOLLOW"
+  }
+ ]
+}
