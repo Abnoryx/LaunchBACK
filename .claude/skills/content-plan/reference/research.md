@@ -11,8 +11,8 @@ Grades: **PROVEN** = official platform statement or the API spec. **SUPPORTED** 
 | 2 | Stage mix 40-45 / 35 / 20-25 | **HYPOTHESIS** | No source gives a social split. 80/20 is a convention, not a tested ratio. Stanford GSB (100K+ posts): discount-style promotion drew little engagement; human-sounding brand-personality content drew a lot. Metricool: promo is the worst category (vendor, no method) | Keep the principle: value-first, BOFU teaches the process and doesn't hard-sell. Test E5 |
 | 3 | Sends per reach is a top ranking signal | PROVEN | Mosseri: sends per reach is one of the most important signals; the rate matters more than the count ([Influencer Marketing Hub](https://influencermarketinghub.com/instagram-sends-per-reach-playbook/), [SEJ](https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/)) | Keep: TOFU reels are designed to be sent to a creator friend |
 | 4 | "3-5x a like" weight for sends; a send-ask CTA lifts sends | **HYPOTHESIS** | Multipliers unsourced; no controlled study of CTA lift. A "community-specific claims get ~10x share rate" figure is anecdotal | Refine: name the ICP in the hook ("you teach a skill and..."), and test E2 |
-| 5 | Watch time and the first 3 seconds drive reach | PROVEN (signal), no benchmark | Meta defines skip rate = views skipped in the first 3 s / initial plays. Instagram publishes no benchmark; a "good" number is vendor opinion | Refine: judge only against our own median skip rate (the Insights number); never against a quoted target |
-| 6 | Reel length 30-45 s | SUPPORTED, conflicting | Socialinsider: 45-60 s highest engagement rate; others: 7-15 s for completion, 30-60 s for explanation. No head-to-head completion study for educational reels | Keep 30-45 s. Test E1 (one ~20 s TOFU reel). Always read avg watch time / length |
+| 5 | Watch time and the first 3 seconds drive reach | PROVEN (signal), no benchmark. Our data (18 Dec): 63.6% skip in 3 s on michelin_gen | Meta defines skip rate = views skipped in the first 3 s / initial plays. Instagram publishes no benchmark; a "good" number is vendor opinion | Refine: judge only against our own median skip rate (the Insights number); never against a quoted target |
+| 6 | Reel length ~~30-45 s~~ **22-30 s** (18 Dec) | SUPPORTED, conflicting. Our data: ~8 s average watch on 31-41 s reels | Socialinsider: 45-60 s highest engagement rate; others: 7-15 s for completion, 30-60 s for explanation. No head-to-head completion study for educational reels | Keep 30-45 s. Test E1 (one ~20 s TOFU reel). Always read avg watch time / length |
 | 7 | A face in the first 3 s helps retention | SUPPORTED (vendor) | Emplifi data via Social Media Today: about +10% on 10-second views; Submagic: +35%; the two disagree | We are faceless: compensate with kinetic text and the voice from frame 0. Don't claim the penalty is measured |
 | 8 | Reels for reach, carousels for saves | SUPPORTED, conflicting | Buffer, Metricool, Socialinsider favour carousels on engagement/saves; a 700K-post study found shares equal. Reels lead on reach | **Irrelevant to the 80% rule:** reels are 80%+ by the user's choice. Carousels only where a 3-step framework reads better as slides |
 | 9 | 3 posts/week is a floor for a new account | SUPPORTED | Buffer (2M posts): 3-5 a week; slot rule caps us at 3 | Keep |
@@ -24,6 +24,13 @@ Grades: **PROVEN** = official platform statement or the API spec. **SUPPORTED** 
 | 15 | Trial reels show to non-followers first | PROVEN, eligibility unclear | [Meta](https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first/); 200 vs 1,000 followers conflicts | Check eligibility, then consider for TOFU reels |
 | 16 | New-account habits (daily niche comments, slow follows, first 9 tiles) | **HYPOTHESIS** (anecdotal) | Growth guides, [Buffer](https://buffer.com/library/instagram-growth/) | Cheap to do; track follows from profile visits |
 
+## Account data (Fri 18 Dec, the user's vidIQ metrics, last 30 days, 5 reels; 2 with broken data ignored)
+- 155 views, 0 follows, 0 saves, 0 shares, 4 comments. monkey_jar (DgxsaRViz29) had 122 of the 155 views.
+- Average watched: 20.6% (monkey_jar), 22.9% (michelin_gen) on ~40 s reels = about 8 s. Nothing finished above 32.6%. 63.6% skip in the first 3 s (michelin_gen).
+- **What this proves (descriptive, our account):** viewers leave in the first 3 s and by ~8 s; an end CTA after 30 s is heard by few.
+- **What it does not prove:** why (hook wording vs visual vs length vs topic), that shorter reels will hold better, or that any CTA wording works or fails (155 views is too few for sends, saves or follows to show).
+- Changes made: reel shape in `monthly.md` (22-30 s, frame-0 VO, ICP + concrete image in line 1, secondary hook by 5-7 s, CTA on screen + caption line 1). Judge them with the rule below once 3 reels of the new shape are out.
+
 ## How a hypothesis gets judged (small samples)
 - 14 posts can't give statistical proof. Don't pretend.
 - Baseline: the account's own **median** for reach, sends/reach, saves/reach, skip rate, after the first 6 posts.
@@ -34,10 +41,11 @@ Grades: **PROVEN** = official platform statement or the API spec. **SUPPORTED** 
 ## Experiments (log results in the cycle's Review table)
 | ID | Question | How | Cycle |
 |---|---|---|---|
-| E1 | Does a shorter reel hold better? | One ~20 s TOFU reel among the 30-45 s ones; compare avg watch time / length | 2 |
-| E2 | Does an explicit "send to a creator friend" CTA lift sends? | Existing reels end "Comment KEYWORD"; new TOFU reels end with the send-ask. Compare sends/reach | 1 |
+| E1 | Does a shorter reel hold better? | Since 18 Dec every reel is 22-30 s; compare avg watch time / length AND avg watch seconds with the 5 old ~40 s reels (baseline ~21% / ~8 s) | 1 (from Mon 21 Dec) |
+| E2 | Does an explicit "send to a creator friend" CTA lift sends? | Result 18 Dec: 0 sends in 5 tries at 155 views: **not enough data** (any CTA would likely show 0 at this reach). Paused while E6 runs; retry once a reel passes ~1,000 views | 1 |
 | E3 | "DM BUILD" vs comment keyword | Alternate on 2 BOFU reels each; count qualified DMs. Check Meta rules first | 2 |
 | E4 | Which hook type holds best? | Tag each reel: contrast / question / claim / story; compare skip rate after 6 reels | 1-2 |
+| E6 | Does a follow CTA with a reason (weekly series) earn follows? | TOFU/MOFU reels from 21 Dec end on "Follow, we ... every week", on screen + caption line 1; count follows per reel vs the 0 baseline | 1-2 |
 | E5 | Which stage earns what? | Compare TOFU vs MOFU vs BOFU on sends, saves, follows, DMs | 1-2 |
 
 ## Not found anywhere

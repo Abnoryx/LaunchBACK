@@ -24,7 +24,12 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 - Variety risk: only 3 groups means 3 looks; the house style layer holds them together.
 
 ## Type rules
-- **Reel:** about 30-45 s, one template group, built with `/gen`. Real screenshots go in as assets (comment proof: blur handles, log the URL).
+- **Reel:** **22-30 s** (was 30-45 s; changed Fri 18 Dec after our own data: average watch was ~8 s on 31-41 s reels). One template group, built with `/gen`; cut scenes from the end to hit the length. Real screenshots go in as assets (comment proof: blur handles, log the URL).
+  - **First 3 s:** VO starts on frame 0 (no lead-in, no "..." pause); on-screen hook fully readable by 0.3 s; hook = spoken = on-screen, 9 words or fewer.
+  - **Line 1:** the creator's situation (teach, your feed, your comments) + one concrete image. No bare claim, no yes/no question.
+  - **By 5-7 s:** a secondary hook (a promise or a mystery the body pays off). **Before 12 s:** turn to the viewer.
+  - **CTA:** one ask with a reason (follow for a weekly series; save for a use). Also on screen and as the caption's first line, because most viewers never reach the last line. TOFU: follow with a reason (send-ask paused, see `research.md` E2). MOFU: save + follow. BOFU: DM BUILD.
+  - **MOFU:** give the viewer a thing to keep (a ranking, a 3-way read, a test) so a save has a reason.
 - **Carousel (rare):** Metricool carousel post, 2-10 images. 6-8 slides built by `/gen` carousel mode (`gen/reference/carousel.md`). Slide 1 = hook (9 words or fewer), last slide = CTA. Export 1080x1350 (4:5, my assumption).
 - **Not in the schedule (needs the user's OK):** Stories.
 - **Trial reels:** Instagram trial reels (check whether Metricool's connector can set them; else post them by hand in Instagram). Eligibility unclear (200 vs 1,000 followers). Check before using.

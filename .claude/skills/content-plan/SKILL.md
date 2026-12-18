@@ -12,6 +12,7 @@ Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-con
 ## Standing rules
 - Slots: ONLY Mon 2:00 pm, Wed 12:30 pm, Thu 12:30 pm ET. Never other days or times.
 - **At least 80% of posts are reels (user, 2026-12-06):** at most 20% carousels, rounded down per cycle (12 of 14 posts = 2 carousels max). Faceless. Funnel: TOFU / MOFU / BOFU. One CTA everywhere: **DM BUILD**. No rev share or money terms on posts.
+- **Reel shape (account review, Fri 18 Dec):** 22-30 s; VO on frame 0 with no lead-in; line 1 = the creator's situation + a concrete image (9 words or fewer, no yes/no question); a reason to stay by 5-7 s; turn to the viewer before 12 s; one CTA with a reason, also on screen and as the caption's first line. Details and evidence grades: `reference/monthly.md` "Type rules", `reference/research.md` "Account data".
 - Proof: real public comment (handle blurred, URL logged) or labelled "example". Never invent comments or results.
 - **Only the user picks ideas (user, 2026-12-12):** you may only *suggest* (bank status `suggested (proposed <slot>)`). Never set `picked` yourself, not in the bank and not in a calendar row; the user picks in chat or in the Planner (`/planner`). Automations too.
 - Every post: vidIQ caption, 3-5 niche hashtags, first comment, no title. Post only on the user's yes (metricool skill).

@@ -68,6 +68,7 @@ Window: Mon 7 Dec 2026 → Tue 5 Jan 2027. Account: @launch.back (0 followers, 0
 - Illustrative numbers are labelled as examples. Show our own reasoning, not claims.
 
 ## 7. Hook and format rules (for the ICP)
+- **Update Fri 18 Dec (account data):** reels are 22-30 s, VO on frame 0, line 1 = the creator's situation + a concrete image, a secondary hook by 5-7 s, turn to the viewer before 12 s, CTA also on screen and in the caption's first line. TOFU CTA = follow with a reason while the send-ask is paused. Rules: `.claude/skills/content-plan/reference/monthly.md`.
 - Line 1 addresses a creator who **already teaches**. Use their words ("can you teach this?").
 - On-screen hook is 9 words or fewer, with the pain or the contrast in the first 2 seconds.
 - One idea per reel; end on a line that loops back to the hook.

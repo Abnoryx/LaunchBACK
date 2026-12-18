@@ -1,0 +1,83 @@
+[
+ {
+  "scene": "01",
+  "start": 0.0,
+  "dur": 0.96,
+  "line": "[direct, no lead-in] Your likes are polite.",
+  "onscreen": "YOUR LIKES ARE POLITE",
+  "beat": "hook spans s01-s04 (fast cuts)",
+  "word_budget": 2.4
+ },
+ {
+  "scene": "02",
+  "start": 0.96,
+  "dur": 0.76,
+  "line": "",
+  "onscreen": "",
+  "beat": "",
+  "word_budget": 1.9
+ },
+ {
+  "scene": "03",
+  "start": 1.72,
+  "dur": 0.2,
+  "line": "",
+  "onscreen": "",
+  "beat": "",
+  "word_budget": 0.5
+ },
+ {
+  "scene": "04",
+  "start": 1.92,
+  "dur": 2.4,
+  "line": "Your saves are plans.",
+  "onscreen": "YOUR SAVES ARE PLANS",
+  "beat": "hook ends ~3 s",
+  "word_budget": 5.9
+ },
+ {
+  "scene": "05",
+  "start": 4.32,
+  "dur": 3.68,
+  "line": "Our ranking: a like costs one tap.",
+  "onscreen": "LIKE = ONE TAP",
+  "beat": "secondary hook ~4.5 s (the ranking promise); what a like costs",
+  "word_budget": 9.0
+ },
+ {
+  "scene": "06",
+  "start": 8.0,
+  "dur": 6.44,
+  "line": "A save means \"I'll need this later.\" Someone planning to return. A share vouches for you.",
+  "onscreen": "SAVE = I'LL NEED THIS \u00b7 SHARE = VOUCHES",
+  "beat": "what a save costs, planning language; rank done",
+  "word_budget": 15.8
+ },
+ {
+  "scene": "07",
+  "start": 14.44,
+  "dur": 1.92,
+  "line": "[beat] Operators look one step further.",
+  "onscreen": "ONE STEP FURTHER",
+  "beat": "turn",
+  "word_budget": 4.7
+ },
+ {
+  "scene": "08",
+  "start": 16.36,
+  "dur": 10.0,
+  "line": "Your replies to your own comments. A follow-up question shows what they'd come back for. [slower] That's the cheapest research you have.",
+  "onscreen": "YOUR REPLIES = RESEARCH",
+  "beat": "the operator move (no comment quoted, no numbers)",
+  "word_budget": 24.5
+ },
+ {
+  "scene": "09",
+  "start": 26.36,
+  "dur": 2.24,
+  "line": "[warm] Save this. Check your own replies.",
+  "onscreen": "SAVE THIS",
+  "beat": "CTA on the template's 'save the video' scene",
+  "word_budget": 5.5
+ }
+]
