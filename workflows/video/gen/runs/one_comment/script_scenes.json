@@ -3,7 +3,7 @@
   "scene": "01",
   "start": 0.0,
   "dur": 2.93,
-  "line": "[direct, no lead-in] One comment. Three readings. Only one counts.",
+  "line": "[slightly punchy, no lead-in] One comment. Three readings. Only one counts.",
   "onscreen": "ONE COMMENT. THREE READINGS.",
   "beat": "hook",
   "word_budget": 7.2
@@ -12,7 +12,7 @@
   "scene": "02",
   "start": 2.93,
   "dur": 2.1,
-  "line": "Take this example.",
+  "line": "[slightly lighter] Take this example.",
   "onscreen": "EXAMPLE \u00b7 \"Can you do a full breakdown of this?\"",
   "beat": "setup: the comment on screen, labelled EXAMPLE (invented example, never shown as real)",
   "word_budget": 5.1
@@ -21,7 +21,7 @@
   "scene": "03",
   "start": 5.03,
   "dur": 3.73,
-  "line": "[lower] Two of these readings waste your time.",
+  "line": "[slightly lower] Two of these readings waste your time.",
   "onscreen": "2 OF 3 WASTE YOUR TIME",
   "beat": "secondary hook ~5 s",
   "word_budget": 9.1
@@ -30,7 +30,7 @@
   "scene": "04",
   "start": 8.76,
   "dur": 3.27,
-  "line": "One: praise. Nice, nothing to act on.",
+  "line": "[slightly dry] One: praise. Nice, nothing to act on.",
   "onscreen": "1 \u00b7 PRAISE",
   "beat": "reading 1",
   "word_budget": 8.0
@@ -39,7 +39,7 @@
   "scene": "05",
   "start": 12.03,
   "dur": 2.1,
-  "line": "Two: a question. One reply.",
+  "line": "[slightly quicker] Two: a question. One reply.",
   "onscreen": "2 \u00b7 QUESTION",
   "beat": "reading 2",
   "word_budget": 5.1
@@ -57,7 +57,7 @@
   "scene": "07",
   "start": 14.46,
   "dur": 2.0,
-  "line": "[leaning in] Three: a buying signal.",
+  "line": "[slightly leaning in] Three: a buying signal.",
   "onscreen": "3 \u00b7 BUYING SIGNAL",
   "beat": "reading 3",
   "word_budget": 4.9
@@ -66,7 +66,7 @@
   "scene": "08",
   "start": 16.46,
   "dur": 2.23,
-  "line": "They want the whole path.",
+  "line": "[slightly slower] They want the whole path.",
   "onscreen": "THE WHOLE PATH",
   "beat": "reading 3",
   "word_budget": 5.5
@@ -75,7 +75,7 @@
   "scene": "09",
   "start": 18.69,
   "dur": 2.4,
-  "line": "[beat] But one comment proves nothing.",
+  "line": "[slight pause, slightly firmer] But one comment proves nothing.",
   "onscreen": "ONE PROVES NOTHING",
   "beat": "the test",
   "word_budget": 5.9
@@ -84,7 +84,7 @@
   "scene": "10",
   "start": 21.09,
   "dur": 2.5,
-  "line": "It counts only when it repeats.",
+  "line": "[slightly stressed on \"repeats\"] It counts only when it repeats.",
   "onscreen": "IT HAS TO REPEAT",
   "beat": "the test",
   "word_budget": 6.1
@@ -93,8 +93,8 @@
   "scene": "11",
   "start": 23.59,
   "dur": 3.57,
-  "line": "[warm] Follow. We read comments like this every week.",
-  "onscreen": "FOLLOW",
+  "line": "[slightly warmer] Save this for your next comment.",
+  "onscreen": "SAVE THIS FOR YOUR NEXT COMMENT",
   "beat": "CTA",
   "word_budget": 8.7
  }

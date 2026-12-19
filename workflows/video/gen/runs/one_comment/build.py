@@ -46,10 +46,11 @@ TXT = {
     # s10 (It counts only when it repeats.)
     '12 th reel/50': 'It counts ', '12 th reel/52': 'only', '12 th reel/51': 'when it', '12 th reel/54': ' ', '12 th reel/55': ' ', '12 th reel/56': 'repeats.',
     # s11 CTA (Follow. We read comments like this every week.) MOFU rule: save + follow on screen
-    # r2 (user pin note 'Add a CTA'): the follow ask was faint (overlay blend) and gone after 1.1 s -> 'Follow. @launch.back' with the VO's
-    # 'Follow.', then the end card holds the reason + the ask: 'We read comments / every week / FOLLOW' (normal blend, see CTA_NORMAL)
-    '12 th reel/39': 'Follow.\n@launch.back', '12 th reel/40': 'Follow.\n@launch.back',
-    '12 th reel/43': 'We read comments', '12 th reel/42': 'every week', '12 th reel/41': {'text': 'FOLLOW', 'size': 80},
+    # r2 (user pin note 'Add a CTA'): the ask was faint (overlay blend) -> normal blend (CTA_NORMAL).
+    # final (user 19 Dec: 'Cta is kinda shit research on that'): one specific ask with a use (MOFU = save; research in log.md):
+    # 'Save this.' with the VO, end card 'Save this for / your next / COMMENT' (ends on the hook's word, loop)
+    '12 th reel/39': 'Save this.', '12 th reel/40': 'Save this.',
+    '12 th reel/43': 'Save this for', '12 th reel/42': 'your next', '12 th reel/41': {'text': 'COMMENT', 'size': 64},
 }
 CTA_NORMAL = {39, 40, 41, 42, 43}   # s11 text layers: overlay (5226) -> normal (5212) so white reads on the dark desk footage
 # third-party people, film art, brand logos, OS wallpaper, app icons, a real person's chat avatar -> assets.py stand-ins (never blank)
@@ -193,7 +194,7 @@ for n in SCENES:
         for l in c['layers']:
             if str(l.get('src_id')) in OFF_SRC: l['enabled'] = False
             if n == 11 and c['name'] == '12 th reel' and l['i'] in CTA_NORMAL: l['blending_mode'] = 5212
-            if n == 11 and c['name'] == '12 th reel' and l['i'] == 41: _addx(_tr(l, 'ADBE Position'), 68)   # FOLLOW starts where the template's 'YOU' did (x 404), clear of the vertical 'every week'
+            if n == 11 and c['name'] == '12 th reel' and l['i'] == 41: _addx(_tr(l, 'ADBE Position'), 100)   # last word starts at x ~434, clear of the vertical word
     greens_to_red(pd['comps']); greens_to_red([f.get('color') for f in pd['footage'] if f.get('color')])
     open(out, 'w').write(json.dumps(pd))
     a, b = t['window']; entries.append(dict(project=out, comp=t['root'], **{'from': a, 'to': b}, label=f'{n:02d}', footage=['biz', 'red'],

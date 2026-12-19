@@ -1,9 +1,9 @@
 {
  "run": "one_comment",
  "kind": "gen",
- "step": "Review",
- "wait": "VO: you record at the end (Planner Audio tab); r2 notes in the Edit Lab",
- "updated": "2026-12-19T05:50",
+ "step": "Build",
+ "wait": "final 1080p rendering (Kaggle + local); VO: you record (Planner Audio tab)",
+ "updated": "2026-12-19T06:11",
  "history": [
   [
    "Preflight",
@@ -16,6 +16,10 @@
   [
    "Review",
    "2026-12-19T05:50"
+  ],
+  [
+   "Build",
+   "2026-12-19T06:11"
   ]
  ]
 }
