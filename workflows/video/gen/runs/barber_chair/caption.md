@@ -1,19 +1,20 @@
-# Caption DRAFT for I-089 (Sat 19 Dec). NOT vidIQ-researched yet: vidIQ has no caption tool and its research costs credits (balance 18 after today's free claim). Drafted from the playbook + final script; redo with a vidIQ outlier search for context before posting, or the user OKs this draft. (The 18 Dec I-086 draft was retired with that idea.)
+# Caption for I-089 (Sat 19 Dec). vidIQ was out of credits, so the user asked for proper research by other means: Scrapecreators outlier search + web (see research.md), written with an Opus advisor. CTA changed to 'Follow to build yours.' (a follow with a reason; 'find' was vague and contradicted the reel).
 
 ## Caption
 ```
-Your followers won't remember your tips.
+Your followers won't remember your tips. They'll remember your way. Follow to build yours.
 
-Tips are one search away. You're not. Tip #47 is gone by tomorrow. What people keep is your way: your eye, your taste, your standards.
+Tips are one search, or one AI prompt, away. You're not.
+Tip #47 is forgotten by tomorrow. What sticks is your way: your eye, your taste, your standards. That's your personal brand. That's your product.
 
-If you teach online and your comments keep asking for more, that way is the thing worth building around.
+If you're a content creator who teaches a skill and your comments keep asking "can you teach this?", that way is already there. It just isn't built yet.
 
-Follow to find yours.
+Follow to build yours.
 
-#educationalcontent #creatoreconomy #contentcreator #personalbrand #onlinecourse
+#personalbrand #educationalcontent #creatoreconomy #onlineeducator #contentcreatortips
 ```
 
 ## First comment
 ```
-What do people say they learned from you that wasn't a tip? 👇
+What do your followers say you do differently? 👇
 ```
