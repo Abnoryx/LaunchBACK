@@ -7,10 +7,10 @@ Source: user's chat brief of Fri 18 Dec (vidIQ brief, improved with the Job 1 fi
 | Slot | Wed 23 Dec 2026, 12:30 pm ET |
 | Stage | TOFU |
 | Type | Reel, faceless, VO, brand voice "we" |
-| Idea | The barber with no bookings (I-086) |
+| Idea | **I-089 "Your followers won't remember your tips."** (user picked it on Sat 19 Dec: the barber idea I-086 didn't fit the brands scenes) |
 | Group (proposed) | `brands` scenes s01-s13, original order, cut from the end (29.92 s at 30 fps). Not yet scored: `gen.groups`/`gen.score` need `/home/user/tpl` (restore blocked: Kaggle host not allowed) |
 | Length | 29.92 s (brief said longer; cut per fix F3) |
-| CTA | Follow (with a reason): 'Follow. We help put out the chair.' (Job 1 fix F5: replaces the send-ask for this reel) |
+| CTA | Follow (with a reason): 'Follow to find yours.' (Job 1 fix F5) |
 | Proof | No real comments or numbers on screen. Any comment shown is labelled EXAMPLE. |
 
 ## Job 1 fixes applied (see `content/calendar/cycle-01_2026-12-07.md` "Account review 18 Dec")
@@ -31,3 +31,8 @@ Source: user's chat brief of Fri 18 Dec (vidIQ brief, improved with the Job 1 fi
 | 3 | Great cuts, free, every day. Nobody ever books. | 8 | contrast; no ICP word |
 | 4 | If you teach for free, meet your barber. | 8 | ICP first, softer image |
 | 5 | He cuts hair all day. Never asks anyone to sit. | 10 | story open like monkey_jar (the one reel that got reach) |
+
+## I-089 hook (19 Dec, replaces the I-086 hook options above)
+- On-screen = spoken: "Your followers won't remember your tips." (6 words; names the creator who teaches via 'followers' + 'tips'; concrete; no question).
+- Secondary hook at 6.7 s: "Tips are one search away. You're not." Turn to the viewer by 9.5 s ("Look at your feed: tip forty-seven.").
+- Loop: "Follow to find yours." runs back into the hook.

@@ -1,19 +1,19 @@
-# Caption DRAFT (Fri 18 Dec). NOT vidIQ-written: vidIQ has 1 credit until Sat 2 Jan. Rewrite with vidIQ before posting (rule: every post's caption via vidIQ), or the user OKs this draft.
+# Caption DRAFT for I-089 (Sat 19 Dec). NOT vidIQ-researched yet: vidIQ has no caption tool and its research costs credits (balance 18 after today's free claim). Drafted from the playbook + final script; redo with a vidIQ outlier search for context before posting, or the user OKs this draft. (The 18 Dec I-086 draft was retired with that idea.)
 
 ## Caption
 ```
-You teach like a barber with no bookings.
+Your followers won't remember your tips.
 
-Best cuts on the street, free, every day. A crowd learns from you three times a week. Then they book someone who asked.
+Tips are one search away. You're not. Tip #47 is gone by tomorrow. What people keep is your way: your eye, your taste, your standards.
 
-Free teaching with no next step is a shop nobody can book.
+If you teach online and your comments keep asking for more, that way is the thing worth building around.
 
-Follow. We help creators who teach put out the chair.
+Follow to find yours.
 
 #educationalcontent #creatoreconomy #contentcreator #personalbrand #onlinecourse
 ```
 
 ## First comment
 ```
-What would your "chair" be: a course, a workshop, a template? 👇
+What do people say they learned from you that wasn't a tip? 👇
 ```
