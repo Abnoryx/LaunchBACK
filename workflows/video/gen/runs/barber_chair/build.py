@@ -34,11 +34,12 @@ def cutout(src, name, blur=None):
             m = m.filter(ImageFilter.GaussianBlur(40)); a = im.getchannel('A'); im = Image.composite(bl, im, m); im.putalpha(a)   # feathered, no box edge
         im.save(o)
     return o
-SHOP = frame(7697084, 2.0, 'a.png')                     # barber clipping an older client (wide)
-CLOSE = frame(7697084, 4.5, 'a2.png')                   # same, closer on the client
-BARBER = cutout(frame(3998439, 1.0, 'b.png'), 'b_cut.png', blur=(770, 1220, 1080, 1540))   # bearded barber + client, cut out
-CLIENT = cutout(CLOSE, 'a2_cut.png')                    # the client's head, cut out
-MIRROR = cutout(frame(3998507, 10, 'd.png'), 'd_cut.png', blur=(80, 700, 290, 910))   # barber + client in the mirror, cut out
+# I-089 (19 Dec): a creator teaching to camera replaces the barber imagery (assets_real/CREDITS.md)
+SHOP = frame(4962734, 3.0, 'c_wide.png')                # creator talking to her camera (wide, camera in the foreground)
+CLOSE = frame(4962734, 8.0, 'c_close.png')              # same creator, mid-explanation
+DESK = frame(9032609, 1.0, 'c_desk.png')                # teacher at her desk, filming a lesson with notes
+SETUP = cutout(frame(9384668, 8.0, 'c_setup.png'), 'c_setup_cut.png')   # creator setting up her ring light, cut out (full body)
+TALK = cutout(CLOSE, 'c_close_cut.png')                 # the talking creator, cut out
 def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside a circle matte) -> the shop photo filling the 1536x1024 canvas,
     o = os.path.join(RED, 'planet.png')   # its right 300 px cross-faded into the left so the tile wraps without a hard seam
     if not os.path.exists(o):
@@ -48,34 +49,34 @@ def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside
         out = a[:, :1536].copy(); out[:, :B] = a[:, 1536:] * (1 - t) + a[:, :B] * t
         Image.fromarray(out.round().astype(np.uint8)).save(o)
     return o
-def clip590():   # the template's football montage (s12, 720x1280 @30, layer starts 22.4 s) -> a barber montage cut on the same source frames
-    o = os.path.join(RED, 'barber_590.mp4')
-    if not os.path.exists(o):   # (clip, first source frame, punch-in); cuts at src frames 25,38,44,50,72,86,102 = reel frames 697..774 like the original
-        cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]   # 7697055 is 24->30 pulldown (a held frame every ~8): its windows 24-36, 150-155, 174-187 have none
-        shots = [('7697084', 0, 1), ('7697055', 24, 1), ('7697084', 60, 1.5), ('7697055', 150, 1.3),
-                 ('7697084', 30, 1), ('7697055', 174, 1), ('7697084', 150, 1.4), ('7697084', 102, 1)]
+def clip590():   # the template's football montage (s12, 720x1280 @30, layer starts 22.4 s) -> a montage of creators teaching, same cut points
+    o = os.path.join(RED, 'creator_590.mp4')
+    if not os.path.exists(o):   # (clip, first source frame, punch-in, crop centre x 0-1); source frames are re-timed to 30 fps (no held frames)
+        cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]
+        shots = [('8189850', 100, 1, 0.45), ('4962734', 75, 1.3, 0.56), ('9032609', 25, 1, 0.38), ('13929660', 48, 1.2, 0.5),
+                 ('8189850', 250, 1.5, 0.4), ('4962734', 300, 1.4, 0.56), ('9032609', 100, 1.2, 0.38), ('4962734', 150, 1, 0.56)]
         ins, fl = [], []
-        for i, (clip, f0, k) in enumerate(shots):
+        for i, (clip, f0, k, cx) in enumerate(shots):
             ins += ['-i', os.path.join(REAL, f'px_{clip}.mp4')]; n = cuts[i + 1] - cuts[i]
-            fl.append(f'[{i}:v]trim=start_frame={f0}:end_frame={f0 + n},setpts=PTS-STARTPTS,crop=iw/{k}:ih/{k},scale=720:1280,setsar=1,fps=30[v{i}]')
-        fl.append(''.join(f'[v{i}]' for i in range(len(shots))) + f'concat=n={len(shots)}:v=1:a=0[out]')
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]',
+            fl.append(f"[{i}:v]trim=start_frame={f0}:end_frame={f0 + n},setpts=N/(30*TB),crop='min(iw,ih*9/16)/{k}':'ih/{k}':'(iw-min(iw,ih*9/16)/{k})*{cx}':'(ih-ih/{k})/2',scale=720:1280,setsar=1[v{i}]")
+        fl.append(''.join(f'[v{i}]' for i in range(len(shots))) + f'concat=n={len(shots)}:v=1:a=0,fps=30[out]')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-r', '30',
                         '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', o], check=True)
     return o
 # fid -> (source, fit mode, fill). cover = photo crop to the slot's w x h; contain = cutout centred on transparent at that fill
 SWAP = {'1574': (MARK, 'contain', 0.6),                 # earnera logo on the flag
-        '1569': (BARBER, 'contain', 0.95), '1717': (MIRROR, 'contain', 0.8),   # astronauts -> barber, client
+        '1569': (SETUP, 'contain', 0.95), '1717': (TALK, 'contain', 0.8),   # astronauts -> creator setting up, creator talking
         '1438': (planet(), 'raw', 1), '1434': (planet(), 'contain', 0.98),   # earth + eye-rolling earth gif -> round shop photo
-        '2269': (SHOP, 'cover', 1), '2280': (CLOSE, 'cover', 1),   # Nike poster, facebook post -> shop photos
+        '2269': (DESK, 'cover', 1), '2280': (CLOSE, 'cover', 1),   # Nike poster, facebook post -> creator filming a lesson
         '2303': (MARK, 'contain', 0.8),                    # shoes icon
-        '2607': (BARBER, 'contain', 0.9),                  # Nike shoe on the concept sheet -> the barber
-        '2730': (BARBER, 'contain', 0.8), '2734': (MIRROR, 'contain', 0.8), '2732': (BARBER, 'contain', 0.8),   # flying Nike shoes
-        '3087': (clip590(), 'raw', 1)}                     # football clip -> barber clip
+        '2607': (TALK, 'contain', 0.9),                    # Nike shoe on the concept sheet -> the creator ('Tip #47')
+        '2730': (SETUP, 'contain', 0.8), '2734': (TALK, 'contain', 0.8), '2732': (SETUP, 'contain', 0.8),   # flying Nike shoes
+        '3087': (clip590(), 'raw', 1)}                     # football clip -> creators-teaching montage
 OFF = {1: [('caption', 1), ('scene 1', 13)],     # the falling iPhone glb (Apple logo on its back); the template's own 'Marketing isn't about' line (not a param)
        2: [('astro', 4), ('scene 2', 26), (1472, 0), (1472, 1), (1472, 2)]}   # flag logo; eye-roll gif (hue shift + Keylight cut an eye hole in the photo); earth's red shading shapes
 FXOFF = {2: [(1445, 0, 'ADBE Extract')]}
 FXSET = {}
-BOXW = {7: {('scene 6', 17): 1.6}}   # s07 label box: sized from a text-width estimate that came out short for ELSEWHERE; widen, left edge kept
+BOXW = {7: {('scene 6', 17): 1.45}}   # s07 label box: sized from a text-width estimate that comes out short ('TIP #47' showed only 'TIP'); widen, left edge kept
 SPIN = {2: (1472, 3, -800)}   # the planet's scroll starts at x -800 (was 49): the precomp edge seam never enters the circle; slow drift to -879, face centred
 FILL = {2: {(1472, 4): [0.08, 0.08, 0.08, 1]}}   # the planet's circle (shows at the Motion Tile seam): red -> near-black   # earth.png's blue-channel key ate the photo's light areas
 BANDS = {1: []}   # s01 stays the template's blue water (red turned the water behind the words into a pink box); hook words go white
@@ -125,6 +126,7 @@ def greens_to_red(node):
             node[0], node[1] = node[1], node[0]; return 1
         return sum(greens_to_red(v) for v in node)
     if isinstance(node, dict):
+        # no keyer guard here (unlike save_vs_like): this run's keyed cursor clips are recoloured green->red too (red_gif), so the key colour must follow (checked 19 Dec, s04/s08 showed the screen box with it)
         if node.get('_gradient'):
             n = 0
             for st in node.get('colors', []):
@@ -135,9 +137,9 @@ def greens_to_red(node):
 
 slots = json.load(open(os.path.join(HERE, 'slots.json')))
 # same template word in different places -> per layer (text id)
-IDOVR = {'scene 4/18': 'Barber', 'scene 4/19': 'Barber', '11 th reel/57': 'LESSONS', '11 th reel/58': 'LESSONS', '11 th reel/38': 'show.',
+IDOVR = {'scene 4/18': 'You', 'scene 4/19': 'You', '11 th reel/57': 'YOUR NAME', '11 th reel/58': 'YOUR NAME', '11 th reel/38': 'you',
          'caption/14': ' ', 'caption/13': ' '}   # s01's 'isn’t about' (s03's keypad 'about' is a word of our line)
-SIZE = {'caption/12': 74, 'scene 6/16': 75}   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
+SIZE = {'caption/12': 74}   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
 entries = []; unmapped = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
     n = int(re.search(r'shot_(\d+)', f).group(1))

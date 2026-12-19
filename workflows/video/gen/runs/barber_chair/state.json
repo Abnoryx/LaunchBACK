@@ -1,13 +1,17 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Voice",
- "wait": "user records the script (ElevenLabs free plan blocks Jack John), uploads in Planner Audio tab",
- "updated": "2026-12-18T13:51",
+ "step": "Preflight",
+ "wait": "I-089 rebuild: preflight pass 1 rendering",
+ "updated": "2026-12-19T05:41",
  "history": [
   [
    "Voice",
    "2026-12-18T13:51"
+  ],
+  [
+   "Preflight",
+   "2026-12-19T05:41"
   ]
  ]
 }
