@@ -10,7 +10,7 @@ Source: user's chat brief of Fri 18 Dec (vidIQ brief, improved with the Job 1 fi
 | Idea | One comment, three ways to read it (I-088) |
 | Group (proposed) | `biz` scenes s01-s11, original order, cut from the end (27.16 s at 30 fps). Not yet scored: `gen.groups`/`gen.score` need `/home/user/tpl` (restore blocked: Kaggle host not allowed) |
 | Length | 27.16 s (brief said longer; cut per fix F3) |
-| CTA | Follow, we read comments like this every week (user's CTA, verbatim) |
+| CTA | Save this for your next comment (19 Dec: user called the follow CTA weak and asked for research; was 'Follow, we read comments like this every week') |
 | Proof | No real comments or numbers on screen. Any comment shown is labelled EXAMPLE. |
 
 ## Job 1 fixes applied (see `content/calendar/cycle-01_2026-12-07.md` "Account review 18 Dec")

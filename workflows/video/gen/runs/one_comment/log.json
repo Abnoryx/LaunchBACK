@@ -20,6 +20,11 @@
    "date": "2026-12-19",
    "note": "Add a CTA",
    "change": "s11: overlay-blended faint text -> normal white; 'Follow. @launch.back' then end card 'We read comments / every week / FOLLOW'"
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Cta is kinda shit research on that",
+   "change": "researched: one specific ask with a use beats generic follow (MOFU=save); CTA -> 'Save this for your next comment.' on screen, VO and caption line 1"
   }
  ],
  "status": "draft"
