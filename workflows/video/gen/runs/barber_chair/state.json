@@ -1,9 +1,9 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Preflight",
- "wait": "I-089 male re-cast: 540p + Edit Lab round 2 sent; waiting on user VO",
- "updated": "2026-12-19T14:53",
+ "step": "Post",
+ "wait": "final 1080p sent; scheduling needs Metricool connector (new session)",
+ "updated": "2026-12-19T16:20",
  "history": [
   [
    "Voice",
@@ -20,6 +20,10 @@
   [
    "Preflight",
    "2026-12-19T07:12"
+  ],
+  [
+   "Post",
+   "2026-12-19T16:20"
   ]
  ]
 }
