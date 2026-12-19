@@ -2,8 +2,8 @@
  "run": "barber_chair",
  "kind": "gen",
  "step": "Preflight",
- "wait": "I-089 rebuild: preflight pass 1 rendering",
- "updated": "2026-12-19T05:41",
+ "wait": "I-089: preflight PASS (i089-3); 540p silent preview next",
+ "updated": "2026-12-19T06:35",
  "history": [
   [
    "Voice",
@@ -12,6 +12,10 @@
   [
    "Preflight",
    "2026-12-19T05:41"
+  ],
+  [
+   "Preflight",
+   "2026-12-19T06:35"
   ]
  ]
 }
