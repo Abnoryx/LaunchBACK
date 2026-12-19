@@ -5,7 +5,7 @@
 Your followers won't remember your tips. They'll remember your way. Follow to build yours.
 
 Tips are one search, or one AI prompt, away. You're not.
-Tip #47 is forgotten by tomorrow. What sticks is your way: your eye, your taste, your standards. That's your personal brand. That's your product.
+Tip forty-seven is forgotten by tomorrow. What sticks is your way: your eye, your taste, your standards. That's your personal brand. That's your product.
 
 If you're a content creator who teaches a skill and your comments keep asking "can you teach this?", that way is already there. It just isn't built yet.
 
