@@ -125,6 +125,7 @@ def greens_to_red(node):
             node[0], node[1] = node[1], node[0]; return 1
         return sum(greens_to_red(v) for v in node)
     if isinstance(node, dict):
+        if 'Key' in str(node.get('m', '')): return 0   # keyer screen colours (Keylight) must stay green (save_vs_like s04 went black)
         if node.get('_gradient'):
             n = 0
             for st in node.get('colors', []):
