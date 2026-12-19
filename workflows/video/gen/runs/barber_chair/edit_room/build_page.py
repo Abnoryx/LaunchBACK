@@ -17,7 +17,7 @@ for e, s in zip(man['entries'], plan['scenes']):
         (chrome if k in CHROME else words).append({'k': k, 'v': v})
     data.append({'id': 's' + n, 'n': n, 'sec': round(e['to'] - e['from'], 3), 'clip': clips.get(n, ''), 'words': words, 'chrome': chrome})
 dur = [d['sec'] for d in data]; cuts = [round(sum(dur[:i + 1]), 3) for i in range(len(dur) - 1)]
-room = {'title': 'Barber with no bookings (brands)', 'run': 'barber_chair', 'sub': 'barber_chair · ' + (sys.argv[2] if len(sys.argv) > 2 else 'round 1'),
+room = {'title': "Your followers won't remember your tips (brands)", 'run': 'barber_chair', 'sub': 'barber_chair · ' + (sys.argv[2] if len(sys.argv) > 2 else 'round 1'),
         'scenes': data, 'reel': clips.get('reel', ''), 'cuts': cuts}
 tmp = os.path.join(HERE, 'room.json'); json.dump(room, open(tmp, 'w'), ensure_ascii=False)
 subprocess.run([sys.executable, os.path.join(VID, 'edit_room', 'build.py'), tmp, sys.argv[1]], check=True)
