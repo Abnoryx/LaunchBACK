@@ -12,3 +12,5 @@
 | i089-5 (19 Dec, s07, local CPU 270p) | PASS (allowed flags only) | eye pass: 'TIP #47' fully inside the red box; 'lessons' wipe-in kept; no fix needed |
 | male-1 (19 Dec, re-cast s02 s04 s07 s08 s12, local CPU 270p) | FAIL: extra cut at 329 | 329 = the template's zoom step into the post photo (same move in the original and i089; the white wall makes it read as a cut) -> allow-listed. Eye pass: 'your standards' white on the white wall in the last montage shot -> punched in 1.4, cx 0 so his jacket sits behind the text |
 | male-2 (19 Dec, s12, local CPU 270p) | PASS (allowed flags only; still at 26 s now 35% of the original's motion, was 21%) | eye pass: all montage words over jacket/shirt; cuts line up; no fix needed - preflight done |
+| cta-1 (19 Dec, s13 'FOLLOW TO BUILD YOURS.', local CPU 270p) | PASS (allowed flags only) | eye pass: 'BUILD YOURS.' (textfit 285.9) touches the right edge before the push-in, wider than 'FIND YOURS.' -> SIZE 266 |
+| cta-2 (19 Dec, s13) | PASS (allowed flags only) | eye pass: line width = the old 'FIND YOURS.'; the push-in runs the words off both edges exactly like the template/old version; no fix needed - preflight done |
