@@ -51,14 +51,14 @@ def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside
     return o
 def clip590():   # the template's football montage (s12, 720x1280 @30, layer starts 22.4 s) -> a montage of creators teaching, same cut points
     o = os.path.join(RED, 'creator_590.mp4')
-    if not os.path.exists(o):   # (clip, first source frame, punch-in, crop centre x 0-1); source frames are re-timed to 30 fps (no held frames)
+    if not os.path.exists(o):   # (clip, first source frame, punch-in, crop centre x 0-1); guitar shots aimed at the teacher on the right (cx .97/.95; mid-frame was floor + guitar neck); source frames are re-timed to 30 fps (no held frames; settb first: the sources' 1/25 timebase rounded N/(30*TB) into dup frames)
         cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]
-        shots = [('8189850', 100, 1, 0.45), ('4962734', 75, 1.3, 0.56), ('9032609', 25, 1, 0.38), ('13929660', 48, 1.2, 0.5),
-                 ('8189850', 250, 1.5, 0.4), ('4962734', 300, 1.4, 0.56), ('9032609', 100, 1.2, 0.38), ('4962734', 150, 1, 0.56)]
+        shots = [('8189850', 100, 1, 0.97), ('4962734', 75, 1.3, 0.56), ('9032609', 25, 1, 0.38), ('13929660', 48, 1.2, 0.5),
+                 ('8189850', 250, 1.2, 0.95), ('4962734', 300, 1.4, 0.56), ('9032609', 100, 1.2, 0.38), ('4962734', 150, 1, 0.56)]
         ins, fl = [], []
         for i, (clip, f0, k, cx) in enumerate(shots):
             ins += ['-i', os.path.join(REAL, f'px_{clip}.mp4')]; n = cuts[i + 1] - cuts[i]
-            fl.append(f"[{i}:v]trim=start_frame={f0}:end_frame={f0 + n},setpts=N/(30*TB),crop='min(iw,ih*9/16)/{k}':'ih/{k}':'(iw-min(iw,ih*9/16)/{k})*{cx}':'(ih-ih/{k})/2',scale=720:1280,setsar=1[v{i}]")
+            fl.append(f"[{i}:v]trim=start_frame={f0}:end_frame={f0 + n},settb=1/30,setpts=N,crop='min(iw,ih*9/16)/{k}':'ih/{k}':'(iw-min(iw,ih*9/16)/{k})*{cx}':'(ih-ih/{k})/2',scale=720:1280,setsar=1[v{i}]")
         fl.append(''.join(f'[v{i}]' for i in range(len(shots))) + f'concat=n={len(shots)}:v=1:a=0,fps=30[out]')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-r', '30',
                         '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', o], check=True)
