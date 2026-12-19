@@ -2,8 +2,8 @@
  "run": "one_comment",
  "kind": "gen",
  "step": "Build",
- "wait": "final 1080p rendering (Kaggle + local); VO: you record (Planner Audio tab)",
- "updated": "2026-12-19T06:11",
+ "wait": "wait",
+ "updated": "2026-12-19T10:25",
  "history": [
   [
    "Preflight",
@@ -20,6 +20,10 @@
   [
    "Build",
    "2026-12-19T06:11"
+  ],
+  [
+   "Build",
+   "2026-12-19T10:25"
   ]
  ]
 }
