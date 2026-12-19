@@ -125,6 +125,7 @@ def greens_to_red(node):
             node[0], node[1] = node[1], node[0]; return 1
         return sum(greens_to_red(v) for v in node)
     if isinstance(node, dict):
+        # no keyer guard here (unlike save_vs_like): this run's keyed cursor clips are recoloured green->red too (red_gif), so the key colour must follow (checked 19 Dec, s04/s08 showed the screen box with it)
         if node.get('_gradient'):
             n = 0
             for st in node.get('colors', []):

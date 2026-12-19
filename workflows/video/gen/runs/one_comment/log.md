@@ -16,3 +16,4 @@ One line per finished step: step | result | next | paths/jobs outside git.
 - 2026-12-18 gen.qc r1 | PASS (0 failures, 11 legibility warnings; s11 CTA 1.9:1) against template previews | F2 virality skipped (Higgsfield 1.22 credits, standby; 0 spent) -> virality.md
 - 2026-12-18 Edit Lab | https://claude.ai/artifact/Utk3KD5MRZSrd6PDd7xEL1 (v2, 11 clips + reel, tests ALL PASSED x2, db list ok/empty), registered in edit_room/labs.json | G: r1 540p sent to user
 - 2026-12-18 waiting on user VO | next: user records VO (Planner Audio tab) + reviews r1 in the Edit Lab -> gen.voice align, re-mix/master, final 1080p Kaggle + local, gen.qc --final, Blob, posted.md
+- 2026-12-19 keyer check (save_vs_like FYI) | biz s01-s11 use only Keylight match names, already guarded in build.py:87 since preflight pass 1 (cursors keyed in pass_2 eye check); no other keyers (no Color Key) -> no change, no re-render
