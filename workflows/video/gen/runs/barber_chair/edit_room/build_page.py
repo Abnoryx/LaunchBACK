@@ -6,8 +6,8 @@ slots = json.load(open(os.path.join(RUN, 'slots.json'))); man = json.load(open(o
 plan = json.load(open(os.path.join(RUN, 'plan.json')))
 clips = json.load(open(os.path.join(HERE, 'clips.json'))) if os.path.exists(os.path.join(HERE, 'clips.json')) else {}
 CHROME = {'earnera.co', '11:40 am', '11:41 am', 'Jan 1,2026', 's ago', '.', '#', '*'} | {str(i) for i in range(10)} | {'A B C', 'D E F', 'G H I', 'M N O', 'P Q R S', 'T U V'}
-OV = {('04', 'Nike'): 'Barber', ('05', 'Nike'): 'Barber', ('06', 'Nike'): 'LESSONS', ('01', 'about'): ' ', ('01', 'isn’t'): ' '}   # mirrors build.py IDOVR
-OV.update({(n, 'Nike'): 'show.' for n in ('10', '11', '12')})
+OV = {('04', 'Nike'): 'You', ('05', 'Nike'): 'You', ('06', 'Nike'): 'YOUR NAME', ('01', 'about'): ' ', ('01', 'isn’t'): ' '}   # mirrors build.py IDOVR (I-089)
+OV.update({(n, 'Nike'): 'you' for n in ('10', '11', '12')})
 data = []
 for e, s in zip(man['entries'], plan['scenes']):
     n = e['label']; words, chrome = [], []
