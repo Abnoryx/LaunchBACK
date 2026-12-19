@@ -47,6 +47,7 @@ def greens_to_red(node):   # dark/desaturated greens the accent band skips: swap
             node[0], node[1] = node[1], node[0]; return 1
         return sum(greens_to_red(v) for v in node)
     if isinstance(node, dict):
+        if 'Key' in str(node.get('m', '')): return 0   # p2: keyer screen colours (Keylight on the falling-man green screen) must stay green, else s04 goes black
         if node.get('_gradient'):
             n = 0
             for st in node.get('colors', []):
@@ -61,7 +62,11 @@ def _addx(p, dx):
 # preflight p1: the hook words are left-aligned where the wider 'video editors' started; the camera pan then crops 'Yo' of 'Your likes'
 # -> centre ours on the original words' centre (half the width difference; textfit widths). Same layers live in every scene.
 NUDGE = {('scam for s tier', 52): 230, ('scam for s tier', 38): 268}
-SIZE = {}    # (scene, text id) -> font size, set from preflight findings
+# (scene, text id) -> font size, set from preflight findings. p1: 'one' (was 'small accounts', 2 styles in AE, one script run in
+# our engine) read as a scribble on the profile card -> bigger
+SIZE = {(n, 'Screenshot 2025-09-23 at 11.22.35.png Comp 1/0'): 250 for n in (5, 6)}
+# p1: the camera push carries 'one step further' (was 'The work') and 'comments' (was 'Blocked') past the right edge -> smaller
+SIZE.update({(n, 'work delivered /6'): 112 for n in (7, 8)}); SIZE[(8, 'get ghosted/21')] = 120
 OFF = {}     # scene -> [(comp, layer)] layers that only made sense with the original words
 ZOOM = {}    # scene -> [(comp, layer, factor)] stills standing in for moving clips -> slow push-in
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}

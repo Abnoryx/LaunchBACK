@@ -33,7 +33,7 @@ def save(im, n): im.convert('RGB').save(os.path.join(A, n)) if im.getchannel('A'
 
 def strip():   # 196 (1853x530) S-tier profile header; the template overlays the handle (634,106), a stat (888,201) and words (664,359)
     im = new(1853, 530); d = ImageDraw.Draw(im); avatar(im, 403, 262, 150)
-    d.text((560, 106), 'launch.back', font=F(54, 'Bold'), fill=TXT, anchor='lm')
+    # no handle drawn: the template boxes that spot and types its own word there ('motivation' -> 'launch.back' in slots.json)
     pill(d, 940, 76, 230, 64, (38, 38, 38), 'Follow', F(32)); pill(d, 1190, 76, 250, 64, (38, 38, 38), 'Message', F(32))
     for i, lab in enumerate(('posts', 'followers', 'following')):   # numbers -> bars (brief: no engagement numbers)
         x = 560 + i * 330; bar(d, x, 186, 70, 30, BAR); d.text((x + 84, 201), lab, font=F(34, 'Regular'), fill=SUB, anchor='lm')
@@ -86,8 +86,8 @@ def share():   # 526 (1583x1875) white contract -> a white 'Share' sheet; the te
             if (r + c) % 3 == 0: mark(im, cx, cy + 4, 120)
             bar(d, cx - 80, cy + 140, 160, 24, g)
     d.line([(110, 1110), (1470, 1110)], fill=g2, width=4)
-    for j, (w, lab) in enumerate(((360, 'Copy link'), (420, 'Add to story'), (300, 'Send to'))):
-        y = 1210 + j * 115; d.ellipse([110, y - 40, 190, y + 40], fill=g2); d.text((150 + 80 + 20, y), lab, font=F(48, 'Medium'), fill=ink, anchor='lm')
+    for j, w in enumerate((360, 420, 300)):   # p1: labels here collided with the overlay words 'a share vouches' -> bars
+        y = 1210 + j * 115; d.ellipse([110, y - 40, 190, y + 40], fill=g2); bar(d, 250, y - 15, w, 30, g)
     pill(d, 110, 1640, 1360, 130, RED, 'Send', F(56, 'Bold'), (255, 255, 255))
     save(im, 'sv_share.png')
 
