@@ -36,10 +36,11 @@ def cutout(src, name, blur=None):
     return o
 # I-089 (19 Dec): a creator teaching to camera replaces the barber imagery (assets_real/CREDITS.md)
 SHOP = frame(4962734, 3.0, 'c_wide.png')                # creator talking to her camera (wide, camera in the foreground)
-CLOSE = frame(4962734, 8.0, 'c_close.png')              # same creator, mid-explanation
-DESK = frame(9032609, 1.0, 'c_desk.png')                # teacher at her desk, filming a lesson with notes
-SETUP = cutout(frame(9384668, 8.0, 'c_setup.png'), 'c_setup_cut.png')   # creator setting up her ring light, cut out (full body)
-TALK = cutout(CLOSE, 'c_close_cut.png')                 # the talking creator, cut out
+# ~80% male (user, 19 Dec: 'Yes pls' to 80% men): she stays in the s02 circle (SHOP) and one montage shot; the rest are men
+CLOSE = frame(6672001, 12.0, 'm_close.png')             # guitar teacher holding his chord sheet up to the camera
+DESK = frame(6324572, 2.0, 'm_desk.png')                # teacher recording a class on a phone tripod, whiteboard behind
+SETUP = cutout(frame(6617460, 6.0, 'm_setup.png'), 'm_setup_cut.png')   # creator setting his phone into the ring light, cut out
+TALK = cutout(CLOSE, 'm_close_cut.png')                 # the guitar teacher with his chord sheet, cut out
 def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside a circle matte) -> the shop photo filling the 1536x1024 canvas,
     o = os.path.join(RED, 'planet.png')   # its right 300 px cross-faded into the left so the tile wraps without a hard seam
     if not os.path.exists(o):
@@ -51,10 +52,10 @@ def planet():   # the cartoon earth (s02 'world', scrolled by Motion Tile inside
     return o
 def clip590():   # the template's football montage (s12, 720x1280 @30, layer starts 22.4 s) -> a montage of creators teaching, same cut points
     o = os.path.join(RED, 'creator_590.mp4')
-    if not os.path.exists(o):   # (clip, first source frame, punch-in, crop centre x 0-1); guitar shots aimed at the teacher on the right (cx .97/.95; mid-frame was floor + guitar neck); source frames are re-timed to 30 fps (no held frames; settb first: the sources' 1/25 timebase rounded N/(30*TB) into dup frames)
+    if not os.path.exists(o):   # (clip, first source frame, punch-in, crop centre x 0-1); source frames are re-timed to 30 fps (no held frames; settb first: the sources' 1/25 timebase rounded N/(30*TB) into dup frames)
         cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]
-        shots = [('8189850', 100, 1, 0.97), ('4962734', 75, 1.3, 0.56), ('9032609', 25, 1, 0.38), ('13929660', 48, 1.2, 0.5),
-                 ('8189850', 250, 1.2, 0.95), ('4962734', 300, 1.4, 0.56), ('9032609', 100, 1.2, 0.38), ('4962734', 150, 1, 0.56)]
+        shots = [('6672001', 30, 1, 0.43), ('6324572', 20, 1.2, 0.0), ('6617460', 60, 1, 0.28), ('13929660', 48, 1.2, 0.5),
+                 ('6672001', 300, 1.2, 0.5), ('4962734', 300, 1.4, 0.56), ('6617460', 250, 1.2, 0.42), ('6324572', 100, 1, 0.5)]   # 6 men, 1 woman, 1 phone
         ins, fl = [], []
         for i, (clip, f0, k, cx) in enumerate(shots):
             ins += ['-i', os.path.join(REAL, f'px_{clip}.mp4')]; n = cuts[i + 1] - cuts[i]

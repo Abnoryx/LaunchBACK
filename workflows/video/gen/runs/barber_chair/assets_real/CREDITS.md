@@ -20,3 +20,14 @@ Fetched through Higgsfield media_import_url (free) because videos.pexels.com is 
 | px_13929660.mp4 | https://www.pexels.com/video/a-smartphone-on-a-tripod-filming-a-woman-showing-fashion-accessories-13929660/ | Mizuno K | s12 montage (phone on tripod) |
 
 Found with vidIQ find_broll (2 credits), fetched through Higgsfield media_import_url (free).
+
+## ~80% male re-cast (19 Dec, user): men in every slot but the s02 circle and one montage shot (free Pexels licence; not in git)
+
+| File | Source | Author | Used for |
+|---|---|---|---|
+| px_6672001.mp4 | https://www.pexels.com/video/man-holding-acoustic-guitar-6672001/ | Tima Miroshnichenko | s04 post photo, cutout in s02 / s07 / s08, s12 montage (2 shots) |
+| px_6324572.mp4 | https://www.pexels.com/video/teacher-recording-a-class-6324572/ | Vanessa Garcia | s04 photo, s12 montage (2 shots incl. the last) |
+| px_6617460.mp4 | https://www.pexels.com/video/man-recording-a-product-review-video-6617460/ | Anna Shvets | ring-light setup cutout (s02, s08), s12 montage (2 shots) |
+
+Still used from the table above: px_4962734 (s02 circle, one montage shot), px_13929660 (montage phone shot). No longer used: px_9032609, px_9384668, px_8189850.
+Found with vidIQ find_broll (2 credits), fetched through Higgsfield media_import_url (free).
