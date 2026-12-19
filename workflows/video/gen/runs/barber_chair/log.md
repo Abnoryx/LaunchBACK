@@ -29,3 +29,4 @@
 | 19 Dec 14:40 | preflight male re-cast | male-1 FAIL (329 allow-listed + 'your standards' readability fix), male-2 PASS no fix. 270p diff: only s02 s04 s07 s08 s12 changed | 540p of those 5 |
 | 19 Dec 14:45 | 540p of s02 s04 s07 s08 s12 started (local CPU, detached) | resume: bash scratchpad male540.sh (writes male540.done); then stitch p540 -> work/preview540.mp4 | stitch + send |
 | 19 Dec 15:40 | 540p re-cast + Edit Lab round 2 | p540 02 04 07 08 12 rc=0, restitched work/preview540.mp4 (898 frames), sent; Edit Lab v5 'I-089 round 2 (male re-cast, silent)', tests ALL PASSED x2 | **waiting on user VO** |
+| 19 Dec 16:00 | script + caption research (vidIQ out of credits, user: 'do proper research') | Scrapecreators IG reels search x5 + TikTok keyword x1 (8 credits) + web search; notes in research.md; Opus advisor reviewing script + caption | script/caption for user OK |
