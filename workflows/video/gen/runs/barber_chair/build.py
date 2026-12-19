@@ -76,7 +76,7 @@ OFF = {1: [('caption', 1), ('scene 1', 13)],     # the falling iPhone glb (Apple
        2: [('astro', 4), ('scene 2', 26), (1472, 0), (1472, 1), (1472, 2)]}   # flag logo; eye-roll gif (hue shift + Keylight cut an eye hole in the photo); earth's red shading shapes
 FXOFF = {2: [(1445, 0, 'ADBE Extract')]}
 FXSET = {}
-BOXW = {7: {('scene 6', 17): 1.45}}   # s07 label box: sized from a text-width estimate that comes out short ('TIP #47' showed only 'TIP'); widen, left edge kept
+BOXW = {7: {('scene 6', 17): 2.1}}   # s07 label box: sized from a text-width estimate that comes out short ('TIP #47' showed only 'TIP' at 1.0, 'TIP #' at 1.45: white '47' vanished on the white grid); widen, left edge kept
 SPIN = {2: (1472, 3, -800)}   # the planet's scroll starts at x -800 (was 49): the precomp edge seam never enters the circle; slow drift to -879, face centred
 FILL = {2: {(1472, 4): [0.08, 0.08, 0.08, 1]}}   # the planet's circle (shows at the Motion Tile seam): red -> near-black   # earth.png's blue-channel key ate the photo's light areas
 BANDS = {1: []}   # s01 stays the template's blue water (red turned the water behind the words into a pink box); hook words go white
