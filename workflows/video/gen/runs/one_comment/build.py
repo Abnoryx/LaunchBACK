@@ -46,9 +46,12 @@ TXT = {
     # s10 (It counts only when it repeats.)
     '12 th reel/50': 'It counts ', '12 th reel/52': 'only', '12 th reel/51': 'when it', '12 th reel/54': ' ', '12 th reel/55': ' ', '12 th reel/56': 'repeats.',
     # s11 CTA (Follow. We read comments like this every week.) MOFU rule: save + follow on screen
-    '12 th reel/39': 'Save + follow.\nWe read comments', '12 th reel/40': 'Save + follow.\nWe read comments',
-    '12 th reel/43': 'like this', '12 th reel/42': 'every', '12 th reel/41': 'WEEK',
+    # r2 (user pin note 'Add a CTA'): the follow ask was faint (overlay blend) and gone after 1.1 s -> 'Follow. @launch.back' with the VO's
+    # 'Follow.', then the end card holds the reason + the ask: 'We read comments / every week / FOLLOW' (normal blend, see CTA_NORMAL)
+    '12 th reel/39': 'Follow.\n@launch.back', '12 th reel/40': 'Follow.\n@launch.back',
+    '12 th reel/43': 'We read comments', '12 th reel/42': 'every week', '12 th reel/41': {'text': 'FOLLOW', 'size': 80},
 }
+CTA_NORMAL = {39, 40, 41, 42, 43}   # s11 text layers: overlay (5226) -> normal (5212) so white reads on the dark desk footage
 # third-party people, film art, brand logos, OS wallpaper, app icons, a real person's chat avatar -> assets.py stand-ins (never blank)
 SWAP = {fid: os.path.join(RED, f'sw_{fid}.png') for fid in ('403', '202', '331', '333', '204', '64', '739', '758', '777', '452', '1397', '913', '978', '1472', '446')}
 SWAP['418'] = os.path.join(RED, 'kb_418.mp4')   # keyboard clip: typed words + suggestions painted out
@@ -127,6 +130,36 @@ def flow_rows(pd, n, texts):
             if i == ids[0]: continue
             _addx(_tr(L[i], 'ADBE Position'), (nab[i] - p0) - xs[i] if i in kids else nab[i] - ab[i])
         print(f'  s{n:02d} row {cn} {ids}: ' + ' '.join(f'{new[i]["text"].strip()}@{nab[i]:.0f}' for i in keep))
+def _setx(p, f):
+    for q in (p['k'] if p.get('k') else [p]): q['v'] = [f(q['v'][0])] + list(q['v'][1:])
+def fit_marks(pd, n, texts):
+    """r2 pins (user, Edit Lab 19 Dec): highlight marks were sized/placed for the template's words, not ours.
+    s07: selection bar + its two handles -> 'just one reply.' (comp x = text x + 91.13, calibrated on the template's 'that work without them.').
+    s08: box behind the word -> the moved, narrower 'path' (same pads as the template box around 'system')."""
+    if n == 7:
+        c = next(c for c in pd['comps'] if c['name'] == 'scene 6'); L = {l['i']: l for l in c['layers']}
+        t = texts['scene 6/26']; t = t['text'] if isinstance(t, dict) else t; f = 'SFProDisplay-Regular'
+        a = textfit.width(f, 30, t[:t.index('just')]) + 91.13; b = textfit.width(f, 30, t) + 91.13   # template: 438.14 / 737.14
+        for i in (12, 13): _setx(_tr(L[i], 'ADBE Position'), lambda x: a)
+        for i in (10, 11): _setx(_tr(L[i], 'ADBE Position'), lambda x: a if x < 588 else b)
+        def path(p):
+            if isinstance(p, dict):
+                if p.get('m') == 'ADBE Vector Shape' and isinstance(p.get('v'), dict): v = p['v']['vtx']; v[0][0] += (a - 438.14) / 0.42; v[1][0] += (b - 737.14) / 0.42
+                for q in p.get('c', []) or []: path(q)
+        for p in L[25]['props']: path(p)
+        print(f'  s07 selection -> x {a:.0f}..{b:.0f}')
+    if n == 8:
+        c = next(c for c in pd['comps'] if c['name'] == 'scene 7'); L = {l['i']: l for l in c['layers']}
+        o = next(x for x in TPLTEXT[8] if x['id'] == 'scene 7/11'); t = texts['scene 7/11']; t = t['text'] if isinstance(t, dict) else t
+        dx = _vals(_tr(L[11], 'ADBE Position'))[-1][0] - 288.72001   # template x of 'system'
+        dw = (textfit.width(o['font'], o['size'], t) - textfit.width(o['font'], o['size'], o['text'])) * 0.8
+        _addx(_tr(L[12], 'ADBE Position'), dx + dw / 2)
+        def rect(p):
+            if isinstance(p, dict):
+                if p.get('m') == 'ADBE Vector Rect Size' and p.get('k'): p['k'][-1]['v'] = [p['k'][-1]['v'][0] + dw] + list(p['k'][-1]['v'][1:])
+                for q in p.get('c', []) or []: rect(q)
+        for p in L[12]['props']: rect(p)
+        print(f'  s08 box -> dx {dx + dw / 2:.0f}, width {dw:+.0f}')
 entries = []; unmapped = {}; TPLTEXT = {}
 for n in SCENES:
     f = f'{TPL}/templates/shot_{n:02d}.json'; full = json.load(open(f)); t = full['template']; texts = {}; TPLTEXT[n] = t['params']['texts']
@@ -155,10 +188,12 @@ for n in SCENES:
     out = os.path.join(W, f'proj_{n:02d}.json')
     r = subprocess.run([sys.executable, '-m', 'extract.aep_template', 'apply', f, pj, out], cwd=VID, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr)
-    pd = json.load(open(out)); flow_rows(pd, n, texts)
+    pd = json.load(open(out)); flow_rows(pd, n, texts); fit_marks(pd, n, texts)
     for c in pd['comps']:
         for l in c['layers']:
             if str(l.get('src_id')) in OFF_SRC: l['enabled'] = False
+            if n == 11 and c['name'] == '12 th reel' and l['i'] in CTA_NORMAL: l['blending_mode'] = 5212
+            if n == 11 and c['name'] == '12 th reel' and l['i'] == 41: _addx(_tr(l, 'ADBE Position'), 68)   # FOLLOW starts where the template's 'YOU' did (x 404), clear of the vertical 'every week'
     greens_to_red(pd['comps']); greens_to_red([f.get('color') for f in pd['footage'] if f.get('color')])
     open(out, 'w').write(json.dumps(pd))
     a, b = t['window']; entries.append(dict(project=out, comp=t['root'], **{'from': a, 'to': b}, label=f'{n:02d}', footage=['biz', 'red'],

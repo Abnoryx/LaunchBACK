@@ -377,7 +377,7 @@ export class Engine {
           p.closePath(); paths.push(p);
         } else if (it.m === 'ADBE Vector Shape - Group') {
           const sh = ev(findM(it, 'ADBE Vector Shape'), null);
-          if (sh && sh._shape) { const bp = bezPath(sh); bp._len = bezLen(sh); paths.push(bp); for (const v of sh.vtx) pts.push([localM, v[0], v[1]]); }
+          if (sh && sh._shape) { const bp = bezPath(sh); bp._len = bezLen(sh); paths.push(bp); sh.vtx.forEach((v, i) => { pts.push([localM, v[0], v[1]]); for (const d of [sh.in?.[i], sh.out?.[i]]) if (d) pts.push([localM, v[0] + d[0], v[1] + d[1]]); }); }   // bounds include the bezier handles (the curve stays inside their hull), or curves bulging past the vertices get clipped
         } else if (it.m === 'ADBE Vector Filter - Merge') {   // Merge Paths: 1 merge, 2 add, 3 subtract, 4 intersect, 5 exclude
           if (paths.length > 1) { const parts = paths.splice(0); paths.push({ merge: ev(findM(it, 'ADBE Vector Merge Type'), 2), parts }); }
         } else if (it.m === 'ADBE Vector Graphic - Fill' || it.m === 'ADBE Vector Graphic - Stroke') {

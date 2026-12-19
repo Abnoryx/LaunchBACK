@@ -1,0 +1,26 @@
+{
+ "run": "one_comment",
+ "notes": [
+  {
+   "date": "2026-12-19",
+   "note": "Highlight thing doesn't fit the word it's highlighting",
+   "change": "s07 selection bar + 2 handles re-fitted to 'just one reply.' (fit_marks, text-width calibrated on the template phrase)"
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Highlighting thing again doesn't fit the word",
+   "change": "s08 box behind the word moved/resized with the re-flowed 'path' (fit_marks)"
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Loop is cut off at the top",
+   "change": "engine.js shape bounds now include bezier handles (was vertices only, curves past them clipped; template preview had it too)"
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Add a CTA",
+   "change": "s11: overlay-blended faint text -> normal white; 'Follow. @launch.back' then end card 'We read comments / every week / FOLLOW'"
+  }
+ ],
+ "status": "draft"
+}

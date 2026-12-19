@@ -66,3 +66,8 @@
 - textfit.fit measures the joined multi-line text; set a size by hand (dict text) when a two-line slot overflows.
 - After a template restore, re-harvest biz assets before building. jsdelivr is blocked but the npm Twemoji package works (needs cairosvg for SVG -> PNG; credits in library/assets/tw_CREDITS.md).
 - Without a VO, `gen.master` lifts music + SFX to -14 LUFS: fine for a timing preview, but say so; the final re-mixes under the voice.
+- 2026-12-19 one_comment: "Highlight thing doesn't fit the word it's highlighting" -> s07 selection bar + 2 handles re-fitted to 'just one reply.' (fit_marks, text-width calibrated on the template phrase)
+- 2026-12-19 one_comment: "Highlighting thing again doesn't fit the word" -> s08 box behind the word moved/resized with the re-flowed 'path' (fit_marks)
+- 2026-12-19 one_comment: "Loop is cut off at the top" -> engine.js shape bounds now include bezier handles (was vertices only, curves past them clipped; template preview had it too)
+- 2026-12-19 one_comment: "Add a CTA" -> s11: overlay-blended faint text -> normal white; 'Follow. @launch.back' then end card 'We read comments / every week / FOLLOW'
+- 2026-12-19 one_comment lesson: marks drawn for the template's words (highlight bars + their handles, boxes behind a word) don't follow new text or re-flowed rows; re-fit them from the text widths (`fit_marks` in the run's build.py). And the engine clipped any bezier shape that bulges past its vertices (bounds ignored the handles), so a clipped curve in a template preview is an engine bug, not design (fixed in engine.js).

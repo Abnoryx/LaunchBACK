@@ -2,8 +2,8 @@
  "run": "one_comment",
  "kind": "gen",
  "step": "Review",
- "wait": "VO: you record at the end (Planner Audio tab); r1 notes in the Edit Lab",
- "updated": "2026-12-18T17:02",
+ "wait": "VO: you record at the end (Planner Audio tab); r2 notes in the Edit Lab",
+ "updated": "2026-12-19T05:50",
  "history": [
   [
    "Preflight",
@@ -12,6 +12,10 @@
   [
    "Review",
    "2026-12-18T17:02"
+  ],
+  [
+   "Review",
+   "2026-12-19T05:50"
   ]
  ]
 }
