@@ -55,7 +55,7 @@ def clip590():   # the template's football montage (s12, 720x1280 @30, layer sta
     if not os.path.exists(o):   # (clip, first source frame, punch-in, crop centre x 0-1); source frames are re-timed to 30 fps (no held frames; settb first: the sources' 1/25 timebase rounded N/(30*TB) into dup frames)
         cuts = [0, 25, 38, 44, 50, 72, 86, 102, 226]
         shots = [('6672001', 30, 1, 0.43), ('6324572', 20, 1.2, 0.0), ('6617460', 60, 1, 0.28), ('13929660', 48, 1.2, 0.5),
-                 ('6672001', 300, 1.2, 0.5), ('4962734', 300, 1.4, 0.56), ('6617460', 250, 1.2, 0.42), ('6324572', 100, 1, 0.5)]   # 6 men, 1 woman, 1 phone
+                 ('6672001', 300, 1.2, 0.5), ('4962734', 300, 1.4, 0.56), ('6617460', 250, 1.2, 0.42), ('6324572', 100, 1.4, 0.0)]   # 6 men, 1 woman, 1 phone; last shot punched in so his jacket sits behind the white 'your standards' (was white on the white wall)
         ins, fl = [], []
         for i, (clip, f0, k, cx) in enumerate(shots):
             ins += ['-i', os.path.join(REAL, f'px_{clip}.mp4')]; n = cuts[i + 1] - cuts[i]
