@@ -23,5 +23,10 @@
   "group": "stop",
   "run": "free_value",
   "date": "2026-12-08"
+ },
+ {
+  "group": "brands",
+  "run": "barber_chair",
+  "date": "2026-12-19"
  }
 ]

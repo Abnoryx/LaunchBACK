@@ -1,0 +1,117 @@
+{
+ "dir": "../../../library/sfx",
+ "music": {
+  "f": "audio/music_bed.mp3",
+  "db": -34,
+  "duck_db": -6
+ },
+ "cues": [
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Cinematic Whoosh Hit.mp3",
+   "t": 0.05,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 3.233,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 6.667,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Keyboard Typing 01.mp3",
+   "t": 6.9,
+   "db": -27,
+   "dur": 1.4
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+   "t": 9.467,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Digital Click 01.mp3",
+   "t": 11.0,
+   "db": -25
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+   "t": 12.267,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 01.mp3",
+   "t": 14.167,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Designed Medium Whoosh 01.mp3",
+   "t": 15.2,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 17.967,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+   "t": 19.4,
+   "db": -26
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 02.mp3",
+   "t": 19.6,
+   "db": -26
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 20.0,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+   "t": 20.633,
+   "db": -22,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 21.533,
+   "db": -22,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/09 Risers/EarnEdits - Cymbal Riser.mp3",
+   "t": 22.833,
+   "db": -27,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Designed Medium Whoosh 02.mp3",
+   "t": 27.067,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 02.mp3",
+   "t": 27.1,
+   "db": -22
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 01.mp3",
+   "t": 29.4,
+   "db": -25
+  }
+ ]
+}

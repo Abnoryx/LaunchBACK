@@ -37,7 +37,7 @@
    "peak": true
   },
   {
-   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Whoosh 01.mp3",
    "t": 16.467,
    "db": -21,
    "peak": true
@@ -55,7 +55,7 @@
    "peak": true
   },
   {
-   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Whoosh 02.mp3",
    "t": 23.6,
    "db": -21,
    "peak": true
@@ -63,43 +63,43 @@
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
    "t": 1.9,
-   "db": -20
+   "db": -27
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 01.mp3",
    "t": 6.2,
-   "db": -22
+   "db": -27
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 02.mp3",
    "t": 7.0,
-   "db": -22
+   "db": -27
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 01.mp3",
    "t": 7.8,
-   "db": -22
+   "db": -27
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Keyboard Typing - Moderate Fast.mp3",
    "t": 9.0,
-   "db": -24,
+   "db": -27,
    "dur": 2.4
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 02.mp3",
    "t": 12.2,
-   "db": -21
+   "db": -27
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 03.mp3",
    "t": 12.55,
-   "db": -21
+   "db": -27
   },
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Keyboard Typing 01.mp3",
    "t": 13.7,
-   "db": -24,
+   "db": -27,
    "dur": 0.8
   },
   {
@@ -120,7 +120,13 @@
   {
    "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
    "t": 26.9,
-   "db": -21
+   "db": -27
+  },
+  {
+   "f": "EarnEdits-SFX Pack/09 Risers/EarnEdits - Cymbal Riser.mp3",
+   "t": 18.7,
+   "db": -27,
+   "peak": true
   }
  ],
  "music": {
