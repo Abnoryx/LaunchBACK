@@ -139,7 +139,8 @@ slots = json.load(open(os.path.join(HERE, 'slots.json')))
 # same template word in different places -> per layer (text id)
 IDOVR = {'scene 4/18': 'You', 'scene 4/19': 'You', '11 th reel/57': 'YOUR NAME', '11 th reel/58': 'YOUR NAME', '11 th reel/38': 'you',
          'caption/14': ' ', 'caption/13': ' '}   # s01's 'isn’t about' (s03's keypad 'about' is a word of our line)
-SIZE = {'caption/12': 74}   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
+SIZE = {'caption/12': 74,   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
+        'caption/11': 76}   # 'Followers' (was 'Products'): textfit kept 92.1 and the word ran off the right edge at the push-in; 76 = the original word's width
 entries = []; unmapped = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
     n = int(re.search(r'shot_(\d+)', f).group(1))
