@@ -14,3 +14,5 @@
 | male-2 (19 Dec, s12, local CPU 270p) | PASS (allowed flags only; still at 26 s now 35% of the original's motion, was 21%) | eye pass: all montage words over jacket/shirt; cuts line up; no fix needed - preflight done |
 | cta-1 (19 Dec, s13 'FOLLOW TO BUILD YOURS.', local CPU 270p) | PASS (allowed flags only) | eye pass: 'BUILD YOURS.' (textfit 285.9) touches the right edge before the push-in, wider than 'FIND YOURS.' -> SIZE 266 |
 | cta-2 (19 Dec, s13) | PASS (allowed flags only) | eye pass: line width = the old 'FIND YOURS.'; the push-in runs the words off both edges exactly like the template/old version; no fix needed - preflight done |
+| v3-1 | FAIL pop 450 | s06 'FAVORITE?' (ROUND8-FOUR slot of 'Nike') ran off the right edge at textfit 121 | SIZE '11 th reel/57' = 88 |
+| v3-2 | PASS (whole reel, no --changed) | eye pass all 8 strips: FAVORITE? inside frame; s07 'You don't remember' cropped by the push-in like the original's 'You don't think about' (template design); s02 'YOU FOLLOW' over the photo as in v2; rest clean | none: stop |

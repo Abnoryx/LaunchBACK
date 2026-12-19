@@ -1,9 +1,9 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Post",
- "wait": "final 1080p sent; scheduling needs Metricool connector (new session)",
- "updated": "2026-12-19T16:20",
+ "step": "Voice",
+ "wait": "script v3 built, preflight v3-2 PASS; waiting on user VO of script v3",
+ "updated": "2026-12-19T18:12",
  "history": [
   [
    "Voice",
@@ -24,6 +24,10 @@
   [
    "Post",
    "2026-12-19T16:20"
+  ],
+  [
+   "Voice",
+   "2026-12-19T18:12"
   ]
  ]
 }
