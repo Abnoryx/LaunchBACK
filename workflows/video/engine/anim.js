@@ -122,7 +122,11 @@ export function keyValue(prop, t) {
   const a = K[i], b = K[i + 1];
   if (a.out === HOLD) return a.v;
   if (typeof a.v === 'number') return ease1(t, a.t, b.t, a.v, b.v, a.oe[0], b.ie[0]);
-  if (!isArr(a.v)) return a.v; // text documents, shapes: step
+  if (a.v?._shape && b.v?._shape && a.v.vtx.length === b.v.vtx.length) {   // mask / shape paths morph vertex by vertex (were held: a window-light mask popped at its last key)
+    const f = a.out === 6612 && b.in === 6612 ? (t - a.t) / (b.t - a.t) : ease1(t, a.t, b.t, 0, 1, a.oe[0], b.ie[0]), lerp = (p, q) => p.map((v, i) => v.map((x, d) => x + (q[i][d] - x) * f));
+    return { ...a.v, vtx: lerp(a.v.vtx, b.v.vtx), in: lerp(a.v.in, b.v.in), out: lerp(a.v.out, b.v.out) };
+  }
+  if (!isArr(a.v)) return a.v; // text documents (and shapes with differing vertex counts): step
   if (prop.m === 'ADBE Orientation') return slerpEuler(a.v, b.v, magFrac(t, a, b, angleBetween(a.v, b.v)));
   const spatial = a.oe.length === 1 && a.v.length >= 2 && SPATIAL.test(prop.m || '');
   if (!spatial && a.oe.length === 1 && a.v.length >= 2) {
