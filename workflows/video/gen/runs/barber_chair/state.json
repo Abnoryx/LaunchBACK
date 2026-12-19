@@ -2,8 +2,8 @@
  "run": "barber_chair",
  "kind": "gen",
  "step": "Preflight",
- "wait": "I-089: 540p + Edit Lab round 1 sent; waiting on user VO",
- "updated": "2026-12-19T07:12",
+ "wait": "I-089 male re-cast: 540p + Edit Lab round 2 sent; waiting on user VO",
+ "updated": "2026-12-19T14:53",
  "history": [
   [
    "Voice",
