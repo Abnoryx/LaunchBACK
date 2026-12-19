@@ -48,7 +48,7 @@
   "scene": "06",
   "start": 14.167,
   "dur": 1.033,
-  "line": "[beat] But your name...",
+  "line": "But your name?",
   "onscreen": "BUT YOUR NAME",
   "beat": "1 s pivot",
   "word_budget": 2.5
@@ -57,7 +57,7 @@
   "scene": "07",
   "start": 15.2,
   "dur": 2.767,
-  "line": "They don't think about lessons, tools, steps.",
+  "line": "They don't think lessons, tools, steps.",
   "onscreen": "TIP #47 / LESSONS TOOLS STEPS",
   "beat": "spec sheet = what they forget",
   "word_budget": 6.8
@@ -111,8 +111,8 @@
   "scene": "13",
   "start": 27.067,
   "dur": 2.866,
-  "line": "[warm] That's your product. Follow to find yours.",
-  "onscreen": "THAT'S YOUR PRODUCT. FOLLOW TO FIND YOURS.",
+  "line": "[warm] That's your product. Follow to build yours.",
+  "onscreen": "THAT'S YOUR PRODUCT. FOLLOW TO BUILD YOURS.",
   "beat": "CTA with a reason; loops to the hook",
   "word_budget": 7.0
  }
