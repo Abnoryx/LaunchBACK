@@ -47,6 +47,7 @@ def greens_to_red(node):   # dark/desaturated greens the accent band skips: swap
             node[0], node[1] = node[1], node[0]; return 1
         return sum(greens_to_red(v) for v in node)
     if isinstance(node, dict):
+        if 'Key' in str(node.get('m', '')): return 0   # p2: keyer screen colours (Keylight on the falling-man green screen) must stay green, else s04 goes black
         if node.get('_gradient'):
             n = 0
             for st in node.get('colors', []):
