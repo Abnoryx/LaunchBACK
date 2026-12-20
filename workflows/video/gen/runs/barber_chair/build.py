@@ -138,10 +138,12 @@ def greens_to_red(node):
 
 slots = json.load(open(os.path.join(HERE, 'slots.json')))
 # same template word in different places -> per layer (text id)
-IDOVR = {'scene 4/18': 'You', 'scene 4/19': 'You', '11 th reel/57': 'YOUR NAME', '11 th reel/58': 'YOUR NAME', '11 th reel/38': 'you',
+IDOVR = {'scene 4/18': 'You', 'scene 4/19': 'You', '11 th reel/57': 'FAVORITE?', '11 th reel/58': 'FAVORITE?', '11 th reel/38': 'they',
          'caption/14': ' ', 'caption/13': ' '}   # s01's 'isn’t about' (s03's keypad 'about' is a word of our line)
 SIZE = {'caption/12': 74,   # the whole hook at frame 0, three lines (textfit would shrink it to the one word's width)
-        'caption/11': 76}   # 'Followers' (was 'Products'): textfit kept 92.1 and the word ran off the right edge at the push-in; 76 = the original word's width
+        'caption/11': 76,   # 'Followers' (was 'Products'): textfit kept 92.1 and the word ran off the right edge at the push-in; 76 = the original word's width
+        'text animation/8': 266,   # 'BUILD YOURS.' (was 'FIND YOURS.'): textfit kept 285.9 and the line touched the right edge before the push-in; 266 = the 'FIND YOURS.' width
+        '11 th reel/57': 88}   # s06 'FAVORITE?' (v3, was 'Nike'): textfit kept 121 and the word ran off the right edge (pass_v3_1 pop at 450); the ghost copy /58 stays big behind
 entries = []; unmapped = {}
 for f in sorted(glob.glob(f'{TPL}/templates/shot_[0-9][0-9].json')):
     n = int(re.search(r'shot_(\d+)', f).group(1))

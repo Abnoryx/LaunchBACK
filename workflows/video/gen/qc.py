@@ -16,6 +16,7 @@ from gen.voice import spoken
 SAFE = (0, 250, 1080 - 84, 1920 - 350)   # Instagram Reels UI: profile row on top, caption/buttons bottom, actions right (2026 guides: top ~250, bottom ~350+)
 FAIL, WARN = [], []
 ALLOW = []   # [(first frame, last frame, reason)] from <run>/qc_allow.json: moments judged design by eye, with the reason
+ALLOW_LAYOUT = []   # same, for entries with "kind": "layout" (a text overlap that is template design)
 
 
 def sh(cmd): return subprocess.run(cmd, capture_output=True, text=True)
@@ -165,7 +166,11 @@ def check_layout(run, mp4):
                 if abs(r1 - r2) > 0.6 or t1.strip() == t2.strip(): continue   # not on screen together / glow copies
                 ov = F.inter(b1, b2) / max(1e-6, min(F.area(b1), F.area(b2)))
                 o1, o2 = orig.get(k1), orig.get(k2); was = F.inter(o1, o2) / max(1e-6, min(F.area(o1), F.area(o2))) if o1 and o2 else 1
-                if ov > 0.15 and ov > was + 0.1: FAIL.append(f"layout s{n:02d}: '{t1[:20]}' overlaps '{t2[:20]}' ({ov:.0%}, original {was:.0%})")
+                if ov > 0.15 and ov > was + 0.1:
+                    msg = f"layout s{n:02d}: '{t1[:20]}' overlaps '{t2[:20]}' ({ov:.0%}, original {was:.0%})"
+                    why = next((r for a_, b_, r in ALLOW_LAYOUT if a_ <= round(max(r1, r2) * 30) <= b_), None)   # a template-design overlap judged by eye (qc_allow.json, kind layout)
+                    if why: WARN.append(f'{msg} allowed: {why}')
+                    else: FAIL.append(msg)
         # legibility on the rendered reel: text vs the pixels behind it, at the text's moment
         for k, txt, rt, bx in ours:
             lay = next(l for c in P['comps'] if c['name'] == k.split('/')[0] for l in c['layers'] if l['i'] == int(k.split('/')[1]))
@@ -197,7 +202,8 @@ def main():
         for k in ('vo', 'words', 'script', 'caption'):
             if not getattr(a, k): FAIL.append(f'--final needs --{k}')
     if a.run and os.path.exists(os.path.join(a.run, 'qc_allow.json')):
-        ALLOW.extend((x['from'], x['to'], x['why']) for x in json.load(open(os.path.join(a.run, 'qc_allow.json'))))
+        for x in json.load(open(os.path.join(a.run, 'qc_allow.json'))):
+            (ALLOW_LAYOUT if x.get('kind') == 'layout' else ALLOW).append((x['from'], x['to'], x['why']))
     dur = check_file(a.mp4, a.final); check_loudness(a.mp4); check_vo(a.vo, dur, a.words, a.script); check_caption(a.caption, a.script)
     ref = a.ref or (ref_from_previews(a.run, dur) if a.run else None)
     if not ref and a.final and not a.no_ref: FAIL.append('motion: no reference reel (pass --ref, build in this container, or --no-ref "<why>")')

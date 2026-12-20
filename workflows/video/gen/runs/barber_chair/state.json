@@ -1,9 +1,9 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Preflight",
- "wait": "I-089 male re-cast: 540p + Edit Lab round 2 sent; waiting on user VO",
- "updated": "2026-12-19T14:53",
+ "step": "Voice",
+ "wait": "script v3 built, preflight v3-2 PASS; waiting on user VO of script v3",
+ "updated": "2026-12-19T18:12",
  "history": [
   [
    "Voice",
@@ -20,6 +20,14 @@
   [
    "Preflight",
    "2026-12-19T07:12"
+  ],
+  [
+   "Post",
+   "2026-12-19T16:20"
+  ],
+  [
+   "Voice",
+   "2026-12-19T18:12"
   ]
  ]
 }

@@ -25,6 +25,11 @@
   "date": "2026-12-08"
  },
  {
+  "group": "brands",
+  "run": "barber_chair",
+  "date": "2026-12-19"
+  },
+  {
   "group": "biz",
   "run": "one_comment",
   "date": "2026-12-20"

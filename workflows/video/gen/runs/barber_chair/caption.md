@@ -1,13 +1,13 @@
-# Caption for I-089 (Sat 19 Dec). vidIQ was out of credits, so the user asked for proper research by other means: Scrapecreators outlier search + web (see research.md), written with an Opus advisor. CTA changed to 'Follow to build yours.' (a follow with a reason; 'find' was vague and contradicted the reel).
+# Caption for I-089 (Sat 19 Dec). vidIQ was out of credits, so the user asked for proper research by other means: Scrapecreators outlier search + web (see research.md), written with an Opus advisor. Rewritten 19 Dec for script v3 (user: story was confusing; one message: people follow the person, not the tips). CTA 'Follow to build yours.' (a follow with a reason; 'find' was vague and contradicted the reel).
 
 ## Caption
 ```
-Your followers won't remember your tips. They'll remember your way. Follow to build yours.
+You don't follow creators for their tips. You follow them. Follow to build yours.
 
-Tips are one search, or one AI prompt, away. You're not.
-Tip #47 is forgotten by tomorrow. What sticks is your way: your eye, your taste, your standards. That's your personal brand. That's your product.
+Tips are one search, or one AI prompt, away. The creators you love aren't.
+You forget tip forty-seven by tomorrow. What sticks is their way: their eye, their taste, their standards. That's a personal brand.
 
-If you're a content creator who teaches a skill and your comments keep asking "can you teach this?", that way is already there. It just isn't built yet.
+If you teach a skill and your comments keep asking "can you teach this?", your way is already there. It just isn't built yet.
 
 Follow to build yours.
 
@@ -16,5 +16,5 @@ Follow to build yours.
 
 ## First comment
 ```
-What do your followers say you do differently? 👇
+Which creator do you follow for them, not their tips? 👇
 ```
