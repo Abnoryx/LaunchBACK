@@ -1,73 +1,78 @@
 [
  {
-  "word": "Your",
-  "start": 0.14,
-  "end": 0.28
+  "word": "You",
+  "start": 0.16,
+  "end": 0.22
  },
  {
-  "word": "followers",
-  "start": 0.4,
-  "end": 0.78
+  "word": "don't",
+  "start": 0.28,
+  "end": 0.54
  },
  {
-  "word": "won't",
-  "start": 0.94,
-  "end": 1.16
+  "word": "follow",
+  "start": 0.62,
+  "end": 0.88
  },
  {
-  "word": "remember",
-  "start": 1.22,
-  "end": 1.56
+  "word": "creators",
+  "start": 0.96,
+  "end": 1.44
  },
  {
-  "word": "your",
-  "start": 1.6,
+  "word": "for",
+  "start": 1.48,
+  "end": 1.54
+ },
+ {
+  "word": "their",
+  "start": 1.58,
   "end": 1.74
  },
  {
   "word": "tips.",
-  "start": 1.82,
-  "end": 2.16
+  "start": 1.86,
+  "end": 2.26
  },
  {
   "word": "Loud",
-  "start": 2.66,
-  "end": 2.94
+  "start": 2.82,
+  "end": 3.1
  },
  {
   "word": "world.",
-  "start": 3.02,
-  "end": 3.4
+  "start": 3.16,
+  "end": 3.48
  },
  {
-  "word": "They",
-  "start": 3.86,
-  "end": 3.96
+  "word": "You",
+  "start": 3.98,
+  "end": 4.08
  },
  {
-  "word": "remember",
-  "start": 4.019,
-  "end": 4.36
+  "word": "follow",
+  "start": 4.14,
+  "end": 4.46
  },
  {
   "word": "one",
-  "start": 4.56,
-  "end": 4.76
+  "start": 4.58,
+  "end": 4.78
  },
  {
   "word": "thing:",
-  "start": 4.82,
-  "end": 5.08
+  "start": 4.84,
+  "end": 5.1
  },
  {
-  "word": "you.",
+  "word": "them.",
   "start": 5.66,
-  "end": 5.92
+  "end": 5.98
  },
  {
   "word": "Tips",
   "start": 6.54,
-  "end": 6.78
+  "end": 6.8
  },
  {
   "word": "are",
@@ -77,261 +82,251 @@
  {
   "word": "one",
   "start": 7.08,
-  "end": 7.28
+  "end": 7.26
  },
  {
   "word": "search",
-  "start": 7.36,
-  "end": 7.6
+  "start": 7.34,
+  "end": 7.58
  },
  {
   "word": "away.",
   "start": 7.66,
-  "end": 8.02
+  "end": 8.0
  },
  {
-  "word": "You're",
-  "start": 8.54,
-  "end": 8.7
+  "word": "They're",
+  "start": 8.58,
+  "end": 8.74
  },
  {
   "word": "not.",
-  "start": 8.76,
-  "end": 9.06
+  "start": 8.8,
+  "end": 9.12
  },
  {
   "word": "Look",
-  "start": 9.64,
-  "end": 9.76
+  "start": 9.56,
+  "end": 9.68
  },
  {
   "word": "at",
-  "start": 9.78,
-  "end": 9.84
+  "start": 9.7,
+  "end": 9.8
  },
  {
-  "word": "your",
-  "start": 9.88,
-  "end": 10.0
+  "word": "most",
+  "start": 9.86,
+  "end": 10.12
  },
  {
-  "word": "feed:",
-  "start": 10.08,
-  "end": 10.36
+  "word": "feeds:",
+  "start": 10.18,
+  "end": 10.52
  },
  {
   "word": "tip",
-  "start": 10.74,
-  "end": 10.98
+  "start": 10.9,
+  "end": 11.1
  },
  {
   "word": "forty-seven.",
-  "start": 11.04,
-  "end": 11.76
+  "start": 11.18,
+  "end": 11.88
  },
  {
   "word": "That's",
-  "start": 12.16,
-  "end": 12.36
+  "start": 12.24,
+  "end": 12.44
  },
  {
   "word": "it.",
-  "start": 12.44,
-  "end": 12.64
+  "start": 12.52,
+  "end": 12.72
  },
  {
   "word": "Just",
-  "start": 12.98,
+  "start": 13.0,
   "end": 13.16
  },
  {
   "word": "another",
-  "start": 13.22,
-  "end": 13.5
+  "start": 13.2,
+  "end": 13.48
  },
  {
   "word": "tip.",
-  "start": 13.58,
-  "end": 13.84
+  "start": 13.56,
+  "end": 13.82
  },
  {
   "word": "But",
-  "start": 14.2,
-  "end": 14.3
+  "start": 14.26,
+  "end": 14.36
  },
  {
   "word": "your",
-  "start": 14.36,
-  "end": 14.52
+  "start": 14.4,
+  "end": 14.54
  },
  {
-  "word": "name?",
-  "start": 14.6,
-  "end": 14.9
+  "word": "favorite?",
+  "start": 14.64,
+  "end": 15.06
  },
  {
-  "word": "They",
-  "start": 15.32,
-  "end": 15.42
+  "word": "You",
+  "start": 15.48,
+  "end": 15.54
  },
  {
   "word": "don't",
-  "start": 15.46,
-  "end": 15.64
- },
- {
-  "word": "think",
-  "start": 15.68,
-  "end": 15.92
- },
- {
-  "word": "lessons,",
-  "start": 16.02,
-  "end": 16.58
- },
- {
-  "word": "tools,",
-  "start": 16.76,
-  "end": 17.22
- },
- {
-  "word": "steps.",
-  "start": 17.52,
-  "end": 17.92
- },
- {
-  "word": "They",
-  "start": 18.4,
-  "end": 18.56
- },
- {
-  "word": "feel",
-  "start": 18.62,
-  "end": 18.86
- },
- {
-  "word": "capable.",
-  "start": 18.96,
-  "end": 19.48
- },
- {
-  "word": "Confident.",
-  "start": 19.82,
-  "end": 20.4
- },
- {
-  "word": "Why?",
-  "start": 20.84,
-  "end": 21.08
- },
- {
-  "word": "Because",
-  "start": 21.46,
-  "end": 21.82
- },
- {
-  "word": "you",
-  "start": 21.92,
-  "end": 22.1
- },
- {
-  "word": "teach",
-  "start": 22.2,
-  "end": 22.5
- },
- {
-  "word": "the",
-  "start": 22.56,
-  "end": 22.64
- },
- {
-  "word": "why.",
-  "start": 22.7,
-  "end": 23.0
- },
- {
-  "word": "They",
-  "start": 23.38,
-  "end": 23.5
+  "start": 15.56,
+  "end": 15.72
  },
  {
   "word": "remember",
-  "start": 23.54,
-  "end": 23.92
+  "start": 15.74,
+  "end": 16.14
  },
  {
-  "word": "your",
-  "start": 24.08,
-  "end": 24.28
+  "word": "their",
+  "start": 16.2,
+  "end": 16.34
+ },
+ {
+  "word": "tips.",
+  "start": 16.42,
+  "end": 16.74
+ },
+ {
+  "word": "You",
+  "start": 17.24,
+  "end": 17.36
+ },
+ {
+  "word": "feel",
+  "start": 17.42,
+  "end": 17.68
+ },
+ {
+  "word": "capable.",
+  "start": 17.78,
+  "end": 18.3
+ },
+ {
+  "word": "Confident.",
+  "start": 18.64,
+  "end": 19.24
+ },
+ {
+  "word": "Why?",
+  "start": 19.7,
+  "end": 19.94
+ },
+ {
+  "word": "Because",
+  "start": 20.36,
+  "end": 20.64
+ },
+ {
+  "word": "they",
+  "start": 20.68,
+  "end": 20.88
+ },
+ {
+  "word": "teach",
+  "start": 20.98,
+  "end": 21.3
+ },
+ {
+  "word": "the",
+  "start": 21.36,
+  "end": 21.46
+ },
+ {
+  "word": "why.",
+  "start": 21.52,
+  "end": 21.82
+ },
+ {
+  "word": "You",
+  "start": 22.24,
+  "end": 22.32
+ },
+ {
+  "word": "remember",
+  "start": 22.36,
+  "end": 22.72
+ },
+ {
+  "word": "their",
+  "start": 22.78,
+  "end": 23.0
  },
  {
   "word": "way:",
-  "start": 24.34,
-  "end": 24.58
+  "start": 23.08,
+  "end": 23.36
  },
  {
-  "word": "your",
-  "start": 24.94,
-  "end": 25.14
+  "word": "their",
+  "start": 23.72,
+  "end": 23.94
  },
  {
   "word": "eye,",
-  "start": 25.24,
-  "end": 25.52
+  "start": 24.06,
+  "end": 24.32
  },
  {
-  "word": "your",
-  "start": 25.74,
-  "end": 25.9
+  "word": "their",
+  "start": 24.54,
+  "end": 24.72
  },
  {
   "word": "taste,",
-  "start": 26.0,
-  "end": 26.4
+  "start": 24.82,
+  "end": 25.18
  },
  {
-  "word": "your",
-  "start": 26.62,
-  "end": 26.74
+  "word": "their",
+  "start": 25.4,
+  "end": 25.56
  },
  {
   "word": "standards.",
-  "start": 26.86,
-  "end": 27.42
+  "start": 25.66,
+  "end": 26.22
  },
  {
-  "word": "That's",
-  "start": 27.82,
-  "end": 28.14
+  "word": "Personal",
+  "start": 26.7,
+  "end": 27.1
  },
  {
-  "word": "your",
-  "start": 28.22,
-  "end": 28.42
- },
- {
-  "word": "product.",
-  "start": 28.48,
-  "end": 28.86
+  "word": "brand.",
+  "start": 27.18,
+  "end": 27.52
  },
  {
   "word": "Follow",
-  "start": 29.3,
-  "end": 29.68
+  "start": 27.98,
+  "end": 28.32
  },
  {
   "word": "to",
-  "start": 29.74,
-  "end": 29.84
+  "start": 28.4,
+  "end": 28.48
  },
  {
   "word": "build",
-  "start": 29.9,
-  "end": 30.1
+  "start": 28.54,
+  "end": 28.8
  },
  {
   "word": "yours.",
-  "start": 30.18,
-  "end": 30.52
+  "start": 28.88,
+  "end": 29.24
  }
 ]
