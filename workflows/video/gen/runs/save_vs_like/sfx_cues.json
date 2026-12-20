@@ -1,0 +1,115 @@
+{
+ "dir": "../../../library/sfx",
+ "cues": [
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 01.mp3",
+   "t": 0.0,
+   "db": -20,
+   "dur": 1.2
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 0.96,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 1.72,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Large Whoosh - Low Hum.mp3",
+   "t": 1.92,
+   "db": -24,
+   "dur": 2.2
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Designed Medium Whoosh 01.mp3",
+   "t": 4.32,
+   "db": -22,
+   "dur": 0.7,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 01.mp3",
+   "t": 4.8,
+   "db": -22,
+   "dur": 0.4
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Designed Click 02.mp3",
+   "t": 4.93,
+   "db": -22,
+   "dur": 0.4
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+   "t": 8.0,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+   "t": 13.07,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Digital Click 01.mp3",
+   "t": 13.6,
+   "db": -20,
+   "dur": 0.4
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Cinematic Whoosh Hit.mp3",
+   "t": 14.44,
+   "db": -20,
+   "dur": 1.0,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 16.36,
+   "db": -22,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 25.27,
+   "db": -24,
+   "dur": 0.6,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Designed Medium Whoosh 02.mp3",
+   "t": 26.36,
+   "db": -22,
+   "dur": 0.7,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 02.mp3",
+   "t": 26.4,
+   "db": -22,
+   "dur": 1.0
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 01.mp3",
+   "t": 27.3,
+   "db": -20,
+   "dur": 0.4
+  }
+ ],
+ "music": {
+  "f": "audio/music_bed.mp3",
+  "db": -36,
+  "duck_db": -6
+ }
+}
