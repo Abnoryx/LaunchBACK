@@ -1,9 +1,9 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Voice",
- "wait": "script v3 built, preflight v3-2 PASS; waiting on user VO of script v3",
- "updated": "2026-12-19T18:12",
+ "step": "Build",
+ "wait": "v3 full-res rendering (CPU + Kaggle); then QC, send, schedule on user's yes",
+ "updated": "2026-12-20T05:44",
  "history": [
   [
    "Voice",
@@ -28,6 +28,10 @@
   [
    "Voice",
    "2026-12-19T18:12"
+  ],
+  [
+   "Build",
+   "2026-12-20T05:44"
   ]
  ]
 }
