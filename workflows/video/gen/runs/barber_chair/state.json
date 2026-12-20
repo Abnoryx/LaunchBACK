@@ -1,9 +1,9 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Build",
- "wait": "v3 full-res rendering (CPU + Kaggle); then QC, send, schedule on user's yes",
- "updated": "2026-12-20T05:44",
+ "step": "Post",
+ "wait": "v3 final sent; waiting on user's yes to schedule Wed 23 Dec 12:30 pm ET",
+ "updated": "2026-12-20T06:07",
  "history": [
   [
    "Voice",
@@ -32,6 +32,10 @@
   [
    "Build",
    "2026-12-20T05:44"
+  ],
+  [
+   "Post",
+   "2026-12-20T06:07"
   ]
  ]
 }
