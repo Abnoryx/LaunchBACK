@@ -1,6 +1,27 @@
 [
- {"from": 103, "to": 107, "why": "s04 hard cut from the falling wide to the close fall at local frame 44; the original cuts at the same frame (side-by-side strip), Sun 20 Dec"},
- {"from": 456, "to": 460, "why": "s07 template move; matches the original side by side at the same frame, Sun 20 Dec"},
- {"from": 475, "to": 479, "why": "s07 template move; matches the original side by side at the same frame, Sun 20 Dec"},
- {"from": 604, "to": 608, "why": "s08 template move; matches the original side by side at the same frame, Sun 20 Dec"}
+ {
+  "from": 103,
+  "to": 107,
+  "why": "s04 hard cut from the falling wide to the close fall at local frame 44; the original cuts at the same frame (side-by-side strip), Sun 20 Dec"
+ },
+ {
+  "from": 456,
+  "to": 460,
+  "why": "s07 template move; matches the original side by side at the same frame, Sun 20 Dec"
+ },
+ {
+  "from": 475,
+  "to": 479,
+  "why": "s07 template move; matches the original side by side at the same frame, Sun 20 Dec"
+ },
+ {
+  "from": 604,
+  "to": 608,
+  "why": "s08 template move; matches the original side by side at the same frame, Sun 20 Dec"
+ },
+ {
+  "from": 788,
+  "to": 793,
+  "why": "s08->s09 cut: words glitch out and the phone frame pulls back in, the template's own transition; the original does the same at frames 790-797 (side-by-side strip), Sun 20 Dec"
+ }
 ]
