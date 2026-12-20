@@ -1,0 +1,317 @@
+[
+ {
+  "word": "Your",
+  "start": 0.2,
+  "end": 0.34
+ },
+ {
+  "word": "likes",
+  "start": 0.44,
+  "end": 0.76
+ },
+ {
+  "word": "are",
+  "start": 0.84,
+  "end": 0.92
+ },
+ {
+  "word": "polite.",
+  "start": 0.98,
+  "end": 1.48
+ },
+ {
+  "word": "Your",
+  "start": 1.9,
+  "end": 2.04
+ },
+ {
+  "word": "saves",
+  "start": 2.14,
+  "end": 2.56
+ },
+ {
+  "word": "are",
+  "start": 2.68,
+  "end": 2.78
+ },
+ {
+  "word": "plans.",
+  "start": 2.84,
+  "end": 3.34
+ },
+ {
+  "word": "Our",
+  "start": 3.94,
+  "end": 4.08
+ },
+ {
+  "word": "ranking:",
+  "start": 4.14,
+  "end": 4.56
+ },
+ {
+  "word": "a",
+  "start": 5.0,
+  "end": 5.02
+ },
+ {
+  "word": "like",
+  "start": 5.12,
+  "end": 5.52
+ },
+ {
+  "word": "costs",
+  "start": 5.58,
+  "end": 5.96
+ },
+ {
+  "word": "one",
+  "start": 6.06,
+  "end": 6.22
+ },
+ {
+  "word": "tap.",
+  "start": 6.32,
+  "end": 6.62
+ },
+ {
+  "word": "A",
+  "start": 7.06,
+  "end": 7.12
+ },
+ {
+  "word": "save",
+  "start": 7.22,
+  "end": 7.58
+ },
+ {
+  "word": "means",
+  "start": 7.64,
+  "end": 7.98
+ },
+ {
+  "word": "\"I'll",
+  "start": 8.22,
+  "end": 8.38
+ },
+ {
+  "word": "need",
+  "start": 8.44,
+  "end": 8.58
+ },
+ {
+  "word": "this",
+  "start": 8.64,
+  "end": 8.8
+ },
+ {
+  "word": "later.\"",
+  "start": 8.86,
+  "end": 9.2
+ },
+ {
+  "word": "Someone",
+  "start": 9.66,
+  "end": 9.96
+ },
+ {
+  "word": "planning",
+  "start": 10.06,
+  "end": 10.36
+ },
+ {
+  "word": "to",
+  "start": 10.4,
+  "end": 10.48
+ },
+ {
+  "word": "return.",
+  "start": 10.52,
+  "end": 11.0
+ },
+ {
+  "word": "A",
+  "start": 11.48,
+  "end": 11.56
+ },
+ {
+  "word": "share",
+  "start": 11.66,
+  "end": 11.98
+ },
+ {
+  "word": "vouches",
+  "start": 12.26,
+  "end": 12.7
+ },
+ {
+  "word": "for",
+  "start": 12.76,
+  "end": 12.9
+ },
+ {
+  "word": "you.",
+  "start": 12.98,
+  "end": 13.1
+ },
+ {
+  "word": "Operators",
+  "start": 13.72,
+  "end": 14.32
+ },
+ {
+  "word": "look",
+  "start": 14.38,
+  "end": 14.6
+ },
+ {
+  "word": "one",
+  "start": 14.7,
+  "end": 14.9
+ },
+ {
+  "word": "step",
+  "start": 14.98,
+  "end": 15.22
+ },
+ {
+  "word": "further.",
+  "start": 15.3,
+  "end": 15.68
+ },
+ {
+  "word": "Your",
+  "start": 16.12,
+  "end": 16.239
+ },
+ {
+  "word": "replies",
+  "start": 16.28,
+  "end": 16.78
+ },
+ {
+  "word": "to",
+  "start": 16.84,
+  "end": 16.9
+ },
+ {
+  "word": "your",
+  "start": 16.96,
+  "end": 17.14
+ },
+ {
+  "word": "own",
+  "start": 17.24,
+  "end": 17.46
+ },
+ {
+  "word": "comments.",
+  "start": 17.54,
+  "end": 18.0
+ },
+ {
+  "word": "A",
+  "start": 18.44,
+  "end": 18.52
+ },
+ {
+  "word": "follow-up",
+  "start": 18.6,
+  "end": 18.96
+ },
+ {
+  "word": "question",
+  "start": 19.02,
+  "end": 19.44
+ },
+ {
+  "word": "shows",
+  "start": 19.5,
+  "end": 19.76
+ },
+ {
+  "word": "what",
+  "start": 19.8,
+  "end": 19.9
+ },
+ {
+  "word": "they'd",
+  "start": 19.94,
+  "end": 20.08
+ },
+ {
+  "word": "come",
+  "start": 20.14,
+  "end": 20.3
+ },
+ {
+  "word": "back",
+  "start": 20.34,
+  "end": 20.54
+ },
+ {
+  "word": "for.",
+  "start": 20.6,
+  "end": 20.8
+ },
+ {
+  "word": "That's",
+  "start": 21.34,
+  "end": 21.56
+ },
+ {
+  "word": "the",
+  "start": 21.62,
+  "end": 21.74
+ },
+ {
+  "word": "cheapest",
+  "start": 21.86,
+  "end": 22.32
+ },
+ {
+  "word": "research",
+  "start": 22.4,
+  "end": 22.82
+ },
+ {
+  "word": "you",
+  "start": 22.88,
+  "end": 22.98
+ },
+ {
+  "word": "have.",
+  "start": 23.04,
+  "end": 23.38
+ },
+ {
+  "word": "Save",
+  "start": 23.9,
+  "end": 24.12
+ },
+ {
+  "word": "this.",
+  "start": 24.16,
+  "end": 24.42
+ },
+ {
+  "word": "Check",
+  "start": 24.72,
+  "end": 24.9
+ },
+ {
+  "word": "your",
+  "start": 24.94,
+  "end": 25.04
+ },
+ {
+  "word": "own",
+  "start": 25.08,
+  "end": 25.2
+ },
+ {
+  "word": "replies.",
+  "start": 25.24,
+  "end": 25.72
+ }
+]

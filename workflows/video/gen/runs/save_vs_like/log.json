@@ -1,0 +1,26 @@
+{
+ "run": "save_vs_like",
+ "notes": [
+  {
+   "date": "2026-12-20",
+   "note": "The falling effect is way to boring it should feel lively and not just lines in the centre",
+   "change": "s04: speed-line clip was a 426x240 proxy in the reduced .aep, so it sat as a small box mid-frame; scaled x4.5 (mask feather/expansion /4.5) so the lines streak full-height at the frame edges like the reel, opacity 61->100; the template's two dust layers (off in the .aep) switched on"
+  },
+  {
+   "date": "2026-12-20",
+   "note": "Also refine the last scene the phone isn't visible the bg is kinda fucked",
+   "change": "s09: the iPhone GLB rendered 10x too big (lib modelopts.json scale 0.1 was never passed to the render), its teal body filled half the frame; build.py now passes --modelopts, so the bg is the even dark red solid and the phone sits at the left edge with its rim lit, as in the reel"
+  },
+  {
+   "date": "2026-12-20",
+   "note": "A share vouches scene needs refinement",
+   "change": "s06: share sheet redrawn as a real share UI: search bar, 8 named contacts in soft colours with one picked (red ring + check), labelled rows 'Send to a friend' (under the template's highlight) and 'Copy link', labelled Send button; row 1 left empty so the overlay words don't collide"
+  },
+  {
+   "date": "2026-12-20",
+   "note": "As well as the scene with the masks remove that demon thing down there and the masks have wierd gaps fix that",
+   "change": "s05/s06: oni mask layer (mouse click (20).png, Comp 1 layer 16) off; the red masks (mouse click (21).png) swapped for a derived clean version: convex-hull silhouette (no stitch notches or holes) with a smiling face, like the reel"
+  }
+ ],
+ "status": "draft"
+}

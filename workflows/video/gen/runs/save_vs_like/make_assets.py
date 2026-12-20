@@ -77,18 +77,31 @@ def saved():   # 524 (2284x1811) WhatsApp scam chat -> our 'Saved' collection sc
     save(im, 'sv_saved.png')
 
 def share():   # 526 (1583x1875) white contract -> a white 'Share' sheet; the template's red highlight sits at x150-500, y~1325
-    im = new(1583, 1875, (255, 255, 255)); d = ImageDraw.Draw(im); g, g2, ink = (218, 218, 218), (236, 236, 236), (20, 20, 20)
-    d.text((110, 120), 'Share', font=F(78, 'Bold'), fill=ink, anchor='lm'); plane(d, 1380, 85, 80, ink, 8)
-    d.rounded_rectangle([110, 220, 1470, 320], radius=50, fill=g2); bar(d, 180, 258, 300, 26, g)
-    for r in range(2):
-        for c in range(4):
-            cx, cy = 260 + c * 355, 520 + r * 330; d.ellipse([cx - 110, cy - 110, cx + 110, cy + 110], fill=g if (r + c) % 3 else (40, 40, 40))
-            if (r + c) % 3 == 0: mark(im, cx, cy + 4, 120)
-            bar(d, cx - 80, cy + 140, 160, 24, g)
+    # r2 (user: 'a share vouches scene needs refinement'): a real share sheet - search, named contacts in soft colours with one picked
+    # (red check), labelled action rows (the highlight lands on 'Send to a friend'), labelled Send button. Labels stay left (x <= ~720):
+    # the overlay words 'a share vouches' sit on the right (p1 collision).
+    im = new(1583, 1875, (255, 255, 255)); d = ImageDraw.Draw(im); g, g2, ink, sub = (205, 205, 205), (240, 240, 240), (20, 20, 20), (120, 120, 120)
+    bar(d, 711, 40, 160, 14, g); d.text((110, 135), 'Share', font=F(80, 'Bold'), fill=ink, anchor='lm'); plane(d, 1380, 95, 80, ink, 8)
+    d.rounded_rectangle([110, 225, 1470, 325], radius=50, fill=g2); d.ellipse([160, 252, 206, 298], outline=sub, width=6); d.line([(200, 292), (222, 314)], fill=sub, width=7)
+    d.text((250, 275), 'Search', font=F(46, 'Medium'), fill=sub, anchor='lm')
+    names = ('Maya', 'Leo', 'Sam', 'Ava', 'Noah', 'Zoe', 'Eli', 'Ivy')
+    cols = ((246, 196, 186), (190, 214, 240), (214, 232, 196), (238, 214, 240), (250, 228, 180), (196, 230, 226), (226, 210, 196), (210, 206, 244))
+    for k, nm in enumerate(names):
+        r, c = divmod(k, 4); cx, cy = 260 + c * 355, 530 + r * 330
+        d.ellipse([cx - 110, cy - 110, cx + 110, cy + 110], fill=cols[k]); d.text((cx, cy), nm[0], font=F(96, 'Bold'), fill=(70, 60, 60), anchor='mm')
+        d.text((cx, cy + 160), nm, font=F(44, 'Medium'), fill=ink, anchor='mm')
+        if k == 1:   # the friend you send it to
+            d.ellipse([cx - 118, cy - 118, cx + 118, cy + 118], outline=RED, width=10); d.ellipse([cx + 48, cy + 48, cx + 118, cy + 118], fill=RED, outline=(255, 255, 255), width=8)
+            d.line([(cx + 66, cy + 84), (cx + 80, cy + 98), (cx + 102, cy + 70)], fill=(255, 255, 255), width=9, joint='curve')
     d.line([(110, 1110), (1470, 1110)], fill=g2, width=4)
-    for j, w in enumerate((360, 420, 300)):   # p1: labels here collided with the overlay words 'a share vouches' -> bars
-        y = 1210 + j * 115; d.ellipse([110, y - 40, 190, y + 40], fill=g2); bar(d, 250, y - 15, w, 30, g)
-    pill(d, 110, 1640, 1360, 130, RED, 'Send', F(56, 'Bold'), (255, 255, 255))
+    for j, lab in enumerate(('Add to story', 'Send to a friend', 'Copy link')):
+        if j == 0: continue   # r2 still: the overlay words 'a share vouches' land on row 1 -> keep that band clear
+        y = 1210 + j * 115; d.ellipse([110, y - 42, 194, y + 42], fill=g2)
+        if j == 0: d.ellipse([132, y - 20, 172, y + 20], outline=ink, width=6); d.line([(152, y - 10), (152, y + 10)], fill=ink, width=6); d.line([(142, y), (162, y)], fill=ink, width=6)
+        elif j == 1: plane(d, 130, y - 20, 42, ink, 6)
+        else: d.rounded_rectangle([128, y - 14, 160, y + 6], radius=8, outline=ink, width=6); d.rounded_rectangle([146, y - 6, 178, y + 14], radius=8, outline=ink, width=6)
+        d.text((240, y), lab, font=F(52, 'SemiBold'), fill=ink, anchor='lm')
+    pill(d, 110, 1640, 1360, 130, RED, 'Send', F(60, 'Bold'), (255, 255, 255))
     save(im, 'sv_share.png')
 
 def post():   # 666 (1387x1248) red poster '57,846+ followers' + comments -> our post: red panel + mark, bar comments, save icon lit

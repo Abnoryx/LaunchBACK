@@ -13,6 +13,7 @@ TPL = '/home/user/tpl/lib/noupfront'; A = os.path.join(VID, 'library', 'assets')
 EASE = json.load(open(os.path.join(VID, 'gen', 'config.json'))).get('ease', 'quad_out')
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'preview'
 EXTRA = {'preview': '--samples 1 --preview 540', 'proxy': '--samples 1 --preview 270', 'final': '--samples 4'}[OUT]
+EXTRA += f' --modelopts {TPL}/modelopts.json'   # r2 (user: 'the phone isn't visible'): iPhone GLB needs scale 0.1, else its body fills s09
 SCENES = range(1, 10)   # approved: s01-s09 (s10 dropped)
 MARK = os.path.join(A, 'launchback_mark.png')
 # third-party screenshots (other creators' profiles, scam chats, a salary contract, follower counts) and logos -> our stand-ins
@@ -55,6 +56,20 @@ def greens_to_red(node):   # dark/desaturated greens the accent band skips: swap
             return n
         return sum(greens_to_red(v) for v in node.values())
     return 0
+def clean_mask(src, out):   # r2 'the masks have wierd gaps': convex-hull silhouette (no stitch notches/holes) + smiling face, like the reel
+    from PIL import ImageDraw, ImageFilter
+    from scipy.spatial import ConvexHull
+    if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(__file__): return out
+    a = Image.open(src).convert('RGBA').getchannel('A'); ys, xs = np.where(np.array(a) > 128)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); pts = np.column_stack([xs, ys]); hull = pts[ConvexHull(pts).vertices]
+    hm = Image.new('L', a.size, 0); ImageDraw.Draw(hm).polygon([tuple(map(float, q)) for q in hull], fill=255)
+    sil = hm.filter(ImageFilter.GaussianBlur(2)); d = ImageDraw.Draw(sil); w, h = x1 - x0, y1 - y0; cx = (x0 + x1) / 2; ey = y0 + h * 0.44
+    for ex in (cx - w * 0.21, cx + w * 0.21):   # smiling eyes: thick upward arcs
+        d.arc([ex - w * 0.13, ey - h * 0.08, ex + w * 0.13, ey + h * 0.08], 200, 340, fill=0, width=int(h * 0.045))
+    mx, my, mw, mh = cx, y0 + h * 0.70, w * 0.42, h * 0.20   # smile: lower half-ellipse minus a flatter one
+    d.chord([mx - mw / 2, my - mh / 2, mx + mw / 2, my + mh / 2], 0, 180, fill=0)
+    d.chord([mx - mw / 2, my - mh * 0.75, mx + mw / 2, my + mh * 0.05], 0, 180, fill=255)
+    o = Image.new('RGBA', a.size, (225, 70, 50, 255)); o.putalpha(sil); o.save(out); return out
 def _tr(l, m):
     g = next(x for x in l['props'] if x.get('m') == 'ADBE Transform Group'); return next(x for x in g['c'] if x['m'] == m)
 def _addx(p, dx):
@@ -67,7 +82,12 @@ NUDGE = {('scam for s tier', 52): 230, ('scam for s tier', 38): 268}
 SIZE = {(n, 'Screenshot 2025-09-23 at 11.22.35.png Comp 1/0'): 250 for n in (5, 6)}
 # p1: the camera push carries 'one step further' (was 'The work') and 'comments' (was 'Blocked') past the right edge -> smaller
 SIZE.update({(n, 'work delivered /6'): 112 for n in (7, 8)}); SIZE[(8, 'get ghosted/21')] = 120
-OFF = {}     # scene -> [(comp, layer)] layers that only made sense with the original words
+# r2 user notes: masks scene 'remove that demon thing down there' = the oni mask (mouse click (20).png) in s05/s06
+OFF = {5: [('Comp 1', 16)], 6: [('Comp 1', 16)]}     # scene -> [(comp, layer)] layers to drop
+# r2 'the falling effect is way too boring ... not just lines in the centre': the template's dust layers back on (AE had them off)
+ON = {4: [('scam for s tier', 53), ('scam for s tier', 54)]}
+# ... and the speed lines (426x240 proxy in the reduced .aep, so a small box mid-frame) scaled to fill the frame like the reel: x4.5
+SCALE = {4: [('scam for s tier', 27, 4.5)]}
 ZOOM = {}    # scene -> [(comp, layer, factor)] stills standing in for moving clips -> slow push-in
 slots = json.load(open(os.path.join(HERE, 'slots.json'))); entries = []; unmapped = {}
 for n in SCENES:
@@ -86,6 +106,7 @@ for n in SCENES:
     for x in t['params']['footage']:
         fid = str(x['id']); pth = os.path.join(TPL, 'assets', x['name'])
         if fid in SWAP: foot[fid] = fitted(fid, SWAP[fid], *dims[fid])
+        elif fid == '1086': foot[fid] = clean_mask(pth, os.path.join(RED, 'mask_1086.png'))   # mouse click (21).png, the red masks
         elif os.path.exists(pth) and x['name'].lower().rsplit('.', 1)[-1] in ('jpg', 'jpeg', 'png') and inband(pth) > 0.05:
             o = os.path.join(RED, f'red_{fid}.png')
             if not os.path.exists(o): to_red(Image.open(pth)).save(o)
@@ -105,6 +126,18 @@ for n in SCENES:
         (a, b), v0 = t['window'], sc.pop('v'); v1 = [v0[0] * fz, v0[1] * fz] + list(v0[2:])
         e = [[(y - x) / (b - a), 33.333] for x, y in zip(v0, v1)]
         sc['k'] = [dict(t=a, v=v0, ie=e, oe=e, **{'in': 6612, 'out': 6612}), dict(t=b, v=v1, ie=e, oe=e, **{'in': 6612, 'out': 6612})]
+    for cn, li, fz in SCALE.get(n, []):
+        L = next(l for c in pd['comps'] if c['name'] == cn for l in c['layers'] if l['i'] == li); sc = _tr(L, 'ADBE Scale')
+        sc['v'] = [sc['v'][0] * fz, sc['v'][1] * fz] + list(sc['v'][2:])
+        for mp in (x for x in L['props'] if x['m'] == 'ADBE Mask Parade'):   # feather/expansion were set in the full-size clip's pixels
+            for mk in mp.get('c', []):
+                for q in mk['c']:
+                    if q['m'] in ('ADBE Mask Feather', 'ADBE Mask Offset'): q['v'] = [v / fz for v in q['v']] if isinstance(q['v'], list) else q['v'] / fz
+        _tr(L, 'ADBE Opacity')['v'] = 100   # was 61: the lines read clearly at the frame edges, like the reel
+    for cn, li in ON.get(n, []):
+        for c in pd['comps']:
+            for l in c['layers']:
+                if c['name'] == cn and l['i'] == li: l['enabled'] = True
     for cn, li in OFF.get(n, []):
         for c in pd['comps']:
             for l in c['layers']:
