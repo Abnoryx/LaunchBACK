@@ -1,9 +1,9 @@
 {
  "run": "barber_chair",
  "kind": "gen",
- "step": "Post",
- "wait": "v3 final sent; waiting on user's yes to schedule Wed 23 Dec 12:30 pm ET",
- "updated": "2026-12-20T06:07",
+ "step": "done",
+ "wait": "scheduled Wed 23 Dec 12:30 pm ET (Metricool 476906459)",
+ "updated": "2026-12-20T11:52",
  "history": [
   [
    "Voice",
@@ -36,6 +36,10 @@
   [
    "Post",
    "2026-12-20T06:07"
+  ],
+  [
+   "done",
+   "2026-12-20T11:52"
   ]
  ]
 }
