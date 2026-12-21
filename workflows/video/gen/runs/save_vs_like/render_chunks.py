@@ -1,7 +1,8 @@
 """Resumable local CPU render: every scene of work/manifest.json in <= 2 s chunks (heavy WebGL scenes run out of memory in parallel),
 N at a time; a chunk already on disk is skipped; each scene's chunks are then joined into <out>/NN.mp4.
 usage (from workflows/video): python3 gen/runs/save_vs_like/render_chunks.py <out dir> [jobs=2] [labels,...]
-Resume after a cut: run the same command again (detached: setsid nohup ... &)."""
+Resume after a cut: run the same command again (detached: setsid nohup ... &).
+EXTRA_ADD="--preview 1080" (env) appends options to each scene's extra, e.g. plain 1080p without 2x supersampling (user OK for s08, 21 Dec)."""
 import json, os, subprocess, sys, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 man = json.load(open(os.path.join(HERE, 'work', 'manifest.json'))); out = os.path.abspath(sys.argv[1]); ch = os.path.join(out, 'chunks'); os.makedirs(ch, exist_ok=True)
@@ -22,7 +23,7 @@ def run(job):
     e, a, b, lab = job; o = os.path.join(ch, lab + '.mp4')
     if ok(o, nf(a, b)): return
     foot = ','.join([os.path.join(VID, 'library/assets')] + [man['footage'][f] for f in e['footage']])
-    cmd = ['node', 'engine/render.mjs', '--project', e['project'], '--footage', foot, '--comp', e['comp'], '--from', f'{a:.4f}', '--to', f'{b:.4f}', '--fps', '30', *e['extra'].split(), '--out', o]
+    cmd = ['node', 'engine/render.mjs', '--project', e['project'], '--footage', foot, '--comp', e['comp'], '--from', f'{a:.4f}', '--to', f'{b:.4f}', '--fps', '30', *e['extra'].split(), *os.environ.get('EXTRA_ADD', '').split(), '--out', o]
     r = subprocess.run(cmd, cwd=VID, capture_output=True, text=True)
     print(lab, 'ok' if r.returncode == 0 and ok(o, nf(a, b)) else 'FAILED ' + r.stderr[-300:], flush=True)
 with cf.ThreadPoolExecutor(jobs) as ex: list(ex.map(run, todo))
