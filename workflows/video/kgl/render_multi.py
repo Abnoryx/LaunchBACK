@@ -1,5 +1,5 @@
 """Render many (project, comp, window) entries in ONE Kaggle job; each comes back as <out dir>/<label>.mp4.
-usage: python3 -m kgl.render_multi <manifest.json> <out dir>
+usage: python3 -m kgl.render_multi <manifest.json> <out dir>   (KGL_NOGPU=1: CPU kernel, no GPU queue)
 manifest: {"footage": {"gen": "/abs/dir", ...}, "entries": [{"project": "/abs/p.json", "comp": "Comp 1", "from": 0, "to": 1.5, "label": "s08",
            "footage": ["gen"] | [], "extra": "--samples 1 --preview 540"}, ...], "fps": 30}
 Projects and footage folders are uploaded privately (bought-scene files never go to git)."""
@@ -21,7 +21,7 @@ for i, e in enumerate(man['entries']):
     entries.append(dict(project=rel, comp=e['comp'], **{'from': e['from'], 'to': e['to']}, label=e['label'], footage=foot, extra=extra.split()))
 json.dump(dict(comps=entries, fps=man.get('fps', 30)), open(os.path.join(tmp, 'render.json'), 'w'))
 res = os.path.join(tmp, 'res')
-subprocess.run([sys.executable, '-m', 'kgl.run', os.path.join(HERE, 'jobs', 'render.py'), res, v, os.path.join(tmp, 'render.json'), '--name', os.environ.get('KGL_NAME', 'render-job')], cwd=VID)   # KGL_NAME=render-<run>: own slug per run (parallel chats)
+subprocess.run([sys.executable, '-m', 'kgl.run', os.path.join(HERE, 'jobs', 'render.py'), res, v, os.path.join(tmp, 'render.json'), '--name', os.environ.get('KGL_NAME', 'render-job')] + (['--no-gpu'] if os.environ.get('KGL_NOGPU') else []), cwd=VID)   # KGL_NAME=render-<run>: own slug per run (parallel chats)
 print(open(os.path.join(res, 'kaggle.log')).read()[-3000:] if os.path.exists(os.path.join(res, 'kaggle.log')) else '')
 for f in os.listdir(res) if os.path.isdir(res) else []:
     if f.endswith('.mp4'): shutil.move(os.path.join(res, f), os.path.join(outdir, f)); print('->', os.path.join(outdir, f))

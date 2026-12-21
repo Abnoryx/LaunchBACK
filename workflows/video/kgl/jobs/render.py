@@ -11,7 +11,7 @@ sh('which gs || apt-get install -y -qq ghostscript imagemagick')   # .ai footage
 os.makedirs('/home/user/tpl', exist_ok=True)
 if os.path.isdir('video/tplfonts') and not os.path.exists('/home/user/tpl/fonts'): os.symlink(os.path.abspath('video/tplfonts'), '/home/user/tpl/fonts')
 os.chdir('video'); r = sh(f'{NPM} ci --silent && {NPM} i --no-save --silent playwright@1.63.0 && {NPX} playwright install --with-deps chromium')   # playwright is global locally, not in package.json; print('setup', r.returncode, r.stderr[-300:])
-os.environ['RENDER_GPU'] = '1'
+if GPU: os.environ['RENDER_GPU'] = '1'   # CPU kernels (KGL_NOGPU=1, --no-gpu) render with SwiftShader
 lst = []
 # entries: [comp, dur] (whole comp) or [comp, from, to, label] (one scene); each scene is kept as its own file in OUT
 for e in cfg['comps']:
