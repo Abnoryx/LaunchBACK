@@ -1,6 +1,7 @@
 // Keyframe + expression evaluation with After Effects semantics.
 // Property node shape (from the .aep dump): {n, m, v?, k?: [{t, v, in, out, ie, oe, in_st?, out_st?}], x?}
 // Interpolation codes: 6612 LINEAR, 6613 BEZIER, 6614 HOLD.
+import { compileExpr } from './expr.js';
 
 export const HOLD = 6614;
 
@@ -167,7 +168,7 @@ export function wiggle(value, t, freq, amp, seed = 1) {
   const f = (d) => {
     let s = 0, a = 1, fr = 1, norm = 0;
     for (let o = 0; o < 3; o++) { s += a * noise1(t * freq * fr, seed * 7 + d * 13 + o * 31); norm += a; a *= 0.5; fr *= 2; }
-    return (s / norm) * amp;
+    return (s / norm) * (isArr(amp) ? amp[d] ?? 0 : amp);
   };
   return isArr(value) ? value.map((v, d) => v + f(d)) : value + f(0);
 }
@@ -218,6 +219,8 @@ export function classifyExpression(x) {
   if (/effect\("Roundabout 3D"\)/.test(s)) return { kind: 'roundabout', what: /radialPos/.test(s) ? 'pos' : /radialAngle/.test(s) ? 'rotZ' : 'rotXY', tilt: /tiltX/.test(s) && !/radialPos/.test(s) ? 'tiltX' : 'tiltY' };
   if (/^loopOut\(\s*"pingpong"\s*\)/.test(s)) return { kind: 'loopPingpong' };
   if (/^loopOut\(\s*"continue"\s*\)/.test(s)) return { kind: 'loopContinue' };
+  const run = compileExpr(x);
+  if (run) return { kind: 'script', run };
   return { kind: 'unknown', src: s.slice(0, 80) };
 }
 
@@ -225,8 +228,28 @@ const exprCache = new WeakMap();
 export function exprOf(prop) {
   if (!prop.x || prop.x_off) return null;
   let e = exprCache.get(prop);
-  if (e === undefined) { e = classifyExpression(prop.x); exprCache.set(prop, e); }
+  if (e === undefined) { e = classifyExpression(prop.x); if (e?.kind === 'script' && !prop.xs) e = { kind: 'unknown' }; exprCache.set(prop, e); }
   return e;
+}
+
+// Names an interpreted expression can use (expr.js GLOBALS). posterizeTime holds the time for everything evaluated after it.
+function scriptEnv(prop, t0, ctx) {
+  let t = t0, rs = (ctx.index || 1) * 17.13, n = 0;
+  const rnd = () => { const v = Math.sin((rs + ++n * 7.77) * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  const eff = (get) => (name) => (i) => { if (i !== 1) throw new Error('effect parameter'); return get(name); };
+  const key = (i) => prop.k[i - 1].v;
+  return {
+    get time() { return t; }, get value() { return keyValue(prop, t); },
+    index: ctx.index || 1, inPoint: ctx.inPoint ?? 0, outPoint: ctx.outPoint ?? 0, startTime: ctx.startTime ?? 0, Math, true: true, false: false,
+    posterizeTime: (f) => { t = Math.floor(t * f + 1e-6) / f; return t; },
+    wiggle: (f, a) => wiggle(keyValue(prop, t), t, f, a, ctx.seed || 1),
+    seedRandom: (s, timeless) => { rs = timeless ? s : s + t; n = 0; },
+    random: (a = 1, b) => (b === undefined ? rnd() * a : a + rnd() * (b - a)),
+    linear: (v, a, b, c, d) => (d === undefined ? add(a, mul(sub(b, a), Math.min(1, Math.max(0, v)))) : add(c, mul(sub(d, c), Math.min(1, Math.max(0, (v - a) / ((b - a) || 1)))))),
+    clamp: (v, a, b) => Math.min(b, Math.max(a, v)), degreesToRadians: (d) => (d * Math.PI) / 180, radiansToDegrees: (r) => (r * 180) / Math.PI,
+    timeRemap: { key }, effect: eff((n1) => ctx.effectValue(n1)),
+    thisComp: { width: ctx.compW, height: ctx.compH, frameDuration: ctx.frameDuration, layer: (l) => ({ effect: eff((n1) => ctx.ctrl(null, l, n1)) }) },
+  };
 }
 
 // Evaluate a property at time t including its expression. ctx gives layer/comp lookups.
@@ -236,6 +259,14 @@ export function evalProp(prop, t, ctx = {}) {
   const e = exprOf(prop);
   if (!e) return base;
   switch (e.kind) {
+    case 'script': {
+      try {
+        const r = e.run(scriptEnv(prop, t, ctx));
+        const ok = (v) => (Array.isArray(v) ? v.length > 0 && v.every(Number.isFinite) : Number.isFinite(v));
+        if (!ok(r)) return base;
+        return isArr(base) && isArr(r) ? base.map((v, i) => r[i] ?? (prop.m === 'ADBE Scale' ? v : 0)) : isArr(base) === isArr(r) || base == null ? r : base;
+      } catch { return base; }
+    }
     case 'inertia': {
       const K = prop.k || [];
       let n = -1;

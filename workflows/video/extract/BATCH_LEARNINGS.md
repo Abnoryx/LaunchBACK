@@ -96,3 +96,9 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
 - Fitted MB Looks LUTs are wrong where the engine's own colours are wrong (purple icons -> dull). The .aep embeds the real LUT (MBL2 `lutr`); decode it first, fit only what is left. Backlog: do this in aep_dump.
 - Deep Glow output bug found (averages glow, all sets) — not fixed, user wants approved sets unchanged for now.
 - Result: mean SSIM 0.896 at 1080p; 11/12 over the bar.
+
+### 2026-12-22 — joker (Why Joker Is Better Than Batman)
+- Splitter over-split (16 shots for 8 scenes): every new prop with a picture started a shot. FIX shipped in `aep_shots.py`: a boundary counts only if at least half of what was on screen ends there (sets with fewer than 4 layers on screen are unchanged).
+- The supplied mp4 was EarnEdits' "Comment JOKER" breakdown, not the clean reel: the animation is a 360x640 panel at x 296, y 180 of 720x1280, 16 fps, with a static caption over its bottom ~23 %. Cropped, resampled to 15 fps and compared above the caption only.
+- Finding sets: the Drive connector search only lists folders the account owns; shared ones are missed. List with `https://drive.google.com/embeddedfolderview?id=<folder>#list`.
+- One still per scene next to the reel (about 35 s for 8 frames) found every big error before the first full proxy pass. Do this first.

@@ -66,6 +66,7 @@ def prop(p):
         if p.match_name == 'ADBE Easy Levels2':
             lv = levels_arb(p)
             if lv: d['levels'] = lv
+        if p.match_name in ('Keylight 906', 'ADBE Box Blur2'): d['fx2'] = 1   # use the corrected version (joker, 12-22); older dumps keep their approved look
         if get(p, 'is_mask'):
             mm = get(p, 'mask_mode'); d['mode'] = val(mm) if mm is not None else None
             if get(p, 'inverted'): d['inv'] = True
@@ -79,7 +80,7 @@ def prop(p):
                        **({'in_st': val(k.in_spatial_tangent), 'out_st': val(k.out_spatial_tangent)} if get(p, 'is_spatial') and k.in_spatial_tangent is not None else {})}
                       for k in keys]
         x = get(p, 'expression')
-        if x and get(p, 'expression_enabled', True): d['x'] = x
+        if x and get(p, 'expression_enabled', True): d['x'] = x; d['xs'] = 1   # xs: may use the interpreter (engine/expr.js); older dumps lack it and keep their approved look
     if get(p, 'enabled', True) is False: d['off'] = True
     return {k: v for k, v in d.items() if v is not None or k == 'v'}
 
@@ -91,6 +92,7 @@ def text(l):
          ('stroke_color', 'stroke_color'), ('stroke_width', 'stroke_width'), ('tracking', 'tracking'), ('leading', 'leading'),
          ('justification', 'justification'), ('all_caps', 'all_caps'), ('apply_fill', 'apply_fill'), ('apply_stroke', 'apply_stroke'),
          ('horizontal_scale', 'horizontal_scale'), ('vertical_scale', 'vertical_scale'), ('baseline_shift', 'baseline_shift'), ('box_text', 'box_text')]}
+    if t['apply_fill'] is False: t['fx2'] = 1   # stroke-only text is drawn hollow (older dumps filled it)
     if t['box_text']: t['box_text_size'] = val(get(td, 'box_text_size')); t['box_text_pos'] = val(get(td, 'box_text_pos'))
     nodes = _tr._cached_line_nodes(td); data = _tr._line_data_from_nodes(nodes) if nodes else None
     locs = val(get(td, 'baseline_locs')) or []; n = len(td.text)

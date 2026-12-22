@@ -1,0 +1,1297 @@
+{
+ "source": {
+  "w": 720,
+  "h": 1280,
+  "fps": 15.0,
+  "frames": 430,
+  "dur": 28.767007,
+  "vfr": false,
+  "color_space": "bt709",
+  "audio": true,
+  "analysis_w": 216,
+  "analysis_h": 384,
+  "decoded": 430,
+  "scale_to_1080": 5.0
+ },
+ "cuts": [
+  2,
+  27,
+  60,
+  112,
+  147,
+  170,
+  219,
+  262,
+  275,
+  290,
+  323,
+  354,
+  402
+ ],
+ "shots": [
+  {
+   "shot": 0,
+   "start": 0,
+   "end": 1,
+   "frames": 2,
+   "seconds": 0.13,
+   "transition_in": [
+    "start"
+   ],
+   "camera": {},
+   "camera_confidence": 0.99,
+   "words": [],
+   "luma": 162.0
+  },
+  {
+   "shot": 1,
+   "start": 2,
+   "end": 26,
+   "frames": 25,
+   "seconds": 1.67,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 2,
+      "value": 0.0,
+      "ease": "linear"
+     },
+     {
+      "frame": 3,
+      "value": 81.38,
+      "ease": "linear"
+     },
+     {
+      "frame": 4,
+      "value": 143.93,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 6,
+      "value": 194.83,
+      "ease": "push"
+     },
+     {
+      "frame": 26,
+      "value": 182.8,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 2,
+      "value": 0.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 5,
+      "value": -1.69,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 7,
+      "value": -21.88,
+      "ease": "snap"
+     },
+     {
+      "frame": 11,
+      "value": -40.96,
+      "ease": "linear"
+     },
+     {
+      "frame": 24,
+      "value": -48.54,
+      "ease": "hold"
+     },
+     {
+      "frame": 26,
+      "value": -48.04,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 2,
+      "value": 100.0,
+      "ease": "linear"
+     },
+     {
+      "frame": 3,
+      "value": 104.65,
+      "ease": "linear"
+     },
+     {
+      "frame": 5,
+      "value": 111.18,
+      "ease": "hold"
+     },
+     {
+      "frame": 14,
+      "value": 111.54,
+      "ease": "cubic_inout"
+     },
+     {
+      "frame": 26,
+      "value": 112.54,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.46,
+   "words": [],
+   "luma": 178.3
+  },
+  {
+   "shot": 2,
+   "start": 27,
+   "end": 59,
+   "frames": 33,
+   "seconds": 2.2,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 27,
+      "value": 0.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 29,
+      "value": 0.2,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 31,
+      "value": 8.66,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 34,
+      "value": 5.71,
+      "ease": "linear"
+     },
+     {
+      "frame": 59,
+      "value": 8.64,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 27,
+      "value": 0.0,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 34,
+      "value": -3.24,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 47,
+      "value": -9.13,
+      "ease": "hold"
+     },
+     {
+      "frame": 52,
+      "value": -7.3,
+      "ease": "linear"
+     },
+     {
+      "frame": 55,
+      "value": -12.07,
+      "ease": "hold"
+     },
+     {
+      "frame": 58,
+      "value": -10.82,
+      "ease": "linear"
+     },
+     {
+      "frame": 59,
+      "value": -12.9,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 27,
+      "value": 100.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 29,
+      "value": 100.11,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 31,
+      "value": 111.03,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 36,
+      "value": 122.37,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 48,
+      "value": 125.1,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 59,
+      "value": 131.04,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.8,
+   "words": [],
+   "luma": 112.1
+  },
+  {
+   "shot": 3,
+   "start": 60,
+   "end": 111,
+   "frames": 52,
+   "seconds": 3.47,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 60,
+      "value": 0.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 74,
+      "value": 31.63,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 78,
+      "value": 90.92,
+      "ease": "dolly"
+     },
+     {
+      "frame": 81,
+      "value": 200.01,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 83,
+      "value": 270.05,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 91,
+      "value": 83.1,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 101,
+      "value": -271.69,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 111,
+      "value": -349.01,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 60,
+      "value": 0.0,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 63,
+      "value": 146.26,
+      "ease": "back_out"
+     },
+     {
+      "frame": 67,
+      "value": 240.04,
+      "ease": "dolly"
+     },
+     {
+      "frame": 81,
+      "value": 352.09,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 85,
+      "value": -180.62,
+      "ease": "out"
+     },
+     {
+      "frame": 92,
+      "value": -348.83,
+      "ease": "out"
+     },
+     {
+      "frame": 106,
+      "value": 416.32,
+      "ease": "hold"
+     },
+     {
+      "frame": 111,
+      "value": 428.18,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 60,
+      "value": 100.0,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 65,
+      "value": 131.99,
+      "ease": "linear"
+     },
+     {
+      "frame": 72,
+      "value": 151.85,
+      "ease": "expo_inout"
+     },
+     {
+      "frame": 77,
+      "value": 163.33,
+      "ease": "hold"
+     },
+     {
+      "frame": 83,
+      "value": 168.38,
+      "ease": "hold"
+     },
+     {
+      "frame": 88,
+      "value": 163.24,
+      "ease": "standard"
+     },
+     {
+      "frame": 102,
+      "value": 179.65,
+      "ease": "dolly"
+     },
+     {
+      "frame": 106,
+      "value": 171.78,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 111,
+      "value": 123.24,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.53,
+   "words": [],
+   "luma": 80.7
+  },
+  {
+   "shot": 4,
+   "start": 112,
+   "end": 146,
+   "frames": 35,
+   "seconds": 2.33,
+   "transition_in": [
+    "zoom_punch"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 112,
+      "value": 0.0,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 115,
+      "value": 2.45,
+      "ease": "dolly"
+     },
+     {
+      "frame": 118,
+      "value": 3.86,
+      "ease": "hold"
+     },
+     {
+      "frame": 135,
+      "value": 3.45,
+      "ease": "hold"
+     },
+     {
+      "frame": 139,
+      "value": 2.79,
+      "ease": "dolly"
+     },
+     {
+      "frame": 146,
+      "value": 10.67,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 112,
+      "value": 0.0,
+      "ease": "dolly"
+     },
+     {
+      "frame": 117,
+      "value": -3.65,
+      "ease": "expo_inout"
+     },
+     {
+      "frame": 122,
+      "value": -5.95,
+      "ease": "out"
+     },
+     {
+      "frame": 136,
+      "value": -8.28,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 142,
+      "value": -12.22,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 146,
+      "value": -19.05,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 112,
+      "value": 100.0,
+      "ease": "snap"
+     },
+     {
+      "frame": 115,
+      "value": 76.25,
+      "ease": "linear"
+     },
+     {
+      "frame": 125,
+      "value": 65.69,
+      "ease": "cubic_inout"
+     },
+     {
+      "frame": 130,
+      "value": 50.15,
+      "ease": "linear"
+     },
+     {
+      "frame": 142,
+      "value": 43.8,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 146,
+      "value": 40.58,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.65,
+   "words": [],
+   "luma": 97.0
+  },
+  {
+   "shot": 5,
+   "start": 147,
+   "end": 169,
+   "frames": 23,
+   "seconds": 1.53,
+   "transition_in": [
+    "zoom_punch"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 147,
+      "value": 0.0,
+      "ease": "dolly"
+     },
+     {
+      "frame": 151,
+      "value": 18.8,
+      "ease": "linear"
+     },
+     {
+      "frame": 154,
+      "value": 26.4,
+      "ease": "linear"
+     },
+     {
+      "frame": 160,
+      "value": 33.95,
+      "ease": "hold"
+     },
+     {
+      "frame": 169,
+      "value": 33.62,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 147,
+      "value": 0.0,
+      "ease": "dolly"
+     },
+     {
+      "frame": 151,
+      "value": -24.6,
+      "ease": "quart_out"
+     },
+     {
+      "frame": 169,
+      "value": -45.46,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 147,
+      "value": 100.0,
+      "ease": "dolly"
+     },
+     {
+      "frame": 151,
+      "value": 73.41,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 160,
+      "value": 58.21,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 165,
+      "value": 54.35,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 169,
+      "value": 46.63,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.8,
+   "words": [],
+   "luma": 121.8
+  },
+  {
+   "shot": 6,
+   "start": 170,
+   "end": 218,
+   "frames": 49,
+   "seconds": 3.27,
+   "transition_in": [
+    "zoom_punch"
+   ],
+   "camera": {
+    "y": [
+     {
+      "frame": 170,
+      "value": 0.0,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 173,
+      "value": 13.67,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 184,
+      "value": 28.08,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 188,
+      "value": 22.1,
+      "ease": "quart_out"
+     },
+     {
+      "frame": 192,
+      "value": 10.64,
+      "ease": "dolly"
+     },
+     {
+      "frame": 196,
+      "value": 3.21,
+      "ease": "linear"
+     },
+     {
+      "frame": 204,
+      "value": -8.59,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 218,
+      "value": -0.09,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 170,
+      "value": 100.0,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 184,
+      "value": 96.17,
+      "ease": "hold"
+     },
+     {
+      "frame": 187,
+      "value": 96.99,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 191,
+      "value": 105.12,
+      "ease": "push"
+     },
+     {
+      "frame": 218,
+      "value": 108.04,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.7,
+   "words": [],
+   "luma": 77.6
+  },
+  {
+   "shot": 7,
+   "start": 219,
+   "end": 261,
+   "frames": 43,
+   "seconds": 2.87,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "y": [
+     {
+      "frame": 219,
+      "value": 0.0,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 238,
+      "value": -3.05,
+      "ease": "linear"
+     },
+     {
+      "frame": 240,
+      "value": -8.59,
+      "ease": "quad_inout"
+     },
+     {
+      "frame": 250,
+      "value": -13.6,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 256,
+      "value": -10.46,
+      "ease": "linear"
+     },
+     {
+      "frame": 257,
+      "value": -45.74,
+      "ease": "linear"
+     },
+     {
+      "frame": 258,
+      "value": -120.98,
+      "ease": "linear"
+     },
+     {
+      "frame": 259,
+      "value": -105.11,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 261,
+      "value": -77.45,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 219,
+      "value": 100.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 223,
+      "value": 100.06,
+      "ease": "linear"
+     },
+     {
+      "frame": 224,
+      "value": 102.58,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 226,
+      "value": 106.66,
+      "ease": "linear"
+     },
+     {
+      "frame": 232,
+      "value": 116.15,
+      "ease": "linear"
+     },
+     {
+      "frame": 235,
+      "value": 129.28,
+      "ease": "dolly"
+     },
+     {
+      "frame": 238,
+      "value": 133.72,
+      "ease": "quart_out"
+     },
+     {
+      "frame": 254,
+      "value": 136.54,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 259,
+      "value": 142.54,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 261,
+      "value": 148.61,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.62,
+   "words": [],
+   "luma": 95.7
+  },
+  {
+   "shot": 8,
+   "start": 262,
+   "end": 274,
+   "frames": 13,
+   "seconds": 0.87,
+   "transition_in": [
+    "whip"
+   ],
+   "camera": {
+    "y": [
+     {
+      "frame": 262,
+      "value": 0.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 267,
+      "value": -0.34,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 270,
+      "value": -9.87,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 274,
+      "value": -22.89,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 262,
+      "value": 100.0,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 274,
+      "value": 102.8,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.89,
+   "words": [],
+   "luma": 53.4
+  },
+  {
+   "shot": 9,
+   "start": 275,
+   "end": 289,
+   "frames": 15,
+   "seconds": 1.0,
+   "transition_in": [
+    "zoom_punch"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 275,
+      "value": 0.0,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 277,
+      "value": -38.42,
+      "ease": "snap"
+     },
+     {
+      "frame": 281,
+      "value": -54.52,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 289,
+      "value": -58.53,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 275,
+      "value": 0.0,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 286,
+      "value": -12.38,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 289,
+      "value": -52.73,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 275,
+      "value": 100.0,
+      "ease": "quart_out"
+     },
+     {
+      "frame": 282,
+      "value": 122.04,
+      "ease": "hold"
+     },
+     {
+      "frame": 286,
+      "value": 125.07,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 289,
+      "value": 143.26,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.74,
+   "words": [],
+   "luma": 41.3
+  },
+  {
+   "shot": 10,
+   "start": 290,
+   "end": 322,
+   "frames": 33,
+   "seconds": 2.2,
+   "transition_in": [
+    "zoom_punch"
+   ],
+   "camera": {
+    "y": [
+     {
+      "frame": 290,
+      "value": 0.0,
+      "ease": "ae_easy"
+     },
+     {
+      "frame": 298,
+      "value": -4.64,
+      "ease": "out"
+     },
+     {
+      "frame": 301,
+      "value": -7.95,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 312,
+      "value": -19.01,
+      "ease": "hold"
+     },
+     {
+      "frame": 322,
+      "value": -20.56,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 290,
+      "value": 100.0,
+      "ease": "linear"
+     },
+     {
+      "frame": 291,
+      "value": 105.61,
+      "ease": "linear"
+     },
+     {
+      "frame": 292,
+      "value": 108.5,
+      "ease": "cubic_out"
+     },
+     {
+      "frame": 296,
+      "value": 114.98,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 298,
+      "value": 117.06,
+      "ease": "cubic_out"
+     },
+     {
+      "frame": 313,
+      "value": 121.67,
+      "ease": "hold"
+     },
+     {
+      "frame": 322,
+      "value": 121.59,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.8,
+   "words": [],
+   "luma": 68.1
+  },
+  {
+   "shot": 11,
+   "start": 323,
+   "end": 353,
+   "frames": 31,
+   "seconds": 2.07,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "y": [
+     {
+      "frame": 323,
+      "value": 0.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 328,
+      "value": -0.72,
+      "ease": "linear"
+     },
+     {
+      "frame": 341,
+      "value": -7.45,
+      "ease": "hold"
+     },
+     {
+      "frame": 344,
+      "value": -6.44,
+      "ease": "snap"
+     },
+     {
+      "frame": 351,
+      "value": -9.16,
+      "ease": "hold"
+     },
+     {
+      "frame": 353,
+      "value": -10.57,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 323,
+      "value": 100.0,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 326,
+      "value": 104.12,
+      "ease": "linear"
+     },
+     {
+      "frame": 327,
+      "value": 106.96,
+      "ease": "dolly"
+     },
+     {
+      "frame": 331,
+      "value": 110.5,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 342,
+      "value": 114.06,
+      "ease": "linear"
+     },
+     {
+      "frame": 353,
+      "value": 115.59,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.91,
+   "words": [],
+   "luma": 60.2
+  },
+  {
+   "shot": 12,
+   "start": 354,
+   "end": 401,
+   "frames": 48,
+   "seconds": 3.2,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 354,
+      "value": 0.0,
+      "ease": "hold"
+     },
+     {
+      "frame": 357,
+      "value": -0.16,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 360,
+      "value": -7.34,
+      "ease": "hold"
+     },
+     {
+      "frame": 362,
+      "value": -7.91,
+      "ease": "dolly"
+     },
+     {
+      "frame": 372,
+      "value": -10.54,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 375,
+      "value": -9.41,
+      "ease": "hold"
+     },
+     {
+      "frame": 378,
+      "value": -10.01,
+      "ease": "hold"
+     },
+     {
+      "frame": 391,
+      "value": -9.04,
+      "ease": "hold"
+     },
+     {
+      "frame": 401,
+      "value": -8.23,
+      "ease": null
+     }
+    ],
+    "y": [
+     {
+      "frame": 354,
+      "value": 0.0,
+      "ease": "quad_in"
+     },
+     {
+      "frame": 366,
+      "value": 8.88,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 376,
+      "value": 12.7,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 382,
+      "value": 3.97,
+      "ease": "linear"
+     },
+     {
+      "frame": 384,
+      "value": -20.47,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 386,
+      "value": -49.73,
+      "ease": "linear"
+     },
+     {
+      "frame": 387,
+      "value": -93.23,
+      "ease": "dolly"
+     },
+     {
+      "frame": 391,
+      "value": -109.96,
+      "ease": "cubic_out"
+     },
+     {
+      "frame": 401,
+      "value": -118.71,
+      "ease": null
+     }
+    ],
+    "zoom": [
+     {
+      "frame": 354,
+      "value": 100.0,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 356,
+      "value": 104.18,
+      "ease": "pop"
+     },
+     {
+      "frame": 359,
+      "value": 107.33,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 367,
+      "value": 104.49,
+      "ease": "linear"
+     },
+     {
+      "frame": 370,
+      "value": 88.25,
+      "ease": "dolly"
+     },
+     {
+      "frame": 373,
+      "value": 84.79,
+      "ease": "push"
+     },
+     {
+      "frame": 379,
+      "value": 83.39,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 385,
+      "value": 88.71,
+      "ease": "dolly"
+     },
+     {
+      "frame": 388,
+      "value": 92.68,
+      "ease": "quad_out"
+     },
+     {
+      "frame": 393,
+      "value": 94.88,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 399,
+      "value": 102.14,
+      "ease": "expo_out"
+     },
+     {
+      "frame": 401,
+      "value": 109.43,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.84,
+   "words": [],
+   "luma": 142.8
+  },
+  {
+   "shot": 13,
+   "start": 402,
+   "end": 429,
+   "frames": 28,
+   "seconds": 1.87,
+   "transition_in": [
+    "hard_cut"
+   ],
+   "camera": {
+    "x": [
+     {
+      "frame": 402,
+      "value": 0.0,
+      "ease": "cubic_in"
+     },
+     {
+      "frame": 412,
+      "value": -2.92,
+      "ease": "push"
+     },
+     {
+      "frame": 417,
+      "value": -13.03,
+      "ease": "quad_inout"
+     },
+     {
+      "frame": 429,
+      "value": -20.67,
+      "ease": null
+     }
+    ]
+   },
+   "camera_confidence": 0.94,
+   "words": [],
+   "luma": 160.5
+  }
+ ],
+ "archetype": null,
+ "timing_s": {
+  "ingest": 5.2,
+  "measure": 5.6,
+  "text": 0.0
+ }
+}

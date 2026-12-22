@@ -1,5 +1,5 @@
 // Text layers: font mapping, layout, and AE range/expression selectors, drawn per character on a 2D canvas.
-import { evalProp, exprOf, textBounceAmount } from './anim.js';
+import { evalProp, exprOf, textBounceAmount, wiggle } from './anim.js';
 
 // Licensed-free substitutes for the fonts used in the reference projects.
 const FONT_MAP = [
@@ -54,6 +54,9 @@ const FONT_MAP = [
   // Tusker Grotesk (not owned): first digit = width; 1xxx-3xxx are very narrow -> League Gothic, wider cuts -> Anton
   [/^TuskerGrotesk-[1-3]\d{3}/, () => ({ family: 'League Gothic', weight: 400 })],
   [/^TuskerGrotesk-/, () => ({ family: 'Anton', weight: 400 })],
+  // joker set, neither owned: Newscrash (all-caps heavy sans) and Goudy Stout (all-caps fat slab)
+  [/^Newscrash/, () => ({ family: 'Montserrat', weight: 900, caps: true })],
+  [/^GoudyStout/, () => ({ family: 'Holtwood One SC', weight: 400, caps: true })],
   [/^Montserrat-(\w+)/, (m) => ({ family: 'Montserrat', weight: W[m[1]] ?? 800 })],
   [/^BarlowCondensed-/, () => ({ family: 'Barlow Condensed', weight: 900 })],
   [/^SpaceGrotesk-/, () => ({ family: 'Space Grotesk', weight: 500 })],
@@ -197,7 +200,7 @@ export function textAnimation(layer, tComp, ctx) {
     const sels = find(an, 'ADBE Text Selectors');
     // Combined per-char amount across selectors.
     let amt = chars.map(() => 1);
-    let first = true;
+    let first = true, wig = null;
     for (const sel of sels?.c || []) {
       let a;
       if (sel.m === 'ADBE Text Selector') {
@@ -217,7 +220,13 @@ export function textAnimation(layer, tComp, ctx) {
         if (e && e.kind === 'textBounce') a = chars.map((_, i) => textBounceAmount(e, unitOf(i), un, tLocal, ctx) / 100);
         else if (e && e.kind === 'lastChar') a = chars.map((_, i) => (i === chars.length - 1 ? 1 : 0));
         else a = chars.map(() => (ap ? (evalProp(ap, tComp) ?? 100) : 100) / 100);
-      } else continue; // wiggly selectors: ignored
+      } else if (sel.m === 'ADBE Text Wiggly Selector') {   // approx: smooth noise between Min and Max Amount, own value per character and axis; Mode treated as Intersect
+        const ev = (m, d) => { const q = find(sel, m); return q ? evalProp(q, tComp, ctx) ?? d : d; };
+        const T = tComp * ev('ADBE Text Temporal Freq', 2) + ev('ADBE Text Temporal Phase', 0) / 360, cor = ev('ADBE Text Character Correlation', 50) / 100;
+        const lo = ev('ADBE Text Wiggly Min Amount', -100) / 100, hi = ev('ADBE Text Wiggly Max Amount', 100) / 100, sd = ev('ADBE Text Wiggly Random Seed', 0) + 1;
+        wig = (i, d) => { const n = cor * wiggle(0, T, 1, 1.6, sd + d * 5) + (1 - cor) * wiggle(0, T, 1, 1.6, sd + d * 5 + (i + 1) * 11); return lo + (hi - lo) * Math.min(1, Math.max(0, 0.5 + n / 2)); };
+        continue;
+      } else continue;
       // AE default modes: Range Selector = Add, Expression Selector = Intersect
       const intersect = sel.m === 'ADBE Text Expressible Selector';
       amt = first ? a : amt.map((v, i) => (intersect ? v * a[i] : Math.min(1, v + a[i])));
@@ -230,11 +239,11 @@ export function textAnimation(layer, tComp, ctx) {
       if (p.syn && anyReal) continue; // filler default the creator never added
       const v = evalProp(p, tComp, ctx);
       chars.forEach((c, i) => {
-        const k = amt[i];
-        if (!k) return;
+        const k = amt[i] * (wig ? wig(i, 0) : 1);
+        if (!amt[i]) return;
         switch (p.m) {
           case 'ADBE Text Opacity': c.op *= 1 + (v / 100 - 1) * Math.min(1, Math.max(0, k)); break;
-          case 'ADBE Text Position 3D': c.dx += v[0] * k; c.dy += v[1] * k; c.dz += (v[2] || 0) * k; break;
+          case 'ADBE Text Position 3D': c.dx += v[0] * k; c.dy += v[1] * (wig ? amt[i] * wig(i, 1) : k); c.dz += (v[2] || 0) * k; break;
           case 'ADBE Text Scale 3D': c.sx *= 1 + (v[0] / 100 - 1) * k; c.sy *= 1 + (v[1] / 100 - 1) * k; break;
           case 'ADBE Text Rotation': c.rot += v * k; break;
           case 'ADBE Text Rotation X': c.rx = (c.rx || 0) + v * k; break;
@@ -249,7 +258,7 @@ export function textAnimation(layer, tComp, ctx) {
     }
   }
   return { text, font, size, fill, tracking, chars, justify: base.justification ?? 7413, leading: base.leading,
-    stroke: base.apply_stroke ? base.stroke_color : null, strokeWidth: base.stroke_width || 0,
+    stroke: base.apply_stroke ? base.stroke_color : null, strokeWidth: base.stroke_width || 0, hollow: !!base.fx2 && base.apply_stroke,
     box: base.box_text ? base.box_text_size : null, boxPos: base.box_text ? base.box_text_pos : null,
     // AE's own saved layout (line baselines + per-glyph advances) and style runs; valid while the text is unchanged
     lines: base.lines && text === base.text ? base.lines : null, runs: base.runs || null,
@@ -327,7 +336,7 @@ function drawTextAE(anim, ss) {
     if (c.rot) ctx.rotate((c.rot * Math.PI) / 180);
     ctx.scale(c.sx * hs, c.sy * (g.vs > 3 ? g.vs / 100 : g.vs));
     if (anim.stroke && anim.strokeWidth > 0) { ctx.lineJoin = 'round'; ctx.strokeStyle = css(anim.stroke); ctx.lineWidth = (anim.strokeWidth * ss) / hs; ctx.strokeText(g.ch, -nw / 2, 0); }
-    ctx.fillText(g.ch, -nw / 2, 0);
+    if (!anim.hollow) ctx.fillText(g.ch, -nw / 2, 0);
     ctx.restore();
   }
   return { canvas: cv, ox: ox / ss, oy: oy / ss, scale: ss };

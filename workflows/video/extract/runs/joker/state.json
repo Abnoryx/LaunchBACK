@@ -1,0 +1,17 @@
+{
+ "run": "joker",
+ "kind": "rescene",
+ "step": "Run",
+ "wait": "",
+ "updated": "2026-12-22T07:42",
+ "history": [
+  [
+   "Inputs",
+   "2026-12-22T07:41"
+  ],
+  [
+   "Run",
+   "2026-12-22T07:42"
+  ]
+ ]
+}

@@ -81,7 +81,7 @@ export class Engine {
     canvas.addEventListener?.('webglcontextlost', () => { window.__glLost = true; });
     this.g = new GL(canvas);
     this.g.keep = [...new Set(this.p.comps.map((c) => c.w + 'x' + c.h))].map((k) => k.split('x').map(Number));
-    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light', 'Luckiest Guy', 'Mea Culpa'])
+    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light', 'Luckiest Guy', 'Mea Culpa', 'Holtwood One SC'])
     { let n = 0; for (const w of [100, 300, 400, 500, 600, 700, 800, 900]) for (const st of ['', 'italic ']) n += (await document.fonts.load(`${st}${w} 40px "${f}"`).catch(() => [])).length;
       if (!n) this.warn('font did not load: ' + f); }
   }
@@ -103,6 +103,7 @@ export class Engine {
       frameDuration: 1 / comp.fps,
       index: (L.i ?? 0) + 1,
       seed: (L.i ?? 0) + 1,
+      inPoint: L.in_point, outPoint: L.out_point, startTime: L.start_time || 0, compW: comp.w, compH: comp.h,
       effectValue(name) {
         const fx = findM(L, 'ADBE Effect Parade');
         const e = fx?.c?.find((x) => x.n === name);
@@ -123,7 +124,7 @@ export class Engine {
           tiltX: v('Tilt X', 0), tiltY: v('Tilt Y', 0), orient: v('Orient to Center', 0), idx: Math.max(0, sib.indexOf(L.i)), n: sib.length };
       },
       ctrl(compName, layerName, effName) {
-        const c = self.compsByName.get(compName);
+        const c = compName == null ? comp : self.compsByName.get(compName);
         const l = c?.layers.find((x) => x.name === layerName);
         const fx = l && findM(l, 'ADBE Effect Parade');
         const e = fx?.c?.find((x) => x.n === effName);
@@ -541,6 +542,8 @@ export class Engine {
       if (/Gaussian Blur|Camera Lens Blur/.test(e.m)) pad = Math.max(pad, PM('0001', 0) * 1.5);
       else if (e.m === 'ADBE Box Blur2') pad = Math.max(pad, PM('0001', 0) * 2);
       else if (e.m === 'ADBE Drop Shadow') pad = Math.max(pad, PM('0004', 5) + PM('0005', 0) * 1.2);
+      else if (e.m === 'PESS3') pad = Math.max(pad, PM('0004', 200) * (1 + PM('0075', 20) / 50));
+      else if (e.m === 'CC RepeTile') big = Math.max(big, PM('0001', 0), PM('0002', 0), PM('0003', 0), PM('0004', 0));
       else if (e.m === 'PEDG' || e.m === 'PEDG2') pad = Math.max(pad, 160);
       else if (e.m === 'S_Rays') pad = Math.max(pad, PM('0051', 0) * 900);   // rays reach past the glyphs
       else if (e.m === 'BCC Cast Shadow') pad = Math.max(pad, 300);
@@ -608,7 +611,7 @@ export class Engine {
           break;
         }
         case 'ADBE Box Blur2': {
-          const r = PM('0001', 0) * sx * 0.6, dim = PM('0003', 1);
+          const r = PM('0001', 0) * sx * (e.fx2 ? Math.sqrt(PM('0002', 3) / 3) : 0.6), dim = PM('0003', 1);
           if (r > 0.3) swap(g.blur(cur, dim === 3 ? 0 : r, dim === 2 ? 0 : r));
           break;
         }
@@ -1122,7 +1125,7 @@ export class Engine {
         }
         case 'Keylight 906': { // approx: colour-difference matte against the screen colour + despill
           const sc = P('Screen Colour', [0, 1, 0, 1]), pi = sc.slice(0, 3).indexOf(Math.max(...sc.slice(0, 3)));
-          const o = g.target(cur.w, cur.h); g.run('keylight', o, { uSc: sc.slice(0, 3), uP: pi }, { uTex: cur }); swap(o); break;
+          const o = g.target(cur.w, cur.h); g.run('keylight', o, { uSc: sc.slice(0, 3), uP: pi, uAvg: e.fx2 ? 1 : 0 }, { uTex: cur }); swap(o); break;
         }
         case 'ADBE Corner Pin': { // perspective map of the layer rect onto the 4 points
           const [lw, lh] = this.sourceSize(L), L2 = (q) => [(q[0] - rect[0]) * sx, (q[1] - rect[1]) * sx];
@@ -1185,6 +1188,37 @@ export class Engine {
           const ch = new Uint8Array(256);
           for (let i = 0; i < 256; i++) { const x = Math.min(1, Math.max(0, (i - ib) / ((iw - ib) || 1))); ch[i] = Math.max(0, Math.min(255, Math.round(ob + (ow - ob) * Math.pow(x, 1 / ga)))); }
           const lut = g.lutTex([ch, ch, ch]); swap(g.color(cur, 4, {}, lut)); g.deleteTex(lut); break;
+        }
+        case 'PESS3': { // Shadow Studio 3, directional light (Light Type 1), approx; the other light types are not implemented
+          if (PM('0001', 1) !== 1) { this.warn('Shadow Studio 3 light type not implemented'); break; }
+          // the shadow is soft: sweep it on a copy of at most 900 px (the source stills are up to 17 MP), composite at full size
+          const q = Math.min(1, 900 / Math.max(cur.w, cur.h)), lo = g.target(Math.ceil(cur.w * q), Math.ceil(cur.h * q)); g.copy(cur, lo);
+          const len = PM('0004', 200) * sx * q, dir = PM('0002', 135) * D2R, soft = Math.max(0.3, (len * PM('0075', 20)) / 200), bl = g.blur(lo, soft, soft), sh = g.target(lo.w, lo.h), o = g.target(cur.w, cur.h);
+          g.run('ss3', sh, { uOff: [len * Math.sin(dir), -len * Math.cos(dir)], uK: PM('0086', 100) / 100, uE: PM('0087', 0) / 100 }, { uTex: lo, uB1: bl });
+          g.run('shadow', o, { uOff: [0, 0], uA: PM('0006', [0, 0, 0, 1]), uK: 1, uOnly: 0 }, { uTex: sh, uDst: cur });
+          for (const x of [lo, bl, sh]) g.release(x);
+          swap(o); break;
+        }
+        case 'CC Lens': {
+          const c = PM('0001', [rect[2] / 2, rect[3] / 2]), o = g.target(cur.w, cur.h);
+          g.run('cclens', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uR: (PM('0002', 50) / 100) * (rect[2] - rect[0]) / 2 * sx, uK: PM('0003', 100) / 100 }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'CC RepeTile': {
+          const o = g.target(cur.w, cur.h);
+          g.run('repetile', o, { uK: PM('0005', 1) - 1, uA: this._rect0 || rect, uB: rect, uC: [PM('0002', 0), PM('0004', 0), PM('0001', 0), PM('0003', 0)] }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'CC Twister': {
+          const k = PM('0002', 0), c = PM('0004', [rect[2] / 2, rect[3] / 2]); if (k <= 0) break;
+          const o = g.target(cur.w, cur.h);
+          g.run('twister', o, { uC: [(c[0] - rect[0]) * sx, (c[1] - rect[1]) * sx], uK: k > 1 ? k / 100 : k, uS: PM('0003', 1) ? 1 : 0 }, { uTex: cur });
+          swap(o); break;
+        }
+        case 'ADBE Solid Composite': {
+          const c = PM('0002', [0, 0, 0, 1]), k = PM('0003', 100) / 100, o = g.target(cur.w, cur.h);
+          g.clear(o, [c[0] * k, c[1] * k, c[2] * k, k]); g.run('copy', o, {}, { uTex: cur }, null, [g.gl.ONE, g.gl.ONE_MINUS_SRC_ALPHA]);
+          swap(o); break;
         }
         // generator that replaces the layer's pixels with particles: not implemented, but never show the source solid
         // (it drew a full blue slab over Hormozi scene 6); the particles themselves are missing

@@ -105,11 +105,13 @@ const SHADERS = {
     float ya = y + uS, yb = y - uS; vec4 c = vec4(0.0);
     if (ya < e) c = texture(uTex, (uC + x*uT + ya*uN)/uRes); else if (yb > e) c = texture(uTex, (uC + x*uT + yb*uN)/uRes);
     o = c; }`,
-  keylight: `${FS_HEAD} uniform vec3 uSc; uniform int uP; void main(){ vec4 c = texture(uTex, vUV); vec3 r = c.a > 0.0 ? c.rgb/c.a : vec3(0.0);
+  keylight: `${FS_HEAD} uniform vec3 uSc; uniform int uP; uniform float uAvg; void main(){ vec4 c = texture(uTex, vUV); vec3 r = c.a > 0.0 ? c.rgb/c.a : vec3(0.0);
     // screen matte = how far the dominant screen channel exceeds the other two, relative to the screen colour; despill clamps it
     float sp = uP==0 ? uSc.r : uP==1 ? uSc.g : uSc.b, so = uP==0 ? max(uSc.g,uSc.b) : uP==1 ? max(uSc.r,uSc.b) : max(uSc.r,uSc.g);
     float cp = uP==0 ? r.r : uP==1 ? r.g : r.b, co = uP==0 ? max(r.g,r.b) : uP==1 ? max(r.r,r.b) : max(r.r,r.g);
     float m = clamp(1.15*(cp - co)/max(sp - so, 1e-3), 0.0, 1.0), a = c.a*(1.0 - m);   // 1.15: the JPEG frame cache leaves ~5-10% residual matte on a pure screen (brands s01 fish box)
+    // uAvg 1 = Keylight at Screen Balance 50: despill to the mean of the other two channels, not the larger (yellow turns orange; measured on joker's sun, star, moon)
+    co = mix(co, (r.r+r.g+r.b-cp)*0.5, uAvg);
     if (uP==0) r.r = min(r.r, co); else if (uP==1) r.g = min(r.g, co); else r.b = min(r.b, co);
     o = vec4(r*a, a); }`,
   cornerpin: `${FS_HEAD} uniform mat3 uH; uniform vec2 uSz, uOff; void main(){ vec3 q = uH*vec3(vUV*uRes, 1.0); vec2 uv = q.xy/q.z;
@@ -247,6 +249,25 @@ const SHADERS = {
   tslice: `${FS_HEAD} uniform sampler2D uB; uniform vec2 uDir; uniform float uSoft; void main(){
     // one slice boundary through the centre, perpendicular to uDir: the start side shows the earlier frame
     float d = dot((vUV - 0.5) * uRes, uDir); o = mix(texture(uB, vUV), texture(uTex, vUV), smoothstep(-uSoft, uSoft, d)); }`,
+  // Shadow Studio 3 (directional): the silhouette swept along uOff (px), fading uK -> uE and softening along the way (alpha only, composited by `shadow`). uB1 = blurred alpha
+  ss3: `${FS_HEAD} uniform sampler2D uB1; uniform vec2 uOff; uniform float uK, uE; void main(){ float a = 0.0;
+    for (int i = 0; i <= 64; i++){ float s = float(i)/64.0; vec2 q = vUV - uOff*s/uRes;
+      a = max(a, mix(texture(uTex, q).a, texture(uB1, q).a, s)*mix(uK, uE, s)); }
+    o = vec4(a); }`,
+  // CC Lens: spherical lens, uR = lens radius px, uK = convergence -1..1 (approx: power curve on the radius, unit scale at the rim); empty outside
+  cclens: `${FS_HEAD} uniform vec2 uC; uniform float uR, uK; void main(){ vec2 d = vUV*uRes - uC; float r = length(d)/uR;
+    if (r > 1.0) { o = vec4(0.0); return; }
+    float z = sqrt(1.0 - r*r), k = mix(1.0, z, abs(uK)*0.5); if (uK > 0.0) k = 2.0 - k;
+    vec2 q = clamp((uC + d*k)/uRes, vec2(0.0), vec2(1.0)); o = texture(uTex, q); }`,
+  // CC RepeTile in layer units: uA = layer bounds before padding, uB = padded rect, uC = expand left / up / right / down; uK 0 repeat, 1 checker flip H, 2 checker flip V
+  repetile: `${FS_HEAD} uniform float uK; uniform vec4 uA, uB, uC; void main(){ vec2 p = uB.xy + vUV*(uB.zw-uB.xy), W = uA.zw-uA.xy;
+    if (any(lessThan(p, uA.xy-uC.xy)) || any(greaterThan(p, uA.zw+uC.zw))) { o = vec4(0.0); return; }
+    vec2 u = (p-uA.xy)/W, c = floor(u); u -= c; if (mod(c.x+c.y, 2.0) > 0.5) { if (uK == 1.0) u.x = 1.0-u.x; if (uK == 2.0) u.y = 1.0-u.y; }
+    o = texture(uTex, (uA.xy + u*W - uB.xy)/(uB.zw-uB.xy)); }`,
+  // CC Twister (approx): the layer turns 180 deg about a vertical line through uC, the turn travelling down the layer; back = the same picture
+  twister: `${FS_HEAD} uniform vec2 uC; uniform float uK, uS; void main(){ float a = clamp(uK*2.0 - vUV.y, 0.0, 1.0)*3.14159265, c = cos(a);
+    float x = uC.x + (vUV.x*uRes.x - uC.x)/(abs(c) < 0.01 ? 0.01 : c); vec4 t = x < 0.0 || x > uRes.x ? vec4(0.0) : texture(uTex, vec2(x/uRes.x, vUV.y));
+    o = vec4(t.rgb*mix(1.0, 0.35 + 0.65*abs(c), uS), t.a); }`,
   // Motion Tile in layer units: uA = layer bounds before padding, uB = padded rect, uC = tile centre + tile size, uOff = output size (centred on the layer)
   mtile: `${FS_HEAD} uniform float uK; uniform vec2 uOff; uniform vec4 uA, uB, uC; void main(){ vec2 p = uB.xy + vUV*(uB.zw-uB.xy), W = uA.zw-uA.xy, mid = (uA.xy+uA.zw)*0.5;
     if (any(greaterThan(abs(p-mid), uOff*0.5))) { o = vec4(0.0); return; }

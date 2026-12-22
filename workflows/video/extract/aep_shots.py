@@ -36,6 +36,14 @@ def main(dump, root, run, out):
     for s in starts:
         if bounds and s - bounds[-1] <= 1: bounds[-1] = s
         else: bounds.append(s)
+    # a prop entering a running scene is not a new shot: on a real cut at least half of what was on screen ends there (joker: 16 -> 8)
+    drawn = [(round(l['in_point'] * fps), round(l['out_point'] * fps)) for l in comp['layers']
+             if l.get('enabled') is True and not l.get('null_layer') and l.get('type') in ('AVLayer', 'ShapeLayer', 'TextLayer')
+             and footage.get(l.get('src_id'), {}).get('has_video', True)]
+    def real_cut(s):
+        on = [b for a, b in drawn if a < s - 3 < b]
+        return len(on) < 4 or 2 * sum(b <= s + 3 for b in on) >= len(on)
+    bounds = bounds[:1] + [s for s in bounds[1:] if real_cut(s)]
     near = lambda f: min(cuts, key=lambda c: abs(c - f)) if cuts else None
     offs = [near(b) - b for b in bounds[1:] if near(b) is not None and abs(near(b) - b) <= 6]
     offset = round(statistics.median(offs)) if offs else 0
