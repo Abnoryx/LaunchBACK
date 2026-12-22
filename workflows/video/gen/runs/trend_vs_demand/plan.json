@@ -1,0 +1,63 @@
+{
+ "group": "joker",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "joker/s01",
+   "seconds": 4.0,
+   "original": [],
+   "text": "Your viral post isn't real demand. It's a crowd passing through."
+  },
+  {
+   "scene": "joker/s02",
+   "seconds": 3.33,
+   "original": [],
+   "text": "It sells you three things: views, likes, shares."
+  },
+  {
+   "scene": "joker/s03",
+   "seconds": 3.93,
+   "original": [
+    "BY HIS PAST"
+   ],
+   "text": "All for one post. And now you're chained to it."
+  },
+  {
+   "scene": "joker/s04",
+   "seconds": 3.33,
+   "original": [
+    "He still\nbelieves",
+    "BY HIS PAST"
+   ],
+   "text": "It looks huge. Then the wave passes."
+  },
+  {
+   "scene": "joker/s05",
+   "seconds": 4.67,
+   "original": [
+    "NO RULE"
+   ],
+   "text": "Real demand is quieter. Same question, new people, every week."
+  },
+  {
+   "scene": "joker/s06",
+   "seconds": 4.33,
+   "original": [
+    "JOKER",
+    "became it",
+    "NO RULE"
+   ],
+   "text": "So wait thirty days. Still being asked? That's demand."
+  },
+  {
+   "scene": "joker/s07",
+   "seconds": 3.13,
+   "original": [
+    "EARNEDIT",
+    "EDITORS"
+   ],
+   "text": "Save this for your next viral post."
+  }
+ ]
+}

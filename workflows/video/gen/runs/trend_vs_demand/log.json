@@ -1,0 +1,15 @@
+{
+ "run": "trend_vs_demand",
+ "notes": [],
+ "status": "draft",
+ "picked": [
+  "joker/s01",
+  "joker/s02",
+  "joker/s03",
+  "joker/s04",
+  "joker/s05",
+  "joker/s06",
+  "joker/s07"
+ ],
+ "assets": []
+}
