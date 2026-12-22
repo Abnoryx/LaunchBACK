@@ -1,0 +1,58 @@
+[
+ {
+  "scene": "01",
+  "start": 0,
+  "dur": 4.0,
+  "line": "[direct, no lead-in] Your viral post isn't real demand. It's a passing crowd.",
+  "onscreen": "YOUR VIRAL POST ISN'T REAL DEMAND (added text) · card 1 VIRAL, card 2 CROWD",
+  "word_budget": 9.8
+ },
+ {
+  "scene": "02",
+  "start": 4.0,
+  "dur": 3.33,
+  "line": "It hands you three things: [quick] views, likes, shares.",
+  "onscreen": "cards VIEWS / LIKES / SHARES",
+  "word_budget": 8.2
+ },
+ {
+  "scene": "03",
+  "start": 7.33,
+  "dur": 3.93,
+  "line": "All for one post. [dry] Now you're chained to it.",
+  "onscreen": "FOR ONE POST (circled), then the chained portrait",
+  "word_budget": 9.6
+ },
+ {
+  "scene": "04",
+  "start": 11.26,
+  "dur": 3.33,
+  "line": "It looks huge. [beat] Then the wave passes.",
+  "onscreen": "THE WAVE PASSES",
+  "word_budget": 8.2
+ },
+ {
+  "scene": "05",
+  "start": 14.59,
+  "dur": 4.67,
+  "line": "[calmer] Real demand is quieter. Same question, new people, every week.",
+  "onscreen": "SAME QUESTION (card label)",
+  "word_budget": 11.4
+ },
+ {
+  "scene": "06",
+  "start": 19.26,
+  "dur": 4.33,
+  "line": "So wait thirty days. [curious] Still being asked? [confident] That's demand.",
+  "onscreen": "DEMAND / STILL ASKED",
+  "word_budget": 10.6
+ },
+ {
+  "scene": "07",
+  "start": 23.59,
+  "dur": 3.13,
+  "line": "[warm] Save this for your next viral post.",
+  "onscreen": "SAVE THIS + 3 bookmark icons",
+  "word_budget": 7.7
+ }
+]

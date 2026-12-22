@@ -1,9 +1,9 @@
 {
  "run": "trend_vs_demand",
  "kind": "gen",
- "step": "Group",
- "wait": "lock joker scenes",
- "updated": "2026-12-22T17:02",
+ "step": "Script",
+ "wait": "approve script + pick voice",
+ "updated": "2026-12-22T17:08",
  "history": [
   [
    "Idea",
@@ -12,6 +12,10 @@
   [
    "Group",
    "2026-12-22T17:02"
+  ],
+  [
+   "Script",
+   "2026-12-22T17:08"
   ]
  ]
 }
