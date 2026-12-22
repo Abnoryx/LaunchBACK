@@ -3026,6 +3026,198 @@
     "round": "full-res final 2026-12-13 (CPU)"
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)"
+  },
+  "joker/s01": {
+   "file": "tpl:lib/joker/templates/shot_01.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Grain 01 f0-60",
+   "window": [
+    0.0,
+    4.0
+   ],
+   "slots": {
+    "texts": 1,
+    "footage": 31,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.446,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 60,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s02": {
+   "file": "tpl:lib/joker/templates/shot_02.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Scene 2 f60-110",
+   "window": [
+    4.0,
+    7.33333
+   ],
+   "slots": {
+    "texts": 1,
+    "footage": 40,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.282,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 50,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s03": {
+   "file": "tpl:lib/joker/templates/shot_03.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Grain 01 f110-169",
+   "window": [
+    7.33333,
+    11.26667
+   ],
+   "slots": {
+    "texts": 2,
+    "footage": 40,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.375,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 59,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s04": {
+   "file": "tpl:lib/joker/templates/shot_04.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Grain 01 f169-219",
+   "window": [
+    11.26667,
+    14.6
+   ],
+   "slots": {
+    "texts": 3,
+    "footage": 50,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.501,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 50,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s05": {
+   "file": "tpl:lib/joker/templates/shot_05.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Grain 01 f219-289",
+   "window": [
+    14.6,
+    19.26667
+   ],
+   "slots": {
+    "texts": 2,
+    "footage": 24,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.492,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 70,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s06": {
+   "file": "tpl:lib/joker/templates/shot_06.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Grain 01 f289-354",
+   "window": [
+    19.26667,
+    23.6
+   ],
+   "slots": {
+    "texts": 5,
+    "footage": 35,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.574,
+    "bar": 0.7,
+    "meets_bar": false,
+    "frames": 65,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s07": {
+   "file": "tpl:lib/joker/templates/shot_07.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Grain 01 f354-401",
+   "window": [
+    23.6,
+    26.73333
+   ],
+   "slots": {
+    "texts": 3,
+    "footage": 22,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.632,
+    "bar": 0.8,
+    "meets_bar": false,
+    "frames": 47,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "joker/s08": {
+   "file": "tpl:lib/joker/templates/shot_08.json",
+   "kind": "aep_scene",
+   "source": "Why Joker Is Better Than Batman Yellow Solid 1 f401-430",
+   "window": [
+    26.73333,
+    28.66667
+   ],
+   "slots": {
+    "texts": 4,
+    "footage": 8,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "ssim_reel": 0.729,
+    "bar": 0.8,
+    "meets_bar": false,
+    "frames": 29,
+    "round": "full res 1080p (approved 22 Dec)"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
   }
  },
  "transitions": {
@@ -7279,6 +7471,504 @@
   "biz/Whoosh Fast 01.wav": {
    "file": "tpl:lib/biz/assets/Whoosh Fast 01.wav",
    "source": "Your Business Doesn't Need You .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/1f415bfccd85ecb9b8987ad6d2603d9c.png": {
+   "file": "tpl:lib/joker/assets/1f415bfccd85ecb9b8987ad6d2603d9c.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/2ef3931c0ff625a1f0581c5c88df982b.jpg": {
+   "file": "tpl:lib/joker/assets/2ef3931c0ff625a1f0581c5c88df982b.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/9b675327c63781b8e2892d7e522989e9.jpg": {
+   "file": "tpl:lib/joker/assets/9b675327c63781b8e2892d7e522989e9.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/386cb9fd51bbd4f46851ff57ef0492f0.jpg": {
+   "file": "tpl:lib/joker/assets/386cb9fd51bbd4f46851ff57ef0492f0.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/578e387199e15c5dd695ee0f5ed117e5.jpg": {
+   "file": "tpl:lib/joker/assets/578e387199e15c5dd695ee0f5ed117e5.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/689af36221f7c141155d4dce4e37d14c.jpg": {
+   "file": "tpl:lib/joker/assets/689af36221f7c141155d4dce4e37d14c.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/1772af3046855d7cd58799c546e0272b.jpg": {
+   "file": "tpl:lib/joker/assets/1772af3046855d7cd58799c546e0272b.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/4557b7dcd032bec32156f01a06383067.jpg": {
+   "file": "tpl:lib/joker/assets/4557b7dcd032bec32156f01a06383067.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/8189bb112cf8c5cc4800181936d2839d.jpg": {
+   "file": "tpl:lib/joker/assets/8189bb112cf8c5cc4800181936d2839d.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/277840ac08ff8cea7f4b57fcba741f1b.jpg": {
+   "file": "tpl:lib/joker/assets/277840ac08ff8cea7f4b57fcba741f1b.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/44049666667f87a66fe1114fbb51247c.jpg": {
+   "file": "tpl:lib/joker/assets/44049666667f87a66fe1114fbb51247c.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/[CITYPNG.COM]Transparent HD Brown Rope Border Line - 2000x2000.png": {
+   "file": "tpl:lib/joker/assets/[CITYPNG.COM]Transparent HD Brown Rope Border Line - 2000x2000.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/a00f958d48f77810dcd6ba978b3bd0ec.jpg": {
+   "file": "tpl:lib/joker/assets/a00f958d48f77810dcd6ba978b3bd0ec.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/a2d2bf177724cce6ac01550dedd9ae14.jpg": {
+   "file": "tpl:lib/joker/assets/a2d2bf177724cce6ac01550dedd9ae14.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/a8ced0f3ce499023ddc1f9d7ca2a7295.png": {
+   "file": "tpl:lib/joker/assets/a8ced0f3ce499023ddc1f9d7ca2a7295.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/a78b86ce1fbea3ab7d982ff18506c529.jpg": {
+   "file": "tpl:lib/joker/assets/a78b86ce1fbea3ab7d982ff18506c529.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/ab83da9107a9ce9163df997130328cec.jpg": {
+   "file": "tpl:lib/joker/assets/ab83da9107a9ce9163df997130328cec.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Adobe-Icon_Adobe_After_Effects_Filetype_AEP.png": {
+   "file": "tpl:lib/joker/assets/Adobe-Icon_Adobe_After_Effects_Filetype_AEP.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Grain Footage 01 #d7e53ec8.mp4": {
+   "file": "tpl:lib/joker/assets/Grain Footage 01 #d7e53ec8.mp4",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/b4b40e30d06835b572da32149bd8f58b.jpg": {
+   "file": "tpl:lib/joker/assets/b4b40e30d06835b572da32149bd8f58b.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/b5566e0b2948fcbb9ec8c2660182fdb7.jpg": {
+   "file": "tpl:lib/joker/assets/b5566e0b2948fcbb9ec8c2660182fdb7.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/batman canvas.png": {
+   "file": "tpl:lib/joker/assets/batman canvas.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/building.png": {
+   "file": "tpl:lib/joker/assets/building.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/catalog paper.jpg": {
+   "file": "tpl:lib/joker/assets/catalog paper.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/cd31b5209979074da1c9c4b6f0f97abc.png": {
+   "file": "tpl:lib/joker/assets/cd31b5209979074da1c9c4b6f0f97abc.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Chain.png": {
+   "file": "tpl:lib/joker/assets/Chain.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/ChatGPT Image Aug 26, 2026, 08_22_01 PM.png": {
+   "file": "tpl:lib/joker/assets/ChatGPT Image Aug 26, 2026, 08_22_01 PM.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/ChatGPT Image Sep 6, 2026, 12_22_02 PM.png": {
+   "file": "tpl:lib/joker/assets/ChatGPT Image Sep 6, 2026, 12_22_02 PM.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/ChatGPT Image Sep 9, 2026, 10_00_55 PM.png": {
+   "file": "tpl:lib/joker/assets/ChatGPT Image Sep 9, 2026, 10_00_55 PM.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/clown hand.png": {
+   "file": "tpl:lib/joker/assets/clown hand.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/d17dd3b13445e2e922c96e9889fbd097.jpg": {
+   "file": "tpl:lib/joker/assets/d17dd3b13445e2e922c96e9889fbd097.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/d87e6cc3f69227778ab57760dc9cc8de.png": {
+   "file": "tpl:lib/joker/assets/d87e6cc3f69227778ab57760dc9cc8de.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/d39646bef76560324621de7c174d73b2.jpg": {
+   "file": "tpl:lib/joker/assets/d39646bef76560324621de7c174d73b2.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/df03c6279bbec1232d6670f54ae33649.png": {
+   "file": "tpl:lib/joker/assets/df03c6279bbec1232d6670f54ae33649.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/e3bf9e04cc68a7229019cf6db6b93c7e.jpg": {
+   "file": "tpl:lib/joker/assets/e3bf9e04cc68a7229019cf6db6b93c7e.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/eb5e28df939a872ffbd873a7993828e8.jpg": {
+   "file": "tpl:lib/joker/assets/eb5e28df939a872ffbd873a7993828e8.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/ElevenLabs_2026-08-11T16_44_22__s50_v3.wav": {
+   "file": "tpl:lib/joker/assets/ElevenLabs_2026-08-11T16_44_22__s50_v3.wav",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/frame (1).png": {
+   "file": "tpl:lib/joker/assets/frame (1).png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/frame.png": {
+   "file": "tpl:lib/joker/assets/frame.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Halftone Real.jpg": {
+   "file": "tpl:lib/joker/assets/Halftone Real.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260728_164834_f5c5c0b2-c94c-4cbd-8515-c3cd430a040b.png": {
+   "file": "tpl:lib/joker/assets/hf_20260728_164834_f5c5c0b2-c94c-4cbd-8515-c3cd430a040b.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260729_093022_847b972e-dcef-4337-bdf5-b35cda4b2ecc.png": {
+   "file": "tpl:lib/joker/assets/hf_20260729_093022_847b972e-dcef-4337-bdf5-b35cda4b2ecc.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260813_163609_804353f2-5704-4da1-b82d-a6c99c4b44fe.png": {
+   "file": "tpl:lib/joker/assets/hf_20260813_163609_804353f2-5704-4da1-b82d-a6c99c4b44fe.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260814_061602_722a1eba-2f47-4005-9079-a7f554e0bbfc.png": {
+   "file": "tpl:lib/joker/assets/hf_20260814_061602_722a1eba-2f47-4005-9079-a7f554e0bbfc.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260814_135216_abbbac5e-963b-4c6a-bd65-175e70a42f17.png": {
+   "file": "tpl:lib/joker/assets/hf_20260814_135216_abbbac5e-963b-4c6a-bd65-175e70a42f17.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260814_152108_87ab1a0d-beb2-44dd-b69f-1b1e2cb06af3.png": {
+   "file": "tpl:lib/joker/assets/hf_20260814_152108_87ab1a0d-beb2-44dd-b69f-1b1e2cb06af3.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260814_161829_c4a270d5-8642-45bf-9aca-b2c98bdfcff9.mp4": {
+   "file": "tpl:lib/joker/assets/hf_20260814_161829_c4a270d5-8642-45bf-9aca-b2c98bdfcff9.mp4",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260815_021144_1e9140cf-e311-4943-8fc4-a52216deefde.png": {
+   "file": "tpl:lib/joker/assets/hf_20260815_021144_1e9140cf-e311-4943-8fc4-a52216deefde.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260815_104326_7384afe5-9227-4428-9065-6c18e05df913.png": {
+   "file": "tpl:lib/joker/assets/hf_20260815_104326_7384afe5-9227-4428-9065-6c18e05df913.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260816_115206_e58e1556-48fa-42b9-8dd0-2bd79c0d61a1.png": {
+   "file": "tpl:lib/joker/assets/hf_20260816_115206_e58e1556-48fa-42b9-8dd0-2bd79c0d61a1.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260816_123105_9e2d19f0-0d16-46d3-90b7-b9c788667c09.png": {
+   "file": "tpl:lib/joker/assets/hf_20260816_123105_9e2d19f0-0d16-46d3-90b7-b9c788667c09.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260816_132357_45b39c47-3ab6-42ee-80f5-aa1efe691d13.png": {
+   "file": "tpl:lib/joker/assets/hf_20260816_132357_45b39c47-3ab6-42ee-80f5-aa1efe691d13.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260816_133424_b3ffe2fc-2827-4d70-ae57-24e21646d25b.png": {
+   "file": "tpl:lib/joker/assets/hf_20260816_133424_b3ffe2fc-2827-4d70-ae57-24e21646d25b.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260816_160635_bc3f518f-82f7-4f48-b74d-628636a587d8.png": {
+   "file": "tpl:lib/joker/assets/hf_20260816_160635_bc3f518f-82f7-4f48-b74d-628636a587d8.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260817_140719_4331d369-bac8-41fb-a668-e78fc03be885.png": {
+   "file": "tpl:lib/joker/assets/hf_20260817_140719_4331d369-bac8-41fb-a668-e78fc03be885.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260817_144417_d102621d-6d23-4db9-a1d3-c2d99c508271.png": {
+   "file": "tpl:lib/joker/assets/hf_20260817_144417_d102621d-6d23-4db9-a1d3-c2d99c508271.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260818_024742_41b71864-dab4-47a1-8180-4c389c91b9a9.mp4": {
+   "file": "tpl:lib/joker/assets/hf_20260818_024742_41b71864-dab4-47a1-8180-4c389c91b9a9.mp4",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260818_032402_b757a02c-8042-442a-867a-64b0a25cbbbc.png": {
+   "file": "tpl:lib/joker/assets/hf_20260818_032402_b757a02c-8042-442a-867a-64b0a25cbbbc.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260818_032857_e8e03146-6a9d-4e47-9bd7-ee5ac1d88b7e.png": {
+   "file": "tpl:lib/joker/assets/hf_20260818_032857_e8e03146-6a9d-4e47-9bd7-ee5ac1d88b7e.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260822_025727_82895620-6dfc-436f-92b6-01cc85cd25bf.png": {
+   "file": "tpl:lib/joker/assets/hf_20260822_025727_82895620-6dfc-436f-92b6-01cc85cd25bf.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260822_042440_c1c61aaa-e3e8-4547-b180-619d7867a756.png": {
+   "file": "tpl:lib/joker/assets/hf_20260822_042440_c1c61aaa-e3e8-4547-b180-619d7867a756.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260822_043354_024ba3f9-a122-4ce4-ac8d-e8007c66c02c.png": {
+   "file": "tpl:lib/joker/assets/hf_20260822_043354_024ba3f9-a122-4ce4-ac8d-e8007c66c02c.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260822_051651_49aaf7d6-d732-41e3-a186-e81f8117b440.png": {
+   "file": "tpl:lib/joker/assets/hf_20260822_051651_49aaf7d6-d732-41e3-a186-e81f8117b440.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260823_043300_14291a8e-77c8-4b4f-9abe-1a35ff55aa2e.png": {
+   "file": "tpl:lib/joker/assets/hf_20260823_043300_14291a8e-77c8-4b4f-9abe-1a35ff55aa2e.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260826_045022_a2008a5c-b35d-4f58-8b4b-40308de01e8f.png": {
+   "file": "tpl:lib/joker/assets/hf_20260826_045022_a2008a5c-b35d-4f58-8b4b-40308de01e8f.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260826_064046_d57114b3-5eb3-4abb-acfa-3b7915ea0d08.png": {
+   "file": "tpl:lib/joker/assets/hf_20260826_064046_d57114b3-5eb3-4abb-acfa-3b7915ea0d08.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260826_070335_199f4940-3ada-4fdb-a9c1-94378544cd5d.png": {
+   "file": "tpl:lib/joker/assets/hf_20260826_070335_199f4940-3ada-4fdb-a9c1-94378544cd5d.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260905_160228_aba6cd16-0539-4664-9c11-f9432768e258.png": {
+   "file": "tpl:lib/joker/assets/hf_20260905_160228_aba6cd16-0539-4664-9c11-f9432768e258.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260906_053243_e069fa94-35c8-4668-8210-12e2d0f2baf8.png": {
+   "file": "tpl:lib/joker/assets/hf_20260906_053243_e069fa94-35c8-4668-8210-12e2d0f2baf8.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260907_142705_31ea7a6f-5a1a-48dd-9fbd-482fe46e4e7a.png": {
+   "file": "tpl:lib/joker/assets/hf_20260907_142705_31ea7a6f-5a1a-48dd-9fbd-482fe46e4e7a.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260907_151948_171370ee-75bc-40cb-94ee-3bc91db29d3b.png": {
+   "file": "tpl:lib/joker/assets/hf_20260907_151948_171370ee-75bc-40cb-94ee-3bc91db29d3b.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260909_135601_80454d65-4130-4c2d-8b64-1892754fe5e2.png": {
+   "file": "tpl:lib/joker/assets/hf_20260909_135601_80454d65-4130-4c2d-8b64-1892754fe5e2.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260909_142028_86cceeb6-4230-4c0a-a788-b6f69c9dd727.png": {
+   "file": "tpl:lib/joker/assets/hf_20260909_142028_86cceeb6-4230-4c0a-a788-b6f69c9dd727.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/hf_20260909_145830_72886a74-f1bf-43a1-a42b-bd2e9851c70d.png": {
+   "file": "tpl:lib/joker/assets/hf_20260909_145830_72886a74-f1bf-43a1-a42b-bd2e9851c70d.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/imgbin_4d127282dffac756f2f3fef5dbbacb15.png": {
+   "file": "tpl:lib/joker/assets/imgbin_4d127282dffac756f2f3fef5dbbacb15.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Joker cardzzz.png": {
+   "file": "tpl:lib/joker/assets/Joker cardzzz.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/K_XauhA-e7kRrKSgoQ19DNsk2HbQgUP10EVed7uaI2AscM0J7hHoXwPhJojFnQSNPB30iHImKDScu8z_O5k9wAriUFe2cCsxS2-HyTdJ93YmCOSvgL9xbb37Cc6xO1dfUl_zJtEQ2BuMrJ13Pt6r1b9TXOVgnqnjyzxHDYU12HmQswpXliB-uVXIE0E56FTS.jpg": {
+   "file": "tpl:lib/joker/assets/K_XauhA-e7kRrKSgoQ19DNsk2HbQgUP10EVed7uaI2AscM0J7hHoXwPhJojFnQSNPB30iHImKDScu8z_O5k9wAriUFe2cCsxS2-HyTdJ93YmCOSvgL9xbb37Cc6xO1dfUl_zJtEQ2BuMrJ13Pt6r1b9TXOVgnqnjyzxHDYU12HmQswpXliB-uVXIE0E56FTS.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/line graph.jpg": {
+   "file": "tpl:lib/joker/assets/line graph.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Texturelabs_Paper_304L.jpg": {
+   "file": "tpl:lib/joker/assets/Texturelabs_Paper_304L.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Texturelabs_Wood_189L.jpg": {
+   "file": "tpl:lib/joker/assets/Texturelabs_Wood_189L.jpg",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/Untitled (794 x 794 px).png": {
+   "file": "tpl:lib/joker/assets/Untitled (794 x 794 px).png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/wave.png": {
+   "file": "tpl:lib/joker/assets/wave.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
+   "status": "approved",
+   "license": "Earn Edits template: use only, private"
+  },
+  "joker/wooden stick.png": {
+   "file": "tpl:lib/joker/assets/wooden stick.png",
+   "source": "Why Joker Is Better Than Batman .aep footage",
    "status": "approved",
    "license": "Earn Edits template: use only, private"
   }

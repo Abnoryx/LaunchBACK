@@ -32,6 +32,10 @@
   "biz": {
    "name": "Business Doesn't Need You",
    "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/library/biz_preview-VIp1xUxXMl1sCRXr3HXHncc4ApSrOM.mp4"
+  },
+  "joker": {
+   "name": "Joker vs Batman",
+   "preview": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/library/joker_preview-B8Mx1L9tU4y2bFq98y8r52VWIbX4DL.mp4"
   }
  },
  "drive": [
@@ -53,7 +57,7 @@
    "state": "done",
    "note": "Rebuilt and in the library"
   },
-    {"id": "joker", "name": "Why Joker Is Better Than Batman", "state": "progress", "note": "8 scenes rebuilt, 540p round 1 waiting for your notes"}
+    {"id": "joker", "name": "Why Joker Is Better Than Batman", "state": "done", "note": "Rebuilt and in the library"}
  ],
  "early": [],
  "scores": {}
