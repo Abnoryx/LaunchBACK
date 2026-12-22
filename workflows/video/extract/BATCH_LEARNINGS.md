@@ -103,3 +103,6 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
 - Finding sets: the Drive connector search only lists folders the account owns; shared ones are missed. List with `https://drive.google.com/embeddedfolderview?id=<folder>#list`.
 - One still per scene next to the reel (about 35 s for 8 frames) found every big error before the first full proxy pass. Do this first.
 - Never render stills next to a running 3-worker pass: each browser takes ~3 GB of the 16 GB, and the extra ones got a scene's worker killed (s03).
+- Preflight took 3 passes. Pass 2 looked clean to me; an Opus advisor at full proxy size found four real faults (crumbled ellipse, wallpaper stacking, chain blur, clean bar edges). All were engine gaps, fixed for `fx2` comps only.
+- s03 is slow (~40 s a frame even at 270 px: 5 collapsed wallpaper precomps x 40 layers). Whole reel at 540p takes well over an hour; plan for it. Backlog: cache a static collapsed layer's texture between frames.
+- Drive folder shared from another account: `canEdit` false, so it cannot be coloured red from here; the user does it.

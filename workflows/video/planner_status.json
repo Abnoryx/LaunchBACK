@@ -52,7 +52,8 @@
    "name": "Your Business Doesn't Need You",
    "state": "done",
    "note": "Rebuilt and in the library"
-  }
+  },
+    {"id": "joker", "name": "Why Joker Is Better Than Batman", "state": "progress", "note": "8 scenes rebuilt, first 540p version rendering"}
  ],
  "early": [],
  "scores": {}
