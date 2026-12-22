@@ -610,7 +610,9 @@ export class Engine {
         case 'ADBE Venetian Blinds': swap(g.color(cur, 21, { uA: [0, 0, PM('0002', 0), 0], uK: PM('0001', 0) / 100, uB: [Math.max(PM('0003', 10), 1) * sx, PM('0004', 0) * sx, 0, 0] })); break;
         case 'CC Threshold': swap(g.color(cur, 5, { uK: PM('0001', 0.5) > 1 ? PM('0001', 127) / 255 : PM('0001', 0.5) })); break;
         case 'ADBE Gaussian Blur 2': case 'ADBE Gaussian Blur': case 'ADBE Fast Blur': { // Fast Blur (Legacy): same Blurriness/Dimensions slots
-          const b = PM('0001', 0) * sx * BLUR_K, dim = PM('0002', 1);
+          // fx2 comps: on a source wider than the comp the blur reads in comp px (joker chains, 2160 px precomp; one data point, re-check on the next set)
+          const over = comp.fx2 && !isAdjustment && L.src_id != null ? Math.max(1, this.sourceSize(L)[0] / comp.w) : 1;
+          const b = PM('0001', 0) * sx * BLUR_K / over, dim = PM('0002', 1);
           if (b > 0.3) swap(g.blur(cur, dim === 3 ? 0 : b, dim === 2 ? 0 : b));
           break;
         }
@@ -879,12 +881,12 @@ export class Engine {
         case 'ADBE Roughen Edges': { // approx: noisy threshold of the blurred alpha
           const bd = PM('0002', 8) * sx, B = g.blur(cur, Math.max(0.5, bd * 0.5), Math.max(0.5, bd * 0.5)), off = PM('0007', [0, 0]);
           const o = g.target(cur.w, cur.h);
-          g.run('roughen', o, { uScale: Math.max(1, PM('0005', 100) * sx * 0.25), uSharp: Math.max(0.2, PM('0003', 1)), uEvo: PM('0009', 0) / 360, uOff: [off[0] * sx, off[1] * sx] }, { uTex: cur, uBlur: B });
+          g.run('roughen', o, { uScale: Math.max(1, PM('0005', 100) * sx * 0.25), uSharp: Math.max(0.2, PM('0003', 1)), uEvo: PM('0009', 0) / 360, uStr: comp.fx2 ? PM('0006', 0) / 100 : 0, uOff: [off[0] * sx, off[1] * sx] }, { uTex: cur, uBlur: B });
           g.release(B); swap(o); break;
         }
         case 'ADBE Turbulent Displace': {
           const o = g.target(cur.w, cur.h), off = PM('0004', [0, 0]);
-          g.run('turbdisp', o, { uAmt: PM('0002', 50) * sx * 0.6, uSize: Math.max(1, PM('0003', 100) * sx), uEvo: PM('0006', 0) / 360, uOct: Math.max(1, Math.round(PM('0005', 1))),
+          g.run('turbdisp', o, { uAmt: PM('0002', 50) * sx * 0.6 * (comp.fx2 ? Math.min(1, PM('0003', 100) / 50) : 1), uSize: Math.max(1, PM('0003', 100) * sx), uEvo: PM('0006', 0) / 360, uOct: Math.max(1, Math.round(PM('0005', 1))),
             uOff: [(off[0] - rect[0]) * sx, (off[1] - rect[1]) * sx] }, { uTex: cur });
           swap(o); break;
         }
@@ -1272,9 +1274,10 @@ export class Engine {
     while (i < items.length) {
       if (!items[i].L.three_d_layer) { ordered.push(items[i++]); continue; }
       const run = [];
-      while (i < items.length && items[i].L.three_d_layer) run.push(items[i++]);
-      run.forEach((it) => {
-        const w = this.worldOf(comp, it.L, it.t, it.cache);
+      while (i < items.length && items[i].L.three_d_layer) run.push(...(comp.fx2 && this.collapsedKids(comp, items[i], tc) || [items[i]])), i++;
+      run.forEach((it, k) => {
+        it.k = k;
+        const w = it.kid ? { m: mm(it.kid.base, this.worldOf(it.kid.sub, it.L, it.t, it.cache).m) } : this.worldOf(comp, it.L, it.t, it.cache);
         const [sw, sh] = it.L.type === 'TextLayer' || it.L.type === 'ShapeLayer' || it.L.type === 'ThreeDModelLayer' ? [0, 0] : this.sourceSize(it.L);
         const c = xf(it.cam.view, xf(w.m, [sw / 2, sh / 2, 0, 1])), q = xf(it.cam.view, xf(w.m, [sw / 2, sh / 2, 1, 1]));
         it.z = c[2]; it.p = c.slice(0, 3);
@@ -1291,12 +1294,24 @@ export class Engine {
         }
         return Math.abs(b.z - a.z) > 2 ? b.z - a.z : 0;
       };
-      run.sort((a, b) => cmp(a, b) || b.L.i - a.L.i);
+      run.sort((a, b) => cmp(a, b) || a.k - b.k);
       ordered.push(...run);
     }
     // onlyBelow is for this comp's layer list only: passed into precomps it hid their layers (Posterize Time over a precomp)
-    for (const it of ordered) this.drawLayer(comp, it.L, it.t, out, it.cam, it.cache, { ...opts, onlyBelow: undefined, tcL: tc });
+    for (const it of ordered) if (it.kid) { this._t = it.t; this.drawLayer(it.kid.sub, it.L, it.t, out, it.cam, it.cache, { ...opts, onlyBelow: undefined, tcL: it.kid.tc }, it.kid.base, it.kid.op); this._t = tc; }
+    else this.drawLayer(comp, it.L, it.t, out, it.cam, it.cache, { ...opts, onlyBelow: undefined, tcL: tc });
     return out;
+  }
+
+  // fx2 comps: a collapsed 3D precomp without effects, styles or masks shares the parent's 3D space, so AE depth-sorts its 3D
+  // layers together with the parent's (joker s03: five overlapping copies of one wallpaper precomp). Null = draw it as one group.
+  collapsedKids(comp, it, tc) {
+    const L = it.L, sub = L.src_id != null && this.comps.get(L.src_id);
+    if (!sub || !L.collapse_transformation || L.motion_blur || findM(L, 'ADBE Mask Parade')?.c?.length || findM(L, 'ADBE Effect Parade')?.c?.some((e) => !e.off) || this.layerStyles(L, it.t).length) return null;
+    const t = this.localTime(L, it.t), cache = new Map(), w = this.worldOf(comp, L, it.t, it.cache);
+    const kids = sub.layers.filter((K) => this.active(K, t) && K.type !== 'CameraLayer' && !K.null_layer && !K.guide_layer);
+    if (kids.some((K) => !K.three_d_layer || K.adjustment_layer)) return null;
+    return kids.sort((a, b) => b.i - a.i).map((K) => ({ L: K, t, cache, cam: it.cam, kid: { sub, base: w.m, op: w.op, tc: t } }));
   }
 
   drawLayer(comp, L, t, out, cam, cache, opts, parentM = null, parentOp = 1) {

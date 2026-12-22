@@ -38,8 +38,9 @@ const SHADERS = {
       s += texture(uTex, (q+uC)/uRes); } o = s/float(uN); }`,
   dirblur: `${FS_HEAD} uniform vec2 uDir; uniform int uN; void main(){ vec4 s = vec4(0.0);
     for (int i = 0; i < 64; i++){ if (i >= uN) break; float f = float(i)/float(uN-1) - 0.5; s += texture(uTex, vUV + uDir*f/uRes); } o = s/float(uN); }`,
-  roughen: `${FS_HEAD} ${NOISE} uniform sampler2D uBlur; uniform float uScale, uSharp, uEvo; uniform vec2 uOff; void main(){
+  roughen: `${FS_HEAD} ${NOISE} uniform sampler2D uBlur; uniform float uScale, uSharp, uEvo, uStr; uniform vec2 uOff; void main(){
     vec4 src = texture(uTex, vUV); float b = texture(uBlur, vUV).a; vec2 p = (vUV*uRes - uOff)/uScale + uEvo;
+    if (uStr != 0.0) p /= uStr > 0.0 ? vec2(1.0 + 9.0*uStr, 1.0) : vec2(1.0, 1.0 - 9.0*uStr);   // Stretch: streaks along x (+) or y (-)
     float n = fbm(p, 2, 0.5, 2.0) - 0.5; float a = clamp((b - 0.5 + n*0.9)*(4.0*uSharp) + 0.5, 0.0, 1.0);
     o = src.a > 0.0 ? src * (a*min(1.0, b*2.0)) / max(src.a, 1e-4) * src.a : vec4(0.0); }`,
   turbdisp: `${FS_HEAD} ${NOISE} uniform float uAmt, uSize, uEvo; uniform vec2 uOff; uniform int uOct; void main(){

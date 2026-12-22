@@ -301,4 +301,10 @@ Rules here override defaults in the code until they are folded into it.
 - **CC Page Turn, Controls 3-6** (corner modes; 6 = bottom right is the default): Fold Position is where that corner is dragged to, so the fold is the halfway line between the two; the back shows the layer itself, mirrored. `fx2` comps only.
 - **Stroke caps and joins** now follow the project (`fx2` comps); older dumps always draw them round.
 - **Motion blur in one-sample renders**: `fx2` comps take 8 samples on just the frames where a layer with its blur switch on moves more than 8 comp px in the open shutter (joker f260-261: a smeared face in the reel, sharp in ours before). Costs nothing elsewhere.
+- **Collapsed 3D precomps share the parent's 3D space**: their layers are depth-sorted together with the parent's, not drawn as one group per precomp (`collapsedKids`, `fx2` comps; joker s03 wallpaper lost its swirls).
+- **Turbulent Displace at a small Size** moves pixels far less: amplitude x min(1, Size / 50) (`fx2`; Size 2 made a red stroke crumble). Fitted on one layer.
+- **Roughen Edges, Stretch** draws the noise as streaks: x for positive, y for negative values (`fx2`).
+- **Gaussian Blur on a source wider than the comp** (`fx2`): sigma divided by source width / comp width. One data point (joker chains, 2160 px precomp, half the blur fits the reel); could also be a later project revision, re-check on the next set.
+- **Eye pass**: 20-frame side-by-sides at 180 px hid four real faults that an Opus advisor found at full proxy size. Also look at one still per layout at full size, ours over the reel, before calling a pass clean.
+- `gen.preflight` cut check: our grain doubles the median frame difference against a compressed reel, so real cuts go unreported. Compare the numbers, then record them in `qc_allow.json`.
 - **Open, older than joker**: `twirl` is also defined twice in `gl.js`; the second (uA/uSoft) wins, so the plain Twirl effect that sends `uAng` gets no angle. Not fixed here because a fix could change approved sets that use Twirl; re-check those sets' proxies when it is.
