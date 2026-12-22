@@ -103,7 +103,7 @@ export class Engine {
       frameDuration: 1 / comp.fps,
       index: (L.i ?? 0) + 1,
       seed: (L.i ?? 0) + 1,
-      inPoint: L.in_point, outPoint: L.out_point, startTime: L.start_time || 0, compW: comp.w, compH: comp.h,
+      fx2: comp.fx2, inPoint: L.in_point, outPoint: L.out_point, startTime: L.start_time || 0, compW: comp.w, compH: comp.h,
       effectValue(name) {
         const fx = findM(L, 'ADBE Effect Parade');
         const e = fx?.c?.find((x) => x.n === name);

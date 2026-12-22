@@ -84,10 +84,12 @@ const findDeep = (node, m) => {
 };
 
 // Smooth curve used by the selector Ease High / Ease Low controls.
-function easeHL(f, low, high) {
-  const x1 = low / 100, x2 = 1 - high / 100;
-  if (x1 === 0 && x2 === 1) return f;
-  // cubic bezier (x1,0) (x2,1): solve x(u)=f
+function easeHL(f, low, high, neg = false) {
+  // neg (fx2 comps): AE turns a negative ease the other way, an abrupt change at that end: the handle runs along the value axis
+  const y1 = neg && low < 0 ? -low / 100 : 0, y2 = neg && high < 0 ? 1 + high / 100 : 1;
+  const x1 = y1 ? 0 : low / 100, x2 = y2 < 1 ? 1 : 1 - high / 100;
+  if (x1 === 0 && x2 === 1 && !y1 && y2 === 1) return f;
+  // cubic bezier (x1,y1) (x2,y2): solve x(u)=f
   let lo = 0, hi = 1, u = f;
   for (let i = 0; i < 30; i++) {
     const m = 1 - u, x = 3 * m * m * u * x1 + 3 * m * u * u * x2 + u * u * u;
@@ -95,7 +97,7 @@ function easeHL(f, low, high) {
     u = (lo + hi) / 2;
   }
   const m = 1 - u;
-  return 3 * m * u * u + u * u * u;
+  return 3 * m * m * u * y1 + 3 * m * u * u * y2 + u * u * u;
 }
 
 function shuffled(n, seed) {
@@ -146,7 +148,7 @@ function rangeAmounts(sel, t, nUnits, ctx) {
         v = smooth >= 0.5 ? cov : cov >= 0.5 ? 1 : 0;
       }
     }
-    if (shape >= 2 && shape <= 3) v = easeHL(Math.min(1, Math.max(0, v)), low, high);
+    if (shape >= 2 && shape <= 3) v = easeHL(Math.min(1, Math.max(0, v)), low, high, ctx?.fx2);
     out[k] = Math.min(1, Math.max(0, v)) * amount;
   }
   return out;

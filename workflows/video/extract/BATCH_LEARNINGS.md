@@ -102,3 +102,4 @@ motion match vs the reel). Report: `/home/user/tpl/lib/<name>/batch_report.md`.
 - The supplied mp4 was EarnEdits' "Comment JOKER" breakdown, not the clean reel: the animation is a 360x640 panel at x 296, y 180 of 720x1280, 16 fps, with a static caption over its bottom ~23 %. Cropped, resampled to 15 fps and compared above the caption only.
 - Finding sets: the Drive connector search only lists folders the account owns; shared ones are missed. List with `https://drive.google.com/embeddedfolderview?id=<folder>#list`.
 - One still per scene next to the reel (about 35 s for 8 frames) found every big error before the first full proxy pass. Do this first.
+- Never render stills next to a running 3-worker pass: each browser takes ~3 GB of the 16 GB, and the extra ones got a scene's worker killed (s03).
