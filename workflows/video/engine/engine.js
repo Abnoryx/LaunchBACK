@@ -1570,13 +1570,30 @@ export class Engine {
     g.release(below); g.release(dst);
   }
 
+  // Does an active layer with its motion-blur switch on (nested comps included) move more than 8 comp px while the shutter is open?
+  blurMoves(comp, t, a, b) {
+    return comp.layers.some((L) => {
+      if (!this.active(L, t)) return false;
+      if (comp.motion_blur && L.motion_blur) {
+        const [w, h] = L.src_id != null ? this.sourceSize(L) : [comp.w, comp.h];
+        const at = (ts) => { const cache = new Map(), cam = this.cameraOf(comp, ts, cache), wo = this.worldOf(comp, L, ts, cache);
+          return [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => { const p = xf(wo.m, [x, y, 0, 1]); if (!wo.is3D) return p; const c = this.clip3(cam, p); return [(c[0] / c[3]) * comp.w / 2, (c[1] / c[3]) * comp.h / 2]; }); };
+        const p = at(t + a), q = at(t + b);
+        if (p.some((v, i) => Math.hypot(v[0] - q[i][0], v[1] - q[i][1]) > 8)) return true;
+      }
+      const sub = this.comps.get(L.src_id);
+      return !!sub && this.blurMoves(sub, this.localTime(L, t), a, b);
+    });
+  }
+
   // Render a frame of comp at time t with comp motion blur (shutter angle/phase) into the canvas.
   async frame(comp, t) {
     const g = this.g;
     const T = 1 / comp.fps;
     const mb = comp.motion_blur;
-    const n = mb ? this.mbSamples : 1;
     const ang = (comp.shutter_angle ?? 180) / 360, ph = (comp.shutter_phase ?? -90) / 360;
+    // one-sample renders (540p, proxies) of fx2 comps: 8 samples on just the frames where a motion-blurred layer visibly moves
+    const n = !mb ? 1 : this.mbSamples === 1 && comp.fx2 && this.blurMoves(comp, t, T * ph, T * (ph + ang)) ? 8 : this.mbSamples;
     const acc = g.target(comp.w, comp.h); g.clear(acc);
     await this.prepare(comp, t);
     for (let i = 0; i < n; i++) {
