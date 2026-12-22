@@ -48,5 +48,10 @@
   "url": "https://claude.ai/artifact/UzqDSgpZz6iHbyfjDDbQNN",
   "title": "save_vs_like",
   "kind": "gen"
+ },
+ "joker": {
+  "url": "https://claude.ai/artifact/Rg9LdUtZ122poaNE4seDoP",
+  "title": "Joker Edit Lab",
+  "kind": "rescene"
  }
 }

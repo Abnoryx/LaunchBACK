@@ -61,7 +61,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 | monkey_jar | hormozi | Shipped (11 Dec) | none |
 | michelin_gen | gen | Shipped (7 Dec) | none |
 
-**Rescene in progress: `joker`** (Why Joker Is Better Than Batman, 22 Dec, 8 scenes, 430 f @15 fps, root `Main`): preflight passed on pass 3, round 1 540p rendering. Local only, NOT in the Kaggle backup: zip, reel crop and `lib/joker` in `/home/user/tpl`. Rebuild: Drive folder `1bik2iLKiR9M1wW9p_EG52bAWd-m7KiQt`, crop as in `extract/BATCH_LEARNINGS.md`, then `python3 -m extract.rescene_batch <zip> <reel> joker --root Main --until 7`.
+**Rescene in progress: `joker`** (Why Joker Is Better Than Batman, 22 Dec, 8 scenes, 430 f @15 fps, root `Main`): preflight passed on pass 3, **round 1 540p done and sent 22 Dec** (`batch/r1/joker_540p.mp4`), Edit Lab in `edit_room/labs.json` (clip ids in `lib/joker/lab_clips.json`). Next: the user's notes -> round 2 by hand (`--stage 8 --local --only ... --reuse`), or full-res if they ask for it. Local only, NOT in the Kaggle backup: zip, reel crop and `lib/joker` in `/home/user/tpl`. Rebuild: Drive folder `1bik2iLKiR9M1wW9p_EG52bAWd-m7KiQt`, crop as in `extract/BATCH_LEARNINGS.md`, then `python3 -m extract.rescene_batch <zip> <reel> joker --root Main --until 7`.
 Open with the user: (1) new Kaggle backup including the recovered noupfront and stop sets? (2) a clean Joker reel (theirs has captions over the bottom 23 %). Missing fonts: Newscrash, Goudy Stout (stand-ins Montserrat Black, Holtwood One). Their Drive folder can't be coloured red from here (no edit right).
 
 **Groups resting** (7 days, `python3 -m gen.usage`): sells until 7 Dec, hormozi until 8 Dec. The user will add more EarnEdits sets.
