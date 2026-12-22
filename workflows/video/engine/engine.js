@@ -386,7 +386,7 @@ export class Engine {
           const o = ev(findM(it, it.m.endsWith('Fill') ? 'ADBE Vector Fill Opacity' : 'ADBE Vector Stroke Opacity'), 100) / 100;
           const w = it.m.endsWith('Stroke') ? ev(findM(it, 'ADBE Vector Stroke Width'), 2) : 0;
           if (it.m.endsWith('Stroke') && w <= 0) continue;   // AE draws nothing; canvas would ignore lineWidth 0 and draw 1px
-          for (const p of paths) draws.push({ p, m: localM, col, o: o * opacity, stroke: it.m.endsWith('Stroke'), w, trim });
+          for (const p of paths) draws.push({ p, m: localM, col, o: o * opacity, stroke: it.m.endsWith('Stroke'), w, trim, st: comp.fx2 && it });
         } else if (it.m === 'ADBE Vector Graphic - G-Fill' || it.m === 'ADBE Vector Graphic - G-Stroke') {
           const stroke = it.m.endsWith('Stroke');
           const w = stroke ? ev(findM(it, 'ADBE Vector Stroke Width'), 2) : 0;
@@ -395,7 +395,7 @@ export class Engine {
           const o = ev(findM(it, stroke ? 'ADBE Vector Stroke Opacity' : 'ADBE Vector Fill Opacity'), 100) / 100;
           const grad = { type: ev(findM(it, 'ADBE Vector Grad Type'), 1), s: ev(findM(it, 'ADBE Vector Grad Start Pt'), [0, 0]),
                          e: ev(findM(it, 'ADBE Vector Grad End Pt'), [100, 0]), stops: gradStops(g) };
-          for (const p of paths) draws.push({ p, m: localM, col: [1, 1, 1, 1], o: o * opacity, stroke, w, trim, grad });
+          for (const p of paths) draws.push({ p, m: localM, col: [1, 1, 1, 1], o: o * opacity, stroke, w, trim, grad, st: comp.fx2 && it });
         }
       }
     };
@@ -422,6 +422,10 @@ export class Engine {
       }
       if (d.stroke) {
         c.strokeStyle = css; c.lineWidth = d.w; c.lineCap = 'round'; c.lineJoin = 'round';
+        if (d.st) { // fx2 comps: the project's own cap, join and miter (older dumps: always round)
+          const sv = (m) => findM(d.st, `ADBE Vector Stroke ${m}`)?.v;
+          c.lineCap = ['butt', 'round', 'square'][(sv('Line Cap') ?? 1) - 1]; c.lineJoin = ['miter', 'round', 'bevel'][(sv('Line Join') ?? 1) - 1]; c.miterLimit = sv('Miter Limit') ?? 4;
+        }
         if (d.trim && (d.trim.s !== 0 || d.trim.e !== 100)) { // approximate trim with dash
           const L = d.p._len || 4000, s = (Math.min(d.trim.s, d.trim.e) / 100) * L, e = (Math.max(d.trim.s, d.trim.e) / 100) * L;
           c.setLineDash([Math.max(0.001, e - s), L * 2]); c.lineDashOffset = -s;
@@ -1067,8 +1071,15 @@ export class Engine {
           swap(o); break;
         }
         case 'CC Page Turn': { // approx: flat fold (no curl radius / lighting)
-          const f = PM('0001', [0, 0]), a = (PM('0002', 0) - 90) * Math.PI / 180, o = g.target(cur.w, cur.h);
-          g.run('pageturn', o, { uF: [(f[0] - rect[0]) * sx, (f[1] - rect[1]) * sx], uN: [-Math.cos(a), -Math.sin(a)], uPaper: PM('0006', [1, 1, 1, 1]), uBackOp: PM('0009', 100) / 100 }, { uTex: cur });
+          const a = (PM('0002', 0) - 90) * Math.PI / 180, o = g.target(cur.w, cur.h), ctl = PM('0008', 1);
+          let f = PM('0001', [0, 0]), N = [-Math.cos(a), -Math.sin(a)];
+          if (comp.fx2 && ctl >= 3) { // Controls 3-6 = top left / top right / bottom left / bottom right corner: Fold Position is where that corner is dragged, the fold is halfway
+            const r = this._rect0 || rect, C = [ctl % 2 ? r[0] : r[2], ctl > 4 ? r[3] : r[1]], v = [C[0] - f[0], C[1] - f[1]], l = Math.hypot(...v);
+            if (l < 0.5) { g.release(o); break; }
+            f = [(C[0] + f[0]) / 2, (C[1] + f[1]) / 2]; N = [v[0] / l, v[1] / l];
+          }
+          // the layer's own picture on the back (Back Page = this layer, the default) shows mirrored through the fold
+          g.run('pageturn', o, { uF: [(f[0] - rect[0]) * sx, (f[1] - rect[1]) * sx], uN: N, uPaper: PM('0006', [1, 1, 1, 1]), uBackOp: PM('0009', 100) / 100, uSelf: comp.fx2 && PM('0005', 0) === L.i + 1 ? 1 : 0 }, { uTex: cur });
           swap(o); break;
         }
         case 'ADBE BEZMESH': { // approx: corner vertices only (tangents ignored), bilinear

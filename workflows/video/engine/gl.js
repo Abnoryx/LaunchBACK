@@ -82,13 +82,13 @@ const SHADERS = {
     for (int s = 0; s < 2; s++){ float t = (-B + (s == 0 ? -1.0 : 1.0)*sqrt(D))/(2.0*A); vec3 h = ro + rd*t;
       float u = atan(h.x, -h.z)/6.2831853 + 0.5; vec2 uv = vec2(u, (h.y + uSize.y*0.5)/uSize.y);
       if (uv.y < 0.0 || uv.y > 1.0) continue; vec4 c = texture(uTex, uv); o = o + c*(1.0 - o.a); } }`,
-  pageturn: `${FS_HEAD} uniform vec2 uF; uniform vec2 uN; uniform vec4 uPaper; uniform float uBackOp; void main(){
+  pageturn: `${FS_HEAD} uniform vec2 uF; uniform vec2 uN; uniform vec4 uPaper; uniform float uBackOp, uSelf; void main(){
     // flat fold: everything past the fold line (along uN) folds back over the page; the flap shows the paper colour
     vec2 p = vUV*uRes; float d = dot(p - uF, uN); vec4 src = texture(uTex, vUV);
     vec2 q = p - 2.0*d*uN; vec4 back = texture(uTex, q/uRes);
     bool flap = d < 0.0 && back.a > 0.0 && all(greaterThanEqual(q, vec2(0.0))) && all(lessThanEqual(q, uRes));
     vec4 front = d < 0.0 ? src : vec4(0.0);
-    if (flap) { vec4 b = vec4(uPaper.rgb, 1.0)*back.a*uBackOp; o = b + front*(1.0 - b.a); } else o = front; }`,
+    if (flap) { vec4 b = mix(vec4(uPaper.rgb, 1.0)*back.a, back, uSelf)*uBackOp; o = b + front*(1.0 - b.a); } else o = front; }`,
   twirl: `${FS_HEAD} uniform vec2 uC; uniform float uAng, uR; void main(){ vec2 p = vUV*uRes - uC; float d = length(p), k = 1.0 - d/uR;
     float a = k > 0.0 ? uAng*k : 0.0; o = texture(uTex, (mat2(cos(a), sin(a), -sin(a), cos(a))*p + uC)/uRes); }`,
   noisergb: `${FS_HEAD} uniform float uAmt, uPh, uColor, uClip; void main(){ vec4 c = texture(uTex, vUV); vec2 q = floor(vUV*uRes);
