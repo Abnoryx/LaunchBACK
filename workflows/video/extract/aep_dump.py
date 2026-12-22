@@ -149,7 +149,7 @@ def footage(f):
 
 def dump(path):
     pr = py_aep.parse(path).project
-    comps = [{'id': c.id, 'name': c.name, 'w': c.width, 'h': c.height, 'fps': R(c.frame_rate), 'dur': R(c.duration),
+    comps = [{'fx2': 1, 'id': c.id, 'name': c.name, 'w': c.width, 'h': c.height, 'fps': R(c.frame_rate), 'dur': R(c.duration),
               'bg_color': val(c.bg_color), 'motion_blur': c.motion_blur, 'shutter_angle': get(c, 'shutter_angle'),
               'shutter_phase': get(c, 'shutter_phase'), 'motion_blur_samples_per_frame': get(c, 'motion_blur_samples_per_frame'),
               'frame_blending': c.frame_blending, 'display_start_time': R(c.display_start_time),

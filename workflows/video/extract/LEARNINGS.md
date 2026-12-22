@@ -296,4 +296,5 @@ Rules here override defaults in the code until they are folded into it.
 - **CC Lens** (approx), **CC RepeTile** (repeat / checker flips), **CC Twister** (approx, back = same picture), **Solid Composite**, text **Wiggly Selector** (approx).
 - Not done: Puppet (joker's pins have no keyframes, so only a held pose is missing), CC Composite (sits on a guide layer, never drawn).
 - **Shader names**: the program table in `gl.js` is one object, so a second `sweep:` silently replaced the first and the shadow drew nothing (only a "Uniform size does not match" message in the page log). Check the name is free.
+- **Near clipping**: a 3D layer was dropped when any one corner came within 10 px of the camera. Comps tagged `fx2` drop it only when all four are; the GPU clips the rest (joker f0, the card flying past the camera).
 - **Open, older than joker**: `twirl` is also defined twice in `gl.js`; the second (uA/uSoft) wins, so the plain Twirl effect that sends `uAng` gets no angle. Not fixed here because a fix could change approved sets that use Twirl; re-check those sets' proxies when it is.
