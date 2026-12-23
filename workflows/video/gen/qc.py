@@ -173,7 +173,7 @@ def check_layout(run, mp4):
                     else: FAIL.append(msg)
         # legibility on the rendered reel: text vs the pixels behind it, at the text's moment
         for k, txt, rt, bx in ours:
-            lay = next(l for c in P['comps'] if c['name'] == k.split('/')[0] for l in c['layers'] if l['i'] == int(k.split('/')[1]))
+            lay = next(l for c in P['comps'] if c['name'] == k.split('/')[0] for l in c['layers'] if l['i'] == float(k.split('/')[1]))
             fill = lay['text'].get('fill_color')
             if fill: frames.setdefault(round(t0 + rt - e['from'], 2), []).append((n, txt, bx, fill))
         t0 += e['to'] - e['from']
