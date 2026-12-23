@@ -13,3 +13,4 @@ Line: "Your followers are out there. They've got nowhere to land." 7.5 s (round 
 - Order: `plates.py`, `props.sh`, `build.py`, `render.sh visor`, `render.sh scene`, `mix.py`, `gen.master`. Draft without blur: set every comp's `motion_blur` to false (about 5 min instead of an hour).
 - Round 3: sine wobbles, springs, camera shake and repeat hops removed. Plan in `motion_plan.md`, check with `python3 -m gen.motion`. `puppet.py` is now posed by keys (`actor`, `lander`). Draft: 5 things moving at once (limit 5), 0 wobbles (round 2 had 14), contrast 5.3 (original 5.7).
 - Round 3 verdict: "no smoothness, weird stops, add micro movement after a movement". Round 4: every move ends in a slow drift the same way (`glide`), camera and ring turn rounded, limbs flow through their poses, flag astronaut leans past and settles. Draft sent 23 Dec, blurred 480p rendering.
+- Round 4 blurred 480p sent, waiting for the verdict.
