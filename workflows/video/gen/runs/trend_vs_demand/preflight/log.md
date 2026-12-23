@@ -12,3 +12,4 @@
   - `cuts` 154/170/188: s02 quad_out timing, as in pass 1a. STILL OPEN until the VO take: cards must not land before their word.
   - `pop` 410 (s04): frames 408-412 side by side, nothing visible.
   - s03: cards-in-frame handoff, FOR ONE POST inside the circle, eye zoom, portrait and chains good (220-337). s06 hat good.
+- **pass 3 (23 Dec, whole reel from the 540p files, s04 changed):** all 7 strips, cuts and flags read: nothing to fix. THE WAVE PASSES whole in front of the cloud and clear of the globe. `pop` 410: frames 406-413 side by side show no jump -> qc_allow.json. `cuts` as in pass 2. Open: s02 card timing against the VO.
