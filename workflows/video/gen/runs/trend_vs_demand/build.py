@@ -35,7 +35,8 @@ def patch(n, pd):
             for atom, (cx, cy), (tx, ty), k in zip(group(layer(pd, 'Canvas', i), 'ADBE Mask Parade')['c'], ((875, 1115), (647, 1112)), ((877, 1113), (590, 1101)), (1.35, 1.15)):
                 s = next(q for q in atom['c'] if q['m'] == 'ADBE Mask Shape')['v']
                 s['vtx'] = [[tx + (x - cx) * k, ty + (y - cy) * k] for x, y in s['vtx']]; s['in'] = [[a * k, b * k] for a, b in s['in']]; s['out'] = [[a * k, b * k] for a, b in s['out']]
-    if n == 4: setp(layer(pd, 'Main', 97), 'ADBE Position', [498, 480, -40])   # THE WAVE PASSES sits above the globe and in front of the clouds, so it stays whole when the globe rises
+    if n == 4:   # THE WAVE PASSES sits between Instagram's top bar and the globe; the engine stacks by i, so cloud 3 goes just under the words or it hides the last letter
+        setp(layer(pd, 'Main', 97), 'ADBE Position', [540, 545, -40]); setp(layer(pd, 'Main', 97), 'ADBE Scale', [76, 76, 76]); layer(pd, 'Main', 77)['i'] = 97.5
     if n in (5, 6):   # the card's red label holds two lines: taller bar, both lines centred in it
         for l in comp(pd, 'Main')['layers']:
             if l['i'] == 58: walk(l['props'], lambda o: o.get('m') == 'ADBE Vector Stroke Width' and o.update(v=215.0))
