@@ -99,6 +99,11 @@ def label(i, box, s, fg, bg, a, b, by, dx=0, dy=0):
     for k in find(L['props'], 'ADBE Position')['k']: k['t'] += by; k['v'] = [k['v'][0] + dx, k['v'][1] + dy, k['v'][2]]
     span(L, a, b); span(B, a, b)
 label(13, 14, "THEY’VE GOT", WHITE, RED, 2.07 + LATE, 4.9, LATE, 30, -10); label(11, 12, 'NOWHERE', RED, WHITE, 2.43 + LATE, 4.9, LATE, 180, -58); label(9, 10, 'TO', WHITE, RED, 2.97 + LATE, 4.9, LATE, 20, -30)
+# "to" lands while the camera is still closing in, which lifts it over "nowhere": hold it lower, then let it rise as the camera settles
+q = find(orig[9]['props'], 'ADBE Position'); p0, p1 = (k['v'] for k in q['k']); LOW = 90.0
+sm = lambda u: (lambda c: c * c * (3 - 2 * c))(max(0.0, min(1.0, u))); q['k'] = []
+for f in range(104, 121):
+    e, o = cub(min(1, (f - 104) / 8)), LOW * (1 - sm((f - 111) / 8)); q['k'].append(key(f / FPS, [p0[0] + (p1[0] - p0[0]) * e + .309 * o, p0[1] + (p1[1] - p0[1]) * e + .951 * o, p1[2]], lin=True))
 fl = orig[15]; fl['src_id'] = FLOAT; fl['src'] = 'floater.png'; span(fl, 1.7, 4.95)
 
 # ---------------------------------------------------------------- 4 flag planted on "land", unfolds into a course page
