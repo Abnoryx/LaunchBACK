@@ -1,0 +1,32 @@
+# Evidence behind /motion
+
+## Measured on a human-keyed reel (Brands Are Beliefs project, 23 Dec 2026)
+From 413 animated properties:
+- 84 % of properties have exactly 2 keys. Median move 20 frames; the middle 80 % run 5 to 49.
+- 22 of 413 (5 %) ever change direction. Five `wiggle()` expressions in the whole project: two are light flicker, one a transition shake, one a gentle camera (2.3 per s, 8 px), one a slow astronaut drift (1 per s, 20 px).
+- Position is the most used property (164), then text reveal offset (70). Scale only 28.
+- Things moving at once (camera rig = 1): median 0 to 4 per scene, peak 9.
+- Gaps between starts are uneven: 2, 4, 5, 7, 9, 10, 12, 17, 24 frames (deciles).
+
+## The version the user called "very ai" (nowhere_to_land round 2), same scene
+| | human original | round 2 |
+|---|---|---|
+| properties moving at once, median / max | 5 / 9 | 15 / 28 |
+| keys per property, median | 2 | 63 |
+| properties with 4+ quick direction changes | 0 | 14 |
+
+Mistake to remember: after "stiff" I set "0 % still frames" as the goal. That number rewards wobble. It is not a goal any more.
+
+## Outside sources
+- github.com/b-editor/beutl issue 5641 (a motion skill for agents; its numbers are proposals): same ease, distance and stagger on everything is the anti-pattern; visible overshoot on 1 or 2 hero moments per film; hold before a payoff.
+- github.com/kylezantos/design-motion-principles README: AI tells = pulsing, blur on every entrance, stagger-spam, bouncy springs, uniform fades, `scale(0)` starts, decorative animation by default.
+- github.com/LottieFiles/motion-design-skill (MIT): at most a third of the elements active at once; stillness after a resolution; ambient at most 20 % of the main motion; children lag 50 to 150 ms.
+- Double Fine on Raz's jump: launch, float and fall tuned as separate phases.
+- NASA study covered by Scientific American: Apollo hopping came partly from stiff suits, so a stiff torso is plausible.
+
+## Limits of the check
+`gen.motion` reads keys, so it can't see movement inside prop clips (letters, puppets) or expressions (`wiggle`). Its limits come from one project; re-run `--profile` on each new bought set and adjust. PASS means "no tells found", not "looks good": the eye pass decides.
+
+## Verdicts
+- 23 Dec, nowhere_to_land round 1 (rigid cutouts, dead holds): "It feels very stiff".
+- 23 Dec, round 2 (sine wobble and springs on everything): "The movement looks very ai".

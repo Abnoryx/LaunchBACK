@@ -5,3 +5,6 @@
 - Pass 1 (270 px): 0 % dead frames. Fixed: NOWHERE over THEY'VE GOT, helmet over the label's first letter, caption shadow ahead of its letters, faint dust, landers cropped at the right.
 - Pass 2 (480 px): fixes hold. Two leftovers fixed and checked on 8 frames: NOWHERE touching the label above for 3 frames, THEY'VE GOT too close to the right edge.
 - Last pass = the blurred 480p itself, before it is sent.
+## Round 3 (480p drafts without motion blur, every 2nd frame)
+- Pass 1: `gen.motion` PASS, loop step 4.9 against 4.7 and 6.3 next to it. Fixed: TO crossing NOWHERE, falling astronauts crossing the globe's words.
+- Pass 2: the changed frames are clean. The blurred 480p gets the last full look before it is sent.
