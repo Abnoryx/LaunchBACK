@@ -13,3 +13,5 @@
   - `pop` 410 (s04): frames 408-412 side by side, nothing visible.
   - s03: cards-in-frame handoff, FOR ONE POST inside the circle, eye zoom, portrait and chains good (220-337). s06 hat good.
 - **pass 3 (23 Dec, whole reel from the 540p files, s04 changed):** all 7 strips, cuts and flags read: nothing to fix. THE WAVE PASSES whole in front of the cloud and clear of the globe. `pop` 410: frames 406-413 side by side show no jump -> qc_allow.json. `cuts` as in pass 2. Open: s02 card timing against the VO.
+- **pass 4 (23 Dec, whole reel with sound, s01/02/04/05 re-timed to VO take 2):** all 7 strips, cuts and flags read by eye: nothing to fix, so this is the last pass. Auto FAIL only from `cuts` (15 vs 30 fps stepping, as in pass 3) and `pop` 410 (allowed, seen in pass 3). VIEWS / LIKES / SHARES, THE WAVE PASSES and SAME QUESTION now land with the voice.
+  - gen.qc PASS, 0 failures. Warning: SAME QUESTION 2.6:1 at 16.93 s = the arm sweeping over the label, after it has rested in the clear for frames 495-504.

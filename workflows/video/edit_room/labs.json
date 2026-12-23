@@ -53,5 +53,10 @@
   "url": "https://claude.ai/artifact/Rg9LdUtZ122poaNE4seDoP",
   "title": "Joker Edit Lab",
   "kind": "rescene"
+ },
+ "trend_vs_demand": {
+  "url": "https://claude.ai/artifact/Kyh5d1QKFb5ywk9mZ3frBb",
+  "title": "Trend vs demand Edit Lab",
+  "kind": "gen"
  }
 }

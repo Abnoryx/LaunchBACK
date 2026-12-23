@@ -1,9 +1,9 @@
 {
  "run": "trend_vs_demand",
  "kind": "gen",
- "step": "Build",
- "wait": "user records VO",
- "updated": "2026-12-23T06:32",
+ "step": "Review",
+ "wait": "user OK of reel + caption",
+ "updated": "2026-12-23T15:17",
  "history": [
   [
    "Idea",
@@ -20,6 +20,10 @@
   [
    "Build",
    "2026-12-23T06:32"
+  ],
+  [
+   "Review",
+   "2026-12-23T15:17"
   ]
  ]
 }
