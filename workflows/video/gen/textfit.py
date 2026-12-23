@@ -21,6 +21,10 @@ def face(ps):
     if ps.startswith('HelveticaNow') and 'Black' in ps: return INTER, 900, 1
     if ps.startswith('HelveticaNow') and 'Bold' in ps: return INTER, 800, 1
     if ps.startswith(('InkFree', 'BradleyHand')): return f'{NM}/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2', None, 1
+    # joker set (mirrors engine/text.js): Newscrash and Goudy Stout are drawn all-caps
+    if ps.startswith('Newscrash'): return f'{NM}/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2', None, 1
+    if ps.startswith('GoudyStout'): return f'{NM}/@fontsource/holtwood-one-sc/files/holtwood-one-sc-latin-400-normal.woff2', None, 1
+    if ps.startswith('TuskerGrotesk-') and ps[14:15] not in '123': return f'{NM}/@fontsource/anton/files/anton-latin-400-normal.woff2', None, 1
     if ps.startswith('TimesNewRoman'): return f'{NM}/@fontsource/tinos/files/tinos-latin-400-normal.woff2', None, 1
     return INTER, 400, 1
 
@@ -34,6 +38,7 @@ def _font(path, wght, px):
 
 def width(ps, size, text):
     """Widest line of `text` (lines split on \\r or \\n) in px at 100% layer scale."""
+    if ps.startswith(('Newscrash', 'GoudyStout')): text = text.upper()
     path, wght, k = face(ps); f = _font(path, wght, max(1, round(size * k * 4)))   # measure at 4x, then scale back
     return max((f.getlength(ln) for ln in text.replace('\r', '\n').split('\n')), default=0) / 4
 
