@@ -45,7 +45,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 - `gen/runs/what_is_launchback`: 10 s, all-original three.js (no EarnEdits scenes), music + SFX, no voice. **Final 1080p sent to the user in chat 23 Dec, waiting for their verdict**; not posted, not scheduled. The mp4 is not in git (re-render from the run folder). Rebuild steps in its `log.md`, caption is a draft.
 
 ## Modified template scene: nowhere_to_land (Wed 23 Dec, user ask "do allat")
-- `gen/runs/nowhere_to_land`: Brands Are Beliefs scene 2 rebuilt as an 8 s loop ("Your followers are out there. They've got nowhere to land."): question-bubble Earth, flag unfolds into a course page, zoom into the visor back to frame 0. The saved template is untouched (`build.py` writes a copy). **Stills sent 23 Dec**; motion check, sound and the 540p are next. Not posted, not scheduled. Details in its `log.md`.
+- `gen/runs/nowhere_to_land`: Brands Are Beliefs scene 2 rebuilt as an 8 s loop ("Your followers are out there. They've got nowhere to land."): question-bubble Earth, flag unfolds into a course page, zoom into the visor back to frame 0. The saved template is untouched (`build.py` writes a copy). **Stills sent 23 Dec**; preflight clean (2 passes), sound mixed, 540p round 1 rendering. Not posted, not scheduled. Details in its `log.md`.
 - That container never restored the private backup (Kaggle download gave 404, then 429 on 23 Dec): retry `tpl_backup restore` and tell the user if it still fails. The project zip came from the user's Drive.
 
 ## Instagram @launch.back (posted through PostZen before 18 Dec; all published; media copies in Blob `posted/`)
