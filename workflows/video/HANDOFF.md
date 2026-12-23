@@ -50,6 +50,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 | Fri 11 Dec 12:30 pm | monkey_jar | m170rct3rfhgp5qx7r9m7cv2e98khp6r | scheduled |
 | Mon 14 Dec 2:00 pm | wrong_views (final 1080p) | m174hbgc0m7yzrh2tdtnv2mnf98kkftg | scheduled (user: "Yes go on", 6 Dec) |
 | Wed 16 Dec 12:30 pm | free_value (final 1080p, CPU render) | m172rnzcngtcdqz9darhrq15518kpdt8 | scheduled (user: "Yes", 8 Dec) |
+| Mon 28 Dec 2:00 pm (planned, NOT scheduled) | `trend_vs_demand` | I-069 MOFU, CTA Save (takes the slot of the I-013 carousel, which needs a new date) | joker s01-s07 | 26.73 s | Script approved 23 Dec, vintage public-domain art, build done, preflight running (`gen/runs/trend_vs_demand/log.md` has the resume commands). **Waiting on the user's VO take.** |
 
 ## Runs
 | Run | Group | State | Next |
