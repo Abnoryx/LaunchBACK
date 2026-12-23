@@ -4,7 +4,8 @@ usage: python3 -m gen.motion <scene.json> [--comp S2] [--video draft.mp4 --ref o
 Limits were measured on the Brands Are Beliefs file (413 animated properties, 19 scenes). Exit 1 on a FAIL. Props drawn as clips (letters,
 puppets) are invisible to the json check, so always pass --video too."""
 import sys, json, argparse, statistics as st, subprocess
-LIM = dict(at_once=5, peak=9, back_forth=.12)      # filled from --profile; an object counts once, the camera with its nulls is one object
+LIM = dict(at_once=4, peak=9, back_forth=.12)      # filled from --profile; an object counts once, the camera with its nulls is one object
+DRIFT = .012   # share of its own range per frame: slower than this is a settle or a drift, which is wanted, so it does not count as a move
 QUICK = 12      # frames: a reversal inside this window reads as a bounce or a wobble; a return after a longer rest is just the next move
 
 
@@ -22,6 +23,14 @@ def flips(p, q, r):
     u, v = [y - x for x, y in zip(p, q)], [y - x for x, y in zip(q, r)]; return sum(x * y for x, y in zip(u, v)) < -.5 * (sum(x * x for x in u) * sum(x * x for x in v)) ** .5
 
 
+def speed(a, b, rng, fps):
+    return max((abs(y - x) / r for x, y, r in zip(vec(a['v']), vec(b['v']), rng) if r > 1e-3), default=0) / max(1, (b['t'] - a['t']) * fps)
+
+
+def ranges(ks):
+    V = [vec(k['v']) for k in ks]; return [max(x) - min(x) for x in zip(*V)]
+
+
 def turns(ks, fps):
     """quick direction changes: both strokes over 3 % of the property's range, less than QUICK frames apart. Worst axis."""
     V = [vec(k['v']) for k in ks]; best = 0
@@ -35,7 +44,7 @@ def turns(ks, fps):
             if not s: continue
             if s == d: ends[-1][1] = i
             else: ends.append([i - 1, i, s]); d = s
-        ends = [e for e in ends if abs(ax[e[1]] - ax[e[0]]) > .03 * rng]
+        ends = [e for e in ends if abs(ax[e[1]] - ax[e[0]]) > .03 * rng and abs(ax[e[1]] - ax[e[0]]) / rng / max(1, (ks[e[1]]['t'] - ks[e[0]]['t']) * fps) > DRIFT]
         best = max(best, sum(b[2] != a[2] and flips(V[a[0]], V[a[1]], V[b[1]]) and (ks[b[0]]['t'] - ks[a[1]]['t']) * fps < QUICK and (ks[b[1]]['t'] - ks[a[1]]['t']) * fps < 2 * QUICK for a, b in zip(ends, ends[1:])))
     return best
 
@@ -50,8 +59,9 @@ def scan(comp, fps=30):
         if not L.get('enabled', True): continue
         out = []; props(L['props'], out, L['name']); n += len(out); who = 'camera' if L['i'] in rig else L['i']
         for name, m, ks in out:
+            rng = ranges(ks)
             for a, b in zip(ks, ks[1:]):
-                if a['v'] != b['v']:
+                if a['v'] != b['v'] and speed(a, b, rng, fps) > DRIFT:
                     for f in range(max(0, int(max(a['t'], L['in_point']) * fps)), min(N, max(int(a['t'] * fps) + 1, int(min(b['t'], L['out_point']) * fps)))): live[f].add(who)
             t = turns(ks, fps); t and back.append(f'{name} {m}'); t >= 4 and wob.append(f'{name} {m} ({t} direction changes)')
     c = [len(x) for x in live]; return dict(n=n, at_once=st.median(c), peak=max(c), at=c.index(max(c)), back_forth=len(back) / max(1, n), wobble=wob, back=back)
@@ -68,6 +78,12 @@ def contrast(e):
     """loud / quiet: 90th over 25th percentile of the motion energy. Human work swings; code hums at one level."""
     import numpy as np
     return float(np.percentile(e, 90) / max(.05, np.percentile(e, 25)))
+
+
+def quietest(e):
+    """quietest 5 frames over the median: near 0 = everything hit a wall at once (user 2026-12-23: "weird stops")"""
+    import numpy as np
+    return float(np.convolve(e, np.ones(5) / 5, 'valid').min() / np.median(e))
 
 
 def longest_still(e, thr=.12):
@@ -89,7 +105,7 @@ def main():
     row('things moving at once (median)', r['at_once'], r['at_once'] <= LIM['at_once'], LIM['at_once']); row('things moving at once (peak)', r['peak'], r['peak'] <= LIM['peak'], LIM['peak'], f"(frame {r['at']})")
     row('moves that go back and forth', f"{r['back_forth']:.0%}", r['back_forth'] <= LIM['back_forth'], f"{LIM['back_forth']:.0%}", ', '.join(r['back'][:5])); row('endless wobbles', len(r['wobble']), not r['wobble'], 0, ', '.join(r['wobble'][:6]))
     if a.video:
-        e = energy(a.video); c = contrast(e); lim = .6 * contrast(energy(a.ref)) if a.ref else 3.0; row('loud / quiet contrast', f'{c:.1f}', c >= lim, f'>= {lim:.1f}'); s = longest_still(e); row('longest frozen stretch (frames)', s, s <= 12, 12)
+        e = energy(a.video); c = contrast(e); lim = .6 * contrast(energy(a.ref)) if a.ref else 3.0; row('loud / quiet contrast', f'{c:.1f}', c >= lim, f'>= {lim:.1f}'); q = quietest(e); ql = .6 * quietest(energy(a.ref)) if a.ref else .14; row('quietest moment / normal', f'{q:.2f}', q >= ql, f'>= {ql:.2f}', '(settles, no dead stop)'); s = longest_still(e); row('longest frozen stretch (frames)', s, s <= 12, 12)
     print('FAIL: ' + ', '.join(fails) if fails else 'PASS'); sys.exit(bool(fails))
 
 

@@ -10,7 +10,7 @@ const Q = new URLSearchParams(location.search), LOOP = 225, TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x)), P = (f, a, b) => cl((f - a) / (b - a)), rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const back = (t) => { const s = .7, u = t - 1; return 1 + (s + 1) * u * u * u + s * u * u; };
 await Promise.all([400, 700, 800].map((w) => document.fonts.load(`${w} 40px IT`)).concat(document.fonts.load('40px LG')));
-const out = (t, n) => 1 - (1 - cl(t / n)) ** 4;      // t in frames: fast start, soft stop, no bounce
+const out = (t, n) => t <= 0 ? 0 : .92 * (1 - (1 - cl(t / n)) ** 4) + .08 * (1 - Math.exp(-t / 14));      // t in frames: fast start, then the last 8 % drifts in
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
 R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.SRGBColorSpace;
 const img = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; });
@@ -82,7 +82,7 @@ const lit = (sc, k = 1) => { sc.add(new THREE.HemisphereLight('#ffffff', '#27324
   }
   scenes.page = { sc, w: 1000, h: 1400, set: (f) => {
     // f counts from the plant; panel 2 opens 5..15, panel 3 opens 12..23
-    const A = [0, Math.PI * (1 - back(P(f, 5, 15))), Math.PI * (1 - back(P(f, 12, 23)))], ph = f / 30 * 5.5, die = .3 + .7 * Math.exp(-f / 20); let top = H * 1.5, tz = 0, ang = 0;
+    const A = [0, Math.PI * (1 - back(P(f, 5, 15))), Math.PI * (1 - back(P(f, 12, 23)))], ph = f / 30 * 5.5, die = .45 + .55 * Math.exp(-f / 28); let top = H * 1.5, tz = 0, ang = 0;
     panels.forEach((g, k) => {
       ang += k % 2 ? -A[k] : A[k]; const dy = -Math.cos(ang), dz = Math.sin(ang), p = g.attributes.position;
       for (let j = 0; j <= SEGY; j++) for (let i = 0; i <= SEGX; i++) {
