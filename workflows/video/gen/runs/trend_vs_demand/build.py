@@ -29,7 +29,30 @@ def hook(pd, src):   # s01 has no text layer: the hook, in the group's own word 
         l['text'].update(text=t, font_size=sz, leading=sz, fill_color=[.07, .07, .07], stroke_color=[.97, .95, .9], stroke_width=9.0); l['text'].pop('lines', None); tp = group(l, 'ADBE Text Properties')
         next(q for q in tp['c'] if q['m'] == 'ADBE Text Document')['v'].update(text=t, size=sz, fill=[.07, .07, .07]); next(q for q in tp['c'] if q['m'] == 'ADBE Text Animators')['c'] = []
         setp(l, 'ADBE Position', [540, y, 0]); setp(l, 'ADBE Scale', [100, 100, 100]); comp(pd, 'Main')['layers'].append(l)
+def shift(l, dt, frm=-9, end=None):   # move the template's own keys in time (s), those at or after frm; end = no key past this moment
+    def f(o):
+        k = o.get('k')
+        if isinstance(k, list) and k and isinstance(k[0], dict) and 't' in k[0] and o.get('n') != 'Time Remap' and k[0]['t'] >= frm - .01:
+            for q in k: q['t'] = min(q['t'] + dt, end) if end else q['t'] + dt
+    walk(l['props'], f)
+def to_words(n, pd):   # motion_plan.md: no word lands before it is said
+    if n == 1:
+        for i in (7, 11, 17): shift(layer(pd, 'Back of the card', i), .3)
+    if n in (2, 3):   # same end frame as the template, so s03's opening picture still matches
+        S2 = {l['i']: l for l in comp(pd, 'Scene 2')['layers']}
+        for i in (4, 6): shift(S2[i], .4); S2[i]['in_point'] += .4
+        for i in (9, 10): shift(S2[i], .4, end=3.33)
+        nk = next(q for q in group(S2[11], 'ADBE Transform Group')['c'] if q['m'] == 'ADBE Position')['k']; nk[2]['t'] += .35
+    if n == 4:
+        shift(layer(pd, 'Main', 97), 1.5)
+        for i in (91, 92): l = layer(pd, 'Main', i); shift(l, -.63); l['in_point'] -= .63
+    if n == 5:
+        shift(layer(pd, 'Main', 58), .6)
+        for i in (46, 51, 52, 53, 56):
+            l = layer(pd, 'Main', i); l['in_point'] += .3
+            if i != 56: shift(l, .3); l['out_point'] = min(l['out_point'] + .3, 19.27)
 def patch(n, pd):
+    to_words(n, pd)
     if n == 3:   # the eye holes move onto Van Gogh's eyes (make_assets.vangogh); same shapes, larger to fit the larger eyes
         for i in (0, 1):
             for atom, (cx, cy), (tx, ty), k in zip(group(layer(pd, 'Canvas', i), 'ADBE Mask Parade')['c'], ((875, 1115), (647, 1112)), ((877, 1113), (590, 1101)), (1.35, 1.15)):
