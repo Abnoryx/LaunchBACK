@@ -100,7 +100,7 @@ def set_eases(d, graph):
         nonlocal n
         for p in ps:
             ks = p.get('k') or []
-            if not (p.get('syn') or p.get('off')):
+            if not (p.get('syn') or p.get('off') or p.get('n') == 'Time Remap'):   # a clip's clock is not a move: easing it time-warps the clip
                 for a, b in zip(ks, ks[1:]):
                     if a.get('out') != 6612 or b.get('in') != 6612 or b['t'] <= a['t']: continue
                     va = a['v'] if isinstance(a['v'], list) else [a['v']]; vb = b['v'] if isinstance(b['v'], list) else [b['v']]

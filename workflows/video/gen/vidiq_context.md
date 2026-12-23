@@ -27,7 +27,7 @@ any money terms in a reel (DMs only).
   teach a skill, comments full of "can you teach this?", post 3+/week, engagement > 3.5%, no course/product yet.
 - Platform: Instagram Reels, 9:16, ~30-45 s, no on-screen face; kinetic-type motion graphics from bought After Effects templates
   (EarnEdits sets: sells, gen, stop, psych, hormozi, more coming; `python3 -m gen.groups` lists them), red accent #E10600, handle launch.back.
-- Voice: Jack John - Conversational and Upbeat (ElevenLabs Eleven v4), or the user's own take; conversational, confident, no hype.
+- Voice: Nathaniel C - Expressive Social Media Creator (ElevenLabs Eleven v4), or the user's own take; conversational, confident, no hype.
 - Ranking signals to write for: hold the first 3 s, watch to the end, sends per reach (make it shareable to a creator friend), comments.
 - What worked / user's taste so far: concrete numbers and behind-the-scenes truth ("this 8-second shot took 40 hours"), the messy part
   is the product, short punchy lines that match the words on screen; no generic hype, no stock hashtags, no fake claims.

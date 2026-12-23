@@ -1,0 +1,153 @@
+{
+ "dir": "../../../library/sfx",
+ "music": {
+  "f": "audio/music_bed.mp3",
+  "db": -36,
+  "duck_db": -6
+ },
+ "cues": [
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Cinematic Whoosh Hit.mp3",
+   "t": 0.05,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Medium Whoosh 01.mp3",
+   "t": 1.72,
+   "db": -22,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Fast Page Turn 01.mp3",
+   "t": 2.72,
+   "db": -21
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Large Whoosh 02.mp3",
+   "t": 4.0,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Fast Page Turn 02.mp3",
+   "t": 5.5,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Page Turn 01.mp3",
+   "t": 6.15,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Fast Page Turn 01.mp3",
+   "t": 6.68,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Designed Medium Whoosh 01.mp3",
+   "t": 7.37,
+   "db": -22,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/07 Pens and Pencils/EarnEdits - Marker Stroke 01.mp3",
+   "t": 8.3,
+   "db": -22
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 01.mp3",
+   "t": 9.57,
+   "db": -20,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 02.mp3",
+   "t": 10.4,
+   "db": -24
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Large Whoosh 01.mp3",
+   "t": 11.27,
+   "db": -28,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Low Hit 01.mp3",
+   "t": 11.93,
+   "db": -25
+  },
+  {
+   "f": "EarnEdits-SFX Pack/06 Paper/EarnEdits - Paper Crumple 01.mp3",
+   "t": 14.62,
+   "db": -24,
+   "dur": 1.0
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 02.mp3",
+   "t": 15.4,
+   "db": -23,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/07 Pens and Pencils/EarnEdits - Marker Stroke 02.mp3",
+   "t": 16.02,
+   "db": -22
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Low Fast Whoosh.mp3",
+   "t": 17.63,
+   "db": -19,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Fast Small Whoosh 03.mp3",
+   "t": 18.27,
+   "db": -22,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Medium Whoosh 02.mp3",
+   "t": 19.27,
+   "db": -21,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Designed Medium Whoosh 02.mp3",
+   "t": 21.4,
+   "db": -23,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/04 Impacts/EarnEdits - Dramatic Bass Hit.mp3",
+   "t": 21.75,
+   "db": -22,
+   "dur": 1.8
+  },
+  {
+   "f": "EarnEdits-SFX Pack/10 Whooshes/EarnEdits - Whoosh 01.mp3",
+   "t": 23.6,
+   "db": -22,
+   "peak": true
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 01.mp3",
+   "t": 24.6,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 02.mp3",
+   "t": 24.8,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/01 Clicks and Typing/EarnEdits - Click 01.mp3",
+   "t": 24.9,
+   "db": -20
+  },
+  {
+   "f": "EarnEdits-SFX Pack/07 Pens and Pencils/EarnEdits - Marker Stroke 01.mp3",
+   "t": 25.6,
+   "db": -22
+  }
+ ]
+}
