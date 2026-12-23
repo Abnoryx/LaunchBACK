@@ -129,7 +129,9 @@ def giant():   # 1249: Kellar with top hat and cane, fold lines of the poster re
     lines = [y for y in range(8, a.shape[0] - 8) if (row[y] > 150).mean() > .55]; m = np.zeros(row.shape, np.uint8)
     for y in lines: m[y - 4:y + 5] = 255
     print('  fold rows', lines[:3], len(lines)); im = inpaint(im, m) if lines else im; im = im.point(lambda v: min(255, round(v ** .82 * 255 ** .18 * 1.12))); c = cut(im, 'kellar'); b = np.array(c); hat = poly(c.size, [(340, 27), (405, 30), (473, 43), (465, 120), (487, 140), (483, 163), (465, 170), (440, 154), (390, 146), (340, 150), (310, 140), (312, 127), (332, 117)])
-    b[:140, :, 3] = 0; b[..., 3] = np.maximum(b[..., 3], hat); save(place(solid(Image.fromarray(b), 25, 110), 1024, 1365, 512, 8, 1350), 'giant_kellar')
+    b[:140, :, 3] = 0; b[..., 3] = np.maximum(b[..., 3], hat); w = (hat / 255.)[..., None]; h = np.array(im).astype(float)   # black hat on a black sky: the hat's own pixels, lifted to a warm brown-grey
+    b[..., :3] = np.clip(b[..., :3] * (1 - w) + (h * 1.25 + (78, 66, 54)) * w, 0, 255)
+    save(place(solid(Image.fromarray(b), 25, 110), 1024, 1365, 512, 8, 1350), 'giant_kellar')
 def clown():   # 1579: the 1868 clown in the figure's own box (117-2559), warm print tone; chest filled, dark shoes traced by hand
     im = src('humpty'); c = cut(im, 'humpty'); a = np.array(c)[..., 3]
     ys, xs = np.where(a > 128); y0, h, cx = ys.min(), ys.max() - ys.min(), (xs.min() + xs.max()) // 2; col = np.zeros_like(a); col[y0 + round(.15 * h):y0 + round(.69 * h), cx - 88:cx + 88] = 255
