@@ -14,7 +14,7 @@ SWAP = {'171': 'card_crowd', '15': 'card_viral', '256': 'card_views', '323': 'ca
         **{str(i): f'poster_{i}' for i in (591, 586, 581, 576, 564, 554, 549)}, '559': 'poster_559', '546': 'poster_559', '935': 'mask_noh', '942': 'card_again', '1087': 'news_1087', '960': 'news_960',
         '1233': 'person_1233', '1241': 'person_1241', '1249': 'giant_kellar', '1579': 'clown', '1929': 'bookmark'}
 slots = json.load(open(os.path.join(HERE, 'slots.json')))
-SIZE = {'Main/57': 104, 'Main/39': 92}   # NO RULE -> SAME / QUESTION: QUESTION at 104 is as wide as the bar allows; THAT'S DEMAND inside the safe margins at the end of the push
+SIZE = {'Main/57': 104, 'Main/39': 92, 'Main/116': 154}   # NO RULE -> SAME / QUESTION: QUESTION at 104 is as wide as the bar allows; THAT'S DEMAND inside the safe margins at the end of the push; FOR ONE POST inside the red circle
 def comp(pd, name): return next(c for c in pd['comps'] if c['name'] == name)
 def layer(pd, name, i): return next(l for l in comp(pd, name)['layers'] if l['i'] == i)
 def group(l, m): return next(p for p in l['props'] if p.get('m') == m)
