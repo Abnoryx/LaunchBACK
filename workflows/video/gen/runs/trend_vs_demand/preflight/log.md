@@ -7,3 +7,8 @@
   - Eye: Kellar's black hat vanished on the black sky (s06) -> lifted to brown-grey, s06 re-rendered.
   - Kept on purpose: ASKED? stands in front of the clown (behind him the middle letters are unreadable). The booth is empty for one frame, as in the original (two frames).
 - **still to do for pass 1:** s03 strips, then pass 2 (s03 + s06 changed).
+- **pass 2 (23 Dec, first whole reel, all 7 scenes; s03 scaled from its 540p render):** auto FAIL, all 7 strips, cuts and flags read by eye: nothing to fix.
+  - `cuts`: 3 found against 11 in pass 1a. Not a lost cut: the threshold is 8x the median frame change, and the real s03 (30 fps motion) raises the median over the placeholder's (held 15 fps frames). The change still peaks on the scene boundaries 222, 438 and 578. The other listed frames are inside moves, 15 vs 30 fps stepping.
+  - `cuts` 154/170/188: s02 quad_out timing, as in pass 1a. STILL OPEN until the VO take: cards must not land before their word.
+  - `pop` 410 (s04): frames 408-412 side by side, nothing visible.
+  - s03: cards-in-frame handoff, FOR ONE POST inside the circle, eye zoom, portrait and chains good (220-337). s06 hat good.
