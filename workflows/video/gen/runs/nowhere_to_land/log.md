@@ -15,3 +15,4 @@ Line: "Your followers are out there. They've got nowhere to land." 7.5 s (round 
 - Round 3 verdict: "no smoothness, weird stops, add micro movement after a movement". Round 4: every move ends in a slow drift the same way (`glide`), camera and ring turn rounded, limbs flow through their poses, flag astronaut leans past and settles. Draft sent 23 Dec, blurred 480p rendering.
 - Round 4 blurred 480p sent, waiting for the verdict.
 - Round 4 verdict: "This looks good". Full-res started 23 Dec. Blind test on the strips: message read correctly; odd points (toy-like planet, landed people keep the floating pose, small and brief page, upside-down "YOUR") are lessons in `motion/reference/refit.md`, not changed here.
+- Full-res 1080x1920 sent 23 Dec: 225 frames, SSIM against the approved 480p at least 0.979 on every frame, `gen.motion` PASS, loop step 4.5 against 3.5 and 4.4 next to it, -14.1 LUFS, peak -2.5 dBFS, 18 stills looked at: clean. Saved as `nowhere_to_land/s01`.

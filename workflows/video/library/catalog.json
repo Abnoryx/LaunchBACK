@@ -3218,6 +3218,27 @@
    },
    "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
    "notes": "User approved 2026-12-22. SSIM is low because the reference has a burnt-in caption and is soft; see extract/BATCH_LEARNINGS.md."
+  },
+  "nowhere_to_land/s01": {
+   "file": "tpl:lib/nowhere_to_land/scene.json",
+   "kind": "aep_scene",
+   "source": "Modified copy of Brands Are Beliefs scene 2 (gen/runs/nowhere_to_land), 7.5 s loop",
+   "window": [
+    0,
+    7.5
+   ],
+   "slots": {
+    "texts": 7,
+    "footage": 23,
+    "accent": true
+   },
+   "status": "approved",
+   "score": {
+    "frames": 225,
+    "round": "full-res final 2026-12-23"
+   },
+   "license": "Earn Edits template: use only, private (never commit or redistribute the file)",
+   "notes": "Astronauts float from a globe of question bubbles with nowhere to land until one plants a LaunchBack flag that unfolds into a course page; zoom into the visor loops to the start. Words: Your followers are out there. They've got nowhere to land. Comp S2, footage + sound in lib/nowhere_to_land/render_footage. The ring words, page and astronaut poses are baked clips: rebuild them with the run's build.py to change them. Kept outside templates/ so gen.groups does not treat one scene as a whole reel."
   }
  },
  "transitions": {

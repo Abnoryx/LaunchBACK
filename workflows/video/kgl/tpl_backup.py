@@ -2,8 +2,8 @@
 dataset (<user>/launchback-tpl). Not in git on purpose (licence: use, not redistribution).
 usage: python3 -m kgl.tpl_backup backup [--force]    (refuses unless this container restored first - a backup REPLACES the latest version; --force for a deliberate fresh start; fonts, reels, zips, previews, an/ + lib/ notes and dumps; plus lib/*/render_footage; skips regenerable x/, lib/*/assets, frames)
        python3 -m kgl.tpl_backup restore    (downloads and unpacks into /home/user/tpl)"""
-import os, sys, tarfile, time, urllib.request, zipfile, io
-from .run import call, user
+import os, shutil, sys, tarfile, time, urllib.request
+from .run import API, AUTH, call, user
 
 TPL, SLUG = '/home/user/tpl', 'launchback-tpl'
 KEEP_EXT = ('.md', '.json', '.tsv', '.py', '.txt')
@@ -38,9 +38,14 @@ def backup():
 
 def restore():
     owner = user()
-    raw = call('GET', f'/datasets/download/{owner}/{SLUG}', raw=True)   # a zip holding tpl.tgz
-    z = zipfile.ZipFile(io.BytesIO(raw)); os.makedirs(TPL, exist_ok=True)
-    with tarfile.open(fileobj=io.BytesIO(z.read('tpl.tgz'))) as t: t.extractall(TPL)
+    # the file itself, not the whole dataset: over 2 GB Kaggle makes no zip of a dataset (404 "No gcs url found")
+    req = urllib.request.Request(f'{API}/datasets/download/{owner}/{SLUG}/tpl.tgz', headers={'Authorization': AUTH}); tgz = '/tmp/launchback_tpl.tgz'
+    with urllib.request.urlopen(req, timeout=300) as r, open(tgz, 'wb') as fh:
+        n = int(r.headers['Content-Length']); shutil.copyfileobj(r, fh, 2**22)
+    if os.path.getsize(tgz) != n: sys.exit(f'download cut off: {os.path.getsize(tgz)} of {n} bytes, run it again')
+    os.makedirs(TPL, exist_ok=True)
+    with tarfile.open(tgz) as t: t.extractall(TPL)
+    os.remove(tgz)
     open(f'{TPL}/.restored', 'w').write(time.strftime('%Y-%m-%d %H:%M'))   # backup() checks this
     print('restored ->', TPL, os.listdir(TPL))
 
