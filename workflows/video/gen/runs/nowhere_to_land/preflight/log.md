@@ -11,3 +11,4 @@
 ## Round 4 (480p draft without motion blur)
 - Pass 1: no dead stop left (quietest 21 % of normal, was 8 %). Fixed: the word ring started turning at full speed.
 - Pass 2: `gen.motion` PASS with video; changed frames clean, loop step 2.9 against 2.8 and 4.0 next to it. The blurred 480p gets the last full look.
+- Pass 3 (blurred 480p, every 2nd frame): clean, nothing to fix. `gen.motion` PASS, quietest 27 % of normal, loop step 3.1 against 2.5 and 3.0 next to it, -14.1 LUFS, peak -2.5 dBFS. Sent.
