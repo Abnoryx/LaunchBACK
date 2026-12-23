@@ -8,9 +8,9 @@ import '/run/topojson-client.min.js';
 const RED = '#E10600', INK = '#111012', cv = document.getElementById('c');
 const Q = new URLSearchParams(location.search), LOOP = 225, TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x)), P = (f, a, b) => cl((f - a) / (b - a)), rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-const back = (t) => { const s = 1.3, u = t - 1; return 1 + (s + 1) * u * u * u + s * u * u; };
+const back = (t) => { const s = .7, u = t - 1; return 1 + (s + 1) * u * u * u + s * u * u; };
 await Promise.all([400, 700, 800].map((w) => document.fonts.load(`${w} 40px IT`)).concat(document.fonts.load('40px LG')));
-const spring = (t) => t <= 0 ? 0 : 1 - Math.exp(-.2 * t) * Math.cos(.42 * t);      // t in frames: pops past 1, settles in ~18
+const out = (t, n) => 1 - (1 - cl(t / n)) ** 4;      // t in frames: fast start, soft stop, no bounce
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
 R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.SRGBColorSpace;
 const img = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; });
@@ -53,14 +53,14 @@ const lit = (sc, k = 1) => { sc.add(new THREE.HemisphereLight('#ffffff', '#27324
   sets.forEach((s, k) => { const im = new THREE.InstancedMesh(geo, pal[k], s.length); s.forEach((m, i) => im.setMatrixAt(i, m)); inst.push(...s.map((m, i) => ({ im, i, m, n: new THREE.Vector3().setFromMatrixPosition(m).normalize(), k: 3 + Math.floor(rnd(i + k * 500) * 4), p: rnd(i * 3 + k * 77 + 5) }))); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; G.add(im); });
   const core = new THREE.Mesh(new THREE.SphereGeometry(RAD - 12, 64, 48), std(Q.get('pal') === 'brand' ? '#8f0a06' : '#14406b')); core.receiveShadow = true; G.add(core);
   const T = new THREE.Group(); T.rotation.set(.28, 0, .2); sc.add(T); T.add(G);
-  scenes.globe = { sc, w: 1000, h: 1000, set: (f) => { G.rotation.y = 1.15 + f / LOOP * TAU * 2; T.rotation.z = .2 + .09 * Math.sin(f / LOOP * TAU * 3);     // two turns a loop, rocking; bubbles hop out of the crowd one by one
-    inst.forEach((o) => { const h = 46 * Math.max(0, Math.sin((o.k * f / LOOP + o.p) * TAU)) ** 5; M.copy(o.m); const c = 1 + h / 110; M.scale(new THREE.Vector3(c, c, c)); M.setPosition(new THREE.Vector3().setFromMatrixPosition(o.m).addScaledVector(o.n, h)); o.im.setMatrixAt(o.i, M); });
+  scenes.globe = { sc, w: 1000, h: 1000, set: (f) => { G.rotation.y = 1.15 + f / LOOP * TAU * 2; T.rotation.z = .2;     // a steady spin; on "are out there" one wave of raised bubbles runs down the globe, once
+    inst.forEach((o) => { const h = 50 * Math.sin(Math.PI * P(f, 44 + 9 * (1 - o.n.y) + 7 * o.p, 56 + 9 * (1 - o.n.y) + 7 * o.p)) ** 2; M.copy(o.m); const c = 1 + h / 110; M.scale(new THREE.Vector3(c, c, c)); M.setPosition(new THREE.Vector3().setFromMatrixPosition(o.m).addScaledVector(o.n, h)); o.im.setMatrixAt(o.i, M); });
     sets.forEach((_, k) => { const im = inst.find((o) => o.im === G.children[k]).im; im.instanceMatrix.needsUpdate = true; }); } };
 }
 // ---------- single bubbles
 [['#ffffff', RED], [RED, '#ffffff']].forEach(([bg, fg], k) => {
   const sc = new THREE.Scene(); lit(sc); const m = new THREE.Mesh(bubbleGeo(22), mats(bg, fg)); m.scale.setScalar(2.3); m.position.z = -30; const g = new THREE.Group(); g.add(m); sc.add(g);
-  scenes['q' + k] = { sc, w: 400, h: 400, set: (f) => { const p = f / LOOP * Math.PI * 2; g.rotation.set(.25 * Math.sin(5 * p + k), .6 * Math.sin(4 * p + k * 2), .25 * Math.sin(7 * p + k)); g.scale.setScalar(.92 + .1 * Math.sin(8 * p + k * 2)); } };
+  scenes['q' + k] = { sc, w: 400, h: 400, set: (f) => { const p = f / LOOP * Math.PI * 2; g.rotation.set(.08, .5 * Math.sin(2 * p + k * 2), 0); } };
 });
 // ---------- flag that unfolds into a course page: 3 panels, hinged top to bottom, left edge on the pole
 {
@@ -82,37 +82,35 @@ const lit = (sc, k = 1) => { sc.add(new THREE.HemisphereLight('#ffffff', '#27324
   }
   scenes.page = { sc, w: 1000, h: 1400, set: (f) => {
     // f counts from the plant; panel 2 opens 5..15, panel 3 opens 12..23
-    const A = [0, Math.PI * (1 - back(P(f, 5, 15))), Math.PI * (1 - back(P(f, 12, 23)))], ph = f / 30 * 8.5; let top = H * 1.5, tz = 0, ang = 0;
+    const A = [0, Math.PI * (1 - back(P(f, 5, 15))), Math.PI * (1 - back(P(f, 12, 23)))], ph = f / 30 * 5.5, die = .3 + .7 * Math.exp(-f / 20); let top = H * 1.5, tz = 0, ang = 0;
     panels.forEach((g, k) => {
       ang += k % 2 ? -A[k] : A[k]; const dy = -Math.cos(ang), dz = Math.sin(ang), p = g.attributes.position;
       for (let j = 0; j <= SEGY; j++) for (let i = 0; i <= SEGX; i++) {
-        const u = i / SEGX, v = j / SEGY, d = v * H, free = u * (.55 + .45 * (k + v) / PN), wv = Math.sin(u * 7.5 - ph + (k + v) * .55) * 58 * free;
+        const u = i / SEGX, v = j / SEGY, d = v * H, free = u * die * (.55 + .45 * (k + v) / PN), wv = Math.sin(u * 7.5 - ph + (k + v) * .55) * 58 * free;
         p.setXYZ(j * (SEGX + 1) + i, (u - .5) * W - 14 * free * Math.sin(ph * .5), top + dy * d + Math.sin(u * 5 - ph) * 17 * free, tz + dz * d + wv - 46 * (k ? cl(A[1] / Math.PI) : 0) - 46 * (k > 1 ? cl(A[2] / Math.PI) : 0));
       }
       top += dy * H; tz += dz * H; p.needsUpdate = true; g.computeVertexNormals();
     });
   } };
 }
-// ---------- words, letter by letter (2D canvas): every letter pops in on a spring, then keeps bobbing
+// ---------- words, letter by letter (2D canvas): each letter rises once from behind an edge (the globe, the ground), then rests
 const c2 = document.createElement('canvas'), g2 = c2.getContext('2d'), LG = (z) => { g2.font = `${z}px LG`; };
 const letters = (str, z, tr) => { LG(z); let x = 0; const o = [...str].map((ch) => { const w = g2.measureText(ch).width, r = { ch, x: x + w / 2 }; x += w - tr * z; return r; }); return { o, w: x + tr * z }; };
 const glyph = (ch, x, y, rot, sx, sy, z, col) => { g2.save(); g2.translate(x, y); g2.rotate(rot); g2.scale(sx, sy); LG(z); g2.textAlign = 'center'; g2.fillStyle = col; g2.fillText(ch, 0, 0); g2.restore(); };
-const beat = (f, i, k) => Math.sin((k * f / LOOP) * TAU - i * .75);
 function ring(f, main) {                // centre 750,750; baseline radius 457.5; "your" slides in 64 degrees over 26 frames, exactly like the two bubbles
   const RB = 457.5, put = (str, z, mid, col, pop) => { const L = letters(str, z, .03); L.o.forEach((l, i) => {
-    const s = pop == null ? 1 : spring(f - pop - i * 1.6); if (s <= 0) return; const a = mid + (l.x - L.w / 2) / RB, q = RB + 13 * beat(f, i, 8) - (1 - Math.min(1, s)) * 120;
-    glyph(l.ch, 750 + q * Math.sin(a), 750 - q * Math.cos(a), a + .07 * beat(f, i + 2, 8), s, s * (1 + .05 * beat(f, i + 1, 8)), z, col); }); };
+    const q = RB - (pop == null ? 0 : 235 * (1 - out(f - pop - i * 1.3, 11))), a = mid + (l.x - L.w / 2) / RB; if (q < 240) return;
+    glyph(l.ch, 750 + q * Math.sin(a), 750 - q * Math.cos(a), a, 1, 1, z, col); }); };
   const e = main ? 1 - (1 - cl(f / 26)) ** 2 : 0; put('your', 303, (-1 + 64 * (1 - e)) / 57.2958, RED); if (main) put('followers', 262, 179 / 57.2958, '#fff', 15);
 }
-function caption(f, lines, z, x0, y0, lead, t0, st, drop) {
-  let n = 0; lines.forEach((str, r) => letters(str, z, .03).o.forEach((l) => {
-    if (l.ch === ' ') return; const i = n++, t = f - t0 - i * st; if (t <= 0) return; const s = spring(t), b = beat(f, i, 9), fall = drop ? 260 * Math.max(0, 1 - t / 4) ** 2 : 0, sq = drop ? .32 * Math.exp(-.3 * Math.max(0, t - 4)) * Math.cos(.7 * (t - 4)) * (t > 4) : 0;
-    glyph(l.ch, x0 + l.x, y0 + r * lead - fall - 7 * Math.max(0, b), .045 * b + (1 - Math.min(1, s)) * .5, (drop ? Math.min(1, t / 3) : s) * (1 + sq), (drop ? Math.min(1, t / 3) : s) * (1 - sq), z, '#fff'); }));
+function caption(f, lines, z, x0, y0, lead, st, dur) {        // each line is a window that ends at its baseline; the letters rise into it
+  let n = 0; lines.forEach((str, r) => { g2.save(); g2.beginPath(); g2.rect(0, y0 + r * lead - z, 1080, z + 8); g2.clip(); letters(str, z, .03).o.forEach((l) => {
+    if (l.ch === ' ') return; const t = f - n++ * st; if (t > 0) glyph(l.ch, x0 + l.x, y0 + r * lead + z * .9 * (1 - out(t, dur)), 0, 1, 1, z, '#fff'); }); g2.restore(); });
 }
 const flat = {
   ring: { w: 1500, h: 1500, draw: (f) => ring(f, true) }, ringv: { w: 1500, h: 1500, draw: (f) => ring(f, false) },
-  capout: { w: 1080, h: 560, draw: (f) => caption(f, ['are out', 'there'], 169.8, 268, 246, 141, 0, 1.3, false) },          // window of a 1080x1920 frame, y 580..1140
-  capland: { w: 1080, h: 700, draw: (f) => caption(f, ['land'], 282, 230, 566, 0, 0, 1.6, true) },                            // window y 480..1180
+  capout: { w: 1080, h: 560, draw: (f) => caption(f, ['are out', 'there'], 169.8, 268, 246, 141, 1.2, 10) },          // window of a 1080x1920 frame, y 580..1140
+  capland: { w: 1080, h: 700, draw: (f) => caption(f, ['land'], 282, 230, 566, 0, 1.5, 8) },                            // window y 480..1180
   dust: { w: 900, h: 420, draw: (f) => { for (let i = 0; i < 90; i++) { const a = rnd(i) * TAU, v = 90 + 330 * rnd(i + 200), life = 15 + 13 * rnd(i + 50), t = f / life; if (t >= 1) continue; const e = 1 - (1 - t) ** 2.6, x = 450 + Math.cos(a) * v * e, y = 330 + Math.sin(a) * v * .16 * e - (60 + 190 * rnd(i + 90)) * 4 * t * (1 - t) * .55, r = (5 + 24 * rnd(i + 30) ** 2) * (1 + 1.3 * t); const g = g2.createRadialGradient(x, y, 0, x, y, r); const al = (1 - t) ** 1.1; g.addColorStop(0, `rgba(226,231,242,${al})`); g.addColorStop(.55, `rgba(186,195,215,${al * .75})`); g.addColorStop(1, 'rgba(140,150,175,0)'); g2.fillStyle = g; g2.beginPath(); g2.arc(x, y, r, 0, 7); g2.fill(); } } },
 };
 window.renderProp = (name, f) => {

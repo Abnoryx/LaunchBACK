@@ -5,11 +5,9 @@ H = os.path.dirname(os.path.abspath(__file__)); P = os.path.join(H, '../../../li
 def load(p, af=None): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, *(['-af', af] if af else []), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 W, I, K, R, G = '10 Whooshes', '04 Impacts', '01 Clicks and Typing', '09 Risers', '06 Paper'
 # folder, file, frame its loudest moment lands on, dB (peak), pan, max seconds after the peak
-C = [(W, 'Whoosh 03', 4, -17, .2, 1), (K, 'Game Click 01', 9, -19, -.4, 1), (W, 'Fast Small Whoosh 03', 17, -16, -.2, .6)] + \
- [(K, 'Marimba Click 01' if i % 2 else 'Marimba Click 02', 17 + round(i * 1.6), -21, -.5 + i * .12, .4) for i in range(9)] + [(K, 'Click 02' if i % 2 else 'Click 01', 46 + round(i * 1.3), -20, -.3 + i * .06, .3) for i in range(11)] + \
- [(W, 'Large Whoosh 03', 44, -10, 0, .6), (W, 'Medium Whoosh 01', 75, -9, .3, .5), (K, 'Designed Click 01', 74, -12, .4, 1), (K, 'Designed Click 01', 85, -11, .4, 1), (I, 'Low Hit 02', 99, -10, .2, .6),
- (W, 'Large Whoosh 02', 125, -8, -.3, .4), (I, 'Dramatic Bass Hit', 139, -6, 0, 1.2), (G, 'Fast Page Turn 01', 147, -13, .2, .5), (G, 'Fast Page Turn 02', 155, -13, .2, .5),
- (I, 'Low Hit 02', 148, -14, .5, .4), (I, 'Low Hit 02', 153, -15, .2, .4), (I, 'Low Hit 02', 157, -13, .5, .4), (I, 'Low Hit 02', 160, -21, .5, .3), (I, 'Low Hit 02', 165, -21, .3, .3),
+C = [(W, 'Whoosh 03', 4, -17, .2, 1), (W, 'Fast Small Whoosh 03', 20, -13, -.2, .6), (W, 'Large Whoosh 03', 46, -10, 0, .6), (W, 'Fast Small Whoosh 03', 60, -17, .2, .5), (W, 'Medium Whoosh 01', 73, -9, .3, .5),
+ (K, 'Designed Click 01', 72, -12, .4, 1), (K, 'Designed Click 01', 82, -11, .4, 1), (I, 'Low Hit 02', 106, -10, .2, .6), (W, 'Large Whoosh 02', 125, -8, -.3, .4), (I, 'Dramatic Bass Hit', 139, -6, 0, 1.2),
+ (G, 'Fast Page Turn 01', 147, -13, .2, .5), (G, 'Fast Page Turn 02', 155, -13, .2, .5), (I, 'Low Hit 02', 151, -14, .5, .4), (I, 'Low Hit 02', 159, -16, .2, .4), (I, 'Low Hit 02', 169, -18, .5, .4),
  (R, 'Whoosh Riser 01', 207, -12, 0, .5), (W, 'Large Whoosh 04', 202, -9, 0, .7)]
 sfx = np.zeros((N, 2), np.float32)
 for d, f, fr, db, pan, tail in C:

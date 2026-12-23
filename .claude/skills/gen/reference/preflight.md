@@ -3,6 +3,7 @@
 User rule (2026-12-09): check at least 2 and at most 5 times, frame by frame at 30 fps, until there are no visual inconsistencies, BEFORE the first 540p render. Used by `/gen` (step E) and `/rescene` (batch step 3b, and Route A before round 1).
 
 ## One pass
+0. **Motion check first (user 2026-12-23):** `python3 -m gen.motion <scene.json>` must PASS, see the `motion` skill.
 1. **Proxy render:** every frame at 30 fps, 270 px wide. Use the same flags as the planned 540p (same `--samples`, blur, LUTs, fps); only the width changes.
    - `/rescene` batch: `python3 -m extract.rescene_batch <zip> <reel> <name> --stage 8 --local --proxy [--only s03,s04]`. It renders to `batch/proxy/`, runs the checker against the reel and stops. Pass 1 renders every scene; later passes add `--only` (unchanged scenes keep their proxy).
    - `/gen`: render with the engine directly (`node engine/render.mjs … --fps 30 --preview 270`), or use `kgl.render` with `--extra "--samples N --preview 270"`. Stitch with `stitch.py <dir> <out> 270:480`.
