@@ -7,13 +7,12 @@ yy, xx = np.mgrid[0:N, 0:N].astype(np.float32); X, Y = xx / k, yy / k
 def mask(poly, soft):
     m = np.zeros((N, N), np.float32); cv2.fillPoly(m, [np.int32(np.array(poly) * k)], 1.0); return cv2.GaussianBlur(m, (0, 0), soft * k)
 # keys (frame, degrees). + lifts the arm, tucks the legs, nods the head down
-ACT = {'actor': (90, [[(0, 16), (24, 16), (46, -9), (60, -4), (72, -4), (89, 10)], [(0, 14), (28, 14), (51, -12), (66, -4), (76, -4), (92, 12)], [(0, -10), (26, -10), (50, 9), (68, 3), (75, 3), (90, -8)],     # arrives, limbs trail, settle
-                      [(0, -8), (30, -8), (54, 9), (72, 2)], [(0, -4), (30, -4), (44, 2), (55, 2), (67, 9), (76, 9), (86, 0)]]),                                                                                # ... looks down at "to"
-       'lander': (110, [[(0, 18), (24, 20), (31, -6), (42, 2), (52, 0)], [(0, 14), (26, 16), (35, -12), (48, 0)], [(0, 8), (24, 8), (30, -14), (39, 4), (50, 0)], [(0, 6), (26, 6), (33, -12), (44, 0)], [(0, -5), (24, -5), (31, 7), (45, 0)]])}   # touches down on 24
-def pose(ks, f):
-    for (a, x), (b, y) in zip(ks, ks[1:]):
-        if f < b: u = max(0, f - a) / (b - a); return x + (y - x) * u * u * (3 - 2 * u)
-    return ks[-1][1]
+ACT = {'actor': (90, [[(0, 16), (22, 16), (44, -9), (62, -5), (76, -3), (90, 10)], [(0, 14), (26, 15), (50, -12), (68, -6), (80, -3), (92, 12)], [(0, -10), (24, -11), (49, 9), (68, 4), (78, 2), (92, -8)],     # arrives, limbs trail, swing past, run out slowly
+                      [(0, -8), (28, -9), (54, 9), (74, 4), (92, 2)], [(0, -4), (28, -4), (46, 2), (56, 3), (70, 9), (80, 10), (92, 9)]]),                                                              # ... looks down at "to"
+       'lander': (110, [[(0, 14), (24, 20), (32, -7), (45, 4), (62, 1), (100, 0)], [(0, 11), (26, 16), (36, -12), (50, 5), (68, 1), (104, 0)], [(0, 4), (24, 9), (31, -14), (42, 5), (56, -1.5), (90, 0)],     # touches down on 24
+                       [(0, 3), (26, 7), (34, -12), (46, 5), (62, -1), (92, 0)], [(0, -3), (24, -5), (32, 8), (46, 2), (70, 5), (104, 4)]])}
+from scipy.interpolate import PchipInterpolator
+def pose(ks, f): return float(PchipInterpolator(*zip(*ks), extrapolate=False)(min(f, ks[-1][0])))      # flows through the keys; only turning points slow to zero
 # (weight, pivot), parents first: shoulder, elbow, knees, near boot, head
 J = [(mask([(60, 380), (250, 290), (350, 300), (375, 385), (235, 480), (180, 580), (60, 580)], 20), (375, 330)),      # whole arm from the shoulder
      (mask([(60, 400), (150, 350), (215, 380), (250, 450), (190, 580), (60, 580)], 16), (232, 405)),                       # forearm

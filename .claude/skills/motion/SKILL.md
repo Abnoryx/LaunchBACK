@@ -4,16 +4,18 @@ description: "Make movement in our reels look hand-animated instead of AI-made: 
 ---
 # /motion: movement that looks animated by a person
 
-Why it exists: the user called one version "very stiff" and the next "very ai" (23 Dec 2026). Stiff = nothing has weight. AI = everything moves all the time. The fix for stiff is **weight**, never more wobble. Numbers and sources: `reference/evidence.md`.
+Why it exists: the user called one version "very stiff", the next "very ai", the third "no smoothness, weird stops" (23 Dec 2026). Stiff = nothing has weight. AI = everything moves all the time. Weird stops = moves that end at a wall. The answer is **weight and a soft ending**, never more wobble. Numbers and sources: `reference/evidence.md`.
 
 ## The seven tells (never ship one)
 1. **Endless wobble.** Sine bobbing, breathing, floating, constant camera shake.
-2. **Everything at once.** More than about 5 things moving; nobody knows where to look.
+2. **Everything at once.** More than about 4 things moving fast; nobody knows where to look.
 3. **The same spring on everything.** Overshoot is a spice: at most 1 or 2 moments a scene.
 4. **Pop from nothing.** Scale 0 to 1 on every letter or prop.
 5. **Even spacing.** Same delay, same length, same distance for every item.
 6. **No cause.** A limb, cloth or camera moves with nothing pushing it.
 7. **Rubber photos.** Squash and stretch on a photo cutout.
+
+**The opposite mistake: the dead stop.** Everything arrives and freezes on the same frame. Every move needs a settle.
 
 ## Flow
 1. **Motion plan before any key.** One table in `<run>/motion_plan.md`: beat | the ONE hero | what moves it | what rests. If two things are the hero, delay one.
@@ -25,16 +27,17 @@ Why it exists: the user called one version "very stiff" and the next "very ai" (
 ## Keying rules
 | What | Rule |
 |---|---|
-| A move | 2 keys: start, stop. About 20 frames (10 to 32). Fast start, long soft stop. Leaving = the reverse, and shorter |
-| After a move | It stops. Text rests fully still so it can be read (0.5 s or more for 2 words) |
+| A move | One stroke, about 20 frames (10 to 32). Quick start, long soft stop. Round the start and end over 2 to 4 frames. Leaving = the reverse, and shorter |
+| After a move | **Micro movement:** the last 5 to 10 % of the way is a slow drift in the SAME direction that runs out over 15 to 40 frames (`glide()` in `gen/runs/nowhere_to_land/build.py`). Never backwards, never repeating. Text drifts so little that it still reads |
+| Settles overlap | Slide, tilt, limbs and camera run out at different times, so the picture never freezes at once |
 | Starts | Uneven gaps, 2 to 24 frames. Never one fixed delay |
 | Keeping a hold alive | The CAMERA does it: one slow push or a pan that is still easing out. Not the objects |
-| Camera | 2-key moves that overlap a little. A shake only as one kick on one impact: 2 frames out, about 11 back |
+| Camera | Moves flow into each other: the next one starts while the last is still easing out. A shake only as one kick on one impact: 2 frames out, about 11 back |
 | Text in | From behind an edge: a baseline mask, the horizon, an object. Not scaled up from zero, not faded |
 | Falling | Constant gravity: height = h x (t/T)^2. A bounce of height b lasts 2T x sqrt(b/h). One bounce, and not for every object |
 | Floating in space | Straight line, steady tumble. No bobbing |
 | Characters | Pose to pose, one gesture per beat. Limbs trail when the body speeds up, swing past when it stops, settle once. Elbow 3 to 5 frames after the shoulder, boot after the knee |
-| Heavy things | Land dead. The world reacts (dust, one camera kick, cloth swing that dies out) |
+| Heavy things | The feet stop on the hit; the body leans past, comes back and runs out. The world reacts (dust, one camera kick, cloth swing that dies out) |
 | Loops | Only what turns by itself (a planet). Wave a hand twice with uneven, shrinking strokes, then rest |
 
 Existing template scenes: keep the original's own keys and only shift them in time. They are already human.
@@ -43,6 +46,7 @@ The standing one-ease rule (`gen/config.json` `ease`) still decides the curve fo
 ## When the user complains
 | They say | Usually | Do |
 |---|---|---|
+| not smooth, weird stops | no settle, everything ends together, or a draft without motion blur | add the micro movement, overlap the endings, send the blurred version |
 | stiff, dead | no weight, rigid cutouts, holds with a parked camera | puppet the limbs, add follow-through, push the camera slowly |
 | AI, busy, floaty | tells 1 to 3 | delete movement first, then add weight |
 | boring | every move has the same speed | make the hero move faster and the rest slower |

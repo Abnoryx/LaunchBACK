@@ -37,6 +37,8 @@ def bez(x1, x2, x):                   # eased progress of a key pair (speeds 0)
         u = (lo + hi) / 2; lo, hi = (u, hi) if 3 * u * (1 - u) ** 2 * x1 + 3 * u * u * (1 - u) * x2 + u ** 3 < x else (lo, u)
     return 3 * u * u * (1 - u) + u ** 3
 out3 = lambda u: 1 - (1 - max(0.0, min(1.0, u))) ** 3                                           # fast start, soft stop: every arrival uses it
+def glide(t, n, w=.08, tau=18):       # t, n in frames: arrives in n, but the last w of the way is a drift that slowly runs out, so nothing ever hits a wall
+    return 0.0 if t <= 0 else (1 - w) * out3(t / n) + w * (1 - math.exp(-t / tau))
 def every(L, m, fn, a=0, b=None): setp(L, m, None); q = find(L['props'], m); q.pop('v'); q['k'] = [key(f / FPS, fn(f), lin=True) for f in range(a, (b or round(T * FPS)) + 1)]
 sine = lambda f, n, ph=0.0: math.sin(2 * math.pi * n * f / (T * FPS) + ph)                       # n whole cycles a loop
 def footage(name, w, h, dur=0):
@@ -62,6 +64,7 @@ q7 = find(n7['props'], 'ADBE Position')['k']; q7[2]['t'] += LATE; q7[3]['t'] += 
 BACK = (3.87, 4.63)                    # whip back to the flag
 def back(L, idx, to): ks = find(L['props'], 'ADBE Position')['k']; last = ks[-1]['v']; ks += [key(BACK[0], list(last), 30, 84), key(BACK[1], to, 16, 84)]
 q7[3]['v'] = [50.0, -110.0, 20.24283]
+q7[2]['oe'], q7[3]['ie'], q7[3]['t'] = [[0.0, 45]], [[0.0, 80]], 120 / FPS      # the original cut away at full speed here; we stay, so this move slows down and is still easing when the whip starts
 back(n5, 0, [50.0, 50.0, 0.0]); back(n6, 0, [50.0, 50.0, 0.0]); back(n7, 0, [50.0, 50.0, 20.24283])
 
 # opening push: cubic ease-out baked per frame, so its first speed (about 3.5 % a frame) equals the visor zoom's last speed
@@ -78,7 +81,8 @@ spin = orig[21]; RING = []
 words = image('ring words', RINGF, [4.0, 2.0, 0.0], 100.0); words['parent'] = 21          # both words are one clip: letters pop in and bob (props.js)
 def turn(f):                          # one flip to "followers", the original's slow roll, one whip on the swing back
     u = max(0.0, min(1.0, (f - BACK[0] * FPS) / 26)); return -150 * out3((f - 13) / 32) - .68 * max(0, f - 13) - 293 * (3 * u * u - 2 * u ** 3)
-every(spin, 'ADBE Rotate Z', turn)
+KER = np.exp(-.5 * (np.arange(-7, 8) / 2.2) ** 2); KER /= KER.sum()      # rounds a move's start and end over a few frames
+every(spin, 'ADBE Rotate Z', lambda f: float(sum(k * turn(f + j) for j, k in zip(range(-7, 8), KER))))
 for a, src in ((72, Q0), (286, Q1)):                                                  # they slide in with "your": 511 px of path = 64 degrees
     ks = []
     for f in range(27):
@@ -107,13 +111,13 @@ def label(i, box, s, fg, bg, a, b, by, dx=0, dy=0):
     setp(B, 'ADBE Vector Rect Size', [w + 2 * pad, w0[1]]); setp(B, 'ADBE Position', [w / 2, p0[1], p0[2]]); setp(B, 'ADBE Vector Fill Color', bg + [1.0])
     ks = find(L['props'], 'ADBE Position')['k']; v0, v1 = ([k['v'][0] + dx, k['v'][1] + dy, k['v'][2]] for k in ks); f0 = round((ks[0]['t'] + by) * FPS); out = round(BACK[0] * FPS); n = round((ks[1]['t'] - ks[0]['t']) * FPS)
     def pos(f):                       # slides in once and stops; leaves with the astronaut
-        e, x = out3((f - f0) / n), max(0, f - out) / 11; x = 856 * x * x * x
+        e, x = glide(f - f0, n), max(0, f - out) / 11; x = 856 * x * x * x
         return [v0[0] + (v1[0] - v0[0]) * e + x, v0[1] + (v1[1] - v0[1]) * e - .325 * x, v1[2]]
-    every(L, 'ADBE Position', pos, f0, out + 14); span(L, a, b); span(B, a, b)
+    every(L, 'ADBE Position', pos, f0, out + 14); every(L, 'ADBE Rotate Z', lambda f: -18 + 5 * (1 - glide(f - f0, n + 8, .3, 16)), f0, out + 14); span(L, a, b); span(B, a, b)
 label(13, 14, "THEY’VE GOT", WHITE, RED, 2.07 + LATE, 4.3, LATE, 14, -18); label(11, 12, 'NOWHERE', RED, WHITE, 2.43 + LATE, 4.3, LATE, 162, -14); label(9, 10, 'TO', WHITE, RED, 2.97 + LATE + .2667, 4.3, LATE + .2667, 26, 14)
 fl = orig[15]; fl['src_id'] = ACTOR; fl['src'] = 'actor.mov'; span(fl, 1.45, 4.4); fl['start_time'] = 43 / FPS
 setp(fl, 'ADBE Anchor Point', [500.0, 500.0, 0.0]); fs, fp, fr = (find(fl['props'], m)['v'] for m in ('ADBE Scale', 'ADBE Position', 'ADBE Rotate Z'))
-setp(fl, 'ADBE Scale', [v * 2 for v in fs]); setp(fl, 'ADBE Position', [(1.45, [fp[0] - 48, fp[1] + 16, fp[2]], 0, 0), (4.4, [fp[0] - 20, fp[1] - 16, fp[2]], 0, 0)]); setp(fl, 'ADBE Rotate Z', [(1.45, fr - 4, 0, 0), (4.4, fr + 4, 0, 0)])     # one slow drift; the acting is in puppet.py
+setp(fl, 'ADBE Scale', [v * 2 for v in fs]); coast = lambda f: math.exp(-(f - 60) / 20); every(fl, 'ADBE Position', lambda f: [fp[0] - 44 + 60 * coast(f), fp[1] + 18 - .42 * (f - 43), fp[2]], 43, 132); every(fl, 'ADBE Rotate Z', lambda f: fr + 5 - 9 * coast(f), 43, 132)     # one slow drift; the acting is in puppet.py
 
 # ---------------------------------------------------------------- 4 flag planted on "land", unfolds into a course page
 a2 = comp(1580, 8010, 'astro page', w=1700); body = {L['i']: L for L in a2['layers']}
@@ -134,7 +138,7 @@ def hops(t, h0, t0, hs):              # constant gravity: falls h0 in t0 frames;
     return 0.0
 pf = round(PLANT * FPS)
 every(ast, 'ADBE Position', lambda f: up(hops(f - pf, 1500, 20, [])), round(BACK[0] * FPS)); fz = find(ast['props'], 'ADBE Rotate Z').get('v') or 0.0
-setp(ast, 'ADBE Rotate Z', [(BACK[0], fz - 6, 0, 0), (PLANT, fz - 6, 33, 50), (PLANT + 5 / 30, fz + 1.5, 33, 50), (PLANT + 14 / 30, fz, 16, 84)])      # the one overshoot of the scene
+every(ast, 'ADBE Rotate Z', lambda f: fz + (-6 if f < pf else -6 * math.exp(-(f - pf) / 9) * math.cos((f - pf) / 5.2)), round(BACK[0] * FPS))      # leans past, comes back, dies out
 span(ast, BACK[0], T)
 for L in C[1580]['layers']:
     if L['i'] in (0, 1, 4): L['enabled'] = False          # third-party logo off (only the shadow uses this comp now)
@@ -165,10 +169,10 @@ DRIFT = [drifter(130, [-520.0, 660.0, -900.0], [330.0, 440.0, -900.0], 13.0, -50
          drifter(132, [-110.0, 1260.0, -1950.0], [470.0, 1080.0, -1950.0], 15.0, -70.0, 30.0, False, 1.7)]
 BLOB = footage('contact.png', 600, 140); BLOBS = []
 def lander(i, to, scale, at, flip, dx, hop):
-    r = math.radians(-18); U = lambda h, s: [to[0] + h * math.sin(r) + s, to[1] - h * math.cos(r), to[2]]; n = round(at * FPS); nb = round(48 * math.sqrt(hop / 1000)); e = -1 if flip else 1; e_ = n + max(nb, 10)
+    r = math.radians(-18); U = lambda h, s: [to[0] + h * math.sin(r) + s, to[1] - h * math.cos(r), to[2]]; n = round(at * FPS); nb = round(48 * math.sqrt(hop / 1000)); e = -1 if flip else 1; e_ = round(T * FPS)
     L = image('lander', LANDM, [0, 0, 0], scale * 2); setp(L, 'ADBE Scale', [scale * 2 * e, scale * 2, scale * 2]); L['i'] = i; span(L, at - .8, T); L['start_time'] = (n - 24) / FPS
-    every(L, 'ADBE Position', lambda f: U(hops(f - n, 1000, 24, [(hop, nb)] if nb else []), dx * max(0, n - f) / 24), n - 24, e_)
-    every(L, 'ADBE Rotate Z', lambda f: -18 + e * (9 - 2.6 * (f - n) if f < n else 9 * (1 - out3((f - n) / 10))), n - 24, e_); return L
+    every(L, 'ADBE Position', lambda f: U(hops(f - n, 1000, 24, [(hop, nb)] if nb else []), dx * (max(0, n - f) / 24) - (14 * (1 - math.exp(-(f - n) / 14)) if f > n else 0)), n - 24, e_)
+    every(L, 'ADBE Rotate Z', lambda f: -18 + e * (9 - 2.6 * (f - n) if f < n else 9 * (1 - glide(f - n, 10, .35, 14))), n - 24, e_); return L
 def dust(i, pos, scale, t): L = image('dust', DUSTF, pos, scale, -18.0, start=t, anchor=[450.0, 330.0, 0.0]); L['i'] = i; span(L, t, t + 27 / 30); return L
 DUST = []
 LAND = []
@@ -193,12 +197,12 @@ def mat(L, t):
     p = ev(L, 'ADBE Position', t); z = math.radians(ev(L, 'ADBE Rotate Z', t) or 0); a = [0, 0, 0] if L['type'] == 'CameraLayer' else find(L['props'], 'ADBE Anchor Point')['v']
     A = np.eye(4); A[:3, 3] = p; Rz = np.eye(4); Rz[:2, :2] = [[math.cos(z), -math.sin(z)], [math.sin(z), math.cos(z)]]; B = np.eye(4); B[:3, 3] = [-a[0], -a[1], -a[2]]; return A @ Rz @ B
 chain = [n4, n5, n6, n7, cam]
-ZOOM = (172 / 30, T); CREEP = .0016     # log-distance a frame during the hold
+ZOOM = (172 / 30, T); CREEP = .0032     # log-distance a frame during the hold
 rest = world(chain, 7.0)[:3, 3]; base4 = np.array(ev(n4, 'ADBE Position', 7.0)); off = rest - base4
 hold = HOLD
 ks = find(n4['props'], 'ADBE Position')['k']; e4 = ks[-1]['v']
 c4 = lambda w: [float(x) for x in np.array(w) - off]
-creep = lambda f: np.append(V + (hold[:2] - V), P0[2] - D0 * math.exp(CREEP * (ZOOM[0] * FPS - f)))
+creep = lambda f: np.append(hold[:2], P0[2] - D0 * math.exp(CREEP * (ZOOM[0] * FPS - f) + .10 * math.exp(-(f - 139) / 13)))
 ks += [key(BACK[0], list(e4), 30, 84), key(BACK[1], c4(creep(round(BACK[1] * FPS))), 16, 84)]
 n0, n1 = round(ZOOM[0] * FPS), round(ZOOM[1] * FPS)
 ks += [key(f / FPS, c4(creep(f)), lin=True) for f in range(round(BACK[1] * FPS) + 1, n0)]
@@ -207,6 +211,23 @@ for f in range(n0, n1 + 1):
     dist = D0 * (D1 / D0) ** e; c = 1 - (1 - min(1, u / .62)) ** 2 if u < .62 else 1.0; c = c * c * (3 - 2 * c)
     x0 = (hold[:2] - V); xy = V + x0 * (1 - c) * (dist / D0)
     ks.append(key(f / FPS, c4([xy[0], xy[1], P0[2] - dist]), lin=True))
+# one smooth camera: every null baked per frame and lightly rounded (sigma 2.2 frames) between the opening push and the zoom, so no move starts or stops with a jolt
+def evk(ks, t):
+    if t <= ks[0]['t']: return np.array(ks[0]['v'], float)
+    for a, b in zip(ks, ks[1:]):
+        if t < b['t']:
+            u = (t - a['t']) / (b['t'] - a['t'])
+            if a['out'] == 6613: x1 = max(a['oe'][0][1], .01) / 100; x2 = 1 - max(b['ie'][0][1], .01) / 100 if b['in'] == 6613 else 1.0; u = bez(x1, x2, u)
+            return np.array(a['v'], float) + (np.array(b['v'], float) - np.array(a['v'], float)) * u
+    return np.array(ks[-1]['v'], float)
+for L in (n4, n5, n6, n7):
+    for m in ('ADBE Position', 'ADBE Rotate Z'):
+        q = find(L['props'], m)
+        if 'k' not in q: continue
+        raw = [evk(q['k'], f / FPS) for f in range(-7, n1 + 8)]
+        def smooth(f, raw=raw):
+            w = sm((f - 20) / 8) * (1 - sm((f - 164) / 8)); g = sum(k * raw[f + j] for j, k in enumerate(KER)); v = raw[f + 7] * (1 - w) + g * w; return v.tolist()
+        every(L, m, smooth)
 # inside: the opening frame, frozen camera, live globe
 ic = copy.deepcopy(cam); w0 = world(chain, 0.0)[:3, 3]; ic['parent'] = None; setp(ic, 'ADBE Position', [float(x) for x in w0]); ic['i'] = 0; span(ic, 0, T)
 isp = copy.deepcopy(spin); setp(isp, 'ADBE Rotate Z', 0.0); iyr = image('ring words', RINGV, [4.0, 2.0, 0.0], 100.0); iyr['parent'] = 21; iyr['i'] = 23

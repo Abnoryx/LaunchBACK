@@ -8,3 +8,6 @@
 ## Round 3 (480p drafts without motion blur, every 2nd frame)
 - Pass 1: `gen.motion` PASS, loop step 4.9 against 4.7 and 6.3 next to it. Fixed: TO crossing NOWHERE, falling astronauts crossing the globe's words.
 - Pass 2: the changed frames are clean. The blurred 480p gets the last full look before it is sent.
+## Round 4 (480p draft without motion blur)
+- Pass 1: no dead stop left (quietest 21 % of normal, was 8 %). Fixed: the word ring started turning at full speed.
+- Pass 2: `gen.motion` PASS with video; changed frames clean, loop step 2.9 against 2.8 and 4.0 next to it. The blurred 480p gets the last full look.
