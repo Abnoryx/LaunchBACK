@@ -48,6 +48,8 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - **/rescene:** batch for round 1, then by hand (11-29). At most 2 tries (12-01). Don't ask between agreed pipeline steps (11-21).
 - **Render rounds** (11-22):
   - Each scene renders separately, then they are stitched.
+  - **Review rounds are 480p now (480x854), user 23 Dec: 'do 480p bruh not 1080'.** Read '540p' below and in the skills as 480p. The full-res final is still only on their ask.
+  - **Lively, never stiff (user 23 Dec: 'very stiff ... should be moving lively'):** nothing holds still. Characters move their limbs, cloth ripples, words bounce letter by letter, landings hit and bounce, the camera always drifts. Measure it with `gen/runs/nowhere_to_land/motion.py <video>`: 0 % of frames under 2 px, at least as much motion as the original.
   - Round 1 at 540p, plus my own review fixes.
   - Round 2 at 540p re-renders only the changed scenes and takes the user's notes plus my fixes.
   - The final is full-res, at 1080x1920. Check it with ffprobe.
