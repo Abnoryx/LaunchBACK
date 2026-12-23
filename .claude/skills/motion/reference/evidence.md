@@ -31,3 +31,4 @@ Mistake to remember: after "stiff" I set "0 % still frames" as the goal. That nu
 - 23 Dec, nowhere_to_land round 1 (rigid cutouts, dead holds): "It feels very stiff".
 - 23 Dec, round 2 (sine wobble and springs on everything): "The movement looks very ai".
 - 23 Dec, round 3 (2-key moves that stop dead): "There's no smoothness... weird stops, add micro movement after a movement". Measured: after "TO" landed the picture fell to 8 % of its normal movement for 5 frames; the human scene's quietest 5 frames are 24 %. Round 4 adds the settle (21 %). The check now has "quietest moment / normal", and moves slower than 1.2 % of their range per frame count as settling, not as busy. With that count the human scenes have at most 3 things moving (median), so the limit is 4.
+- 23 Dec, round 4 (micro movement, overlapping settles, motion blur): "This looks good". This is the reference for what passes: quietest moment 27 %, 4 things at once, 0 wobbles.

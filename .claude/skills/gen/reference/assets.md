@@ -14,6 +14,7 @@
 
 ## Swapping the template's own assets
 - The original assets are wallpapers, photos, B-roll, logos, icons and badges. Replace anything that is third-party, off-topic or plain "og stuff".
+- **Swapping isn't enough when the scene itself doesn't fit the line:** refit it (`../../motion/reference/refit.md`).
 - **Never leave a slot empty.** An empty slot kills the scene's animation.
 - Fill the exact footage ids the original animates, so the original motion plays on the new asset.
 - After swapping video footage, run `rm -rf /tmp/engine-cache*`.

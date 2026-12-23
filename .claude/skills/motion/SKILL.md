@@ -1,6 +1,6 @@
 ---
 name: motion
-description: "Make movement in our reels look hand-animated instead of AI-made: motion plan, keyframe rules measured from human-made templates, and an automatic check. Use whenever anything is animated or re-timed (inside /gen, /rescene, a modified template scene, an original explainer), and when the user says motion looks AI, stiff, robotic, floaty, bouncy, busy or boring."
+description: "Make movement in our reels look hand-animated instead of AI-made, and refit template scenes that don't suit the idea with our own assets, action and movement: fit test, motion plan, keyframe rules measured from human-made templates, and an automatic check. Use whenever anything is animated or re-timed (inside /gen, /rescene, a modified template scene, an original explainer), when a template scene doesn't match its script line or looks odd or weird, and when the user says motion looks AI, stiff, robotic, floaty, bouncy, busy or boring."
 ---
 # /motion: movement that looks animated by a person
 
@@ -16,6 +16,9 @@ Why it exists: the user called one version "very stiff", the next "very ai", the
 7. **Rubber photos.** Squash and stretch on a photo cutout.
 
 **The opposite mistake: the dead stop.** Everything arrives and freezes on the same frame. Every move needs a settle.
+
+## Scene doesn't fit the idea, or looks odd?
+Refit it (user, 23 Dec): add our own assets, action and movement until it does. Read `reference/refit.md`: fit test (5 questions), the smallest level that fixes it, build it so it belongs, blind test. Do this BEFORE the motion plan.
 
 ## Flow
 1. **Motion plan before any key.** One table in `<run>/motion_plan.md`: beat | the ONE hero | what moves it | what rests. If two things are the hero, delay one.
@@ -49,6 +52,7 @@ The standing one-ease rule (`gen/config.json` `ease`) still decides the curve fo
 | not smooth, weird stops | no settle, everything ends together, or a draft without motion blur | add the micro movement, overlap the endings, send the blurred version |
 | stiff, dead | no weight, rigid cutouts, holds with a parked camera | puppet the limbs, add follow-through, push the camera slowly |
 | AI, busy, floaty | tells 1 to 3 | delete movement first, then add weight |
+| weird, random, doesn't fit | the picture doesn't do what the line says | `reference/refit.md` |
 | boring | every move has the same speed | make the hero move faster and the rest slower |
 
 Log what they said and what fixed it in `reference/evidence.md` under "Verdicts".

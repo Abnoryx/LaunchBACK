@@ -50,6 +50,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - Each scene renders separately, then they are stitched.
   - **Review rounds are 480p now (480x854), user 23 Dec: 'do 480p bruh not 1080'.** Read '540p' below and in the skills as 480p. The full-res final is still only on their ask.
   - **Movement: not stiff, not AI (user 23 Dec: "very stiff", then "the movement looks very ai", then "no smoothness, weird stops").** Weight, not wobble; and every move ends in a small micro movement that runs out, never a dead stop. Everything animated follows the `/motion` skill: motion plan first, `python3 -m gen.motion` must PASS before a render.
+  - **Refit scenes that don't fit (user 23 Dec):** "If a certain scene from any template doesn't fit the idea or looks odd or weird, add your own movements, assets and everything to make the scene fit the given idea." On a per-run copy, never the saved template. How: `.claude/skills/motion/reference/refit.md`.
   - Round 1 at 540p, plus my own review fixes.
   - Round 2 at 540p re-renders only the changed scenes and takes the user's notes plus my fixes.
   - The final is full-res, at 1080x1920. Check it with ffprobe.
