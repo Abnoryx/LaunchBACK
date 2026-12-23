@@ -87,9 +87,9 @@ setp(cap, 'ADBE Fill-0002', WHITE + [1.0]) if find(cap['props'], 'ADBE Fill-0002
 land = copy.deepcopy(cap); use(cap, 8001); use(capr, 8002); use(land, 8003)
 land['i'] = 117
 OUT1 = 3.2
-setp(capr, 'ADBE Fill-0002', [.07, .07, .09, 1.0]); q = find(cap['props'], 'ADBE Position'); q['v'] = [q['v'][0] + 6, q['v'][1] + 50, q['v'][2]]; setp(cap, 'ADBE Scale', [77.0] * 3); span(cap, 0, OUT1); span(capr, 0, OUT1); span(land, PLANT - 2 / 30, T)
+setp(capr, 'ADBE Fill-0002', [.07, .07, .09, 1.0]); q = find(cap['props'], 'ADBE Position'); q['v'] = [q['v'][0] + 6, q['v'][1] + 50, q['v'][2]]; setp(cap, 'ADBE Scale', [77.0] * 3); span(cap, 0, OUT1); span(capr, 0, OUT1); span(land, PLANT - 1 / 30, T)
 if find(land['props'], 'ADBE Fill-0002'): setp(land, 'ADBE Fill-0002', RED + [1.0])
-setp(c2['layers'][1], 'ADBE Anchor Point', [270.0, -82.0, 0.0]); s0 = [46.0] * 3; setp(land, 'ADBE Scale', [(PLANT - 2 / 30, [v * 1.9 for v in s0], 60, 10), (PLANT + 3 / 30, list(s0), 16, 84)])
+setp(c2['layers'][1], 'ADBE Anchor Point', [270.0, -82.0, 0.0]); s0 = [46.0] * 3; setp(land, 'ADBE Scale', [(PLANT - 1 / 30, [v * .3 for v in s0], 16, 30), (PLANT + 3 / 30, [v * 1.1 for v in s0], 33, 50), (PLANT + 7 / 30, list(s0), 33, 60)])
 
 # ---------------------------------------------------------------- 3 the labels
 ADV = json.load(open(__file__.replace('build.py', 'adv.json')))
@@ -99,6 +99,13 @@ def label(i, box, s, fg, bg, a, b, by, dx=0, dy=0):
     for k in find(L['props'], 'ADBE Position')['k']: k['t'] += by; k['v'] = [k['v'][0] + dx, k['v'][1] + dy, k['v'][2]]
     span(L, a, b); span(B, a, b)
 label(13, 14, "THEY’VE GOT", WHITE, RED, 2.07 + LATE, 4.9, LATE, 30, -10); label(11, 12, 'NOWHERE', RED, WHITE, 2.43 + LATE, 4.9, LATE, 180, -58); label(9, 10, 'TO', WHITE, RED, 2.97 + LATE, 4.9, LATE, 20, -30)
+# "to" lands while the camera is still closing in, which lifts it over "nowhere": hold it lower, then let it rise as the camera settles
+q = find(orig[9]['props'], 'ADBE Position'); p0, p1 = (k['v'] for k in q['k']); LOW = 90.0
+sm = lambda u: (lambda c: c * c * (3 - 2 * c))(max(0.0, min(1.0, u))); q['k'] = []
+for f in range(104, 121):
+    e, o = cub(min(1, (f - 104) / 8)), LOW * (1 - sm((f - 111) / 8)); q['k'].append(key(f / FPS, [p0[0] + (p1[0] - p0[0]) * e + .309 * o, p0[1] + (p1[1] - p0[1]) * e + .951 * o, p1[2]], lin=True))
+for i in (9, 11, 13):                 # on the swing back the labels leave with the astronaut instead of hanging at the frame edge
+    ks = find(orig[i]['props'], 'ADBE Position')['k']; v = ks[-1]['v']; ks += [key(BACK[0], list(v), 50, 30), key(BACK[0] + 11 / 30, [v[0] + 856, v[1] - 278, v[2]], 50, 30)]
 fl = orig[15]; fl['src_id'] = FLOAT; fl['src'] = 'floater.png'; span(fl, 1.7, 4.95)
 
 # ---------------------------------------------------------------- 4 flag planted on "land", unfolds into a course page
@@ -183,6 +190,12 @@ vis = image('visor.mov', VW, [float(V[0]), float(V[1]), P0[2] - .05], sc * 100, 
 mt = image('visor matte', MATTE, [float(V[0]), float(V[1]), P0[2] - .05], sc * 100, ROLL); mt.update(i=151, enabled=False, is_track_matte=True)
 vis.update(has_track_matte=True, matte_layer=151, track_matte_type=5013)
 setp(vis, 'ADBE Opacity', [(ZOOM[0] + .1, 0.0, 16, 50), (ZOOM[0] + .75, 100.0, 16, 50)]); span(vis, ZOOM[0] + .1, T); span(mt, 0, T)
+
+# ---------------------------------------------------------------- the globe rises into the sky above the flag, so the page never covers its words
+SKY = at(715, 415, 2652)
+for L, m in ((spin, .66), (earth, .66)):
+    p, z = ev(L, 'ADBE Position', 0), ev(L, 'ADBE Scale', 0); assert abs(p[2]) < 1, p
+    setp(L, 'ADBE Position', [(BACK[0], list(p), 33, 60), (PLANT - 4 / 30, [SKY[0], SKY[1], p[2]], 33, 60)]); setp(L, 'ADBE Scale', [(BACK[0], list(z), 33, 60), (PLANT - 4 / 30, [v * m for v in z], 33, 60)])
 
 # ---------------------------------------------------------------- assemble
 for i in (24, 25, 26, 27): orig.pop(i)

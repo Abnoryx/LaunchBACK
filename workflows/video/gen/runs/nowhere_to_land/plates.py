@@ -20,3 +20,5 @@ W, H = 3156, 2608; y, x = np.mgrid[0:H:2, 0:W:2]; X, Y = (x - W / 2) / (W / 2), 
 A = np.clip((.985 - q) / .13, 0, 1); A = A * A * (3 - 2 * A)
 o = np.full(A.shape + (4,), 255, np.uint8); o[..., 3] = (A * 255).astype(np.uint8); Image.fromarray(o).resize((W, H), Image.BICUBIC).save(F + '/visor_matte.png')
 fx, fy = (np.abs(X * W / 2) <= 540), (np.abs(Y * H / 2) <= 960); print('matte inside the final frame, min alpha', A[fx & fy].min())
+# soft contact shadow under the landers
+m = Image.new('L', (600, 140), 0); ImageDraw.Draw(m).ellipse((90, 45, 510, 95), fill=235); o = Image.new('RGBA', (600, 140), (6, 7, 12, 0)); o.putalpha(m.filter(ImageFilter.GaussianBlur(17))); o.save(F + '/contact.png')
