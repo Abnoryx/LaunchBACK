@@ -22,3 +22,5 @@ Source of every path: SIFT tracking of the paintings and words in the reel, smoo
 - s08 (16 %): the same camera settling on the 1893 painting.
 
 **No motion blur** (pass 1): the reel has none, only short focus blurs at handoffs. **s07 size cuts** (pass 2): under the focus blurs at 678 and 771 the wall camera jumps to a new size in one frame, as in the reel; not an eased zoom.
+
+**s09 "endless wobbles"** (pass 5 build): the check counts the typing cursor switching off and on (888, 895, 904, 909, 914). It is on/off, not movement, and the reel does the same on those words.
