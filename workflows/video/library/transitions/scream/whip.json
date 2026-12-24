@@ -1,0 +1,19 @@
+{
+ "id": "scream/whip",
+ "tag": "whip",
+ "params": {
+  "frames": 4,
+  "dir": "left",
+  "blur": 0.018
+ },
+ "preview": "transitions/scream/whip.mp4",
+ "status": "draft",
+ "reel": "scream",
+ "uses": 3,
+ "at_frames": [
+  13,
+  367,
+  771
+ ],
+ "params_source": "defaults per tag (not yet measured per use)"
+}

@@ -41,9 +41,10 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 - **Profile audit (18 Dec):** pins and bio/name/link fixes P1-P5 are in strategy spec §10. The user does these by hand in the app.
 - **Friday content brief routine:** its 18 Dec run (W52 brief + bank I-086..I-100, commit 656ded1) could not push, because abnoryx/launchback isn't in the routine's sources. Its Mon 21 / Wed 23 / Thu 24 picks (I-010..I-012) are stale: the user picked I-086..I-088 in chat. Its idea IDs collide with those. Add the repo to the routine's sources before the 25 Dec run.
 
-## Rescene from video only: scream (Thu 24 Dec, IN PROGRESS)
+## Rescene from video only: scream (Thu 24 Dec, ROUND 1 SENT, waiting for notes)
 - EarnEdits reel "The Scream", no .aep: 12 scenes rebuilt in `gen/runs/scream` (`build.py`, `plates.mjs`, `assets.py`, `track.json`, `motion_plan.md`), measurements in `extract/runs/scream`. Assets are private in `/home/user/tpl/lib/scream` (not in git).
-- State: preflight pass 1 rendering; no 480p yet. `whip` and `zoom_punch` transition previews still to export (`python3 -m extract.transitions_export scream`), then drop `invert` (wrong tag).
+- State: preflight pass 5 automatic PASS with 4 allowed differences; 480p round 1 in `/home/user/tpl/lib/scream/round_1` (silent). **All 12 scenes are under the SSIM bar** (mean 0.552, `extract/runs/scream/parity_r1.md`). Aligning our frames to the reel changes a scene by only -0.02 to +0.07, so the gap is assets and texture, not position or timing. Edit Lab: `edit_room/lab.py get scream` (room built by `gen/runs/scream/make_room.py`). Transition previews are drafts, exported again each run with a wrong `invert`: delete it.
+- Next: better pictures from the user (painter at the easel, full-length Munch, brush hand, WW photos), then re-render only those scenes. Library publish only after approval.
 - Engine: opt-in `mb_fit` on a comp scales motion-blur samples to the movement; sets without it are unchanged.
 
 ## Original brand explainer (Wed 23 Dec, user ask)

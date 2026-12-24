@@ -1,0 +1,16 @@
+{
+ "id": "scream/zoom_punch",
+ "tag": "zoom_punch",
+ "params": {
+  "frames": 4
+ },
+ "preview": "transitions/scream/zoom_punch.mp4",
+ "status": "draft",
+ "reel": "scream",
+ "uses": 2,
+ "at_frames": [
+  13,
+  860
+ ],
+ "params_source": "defaults per tag (not yet measured per use)"
+}
