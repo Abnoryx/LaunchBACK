@@ -5,3 +5,5 @@
 - Engine: new layer flag `near_clip` (a page that swings past the camera is clipped, not dropped). Only layers that set it are affected.
 - Order: `build.py`, `gen.motion --comp "scene 11"`, `render.sh` (samples 1 for the untouched middle, 16 for frames 84-114 and 0-6).
 - Still in the scene: "earnedits.com", their card titles, their green. Not for posting before that is swapped.
+- Lesson: with motion blur, frame 0 samples a little before 0. Layers must start before 0 or the first frame is half dark (a flash on every loop).
+- **Sent 24 Dec, 480p, muted:** 114 frames, `gen.motion` PASS with the video, no brightness jump at the loop point. Waiting for the verdict.

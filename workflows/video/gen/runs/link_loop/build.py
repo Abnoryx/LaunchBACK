@@ -54,6 +54,7 @@ for L in R['layers']:
     if L['out_point'] >= 2.99 and L['i'] != 104: L['out_point'] = END / FPS + 1
     if L['i'] in (9, 10, 11, 12, 13, 14, 15, 19): L['out_point'] = SWAP / FPS
 for L in R['layers']:
+    if L['in_point'] == 0: L['in_point'] = -1.0         # the blur of frame 0 looks a little before 0: without this it is half dark and flashes on every loop
     if L['i'] in (9, 10, 11, 12, 13, 14, 15, 19, 104): L['near_clip'] = 1       # the page swings past the camera: clip it there, don't drop it
     if L.get('three_d_layer') or L['i'] == 3: L['motion_blur'] = True
 R['motion_blur'] = True; order = {L['i']: n for n, L in enumerate(R['layers'])}
