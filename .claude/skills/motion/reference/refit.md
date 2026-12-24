@@ -19,6 +19,8 @@ Write the line, then answer yes or no:
 All yes = use it as it is. Never refit a scene that already works.
 Three or more "no" on the same scene = first check whether the LINE is the problem. No picture saves a confusing line; say so to the user.
 
+**Did the user name the change themselves? Then do exactly that and skip this whole file** (24 Dec: "keep everything the same just do what I said").
+
 ## 2. Pick the smallest level that turns every "no" into a yes
 | Level | Change | Fixes |
 |---|---|---|

@@ -44,6 +44,10 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 ## Original brand explainer (Wed 23 Dec, user ask)
 - `gen/runs/what_is_launchback`: 10 s, all-original three.js (no EarnEdits scenes), music + SFX, no voice. **Final 1080p sent to the user in chat 23 Dec, waiting for their verdict**; not posted, not scheduled. The mp4 is not in git (re-render from the run folder). Rebuild steps in its `log.md`, caption is a draft.
 
+## Modified template scene: save_this_video (Thu 24 Dec) = the one the user meant
+- `gen/runs/save_this_video`: No Upfront Payment s09, everything kept, one change: the phone twists into landscape and "to always Remember" lands on its screen. 2.24 s, 25 fps, 480p with the reel's finishing pass and audio. Waiting for the verdict.
+- `saved_to_start` below was REJECTED (too many changes). The Launch as a signature move has no verdict of its own yet; don't add it anywhere.
+
 ## Modified template scene: saved_to_start (Thu 24 Dec)
 - `gen/runs/saved_to_start`: copy of No Upfront Payment scene 9, "They save your videos. Give them somewhere to start." 5.8 s. First use of **the Launch** (proposed signature move: a save turns red, dips, shoots off at the logo's angle, drags the phone into landscape, opens the course). Blurred 480p with sound goes to the user; **waiting for the verdict**. If they like the Launch, add it to the `motion` skill (specs in the run's `log.md`). Not for posting unless they say so.
 - Found on the way: baked keys in `nowhere_to_land/build.py` have speed 0 too (tiny pause on every frame). Fixed only in saved_to_start; the approved nowhere_to_land is unchanged.

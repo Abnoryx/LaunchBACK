@@ -39,6 +39,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - Other creators' reels are reference only: measure them, never copy their pixels.
 
 ## Building (/rescene and /gen)
+- **One instruction = one change (user, 24 Dec 2026: "I meant keep everything the same just do what I said").** When the user asks for a change to a scene, keep its text, colours, assets, timing and length, and do only that. Extra ideas go in a short list, not in the build.
 - **Final renders run twice (12-08):** start the full-res render on Kaggle AND on local CPU at the same time, as a backup (user: 'you have to run on kaggle as well as cpu for backup'). Ship whichever finishes first complete.
 - **Template-first:** each scene is built once as a parameterised template, proven against the reel, then reused.
 - **Library of everything:** shots, transitions, camera moves, type, fonts, palettes, eases, finishes, assets, SFX, music.
