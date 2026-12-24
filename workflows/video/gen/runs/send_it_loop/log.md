@@ -3,4 +3,4 @@
 - The paper is simulated (`sim.py`: 9 x 13 points, distance and bending limits, wind + a pull towards a point near the lens; `sheets.json` = who leaves when, from which corner). `page.html` + `sheets.mjs` draw it with the scene's own camera, light and 32 blur samples. `build.py` = the scene underneath with the empty places. `finish.sh` puts them together.
 - Order: pictures `r_<time>.png` from the scene's page video, `sim.py`, `sheets.mjs` cards 72-121 and holes 72-103 (holes -> holes.mov, png codec), `build.py`, `gen.motion`, `render.sh` (1 sample to 104, 16 after), `finish.sh`.
 - Frames 0-61 are the same as link_loop. Not for posting: still EarnEdits' name and cards.
-- **Sent 24 Dec, 480p, muted.** `gen.motion` PASS with the video; looked at frame by frame. One late sheet (x6) was taken out: it flashed the frame white for one frame after the cut. Waiting for the verdict.
+- **Sent 24 Dec, 480p, muted.** `gen.motion` PASS with the video; looked at frame by frame. One late sheet (x6) was taken out: it flashed the frame white for one frame after the cut. Verdict 24 Dec: "Yea looks good".

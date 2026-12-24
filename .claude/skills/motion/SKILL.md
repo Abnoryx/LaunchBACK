@@ -20,6 +20,9 @@ Why it exists: the user called one version "very stiff", the next "very ai", the
 ## Scene doesn't fit the idea, or looks odd?
 Refit it (user, 23 Dec): add our own assets, action and movement until it does. Read `reference/refit.md`: fit test (5 questions), the smallest level that fixes it, build it so it belongs, blind test. Do this BEFORE the motion plan.
 
+## Paper, cards, cloth?
+Simulate the movement instead of keying it: `reference/simulate.md`. Read it when the hero of a beat bends, flaps or tumbles.
+
 ## Flow
 1. **Motion plan before any key.** One table in `<run>/motion_plan.md`: beat | the ONE hero | what moves it | what rests. If two things are the hero, delay one.
 2. **Key it** with the rules below.
@@ -54,6 +57,7 @@ The standing one-ease rule (`gen/config.json` `ease`) still decides the curve fo
 | stiff, dead | no weight, rigid cutouts, holds with a parked camera | puppet the limbs, add follow-through, push the camera slowly |
 | AI, busy, floaty | tells 1 to 3 | delete movement first, then add weight |
 | weird, random, doesn't fit | the picture doesn't do what the line says | `reference/refit.md` |
+| meh, still AI, though the check passes | the obvious idea, small and in a corner, a rigid card on a smooth curve | a bigger single idea over the whole frame; `reference/simulate.md` if it can bend |
 | boring | every move has the same speed | make the hero move faster and the rest slower |
 
 Log what they said and what fixed it in `reference/evidence.md` under "Verdicts".
