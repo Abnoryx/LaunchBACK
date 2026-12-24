@@ -20,3 +20,5 @@ Source of every path: SIFT tracking of the paintings and words in the reel, smoo
 - s04 (12 % back-and-forth, limit 12): the painting's swing on its nail.
 - s07 (41 %): one camera path visits four pictures and each handoff blurs in and out.
 - s08 (16 %): the same camera settling on the 1893 painting.
+
+**No motion blur** (pass 1): the reel has none, only short focus blurs at handoffs. **s07 size cuts** (pass 2): under the focus blurs at 678 and 771 the wall camera jumps to a new size in one frame, as in the reel; not an eased zoom.

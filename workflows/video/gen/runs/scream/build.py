@@ -81,13 +81,13 @@ def pic_comp(k):
     c = PR.comp('pic ' + k, 1052, 1337, 262 / FPS, FPS); t = T(605); a = {'332': 641, '896': 646, '372': 639, '333': 649}[k]
     g = c.shape('glint', t(a), t(a + 16), [path_group([[-60, -900], [40, -900], [20, 900], [-80, 900]], WHITE), path_group([[80, -900], [100, -900], [70, 900], [50, 900]], WHITE)], blend=ADD); c.transform(g, pos=t.path((a, (-350, 1100)), (a + 15, (1550, 300))), rot=-28, op=60); c.effects(g, gaussian(34))
     L, _, _ = still(c, 'scream_' + k, 605, 867, t)
-    if k == '896': c.effects(L, P_exp(-.35))
+    if k == '896': c.effects(L, P_exp(-.08))
     return c
 
 def s01(tr):
     c, t, f0, f1 = scene('s01'); finish(c, f0, f1, t, 95)
-    put(c, 'fog', 0, 23, t, t.path((0, (560, 1000)), (5, (600, 560)), (8, (560, 20)), (12, (540, -760)), (19, (540, -1700))), 260, 8, fx_=[tint('#1b1717', '#f3f0ee', 100)])
-    put(c, 'fog', 0, 23, t, t.path((0, (300, 700)), (5, (360, 300)), (8, (420, -260)), (12, (500, -1000)), (19, (500, -2000))), 250, 200, op=52, fx_=[tint('#1b1717', '#f3f0ee', 100)])
+    put(c, 'fog', 0, 23, t, t.path((0, (560, 1000)), (6, (600, 640)), (10, (560, 60)), (14, (540, -760)), (21, (540, -1700))), 260, 8, fx_=[tint('#1b1717', '#f3f0ee', 100)])
+    put(c, 'fog', 0, 23, t, t.path((0, (300, 700)), (6, (360, 360)), (10, (420, -220)), (14, (500, -1000)), (21, (500, -2000))), 250, 200, op=52, fx_=[tint('#1b1717', '#f3f0ee', 100)])
     soft(c, t, (0, 6), (10, 5), (17, 2), (24, 0)); soft(c, t, (71, 0), (74, 9), (76, 18))
     w = c.null('world', 0, t(f1)); c.transform(w, anchor=[540, 960], pos=t.path((0, (570, 2360)), (8, (566, 2180)), (12, (560, 1960)), (16, (552, 1700)), (22, (544, 1400)), (30, (540, 1160)), (38, (540, 1062)), (46, (540, 1000)), (54, (540, 962)), (62, (540, 946)), (76, (544, 934))),
         scale=t.path(*[(f, (s, s)) for f, s in ((0, 150), (8, 146), (12, 140), (16, 134), (22, 123), (30, 112), (38, 105.5), (46, 102), (54, 100.4), (62, 101), (76, 105))]))
@@ -134,7 +134,7 @@ def s02(tr):
     path = smooth(tr['s02'], pre=[(177, 1420, 640, 500, min(tr['s02'].items(), key=lambda q: int(q[0]))[1][3]), (179, 1190, 668, 500, min(tr['s02'].items(), key=lambda q: int(q[0]))[1][3])], post=[(279, 522, 752, 452, 0), (285, 522, 752, 450, 0)]); L, w_, h_ = still(c, 'scream_gold', 177, f1, t); c.transform(L, anchor=[580, 725], **keys_of(t, path, 1166)); c.effects(L, drop_shadow('#000000', 65, 165, 24, 40))
     # THE / SCREAM, 1892, red rule: on the wall
     bl = lambda: gaussian(.8); x, y = at(480, 1480, 210); words(c, 'THE', 184, f1, t, [x, y], SLAB, 94, '#EBD9CC', reveal(t(181), t(189), based_on=1, blur=12), parent=w, fx_=[bl(), drop_shadow('#FFD9B8', 40, 0, 0, 22)])
-    x, y = at(480, 1568, 210); words(c, 'SCREAM', 190, f1, t, [x, y], SLAB, 94, '#EBD9CC', reveal(t(186), t(210), based_on=1, blur=12), parent=w, fx_=[bl(), drop_shadow('#FFD9B8', 40, 0, 0, 22)])
+    x, y = at(480, 1568, 210); words(c, 'SCREAM', 190, f1, t, [x, y], SLAB, 94, '#EBD9CC', reveal(t(187), t(217), based_on=1, blur=12), parent=w, fx_=[bl(), drop_shadow('#FFD9B8', 40, 0, 0, 22)])
     off = lambda: t.path((210, 100), (214, 0)); x, y = at(490, 728, 98); words(c, '1892', 82, 216, t, [x, y], 'Anton-Italic', 212, CREAM, reveal(t(78), t(96), based_on=1, blur=16), parent=w, tracking=-10, op=off(), fx_=[drop_shadow('#FFD9A0', 35, 0, 0, 30)])
     x, y = at(287, 754, 98); u = c.shape('underline', t(83), t(216), [rect_group(412, 21, RED, pos=(206, 0))], parent=w); c.transform(u, pos=[x, y], scale=t.path((83, (1, 100)), (86, (22, 100)), (91, (80, 100)), (96, (97, 100)), (112, (100, 100))), op=off())
     put(c, 'glow', f0, f1, t, [540, 300], [90, 60], op=46, blend=ADD, parent=w, fx_=[tint('#000000', '#ffd9b8', 100)])
@@ -207,7 +207,13 @@ def wall_paths(tr):
                 J = P[j]; off = lambda i: np.interp(f, both, [(P[k][g][i] - J[g][i]) / J[g][2] for g in both]); h = J[f][2]; q[f] = np.array([J[f][0] + off(0) * h - (max(0, f - 784) * 12 if k == '896' else 0), J[f][1] + off(1) * h, h * np.interp(f, both, [P[k][g][2] / J[g][2] for g in both]), np.interp(f, own[k], [P[k][g][3] for g in own[k]])]); break
         out[k] = q
     i = [(612, (-900, -700), 760), (616, (-420, -120), 690), (620, (0, 262), 610)]; corner = lambda sx, sy, r: [(fr, 548 + sx * (548 - x), 918 + sy * (918 - y), h, r) for fr, (x, y), h in i]
-    return {'332': smooth(out['332'], corner(-1, -1, 3), rw=.9), '896': smooth(out['896'], corner(1, -1, 2), rw=.9), '372': smooth(out['372'], corner(-1, 1, 2), rw=.9), '333': smooth(out['333'], corner(1, 1, 1), [(860, 566, 952, 575, -36)], rw=.3)}
+    W = {'332': smooth(out['332'], corner(-1, -1, 3), rw=.9), '896': smooth(out['896'], corner(1, -1, 2), rw=.9), '372': smooth(out['372'], corner(-1, 1, 2), rw=.9), '333': smooth(out['333'], corner(1, 1, 1), [(860, 566, 952, 575, -36)], rw=.3)}
+    for k, p in W.items():
+        a = np.array(p)
+        hold = lambda f, src, dx: (f, np.interp(src, a[:, 0], a[:, 1]) + dx, *(np.interp(src, a[:, 0], a[:, i]) for i in (2, 3, 4)))
+        new = [hold(676, 674, -40), hold(677, 674, -62), hold(678, 682, 122), hold(679, 682, 79), hold(680, 682, 48), hold(769, 766, -330), hold(770, 766, -438), hold(771, 776, 316), hold(772, 776, 237), hold(773, 776, 166), hold(774, 776, 101)]
+        W[k] = sorted([q for q in p if not (674 < q[0] < 682 or 766 < q[0] < 776)] + [hold(674, 674, 0), hold(682, 682, 0), hold(766, 766, 0), hold(767, 766, -90), hold(768, 766, -207), hold(776, 776, 0)] + new)
+    return W
 
 def hang(c, t, k, path, f0, f1):
     L = c.precomp(PIC[k], t(f0), t(f1), start=t(605)); c.transform(L, anchor=[526, 668], **keys_of(t, path, 1285)); c.effects(L, drop_shadow('#1a1c22', 60, 125, 22, 46)); return L
@@ -216,7 +222,7 @@ def white_wall(c, t, f0, f1, d):
     put(c, 'bg_white', f0, f1, t, t.path(*pts), t.path((605, (150, 150)), (622, (128, 128)), (640, (118, 118)), (676, (116, 116)), (684, (124, 124)), (768, (124, 124)), (790, (128, 128)), (840, (128, 128)), (860, (134, 134))), t.path((605, 0), (836, 0), (848, -6), (854, -14), (860, -34)))
 
 def s07(tr):
-    c, t, f0, f1 = scene('s07'); finish(c, f0, f1, t, 45, 12, 25); soft(c, t, (605, 10), (609, 0)); soft(c, t, (670, 0), (675, 7), (678, 7), (683, 0)); soft(c, t, (764, 0), (768, 8), (770, 8), (775, 0)); W = wall_paths(tr)
+    c, t, f0, f1 = scene('s07'); finish(c, f0, f1, t, 45, 12, 25); soft(c, t, (605, 10), (609, 0)); soft(c, t, (675, 0), (677, 14), (679, 13), (681, 0)); soft(c, t, (767, 0), (770, 14), (772, 13), (774, 0)); W = wall_paths(tr)
     words(c, 'Paint', 680, 722, t, t.path((680, (860, 925)), (696, (866, 928)), (708, (902, 926)), (714, (1080, 926)), (722, (1500, 926))), SERIF, 84, '#17171A', reveal(t(680), t(692), based_on=1, blur=10))
     words(c, 'Pastel', 726, 775, t, t.path((726, (110, 905)), (734, (170, 905)), (742, (196, 908)), (752, (210, 906)), (760, (176, 906)), (765, (60, 906)), (770, (-260, 906)), (775, (-560, 906))), SERIF, 84, '#17171A', reveal(t(728), t(741), based_on=1, blur=10))
     for k in ('896', '332', '333', '372'): hang(c, t, k, W[k], 612, f1)
@@ -233,26 +239,26 @@ def s08(tr):
 
 def art_333(tr): return smooth(tr['s09'], pre=[(867, 640, 2780, 1400, 17), (870, 545, 2330, 1385, 16)], post=[(1040, 549, 956, 557, 0)])
 def s09(tr):
-    c, t, f0, f1 = scene('s09'); finish(c, f0, f1, t, 80); soft(c, t, (860, 22), (864, 5), (867, 0)); soft(c, t, (949, 0), (951, 8), (954, 24))
+    c, t, f0, f1 = scene('s09'); finish(c, f0, f1, t, 80); soft(c, t, (860, 22), (865, 8), (876, 5), (881, 0)); soft(c, t, (949, 0), (951, 8), (954, 24))
     # words typed on the mat, then loosened one by one
     ln = c.null('line', t(866), t(938)); c.transform(ln, pos=t.path((866, (250, -190)), (872, (150, -30)), (875, (112, 40)), (880, (100, 128)), (890, (90, 234)), (905, (88, 310)), (920, (90, 352)), (935, (168, 424)), (938, (190, 440))), scale=t.path(*[(f, (s, s)) for f, s in ((866, 152), (875, 143), (890, 126), (905, 115), (920, 100), (935, 83), (938, 80))]), rot=t.path((866, 17), (872, 15), (880, 11.5), (890, 6), (900, 2.6), (915, .4), (930, 0)))
     ws = [('Could', 870, 60, 0, 26), ('only', 874, 173, 22, 5), ('have', 879, 281, 0, 13), ('been', 883, 398, 11, 3), ('painted', 888, 535, 0, 20), ('by', 895, 657, 17, 9), ('a', 904, 718, 0, 2), ('Madman!', 909, 840, 9, 17)]
     for s_, f, x, dy, lag in ws: a = 903 + lag * .7; words(c, s_, f, 938, t, t.path((f, (x, 0)), (max(a, f + 3), (x, 0)), (max(a, f + 3) + 9, (x, dy * .85)), (938, (x, dy))) if dy else [x, 0], SANS_B, 37, WHITE, parent=ln, tracking=0, op=t.path((f, 0), (f + 2, 100)), fx_=[drop_shadow('#000000', 30, 160, 3, 6)])
     H = lambda *k: K(*[(t(f), v, 'hold') for f, v in k]); cur = c.shape('cursor', t(867), t(912), [rect_group(100, 50, WHITE)], parent=ln); c.transform(cur, pos=H((867, [70, -14]), (870, [173, -14]), (874, [281, -14]), (879, [398, -14]), (883, [535, -14]), (895, [657, -14]), (899, [718, -14]), (904, [840, -14])), scale=H((867, [100, 84]), (883, [140, 84]), (895, [50, 84]), (904, [165, 84])), op=H((867, 100), (888, 0), (895, 100), (911, 0)))
-    put(c, 'hand_brush', 877, 936, t, t.path((877, (1400, 2000)), (881, (1080, 1500)), (886, (840, 1190)), (895, (730, 1130)), (900, (632, 1096)), (907, (690, 1124)), (915, (722, 1140)), (922, (700, 1128)), (928, (880, 1130)), (932, (1010, 1090)), (936, (1240, 1080))), 100, t.path((877, -20), (886, -36), (900, -39), (912, -34), (924, -37), (936, -28)), anchor=(372, 60), fx_=[tint('#1a0c08', '#ffc4a0', 55), drop_shadow('#000000', 45, 200, 22, 40)])
+    put(c, 'hand_brush', 877, 936, t, t.path((877, (1400, 2000)), (881, (1080, 1500)), (886, (840, 1190)), (895, (730, 1130)), (900, (632, 1096)), (907, (690, 1124)), (915, (722, 1140)), (922, (700, 1128)), (928, (880, 1130)), (932, (1010, 1090)), (936, (1240, 1080))), 66, t.path((877, -24), (886, -40), (900, -43), (912, -39), (924, -41), (936, -34)), anchor=(372, 60), fx_=[tint('#2a120c', '#ffd6bc', 60), drop_shadow('#000000', 45, 200, 22, 40)])
     L, _, _ = still(c, 'scream_333', 866, f1, t); c.transform(L, anchor=[526, 668], **keys_of(t, art_333(tr), 1285)); c.effects(L, SHADOW())
     put(c, 'falloff', f0, f1, t, [540, 960], 100, op=80)
-    put(c, 'bg_mat', f0, f1, t, t.path((860, (700, 700)), (872, (610, 860)), (890, (540, 960)), (954, (540, 960))), t.path((860, (118, 118)), (872, (112, 112)), (890, (104, 104)), (915, (100, 100)), (938, (98, 98)), (954, (92, 92))), t.path((860, 25), (866, 18), (872, 15), (880, 11.5), (890, 6), (900, 2.6), (915, .3), (932, -1), (938, -5), (943, -15), (948, -32), (954, -62)), fx_=[P_exp(.5)]); return c
+    put(c, 'bg_mat', f0, f1, t, t.path((860, (700, 700)), (872, (610, 860)), (890, (540, 960)), (954, (540, 960))), t.path((860, (118, 118)), (872, (112, 112)), (890, (104, 104)), (915, (100, 100)), (938, (98, 98)), (954, (92, 92))), t.path((860, 25), (866, 18), (872, 15), (880, 11.5), (890, 6), (900, 2.6), (915, .3), (932, -1), (938, -5), (943, -15), (948, -32), (954, -62)), fx_=[P_exp(.12)]); return c
 
 def s10(tr):
-    f0, f1 = SCENES['s10']; c, t, f0, f1 = scene('s10', 87); f1 = 1041; finish(c, f0, f1, t, 60); soft(c, t, (954, 22), (957, 5), (960, 0))
+    f0, f1 = SCENES['s10']; c, t, f0, f1 = scene('s10', 87); f1 = 1041; finish(c, f0, f1, t, 95); soft(c, t, (954, 22), (957, 5), (960, 0))
     for a, b, x0, y0, x1, y1, s_ in ((980, 992, 560, 1240, 525, 1340, 20), (987, 1002, 745, 200, 690, 420, 58), (997, 1012, 120, 740, 40, 1010, 62), (999, 1014, 420, 90, 300, 260, 34), (1000, 1016, 830, 980, 930, 1240, 44), (1006, 1024, 740, 180, 640, 640, 60), (1010, 1030, 1090, 1300, 620, 1420, 56)): put(c, 'glow', a, b, t, t.path((a, (x0, y0)), (b, (x1, y1))), t.path((a, (1, 1)), (a + 5, (s_, s_))), blend=ADD, op=t.path((a, 95), (b - 6, 90), (b, 0)))
     L, _, _ = still(c, 'scream_333', f0, f1, t); c.transform(L, anchor=[526, 668], **keys_of(t, [p for p in art_333(tr) if p[0] >= 952], 1285)); c.effects(L, SHADOW())
     w = c.null('room camera', 0, t(f1)); c.transform(w, anchor=[540, 960], pos=[540, 960], scale=[145, 145], rot=t.path((954, 62), (958, 41), (964, 7), (970, -30), (976, -55), (982, -71), (990, -83), (1000, -88.6), (1041, -90)))
     m = c.shape('cone', t(f0), t(f1), [path_group([[-5, 0], [5, 0], [520, 1950], [-520, 1950]], WHITE)]); c.transform(m, pos=[540, -14], scale=t.path((954, (900, 100)), (972, (700, 100)), (978, (420, 100)), (984, (240, 100)), (990, (165, 100)), (998, (116, 100)), (1008, (103, 100)), (1030, (100, 100)))); c.effects(m, gaussian(t.path((954, 120), (984, 40), (1000, 14))))
     put(c, 'falloff', f0, f1, t, [540, 1000], 104, op=96)
     put(c, 'glow', f0, f1, t, [540, 430], [58, 92], op=t.path((954, 30), (990, 46), (1010, 52)), blend=ADD, fx_=[tint('#000000', '#bdeef7', 100)], matte=(m, MATTE_ALPHA))
-    put(c, 'plate_wall_blue', f0, f1, t, [540, 960], 100, parent=w, matte=(m, MATTE_ALPHA), fx_=[tint('#00121c', '#d3f1f7')]); put(c, 'plate_wall_blue', f0, f1, t, [540, 960], 100, parent=w, fx_=[tint('#01060a', '#17303f')]); return c
+    put(c, 'plate_wall_blue', f0, f1, t, [540, 960], 100, parent=w, matte=(m, MATTE_ALPHA), fx_=[tint('#001722', '#a9dcec')]); put(c, 'plate_wall_blue', f0, f1, t, [540, 960], 100, parent=w, fx_=[tint('#01060a', '#17303f')]); return c
 
 def s11(tr, room):
     c, t, f0, f1 = scene('s11'); finish(c, f0, f1, t, 125); soft(c, t, (1088, 0), (1095, 16)); z = [(1015, 380), (1018, 300), (1021, 238), (1024, 192), (1030, 144), (1036, 125.5), (1042, 114.5), (1050, 107), (1060, 103), (1070, 100), (1076, 97), (1082, 89), (1088, 76), (1092, 62), (1095, 50)]
@@ -275,13 +281,13 @@ def s12(tr):
     size = lambda: t.path((1185, (2, 2)), (1188, (128, 128)), (1191, (190, 149)), (1195, (505, 150)), (1200, (665, 150)), (1207, (724, 150)), (1220, (742, 150))); x = lambda: t.path((1185, (540, mid)), (1195, (540, mid)), (1207, (558, mid)), (1220, (563, mid)))
     def pill(name, **kw): L = c.shape(name, t(1185), t(f1), [P('Pill', 'ADBE Vector Group', children=[P('Contents', 'ADBE Vectors Group', children=[P('Rectangle Path 1', 'ADBE Vector Shape - Rect', children=[aeb.val('Size', 'ADBE Vector Rect Size', size()), P('Roundness', 'ADBE Vector Rect Roundness', v=75)]), *kw.pop('paint')])])], **kw); c.transform(L, pos=x()); return L
     pill('pill edge', paint=[P('Stroke 1', 'ADBE Vector Graphic - Stroke', children=[P('Color', 'ADBE Vector Stroke Color', v=hexc('#DAD6DC')), P('Stroke Width', 'ADBE Vector Stroke Width', v=5)])])
-    pill('pill glass', paint=[P('Fill 1', 'ADBE Vector Graphic - Fill', children=[P('Color', 'ADBE Vector Fill Color', v=hexc('#A6A2B4'))])])
+    pill('pill glass', paint=[P('Fill 1', 'ADBE Vector Graphic - Fill', children=[P('Color', 'ADBE Vector Fill Color', v=hexc('#B4B1BA'))])])
     n = c.null('title', 0, t(f1)); c.transform(n, pos=t.path((1097, (575, 830)), (1106, (586, 860)), (1114, (578, 877)), (1122, (556, 890)), (1130, (541, 900)), (1138, (530, 908)), (1146, (521, 918)), (1155, (519, 923)), (1165, (522, 922)), (1185, (524, 922))), scale=t.path(*[(f, (s, s)) for f, s in ((1097, 150), (1106, 139), (1114, 131), (1122, 122), (1130, 114.5), (1138, 109), (1146, 105), (1155, 102.4), (1165, 100.8), (1185, 100))]), rot=t.path((1097, 33), (1106, 28.5), (1114, 23), (1122, 16.5), (1130, 11.4), (1138, 7.8), (1146, 5.2), (1155, 3.3), (1165, 2.1), (1185, 1.6)))
     words(c, 'EDITORS', 1097, 1206, t, [0, 46], SLAB, 128, '#F4F2F0', reveal(t(1092), t(1116), based_on=1, blur=12), parent=n, op=t.path((1189, 100), (1200, 0)), fx_=[drop_shadow('#FFFFFF', 26, 0, 0, 34)])
     # four project cards, each pushed in by a hand
     for i, (x0, y0, x1, y1, rot, f, flip, hx) in enumerate(((150, -330, 296, 548, 173, 1131, 1, 52), (980, -420, 770, 560, 190, 1133, 0, -52), (-180, 2130, 240, 1316, 10, 1132, 0, -52), (880, 2330, 794, 1334, -6, 1129, 1, 52))):
         d = lambda q: (x0 + (x1 - x0) * q, y0 + (y1 - y0) * q); n = c.null(f'card {i + 1}', t(f), t(f1)); c.transform(n, pos=t.path((f, d(0)), (f + 5, d(.30)), (f + 11, d(.64)), (f + 18, d(.855)), (f + 27, d(.952)), (f + 40, d(.985)), (f + 70, d(1))), rot=t.path((f, rot + (14 if flip else -14)), (f + 11, rot + (6 if flip else -6)), (f + 24, rot + (1.4 if flip else -1.4)), (f + 52, rot)))
-        put(c, 'arm', f, f1, t, [hx, 122], [-74 if flip else 74, 74], -20 if flip else 20, anchor=(460, 260), parent=n, fx_=[tint('#120805', '#b88670', 70), drop_shadow('#000000', 70, 200, 10, 30)])
+        put(c, 'arm', f, f1, t, [hx, 122], [-74 if flip else 74, 74], -20 if flip else 20, anchor=(460, 260), parent=n, fx_=[tint('#120805', '#d09a80', 70), drop_shadow('#000000', 70, 200, 10, 30)])
         put(c, 'aep2', f, f1, t, [0, 0], 71, parent=n, fx_=[tint('#1a10a8', '#9fa0ff', 62), drop_shadow('#1512B8', 80, 180, 0, 90)])
     put(c, 'glow', f0, f1, t, [540, 930], [150, 130], op=t.path((1095, 0), (1112, 17), (1265, 17)), blend=ADD)
     put(c, 'bg_grunge', f0, f1, t, [540, 960], t.path((1095, (116, 116)), (1114, (110, 110)), (1146, (104, 104)), (1185, (101.5, 101.5)), (1265, (100, 100))), fx_=[P_exp(.35)]); return c

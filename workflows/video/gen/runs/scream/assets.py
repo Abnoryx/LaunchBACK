@@ -91,14 +91,14 @@ br_ = np.clip((norm(cv2.GaussianBlur(rs.random((500, 620)).astype('f4'), (0, 0),
 Image.fromarray(np.dstack([np.full((500, 620), 226), np.full((500, 620), 8), np.full((500, 620), 34), al]).astype('uint8')).save(f'{OUT}/ww.png')
 # ------------------------------------------------ backgrounds
 W, H = 1728, 3072; yy, xx = np.mgrid[0:H, 0:W].astype('f4'); pp = np.asarray(fit(rgb(f'{WORK}/paper_s.jpg'), W, H)).astype('f4').mean(2); pp /= pp.mean(); soft = 1 + .25 * (cv2.GaussianBlur(pp, (0, 0), 2) - 1)
-rib = (.5 + .5 * np.sin(yy * 2 * np.pi / 26)) * np.clip((yy - 1300) / 900, 0, 1) * np.clip(1.15 - np.abs(xx - 420) / 900, 0, 1); v = 240 * soft * (1 - .10 * rib) * (1 - .22 * np.clip(np.hypot((xx - 950) / 1300, (yy - 1200) / 2100), 0, 1.4) ** 2); Image.fromarray(np.dstack([v, v, v * 1.012]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_white.jpg', quality=93)
+rib = (.5 + .5 * np.sin(yy * 2 * np.pi / 26)) * np.clip((yy - 1300) / 900, 0, 1) * np.clip(1.15 - np.abs(xx - 420) / 900, 0, 1); v = 240 * soft * (1 - .035 * rib) * (1 - .22 * np.clip(np.hypot((xx - 950) / 1300, (yy - 1200) / 2100), 0, 1.4) ** 2); Image.fromarray(np.dstack([v, v, v * 1.012]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_white.jpg', quality=93)
 cl = pp * (1 + .10 * (norm(noise(W, H, 1.1)) - .5)) * (1 + .5 * (norm(noise(W, H, 130)) - .5)); g = np.zeros((H, W), 'f4')
 for i, x in enumerate(range(0, W, 54)): g[:, max(0, x - 1):x + 1] = .9 if i % 3 == 0 else .35
 for i, y0 in enumerate(range(0, H, 54)): g[max(0, y0 - 1):y0 + 1] = np.maximum(g[max(0, y0 - 1):y0 + 1], .9 if i % 3 == 0 else .35)
 Image.fromarray(np.dstack([cl * 128 + g * 62, cl * 34 + g * 40, cl * 13 + g * 26]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_cloth.jpg', quality=92)
 S = 2700; M = np.zeros((S, S), 'f4')            # cutting mat, drawn: fine lines every 37 px, strong ones every 185
 for i in range(0, S, 37): v = .62 if (i // 37) % 5 == 0 else .42; w_ = 3 if v > .5 else 1; M[i:i + w_] = np.maximum(M[i:i + w_], v); M[:, i:i + w_] = np.maximum(M[:, i:i + w_], v)
-tex = cv2.resize(pp, (S, S)) * (1 + .12 * (norm(noise(S, S, 1)) - .5)); M = cv2.GaussianBlur(M, (0, 0), .8); Image.fromarray(np.dstack([tex * 30 + M * 130, tex * 100 + M * 145, tex * 64 + M * 130]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_mat.jpg', quality=92)
+tex = cv2.resize(pp, (S, S)) * (1 + .12 * (norm(noise(S, S, 1)) - .5)); M = cv2.GaussianBlur(M, (0, 0), .8); Image.fromarray(np.dstack([tex * 30 + M * 95, tex * 100 + M * 110, tex * 64 + M * 95]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_mat.jpg', quality=92)
 wg = np.asarray(fit(rgb(f'{WORK}/wood_s.jpg'), H, W).transpose(Image.ROTATE_90)).astype('f4').mean(2); wg = wg / wg.mean() * 92; Image.fromarray(np.repeat(wg[..., None], 3, 2).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_wood.jpg', quality=90)
 k = np.clip(yy / H, 0, 1)[..., None]; bs = (np.array([92, 55, 38]) * (1 - k) + np.array([150, 118, 98]) * k) * pp[..., None]; Image.fromarray(bs.clip(0, 255).astype('uint8')).save(f'{OUT}/bg_sky.jpg', quality=92)
 hw = Image.new('L', (1297, 302)); d = ImageDraw.Draw(hw); ft = ImageFont.truetype(sys.argv[6], 74); d.text((120, 96), 'Kan kun v\u00e6re malet af en gal Mand!', font=ft, fill=255); hw = hw.rotate(1.6, Image.BICUBIC)
