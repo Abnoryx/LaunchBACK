@@ -1,7 +1,7 @@
 {
  "run": "trend_vs_demand",
  "notes": [],
- "status": "draft",
+ "status": "approved",
  "picked": [
   "joker/s01",
   "joker/s02",

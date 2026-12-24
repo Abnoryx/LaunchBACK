@@ -38,5 +38,10 @@
   "group": "noupfront",
   "run": "save_vs_like",
   "date": "2026-12-21"
+ },
+ {
+  "group": "joker",
+  "run": "trend_vs_demand",
+  "date": "2026-12-24"
  }
 ]
