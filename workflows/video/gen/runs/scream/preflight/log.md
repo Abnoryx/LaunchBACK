@@ -1,0 +1,2 @@
+# Preflight log: scream
+- Pass 1 (blurred proxy, stopped at s09; s10-s12 not covered): eye pass only, no automatic report. Movement matches the reel. Found: the reel has no motion blur (ours smeared paintings, photo and cursor), lamp glow in s04/s05 clipped to yellow, dot grid too strong, fog too slow, a few words 2-5 frames off, painting grades in s07. All fixed, everything re-rendered for pass 2.

@@ -315,6 +315,6 @@ Rules here override defaults in the code until they are folded into it.
 - **Sets without an .aep:** small three.js scenes (wall, mouldings, lamp, studio, easel) rendered to still plates (`gen/runs/scream/plates.mjs`) and moved by the measured camera. Match the light by comparing a 3x6 grid of mean colours per frame, ours against the reel; judging by eye took two extra rounds.
 - **Cheap drafts:** `--fps 2 --samples 1 --preview 360` gives unblurred stills of all 12 scenes in about a minute. `--every N` still renders every frame.
 - **Matte layers** made with our builder were drawn as white boxes until `enabled=False` was set on them.
-- **Tag the project `fx2`** (each comp) before a one-sample render, or a motion-blurred project needs `--samples 8` on every frame.
+- **Check whether the reel has motion blur at all** before adding it: compare its fastest frames at full size. This one has none (only focus blur on handoffs); ours smeared the paintings and every frame cost up to 8x. When blur is wanted, `mb_fit` on a comp (with `fx2`, one-sample renders) scales the samples to the movement.
 - **Transition tags:** a dark-to-light blur handoff was tagged `invert` (605, 860). Corrections saved in `runs/scream/corrections.json`.
 - `gen.motion` counts a camera that visits four pictures, and a painting swinging on its nail, as back-and-forth. Measured moves of a reel can exceed the 12 % limit; note them in the motion plan.

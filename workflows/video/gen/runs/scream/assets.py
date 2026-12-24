@@ -15,7 +15,7 @@ wood = rgb(f'{WORK}/wood_s.jpg')
 CROP = {'896': (.004, .004, .996, .996), '333': (.0, .0, .955, .985), '332': (.01, .005, .99, .995), '372': (.0, .005, .99, .995)}
 def picture(k, w=1000, h=1285):
     im = rgb(f'{RAW}/v{k}.jpg'); a, b, c, d = CROP[k]; im = im.crop((int(a * im.width), int(b * im.height), int(c * im.width), int(d * im.height))); im = fit(im, w, h)
-    a = np.asarray(im).astype('f4') / 255; g, bal = {'896': (.80, (1.05, .98, 1.06)), '333': (.76, (1.0, 1.04, 1.06)), '332': (.86, (1.06, .98, 1.14)), '372': (.90, (1.05, .98, 1.02))}[k]; a = (a ** g) * np.array(bal); a = np.clip(a + .42 * (a - .45), 0, 1)
+    a = np.asarray(im).astype('f4') / 255; g, bal = {'896': (.80, (1.05, .98, 1.06)), '333': (.80, (1.04, 1.0, 1.05)), '332': (1.0, (1.06, .96, 1.10)), '372': (1.06, (1.08, 1.0, .96))}[k]; a = (a ** g) * np.array(bal); a = np.clip(a + .42 * (a - .45), 0, 1)
     return ImageEnhance.Color(Image.fromarray((a * 255).astype('uint8'))).enhance({'896': 1.35, '333': .92, '332': 1.25, '372': 1.4}[k])
 for k in CROP:
     F = 26; W, H = 1000 + 2 * F, 1285 + 2 * F; t = np.asarray(fit(wood, W, H)).astype('f4') * 0 + np.array([176, 78, 40.]) * (.8 + .3 * norm(cv2.GaussianBlur(rs.random((H, W)).astype('f4'), (0, 0), sigmaX=14, sigmaY=1))[..., None]); t *= .95
@@ -98,7 +98,7 @@ for i, y0 in enumerate(range(0, H, 54)): g[max(0, y0 - 1):y0 + 1] = np.maximum(g
 Image.fromarray(np.dstack([cl * 128 + g * 62, cl * 34 + g * 40, cl * 13 + g * 26]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_cloth.jpg', quality=92)
 S = 2700; M = np.zeros((S, S), 'f4')            # cutting mat, drawn: fine lines every 37 px, strong ones every 185
 for i in range(0, S, 37): v = .62 if (i // 37) % 5 == 0 else .42; w_ = 3 if v > .5 else 1; M[i:i + w_] = np.maximum(M[i:i + w_], v); M[:, i:i + w_] = np.maximum(M[:, i:i + w_], v)
-tex = cv2.resize(pp, (S, S)) * (1 + .12 * (norm(noise(S, S, 1)) - .5)); M = cv2.GaussianBlur(M, (0, 0), .8); Image.fromarray(np.dstack([tex * 30 + M * 84, tex * 100 + M * 96, tex * 64 + M * 84]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_mat.jpg', quality=92)
+tex = cv2.resize(pp, (S, S)) * (1 + .12 * (norm(noise(S, S, 1)) - .5)); M = cv2.GaussianBlur(M, (0, 0), .8); Image.fromarray(np.dstack([tex * 30 + M * 130, tex * 100 + M * 145, tex * 64 + M * 130]).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_mat.jpg', quality=92)
 wg = np.asarray(fit(rgb(f'{WORK}/wood_s.jpg'), H, W).transpose(Image.ROTATE_90)).astype('f4').mean(2); wg = wg / wg.mean() * 92; Image.fromarray(np.repeat(wg[..., None], 3, 2).clip(0, 255).astype('uint8')).save(f'{OUT}/bg_wood.jpg', quality=90)
 k = np.clip(yy / H, 0, 1)[..., None]; bs = (np.array([92, 55, 38]) * (1 - k) + np.array([150, 118, 98]) * k) * pp[..., None]; Image.fromarray(bs.clip(0, 255).astype('uint8')).save(f'{OUT}/bg_sky.jpg', quality=92)
 hw = Image.new('L', (1297, 302)); d = ImageDraw.Draw(hw); ft = ImageFont.truetype(sys.argv[6], 74); d.text((120, 96), 'Kan kun v\u00e6re malet af en gal Mand!', font=ft, fill=255); hw = hw.rotate(1.6, Image.BICUBIC)
