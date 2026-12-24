@@ -1,5 +1,5 @@
 {
- "synced": "2026-12-21T19:05:00Z",
+ "synced": "2026-12-24T04:35:00Z",
  "posts": [
   {
    "id": "m17968wvzh70y0bapwxg6zrz8x8karrc",
@@ -68,7 +68,7 @@
    "id": "476906459",
    "run": "barber_chair",
    "at": "2026-12-23T17:30:00Z",
-   "status": "scheduled",
+   "status": "published",
    "url": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posts/barber_chair_1080p-iPtWprK0HEiCaECB8ziiVdNbXFt8ct.mp4",
    "network": "instagram",
    "source": "metricool"
@@ -86,8 +86,17 @@
    "id": "479131103",
    "run": "save_vs_like",
    "at": "2026-12-21T19:06:00Z",
-   "status": "scheduled",
+   "status": "published",
    "url": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posts/save_vs_like_1080p-SbKVlh0DIoRQUgTusDjBImwyHMh5Ky.mp4",
+   "network": "instagram",
+   "source": "metricool"
+  },
+  {
+   "id": "483650346",
+   "run": "trend_vs_demand",
+   "at": "2026-12-28T19:00:00Z",
+   "status": "scheduled",
+   "url": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posts/trend_vs_demand_1080p-xQ1hWocqCG7qKuOWxIV207SZ9Iyt88.mp4",
    "network": "instagram",
    "source": "metricool"
   }

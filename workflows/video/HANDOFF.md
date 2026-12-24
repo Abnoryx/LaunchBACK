@@ -57,7 +57,7 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 | Fri 11 Dec 12:30 pm | monkey_jar | m170rct3rfhgp5qx7r9m7cv2e98khp6r | scheduled |
 | Mon 14 Dec 2:00 pm | wrong_views (final 1080p) | m174hbgc0m7yzrh2tdtnv2mnf98kkftg | scheduled (user: "Yes go on", 6 Dec) |
 | Wed 16 Dec 12:30 pm | free_value (final 1080p, CPU render) | m172rnzcngtcdqz9darhrq15518kpdt8 | scheduled (user: "Yes", 8 Dec) |
-| Mon 28 Dec 2:00 pm (planned, NOT scheduled) | `trend_vs_demand` | I-069 MOFU, CTA Save (takes the slot of the I-013 carousel, which needs a new date) | joker s01-s07 | 26.73 s | v1 at 540p with the user's VO (take 2, Nathaniel C), SFX and music sent 23 Dec with its Edit Lab; preflight pass 4 and gen.qc clean (`gen/runs/trend_vs_demand/log.md` has the resume commands). **Waiting on the user's OK of the reel and caption**, then full-res and scheduling. |
+| Mon 28 Dec 2:00 pm | `trend_vs_demand` | I-069 MOFU, CTA Save (takes the slot of the I-013 carousel, which needs a new date) | joker s01-s07 | 26.73 s | **SCHEDULED** Metricool 483650346, auto-publish, first comment set (posted.md). Final 1080p, all scenes full-res, gen.qc --final PASS; Blob https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posts/trend_vs_demand_1080p-xQ1hWocqCG7qKuOWxIV207SZ9Iyt88.mp4. VO take 2 (Nathaniel C). Encoder note: the engine writes BT.601, so the final is converted to BT.709 and capped at 22 Mbps. |
 
 ## Runs
 | Run | Group | State | Next |
