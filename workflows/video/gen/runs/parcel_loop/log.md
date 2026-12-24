@@ -4,3 +4,4 @@
 - Order: `thread.py <foot>`, `build.py`, `gen.motion --comp "scene 11"`, `shots.sh` (look), `render.sh` (samples 1 to frame 94, 16 after). Clear the frame cache after changing thread.mov: old thread frames stay in it.
 - Frames 0-61 are the same as link_loop.
 - Not for posting: still EarnEdits' name and cards.
+- **Sent 24 Dec, 480p, muted:** `gen.motion` PASS with the video (contrast 12.5, original limit 8.2), launch looked at frame by frame, no jump at the loop point. Waiting for the verdict.
