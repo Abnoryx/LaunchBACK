@@ -1,4 +1,6 @@
 [
  {"from": 117, "to": 121, "why": "s02 the figure slides in; our cut-out (Munch's own portrait, long cloak) is wider than the reel's, so its edge arrives a few frames sooner; same slide, checked side by side, Thu 24 Dec"},
- {"from": 952, "to": 956, "why": "s09 to s10: same blurred cut at the same frame in the reel; only our mat and wall colours differ more, checked side by side, Thu 24 Dec"}
+ {"from": 952, "to": 956, "why": "s09 to s10: same blurred cut at the same frame in the reel; only our mat and wall colours differ more, checked side by side, Thu 24 Dec"},
+ {"from": 10, "to": 13, "why": "s01 the reel's fog repeats a frame and then jumps (its clouds run at a lower frame rate); ours rises smoothly over the same frames, Thu 24 Dec"},
+ {"from": 909, "to": 912, "why": "s09 the typing cursor turns into a wide block in one frame, as in the reel at frame 910, Thu 24 Dec"}
 ]
