@@ -1394,7 +1394,7 @@ export class Engine {
     let quad;
     if (is3D) {
       quad = corners.map(([x, y]) => this.clip3(cam, xf(m, [x, y, 0, 1])));
-      if (comp.fx2 ? quad.every((q) => q[3] <= 10) : quad.some((q) => q[3] <= 10)) { g.release(tg); return; } // behind / at the camera: AE near-clips (brands s01 'Products': 7.7 px culled in the reel, 119 px drawn). fx2 dumps: only when every corner is there, else the GPU clips the part behind (joker f0: card partly behind the camera)
+      if (comp.fx2 || L.near_clip ? quad.every((q) => q[3] <= 10) : quad.some((q) => q[3] <= 10)) { g.release(tg); return; } // behind / at the camera: AE near-clips (brands s01 'Products': 7.7 px culled in the reel, 119 px drawn). fx2 dumps: only when every corner is there, else the GPU clips the part behind (joker f0: card partly behind the camera)
     } else quad = corners.map(([x, y]) => this.clip2(out.w, out.h, xf(m, [x, y, 0, 1])));
     // track matte
     let matte = null, matteMode = 0;
