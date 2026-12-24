@@ -32,6 +32,7 @@ Refit it (user, 23 Dec): add our own assets, action and movement until it does. 
 |---|---|
 | A move | One stroke, about 20 frames (10 to 32). Quick start, long soft stop. Round the start and end over 2 to 4 frames. Leaving = the reverse, and shorter |
 | After a move | **Micro movement:** the last 5 to 10 % of the way is a slow drift in the SAME direction that runs out over 15 to 40 frames (`glide()` in `gen/runs/nowhere_to_land/build.py`). Never backwards, never repeating. Text drifts so little that it still reads |
+| Baked keys (one per frame) | Each key carries the real speed in `oe`/`ie` (distance per second, influence 33.3), see `every()` in `gen/runs/saved_to_start/build.py`. Speed 0 makes the move pause on every frame and the blur show doubled copies |
 | Settles overlap | Slide, tilt, limbs and camera run out at different times, so the picture never freezes at once |
 | Starts | Uneven gaps, 2 to 24 frames. Never one fixed delay |
 | Keeping a hold alive | The CAMERA does it: one slow push or a pan that is still easing out. Not the objects |

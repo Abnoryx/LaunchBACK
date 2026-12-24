@@ -1,0 +1,6 @@
+# Preflight log
+- Stills: "your videos" ran off the right edge, "somewhere" touched the play button. Fixed.
+- Pass 1 (360 px draft without blur, every 2nd frame, every frame of the Launch): `gen.motion` failed on back-and-forth moves (13 %, limit 12 %) because of an extra bookmark tilt; removed, now 6 %. By eye: falling bookmarks hovered with the camera (kept too much of the phone's speed), the red screen was empty for about 10 frames, "your videos" too faint. All fixed.
+- Pass 2 (8 changed stills, 480 px): text and falls right; "your videos" still hollow, fill set to white. `gen.motion` PASS on both comps.
+- First blurred 480p, not sent: the phone, bookmarks and streak had no blur (motion blur was off on the nested layer) and the blur showed doubled copies (baked keys had speed 0, so every move paused on every frame). Both fixed in `build.py`.
+- Blind test (one Opus advisor, 12 stills): line read correctly. Fixed: ghost bookmark on the red box, see-through streak, "videos" running into "save", dull white, final card had no link to the creator (their clip is now the lesson picture). Not changed: the frame is empty below the sideways phone; half-drawn play button for a few frames; no words in the first half second.
