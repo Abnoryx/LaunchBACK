@@ -1,0 +1,28 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script><script type="module">
+// The sheets from sim.json, seen by the scene's own camera, with real motion blur (sub-frames averaged). window.shot(frame, 'cards' | 'holes') -> png data url
+import * as T from 'three';
+const Q = new URLSearchParams(location.search), W = +Q.get('w'), H = 2 * Math.round(W * 8 / 9), N = +Q.get('n'), D = await (await fetch('/sim.json')).json();
+const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: true }); R.setSize(W, H); R.setClearColor(0, 0); R.outputColorSpace = T.LinearSRGBColorSpace;
+const cam = new T.PerspectiveCamera(2 * Math.atan(960 / 1050) * 180 / Math.PI, 1080 / 1920, 4, 6000);
+const load = (u) => new T.TextureLoader().loadAsync(u), tex = {}; for (const s of D.sheets) tex[s.pic] ??= await load(`/r_${s.pic}.png`); for (const t of Object.values(tex)) { t.anisotropy = 8; t.generateMipmaps = true; }
+const flat = D.sheets.map((s) => s.p[0]), V = `attribute float off; varying float vO; varying vec2 vU, vC; varying vec3 vN, vP; void main(){ vO = off; vU = uv; vC = vec2(position.z*0.+uv2x, uv2y); vP = position; vN = normal; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`.replace('attribute float off;', 'attribute float off, uv2x, uv2y;');
+const round = `vec2 q = abs(vC - .5) * vec2(384., 610.) - vec2(192. - 26., 305. - 26.); float rr = length(max(q, 0.)) - 26.; if (rr > 0.) discard;`;
+const card = (t) => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { m: { value: t }, cz: { value: 0 } }, vertexShader: V, fragmentShader: `uniform sampler2D m; uniform float cz; varying float vO; varying vec2 vU, vC; varying vec3 vN, vP;
+ void main(){ if (vO < 5.) discard; ${round} vec3 n = normalize(vN); bool back = gl_FrontFacing; vec3 v = normalize(cameraPosition - vP); if (dot(n, v) < 0.) n = -n;
+ vec3 l = normalize(vec3(-.75, .55, .6)); float d = max(dot(n, l), 0.), s = pow(max(dot(reflect(-l, n), v), 0.), 14.);
+ float wall = mix(1., .42, smoothstep(700., 1200., vP.x)), k = smoothstep(5., 190., vO); vec3 c = back ? vec3(.80, .80, .78) : texture2D(m, vU).rgb;    // on the wall it has the wall's light, in the air its own
+ gl_FragColor = vec4(c * mix(wall, .34 + .78 * d, k) + s * .16 * k, 1.); }` });
+const hole = new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: V, fragmentShader: `varying float vO; varying vec2 vU, vC; varying vec3 vN, vP; void main(){ if (vO < 5.) discard; ${round} float sh = smoothstep(200., 5., vO); gl_FragColor = vec4(vec3(.055) * (1. - .8 * sh) + (rr > -2.5 ? .05 : 0.), 1.); }` });
+const S = new T.Scene(), HS = new T.Scene(), M = D.sheets.map((s, i) => { const g = new T.BufferGeometry(), n = D.nx * D.ny, uv = [], a = [], b = [], ix = [], [x0, x1, y0, y1] = s.uv;
+  for (let y = 0; y < D.ny; y++) for (let x = 0; x < D.nx; x++) { const u = x / (D.nx - 1), v = y / (D.ny - 1); uv.push((x0 + (x1 - x0) * u) / 1920, 1 - (y0 + (y1 - y0) * v) / 1080); a.push(u); b.push(v); if (x && y) { const k = y * D.nx + x; ix.push(k, k - 1, k - D.nx - 1, k, k - D.nx - 1, k - D.nx); } }
+  const at = (n, v, k) => g.setAttribute(n, new T.BufferAttribute(new Float32Array(v), k)); at('uv', uv, 2); at('uv2x', a, 1); at('uv2y', b, 1); at('off', new Array(n).fill(0), 1); at('position', new Array(n * 3).fill(0), 3); g.setIndex(ix);
+  const m = new T.Mesh(g, card(tex[s.pic])); m.frustumCulled = false; S.add(m); let h = null; if (!s.off && !s.dx) { const hg = g.clone(); hg.setAttribute('off', g.getAttribute('off')); h = new T.Mesh(hg, hole); h.frustumCulled = false; const p = hg.getAttribute('position'); for (let k = 0; k < n; k++) p.setXYZ(k, flat[i][k * 3], -flat[i][k * 3 + 1], -flat[i][k * 3 + 2]); HS.add(h); } return { g, n }; });
+function pose(f) { const u = Math.max(0, (f - D.a) * D.sub), i0 = Math.min(D.sheets[0].p.length - 2, Math.floor(u)), w = Math.min(1, u - i0);
+  const cz = 401.41658 + 11.58342 - 1050 + 76 * Math.min(1, f / 89); cam.position.set(900, -1160, -cz); cam.lookAt(900, -1160, -cz - 100);
+  M.forEach(({ g, n }, i) => { const a = D.sheets[i].p[i0], b = D.sheets[i].p[i0 + 1], p = g.getAttribute('position'), o = g.getAttribute('off'), q = flat[i]; for (let k = 0; k < n; k++) { const v = [0, 1, 2].map((d) => a[k * 3 + d] * (1 - w) + b[k * 3 + d] * w); p.setXYZ(k, v[0], -v[1], -v[2]); o.setX(k, Math.hypot(v[0] - q[k * 3], v[1] - q[k * 3 + 1], v[2] - q[k * 3 + 2])); } p.needsUpdate = o.needsUpdate = true; g.computeVertexNormals(); }); }
+const cv = new OffscreenCanvas(W, H), cx = cv.getContext('2d', { willReadFrequently: true });
+window.shot = async (f, what) => { const acc = new Float32Array(W * H * 4); for (let j = 0; j < N; j++) { pose(f + (N > 1 ? ((j + .5) / N - .5) * .6 : 0)); R.render(what === 'holes' ? HS : S, cam); cx.clearRect(0, 0, W, H); cx.drawImage(R.domElement, 0, 0); const d = cx.getImageData(0, 0, W, H).data; for (let k = 0; k < acc.length; k += 4) { const a = d[k + 3]; if (!a) continue; acc[k] += d[k] * a; acc[k + 1] += d[k + 1] * a; acc[k + 2] += d[k + 2] * a; acc[k + 3] += a; } }
+  const o = cx.createImageData(W, H); for (let k = 0; k < acc.length; k += 4) { const a = acc[k + 3]; if (!a) continue; o.data[k] = acc[k] / a; o.data[k + 1] = acc[k + 1] / a; o.data[k + 2] = acc[k + 2] / a; o.data[k + 3] = a / N; } cx.putImageData(o, 0, 0);
+  const b = new Uint8Array(await (await cv.convertToBlob()).arrayBuffer()); let s = ''; for (let k = 0; k < b.length; k += 8192) s += String.fromCharCode(...b.subarray(k, k + 8192)); return btoa(s); };
+window.ready = 1;
+</script>

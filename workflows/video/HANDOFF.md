@@ -44,8 +44,11 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 ## Original brand explainer (Wed 23 Dec, user ask)
 - `gen/runs/what_is_launchback`: 10 s, all-original three.js (no EarnEdits scenes), music + SFX, no voice. **Final 1080p sent to the user in chat 23 Dec, waiting for their verdict**; not posted, not scheduled. The mp4 is not in git (re-render from the run folder). Rebuild steps in its `log.md`, caption is a draft.
 
+## Modified template scene: send_it_loop (Thu 24 Dec)
+- `gen/runs/send_it_loop`: s17 where a gust rips the cards off the wall as simulated paper, past the camera; a sheet covering the lens hides the loop cut. 4.07 s, muted. 480p rendering, not yet sent. Not for posting (EarnEdits' name and cards).
+
 ## Modified template scene: parcel_loop (Thu 24 Dec, skill test)
-- `gen/runs/parcel_loop`: link_loop plus one original movement: the ink of "Link" becomes a thread, ties a card as a parcel and launches it past the camera; its kick starts the loop spin. 4.33 s, muted. **480p sent 24 Dec, waiting for the verdict.** Not for posting.
+- `gen/runs/parcel_loop`: link_loop plus one original movement: the ink of "Link" becomes a thread, ties a card as a parcel and launches it past the camera; its kick starts the loop spin. 4.33 s, muted. **Verdict 24 Dec: "kinda meh and still kinda aiiey".** Replaced by send_it_loop. Not for posting.
 
 ## Modified template scene: link_loop (Thu 24 Dec)
 - `gen/runs/link_loop`: Brands Are Beliefs s17, everything kept, one twist: the page spins like a revolving door back into the first frame, so it loops. 3.8 s, muted. **480p sent 24 Dec, waiting for the verdict**; see its `log.md`. Not for posting (still EarnEdits' own name and cards).

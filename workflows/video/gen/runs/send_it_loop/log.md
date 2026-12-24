@@ -1,0 +1,5 @@
+# send_it_loop: s17 with one big physical move (user on parcel_loop, 24 Dec: "Looks kinda meh and still kinda aiiey")
+- "we'll send it": a gust peels the last card from its corner, then rips the wall's cards off as real bending paper; more follow from off screen, stream past the camera, and cover the lens at frame 104. The cut back to the opening hides there. 122 frames, 4.07 s, muted, loops.
+- The paper is simulated (`sim.py`: 9 x 13 points, distance and bending limits, wind + a pull towards a point near the lens; `sheets.json` = who leaves when, from which corner). `page.html` + `sheets.mjs` draw it with the scene's own camera, light and 32 blur samples. `build.py` = the scene underneath with the empty places. `finish.sh` puts them together.
+- Order: pictures `r_<time>.png` from the scene's page video, `sim.py`, `sheets.mjs` cards 72-121 and holes 72-103 (holes -> holes.mov, png codec), `build.py`, `gen.motion`, `render.sh` (1 sample to 104, 16 after), `finish.sh`.
+- Frames 0-61 are the same as link_loop. Not for posting: still EarnEdits' name and cards.
