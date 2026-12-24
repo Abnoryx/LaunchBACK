@@ -81,7 +81,7 @@ export class Engine {
     canvas.addEventListener?.('webglcontextlost', () => { window.__glLost = true; });
     this.g = new GL(canvas);
     this.g.keep = [...new Set(this.p.comps.map((c) => c.w + 'x' + c.h))].map((k) => k.split('x').map(Number));
-    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light', 'Luckiest Guy', 'Mea Culpa', 'Holtwood One SC'])
+    for (const f of ['Inter Variable', 'Inter Tight Variable', 'Anton', 'Tinos', 'Patrick Hand', 'League Gothic', 'Archivo Narrow', 'Bodoni Moda', 'Playfair Display', 'Bowlby One', 'Arimo', 'Coolvetica Compressed', 'Coolvetica Condensed', 'Coolvetica Crammed', 'Coolvetica', 'Helvetica Real', 'Kokila Real', 'GFS Didot', 'Montserrat', 'Barlow Condensed', 'Space Grotesk', 'Bitcount Prop Single', 'Roboto', 'Shadows Into Light', 'Luckiest Guy', 'Mea Culpa', 'Holtwood One SC'])
     { let n = 0; for (const w of [100, 300, 400, 500, 600, 700, 800, 900]) for (const st of ['', 'italic ']) n += (await document.fonts.load(`${st}${w} 40px "${f}"`).catch(() => [])).length;
       if (!n) this.warn('font did not load: ' + f); }
   }
@@ -1585,8 +1585,8 @@ export class Engine {
     g.release(below); g.release(dst);
   }
 
-  // Does an active layer with its motion-blur switch on (nested comps included) move more than 8 comp px while the shutter is open?
-  blurMoves(comp, t, a, b) {
+  // Does an active layer with its motion-blur switch on (nested comps included) move more than `px` comp px while the shutter is open?
+  blurMoves(comp, t, a, b, px = 8) {
     return comp.layers.some((L) => {
       if (!this.active(L, t)) return false;
       if (comp.motion_blur && L.motion_blur) {
@@ -1594,10 +1594,10 @@ export class Engine {
         const at = (ts) => { const cache = new Map(), cam = this.cameraOf(comp, ts, cache), wo = this.worldOf(comp, L, ts, cache);
           return [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => { const p = xf(wo.m, [x, y, 0, 1]); if (!wo.is3D) return p; const c = this.clip3(cam, p); return [(c[0] / c[3]) * comp.w / 2, (c[1] / c[3]) * comp.h / 2]; }); };
         const p = at(t + a), q = at(t + b);
-        if (p.some((v, i) => Math.hypot(v[0] - q[i][0], v[1] - q[i][1]) > 8)) return true;
+        if (p.some((v, i) => Math.hypot(v[0] - q[i][0], v[1] - q[i][1]) > px)) return true;
       }
       const sub = this.comps.get(L.src_id);
-      return !!sub && this.blurMoves(sub, this.localTime(L, t), a, b);
+      return !!sub && this.blurMoves(sub, this.localTime(L, t), a, b, px);
     });
   }
 
@@ -1608,7 +1608,9 @@ export class Engine {
     const mb = comp.motion_blur;
     const ang = (comp.shutter_angle ?? 180) / 360, ph = (comp.shutter_phase ?? -90) / 360;
     // one-sample renders (540p, proxies) of fx2 comps: 8 samples on just the frames where a motion-blurred layer visibly moves
-    const n = !mb ? 1 : this.mbSamples === 1 && comp.fx2 && this.blurMoves(comp, t, T * ph, T * (ph + ang)) ? 8 : this.mbSamples;
+    const moves = (px) => this.blurMoves(comp, t, T * ph, T * (ph + ang), px);
+    let n = !mb ? 1 : this.mbSamples === 1 && comp.fx2 && moves(8) ? 8 : this.mbSamples;
+    if (this.mbSamples === 1 && n === 8 && comp.mb_fit && !moves(36)) n = moves(18) ? 5 : 3;   // opt-in (comp.mb_fit): small moves need fewer samples
     const acc = g.target(comp.w, comp.h); g.clear(acc);
     await this.prepare(comp, t);
     for (let i = 0; i < n; i++) {

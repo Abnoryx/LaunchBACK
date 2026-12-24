@@ -1,0 +1,21 @@
+{
+ "id": "scream/blur",
+ "tag": "blur",
+ "params": {
+  "frames": 6
+ },
+ "preview": "transitions/scream/blur.mp4",
+ "status": "draft",
+ "reel": "scream",
+ "uses": 7,
+ "at_frames": [
+  367,
+  427,
+  605,
+  771,
+  860,
+  954,
+  1095
+ ],
+ "params_source": "defaults per tag (not yet measured per use)"
+}

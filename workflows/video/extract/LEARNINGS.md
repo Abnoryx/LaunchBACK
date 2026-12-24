@@ -308,3 +308,13 @@ Rules here override defaults in the code until they are folded into it.
 - **Eye pass**: 20-frame side-by-sides at 180 px hid four real faults that an Opus advisor found at full proxy size. Also look at one still per layout at full size, ours over the reel, before calling a pass clean.
 - `gen.preflight` cut check: our grain doubles the median frame difference against a compressed reel, so real cuts go unreported. Compare the numbers, then record them in `qc_allow.json`.
 - **Open, older than joker**: `twirl` is also defined twice in `gl.js`; the second (uA/uSoft) wins, so the plain Twirl effect that sends `uAng` gets no angle. Not fixed here because a fix could change approved sets that use Twirl; re-check those sets' proxies when it is.
+
+### 2026-12-24 — scream (EarnEdits reel, video only): first full Route B rebuild
+- **Known artwork = exact track.** The hero of nearly every shot is a public-domain painting, so SIFT matches between the clean painting file and each reel frame give position, height and rotation per frame. Smoothed (`build.py smooth`) and written as keys with their true speeds, the paths land on the reel without a render-and-fit loop. Where a picture leaves the frame, keep it at its last offset from a neighbour that is still tracked; interpolating across the gap made paintings overlap.
+- **Public-domain sources that worked:** the four Munch versions from a CC0 Kaggle set, Art Institute of Chicago open access, Library of Congress photos.
+- **Sets without an .aep:** small three.js scenes (wall, mouldings, lamp, studio, easel) rendered to still plates (`gen/runs/scream/plates.mjs`) and moved by the measured camera. Match the light by comparing a 3x6 grid of mean colours per frame, ours against the reel; judging by eye took two extra rounds.
+- **Cheap drafts:** `--fps 2 --samples 1 --preview 360` gives unblurred stills of all 12 scenes in about a minute. `--every N` still renders every frame.
+- **Matte layers** made with our builder were drawn as white boxes until `enabled=False` was set on them.
+- **Tag the project `fx2`** (each comp) before a one-sample render, or a motion-blurred project needs `--samples 8` on every frame.
+- **Transition tags:** a dark-to-light blur handoff was tagged `invert` (605, 860). Corrections saved in `runs/scream/corrections.json`.
+- `gen.motion` counts a camera that visits four pictures, and a painting swinging on its nail, as back-and-forth. Measured moves of a reel can exceed the 12 % limit; note them in the motion plan.

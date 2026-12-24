@@ -1,0 +1,2 @@
+{"cuts_add": [1015], "cuts_remove": [13, 125, 771, 1018, 1024, 1139], "transitions": {"605": ["blur"], "860": ["blur"]},
+ "note": "Checked by eye against the reel on 24 Dec, not by the user. 13 = fog clearing in shot 1; 125 = Munch sliding in over the same wall; 771 = one camera path along the wall; 1015 = shrinking window opens on the dark word shot (1018/1024 are its steps); 1139 = cards pushed in. 605 and 860 are blur handoffs from dark to light, not inverts."}

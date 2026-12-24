@@ -48,6 +48,8 @@ const FONT_MAP = [
   [/^CoolCrammed/, () => ({ family: 'Coolvetica Crammed', weight: 400 })],
   [/^CoolRegular/, () => ({ family: 'Coolvetica', weight: 400 })],
   [/^Arimo/, () => ({ family: 'Arimo', weight: 700 })],
+  [/^PlayfairDisplay/, () => ({ family: 'Playfair Display', weight: 800 })],
+  [/^BowlbyOne/, () => ({ family: 'Bowlby One', weight: 400 })],
   [/^Anton/, () => ({ family: 'Anton', weight: 400 })],
   // Round 8 (atipo, all-caps heavy condensed) is not available: Anton is the closest condensed heavy face, drawn in caps
   [/^ROUND8/, () => ({ family: 'Anton', weight: 400, caps: true })],

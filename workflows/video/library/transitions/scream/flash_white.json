@@ -1,0 +1,16 @@
+{
+ "id": "scream/flash_white",
+ "tag": "flash_white",
+ "params": {
+  "frames": 3
+ },
+ "preview": "transitions/scream/flash_white.mp4",
+ "status": "draft",
+ "reel": "scream",
+ "uses": 2,
+ "at_frames": [
+  281,
+  1018
+ ],
+ "params_source": "defaults per tag (not yet measured per use)"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "scream/hard_cut",
+ "tag": "hard_cut",
+ "params": {
+  "frames": 1
+ },
+ "preview": "transitions/scream/hard_cut.mp4",
+ "status": "draft",
+ "reel": "scream",
+ "uses": 5,
+ "at_frames": [
+  76,
+  125,
+  550,
+  1024,
+  1139
+ ],
+ "params_source": "defaults per tag (not yet measured per use)"
+}

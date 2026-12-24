@@ -1,0 +1,16 @@
+{
+ "id": "scream/rgb_split",
+ "tag": "rgb_split",
+ "params": {
+  "frames": 3,
+  "shift": 18
+ },
+ "preview": "transitions/scream/rgb_split.mp4",
+ "status": "draft",
+ "reel": "scream",
+ "uses": 1,
+ "at_frames": [
+  771
+ ],
+ "params_source": "defaults per tag (not yet measured per use)"
+}
