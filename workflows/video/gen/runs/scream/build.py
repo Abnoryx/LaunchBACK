@@ -100,6 +100,7 @@ def s01(tr):
     put(c, 'painter', 0, f1, t, [300, 606], 45, anchor=(430, 0), fx_=[P_exp(.35), drop_shadow('#000000', 60, 250, 14, 40)], parent=w)
     put(c, 'canvas_896', 0, f1, t, [790, 906], [37, 49.5], 1.6, anchor=(500, 642), parent=w, fx_=[P_exp(-.25), drop_shadow('#000000', 55, 200, 16, 30)]); SIZE['canvas_896'] = (1000, 1285)
     put(c, 'plate_easel', 0, f1, t, [792, 1026], [86, 101], 1.6, parent=w)
+    put(c, 'plate_studio', 0, 24, t, [540, -2110], [100, -100], parent=w)      # the wall goes on above the plate while the camera is up in the fog
     put(c, 'plate_studio', 0, f1, t, [540, 960], 100, parent=w); return c
 SIZE['canvas_896'] = (1000, 1285)
 
