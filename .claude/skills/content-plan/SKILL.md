@@ -7,6 +7,7 @@ description: Plan LaunchBack's Instagram content. Builds the monthly (4-week cyc
 Strategy (approved 2026-12-06): `docs/superpowers/specs/2026-12-06-instagram-content-strategy-design.md`. Read it first. Detail lives in `reference/`; read the file for the step you're on.
 - `reference/monthly.md`: building a cycle (stage + type per slot), mix rules, review.
 - `reference/weekly.md`: the weekly vidIQ brief, credit budget, outputs.
+- `reference/competitors.md`: competitor study, plain story and clarity test (required for ideas and scripts).
 - `reference/research.md`: every rule's source and how far to trust it.
 
 ## Standing rules

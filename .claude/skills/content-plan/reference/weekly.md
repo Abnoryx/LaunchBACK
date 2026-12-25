@@ -11,6 +11,7 @@ Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after
    - `platforms:["instagram"]`, `descriptionLanguage:["en"]`, `followersMax` 120000, `sort: outlier_score`, `resultsPerPlatform` 6.
    - `query` = the stage's topic; `audienceQuery` = `Culture/Region: US/UK/CA/AU English; Global: false; Demographics: educational creators 20k-100k followers, no digital product yet;`
    - Keep only English, ICP-relevant outliers. Patterns need 2+ examples.
+   - **Study what worked for competitors** (user, 25 Dec): follow `competitors.md` §1. Every suggested idea names the reel it learned from and our twist, or says "no competitor evidence".
    - Outlier search covers Reels/TikTok only. For a rare carousel slot, borrow topic and hook from reel outliers.
 4. **Optional (max 1):** `vidiq_watch_shortform_content` (10 credits) on the single best example.
 5. **Generate a pool of about 15 ideas** (5 per stage: TOFU, MOFU, BOFU), not just the slot's idea. Default type = reel. Each idea: hook (9 words or fewer), core message, why now (outlier URL, views x median, or the bank/Playbook source), CTA, proof source. Don't repeat a hook already in the bank.
