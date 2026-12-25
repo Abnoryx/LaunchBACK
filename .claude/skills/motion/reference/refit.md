@@ -17,7 +17,7 @@ Write the line, then answer yes or no:
 | 5 | **Odd:** would a stranger ask "why is that there"? | An empty slot, a holder too big for its word, a pose with no reason |
 
 All yes = use it as it is. Never refit a scene that already works.
-Three or more "no" on the same scene = first check whether the LINE is the problem. No picture saves a confusing line; say so to the user.
+Three or more "no" on the same scene = first check whether the LINE is the problem. No picture saves a confusing line; say so to the user. If the line is clear (it passed the clarity test), keep it and change the scene (user, 25 Dec).
 
 **Did the user name the change themselves? Then do exactly that and skip this whole file** (24 Dec: "keep everything the same just do what I said").
 

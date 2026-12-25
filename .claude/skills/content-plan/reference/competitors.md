@@ -16,7 +16,7 @@ Write the reel as 3-4 everyday sentences: who it's about, what goes wrong, why, 
 - Everyday words. Banned unless explained in the same line: signal, demand, supply, operator, buying signal, vanity metrics, path, offer, validate.
 - Every line follows from the one before it. Say who "it", "they" and "that" are.
 - One action at the end, and it matches the story.
-- The template's on-screen words never decide a line. If a slot forces an odd line, refit or drop the scene.
+- The template's on-screen words never decide a line. If a scene doesn't fit the line, change the scene by hand with the `motion` skill (`motion/reference/refit.md`), not the line. Drop it only if a refit can't work.
 
 ## 3. Clarity test (after the script is fitted, before the user sees it)
 Give a fresh agent ONLY the spoken lines, no brief, and ask it to answer as a creator who teaches a skill and doesn't know LaunchBack:

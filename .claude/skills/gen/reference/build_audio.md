@@ -72,5 +72,5 @@ One-line concept; visual spine = 2 recurring props + 1 motif (LaunchBack arrow),
   - Then ask the user to record the script in the ElevenLabs studio.
 - **User's take:** `python3 -m gen.voice align <take.mp3> <script.txt> <run>/words.json`.
   - A high loss means the take doesn't match the script. Tell the user; don't guess.
-- If the build changed any on-screen words, update `script_scenes.json` to match **before** the VO is recorded.
+- On-screen words are changed to match the script, not the other way round (user, 25 Dec). If the build still changed any, update `script_scenes.json` **before** the VO is recorded and check the line is still clear.
 - Never time a VO that reads a different text.
