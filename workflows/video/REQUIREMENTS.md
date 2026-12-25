@@ -46,6 +46,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - It grows only after the user approves a full-res final, or says "save it" (11-22); since 12-13 a full-res render the user asked for is saved automatically once done.
   - Everything in the library is usable by /gen automatically. No score or approval stat biases the shot choice; only the fit to the script does (11-23).
 - **/rescene source (12-10):** a bare `/rescene` (no context) = the next set in the user's Google Drive not yet done (one folder per set: .aep zip + reel; earliest-uploaded white folder first). When a set is rescened (round-1 templates built), colour its Drive folder **red**; white = not done. Integrity-test each zip after download.
+- **/rescene needs the .aep for now (12-25):** the user liked the video-only rebuild of "The Scream", but it lacks the textures and small movements that make a reel look polished. Stick to sets with an .aep; video-only may be tried again with a later model, when the user says so.
 - **/rescene:** batch for round 1, then by hand (11-29). At most 2 tries (12-01). Don't ask between agreed pipeline steps (11-21).
 - **Render rounds** (11-22):
   - Each scene renders separately, then they are stitched.
