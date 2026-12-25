@@ -32,7 +32,7 @@ Published: `save_vs_like` Mon 21 Dec, `barber_chair` Wed 23 Dec, `one_comment` T
 
 | Slot (ET) | Idea | State |
 |---|---|---|
-| Mon 28 Dec 2:00 pm (Tue 29 Dec 12:30 am IST) | I-069 `trend_vs_demand`, MOFU, joker s01-s07, 26.7 s | **SCHEDULED**, Metricool 483650346, auto-publish. The only post in the queue. **Open question to the user (25 Dec): hold it?** The simulated clarity test gave its script 5/10 |
+| Mon 28 Dec 2:00 pm (Tue 29 Dec 12:30 am IST) | I-069 `trend_vs_demand`, MOFU, joker s01-s07, 26.7 s | **SCHEDULED**, Metricool 483650346, auto-publish. The only post in the queue. User chose "Let it post" on 25 Dec, knowing the simulated clarity test gave its script 5/10. Leave it alone |
 | Wed 30 Dec 12:30 pm | I-014 "Why your first product should be small", BOFU, DM BUILD | suggested, not picked, nothing built. No price range on screen |
 | Thu 31 Dec 12:30 pm (optional) | I-086 "You teach like a barber with no bookings.", TOFU | suggested, not picked |
 | Mon 4 Jan 2:00 pm | I-016 "Validate before you build", MOFU | picked, not built |
