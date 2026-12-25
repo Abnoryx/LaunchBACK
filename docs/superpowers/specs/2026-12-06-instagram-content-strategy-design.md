@@ -17,7 +17,7 @@ Window: Mon 7 Dec 2026 → Tue 5 Jan 2027. Account: @launch.back (0 followers, 0
 | Anti-goals | Generic "AI agency" content; fake results, fake comments or fake testimonials; revenue-share terms on reels; get-rich hooks that attract the wrong crowd (our own `wrong_views` reel says why) |
 
 ## 3. Constraints (all from the repo and the user)
-- **Faceless** motion-graphics reels with VO, built by `/gen`. One template group per reel; a group rests 7 days. Reel throughput is the real cap.
+- **Faceless** motion-graphics reels with VO, built by `/gen`. One template group per reel; a group rests 30 days (was 7 until 7 Dec). Reel throughput is the real cap.
 - **Slots only: Mon 2:00 pm, Wed 12:30 pm, Thu 12:30 pm ET.** Already scheduled and kept as is: Mon 7 `michelin_gen`, Wed 9 `forty_hours_sells`, Fri 11 `monkey_jar`, Mon 14 `wrong_views`.
 - Every post: vidIQ-written caption, 3–5 niche hashtags, first comment, no title. Nothing goes out without the user's yes in that turn.
 - **Money terms and the rev share stay out of reels.** They are discussed in DMs only.

@@ -1,13 +1,17 @@
 {
  "run": "save_vs_like",
  "kind": "gen",
- "step": "Group",
+ "step": "done",
  "wait": "",
- "updated": "2026-12-18T13:46",
+ "updated": "2026-12-25T14:08",
  "history": [
   [
    "Group",
    "2026-12-18T13:46"
+  ],
+  [
+   "done",
+   "2026-12-25T14:08"
   ]
  ]
 }

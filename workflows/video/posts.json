@@ -1,5 +1,5 @@
 {
- "synced": "2026-12-24T04:35:00Z",
+ "synced": "2026-12-25T14:05:00Z",
  "posts": [
   {
    "id": "m17968wvzh70y0bapwxg6zrz8x8karrc",
@@ -77,7 +77,7 @@
    "id": "476654309",
    "run": "one_comment",
    "at": "2026-12-24T17:30:00Z",
-   "status": "scheduled",
+   "status": "published",
    "url": "https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posts/one_comment_1080p-yRozACsvd7vpItzgxl9njiJJbkzvJT.mp4",
    "network": "instagram",
    "source": "metricool"

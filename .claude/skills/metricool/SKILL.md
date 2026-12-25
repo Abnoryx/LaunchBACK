@@ -40,7 +40,7 @@ Read from the connector (post/reel metrics, account growth, best times). Read-on
 - **Shape:**
   - Line 1: the hook, under ~125 chars, in the ICP's words.
   - Body: tightened script lines, then one line that names the ICP's situation.
-  - CTA: a comment keyword ("Comment SHOW"). Pattern that shipped: `Comment PATH and we'll show you how to …`; it replaces a 'send this to a creator' line.
+  - CTA: the plan row's CTA. TOFU = follow with a reason, MOFU = save for a use, BOFU = DM BUILD. No send-ask for now, no comment keywords (SHOW and PATH are retired).
   - 3–5 niche hashtags at the end, never more (`gen.qc` fails on 6 or more). Nothing generic (#reels, #fyp).
   - At most 1–2 emojis. No title field.
 - **File:** `gen/runs/<run>/caption.md`, with sections `## Caption` and `## First comment`. Show the user both as ONE copy-paste block. If Metricool's schedule tool has no first-comment field, say so and post the first comment by hand after it goes live (tell the user).

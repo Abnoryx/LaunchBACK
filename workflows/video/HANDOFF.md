@@ -1,4 +1,4 @@
-# Handoff: current state only (updated Mon 7 Dec 2026)
+# Handoff: current state only (updated Fri 25 Dec 2026)
 
 Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md` (since Fri 11 Dec: header bar, buttons, `gen.state` home/resume/board). History lives in git log and `gen/LEARNINGS.md`, not here.
 
@@ -8,13 +8,13 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
    - Never run `backup` before `restore`; the script refuses.
 2. **Engine:** `npm ci` in `workflows/video`. For local renders, also `apt-get install -y ghostscript imagemagick`.
 3. **Batch dump:** `pip install py_aep`.
-4. **Per chat, not in git:** the EarnEdits SFX pack (`earnedits-sfx-pack.zip`, ask the user), music beds, and any reel upload.
+4. **Per chat, not in git:** music beds and any reel upload. (The SFX pack is in git: `library/sfx/`.)
 
 ## Planner (live 12 Dec)
 - **LaunchBack app** (renamed 14 Dec; the old Library page and its delete/notes/upload routes were removed, the user rarely used them): the Planner is the home page at launchback.vercel.app (`/planner` forwards to `/`). Tabs: Next, Plan, Library, Ideas, Rescene, Audio, Post. UI is Material 3 Expressive (`site/planner/src/m3.tsx` + `index.css`); liquid glass removed 13 Dec (it lagged). Animate only transform/opacity/radius, never blur or filters. Reads the idea bank, calendar, `gen/usage.json` and `planner_status.json` live from main; every tap is one commit (`planner: <action> ...`).
 - Source `site/planner/` (Vite). After UI edits: `cd site/planner && npm ci && npm run build`, then commit `site/public/planner/index.html`. API: `site/app/api/planner/route.ts`, parsing in `site/lib/planner.ts` (`node --test site/lib/planner.test.ts`).
 - Deploy: Vercel project `launchback` (id `prj_DMuMjP9LTEXsI3DpJOsF6PFieRk5`) is linked to this repo (root `site`); every push to `main` auto-deploys to launchback.vercel.app. The old launchback-library.vercel.app forwards there (308). Login cookie is per domain.
-- **Rescene tab + job queue** (13 Dec): the app queues jobs in `workflows/video/jobs/queue.json` (`site/lib/jobs.ts`, `/api/jobs`). The scheduled task "Rescene queue runner" (`trig_01UACX8yV9NLKZFNY7891BQS`, hourly at :21, fresh session) follows `workflows/video/jobs/RUNNER.md` with helper `python3 -m jobs.q` (tests: `python3 -m unittest jobs.test_q`). Previews go to the Vercel Blob store `launchback-previews` (`store_rwdMNB7VMQY4rnof`, linked to the project as `BLOB_READ_WRITE_TOKEN`); runner sessions need that token saved as a network secret for host `blob.vercel-storage.com`. The scheduled task has no connectors (the org can't attach them), so Drive goes through the download URL. Plan: `docs/superpowers/plans/2026-12-13-rescene-from-app.md`.
+- **Rescene tab + job queue** (13 Dec): the app queues jobs in `workflows/video/jobs/queue.json` (`site/lib/jobs.ts`, `/api/jobs`). The scheduled task "Rescene queue runner" (`trig_01UACX8yV9NLKZFNY7891BQS`, no schedule since 18 Dec, the app wakes it; fresh session) follows `workflows/video/jobs/RUNNER.md` with helper `python3 -m jobs.q` (tests: `python3 -m unittest jobs.test_q`). Previews go to the Vercel Blob store `launchback-previews` (`store_rwdMNB7VMQY4rnof`, linked to the project as `BLOB_READ_WRITE_TOKEN`); runner sessions need that token saved as a network secret for host `blob.vercel-storage.com`. The scheduled task has no connectors (the org can't attach them), so Drive goes through the download URL. Plan: `docs/superpowers/plans/2026-12-13-rescene-from-app.md`.
 - **Annotate review (Edit Lab in the app)** (13 Dec): `site/planner/src/annotate.tsx`. Tap or circle an element in a preview: it is outlined from the scene's hit map; notes are numbered and sent as pins (element id, layer, time, spot, circle) plus a prompt like `1. Headline (L1) in s02 at 1.20s: "glow pink"`. Hit maps come from `workflows/video/edit_room/hitmaps.py` (engine `--serve`, per-layer alpha). Brands s02 took about 12 min (19 elements). It needs `npm install` in `workflows/video` (fontsource) and `<lib>/assets` (rebuild with `extract.aep_harvest` if missing).
 - **Edit Lab test job** (13 Dec): `rs-test-brands` in the queue (`demo: true`: notes are recorded only, no runner, no full-res, "Remove test job" button). Its preview and hit map are in Blob (`rescene/rs-test-brands/r1/`). The Blob network secret was saved 13 Dec and uploads work.
 - **Audio tab (Phase 3, 13 Dec):** `/api/audio` + `site/planner/src/audio.tsx`. Per run: copy the script, upload the user's own take (committed as `takeN.mp3`, under 3 MB), pick music/SFX, star sounds. Saved to `gen/runs/<run>/audio.json`; /gen step D/E reads it. VO stays the user's own: the ElevenLabs free plan can't use library voices via the API.
@@ -27,19 +27,24 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 - Only the user picks ideas (12 Dec): skills and automations set `suggested (proposed <slot>)` at most.
 - `planner_status.json`: template previews, Drive set status (`next` = rescene first), `early` (groups released from cooldown), `scores` (idea fit, written by /gen). Empty scores = Planner shows "Soonest free".
 
-## Next week's reels (Fri 18 Dec; the user picked all three in chat)
-| Slot (ET) | Run | Idea | Group (proposed) | Length | State |
-|---|---|---|---|---|---|
-| Mon 21 Dec 2:00 pm | `save_vs_like` | I-087 MOFU | noupfront s01-s09 | 28.6 s | **SCHEDULED** Metricool 479131103, Mon 21 Dec 2:06 pm ET, auto-publish (user 'Schedule it'). Final Blob posts/save_vs_like_1080p-SbKVlh0DIoRQUgTusDjBImwyHMh5Ky.mp4, qc --final PASS; s08 20.36-25.16 s = 540p scaled up (Kaggle CPU slices render-svl-s08-cpu0-4 late). Credits spent: 0 |
-| Wed 23 Dec 12:30 pm | `barber_chair` | I-089 TOFU (was I-086 until 19 Dec) | brands s01-s13 | 29.9 s | I-089 **script v3** (20 Dec; user: v2 story was confusing -> one message: people follow the person, not the tips -> personal brand -> build yours). User VO take2.mp3 aligned + mixed (-14.7 LUFS); preflight v3 PASS; **v3 final 1080p done 20 Dec**: out/barber_chair_1080p.mp4 (not in git; gen.qc --final PASS; Kaggle job render-barber-chair-final-v3 queued, ignore). v2 final kept as out/barber_chair_1080p_v2.mp4 (not posted). Caption v3 in caption.md. Metricool connector now in this session: **SCHEDULED** Wed 23 Dec 12:30 pm ET, Metricool 476906459 (auto-publish, first comment set; posted.md). Re-render: build.py final + render_local.py (comma labels) |
-| Thu 24 Dec 12:30 pm (optional) | `one_comment` | I-088 MOFU | biz s01-s11 | 27.2 s | **SCHEDULED** (20 Dec): Metricool 476654309, auto-publish, first comment set; final in Blob (`posted.md`); usage recorded. Music = reused original bed (no credits for a new track) |
-- Each run has `plan_context.md` (5 hooks, fixes applied), `script.txt` (v4 tags), `script_scenes.json` (one line per scene, timed from `library/catalog.json`), `caption.md` (DRAFT, not vidIQ), `brief.json`.
-- **Blocked in the 18 Dec session:** network did not allow www.kaggle.com (template restore), api.elevenlabs.io, blob.vercel-storage.com, so no `gen.groups/score/slots`, selects, renders or uploads. vidIQ had 1 credit (renews Sat 2 Jan), so no vidIQ captions or analytics. Metricool not connected: nothing scheduled.
-- Next session: restore tpl, score the three groups (`gen.score`), re-time `script_scenes.json` with `gen.slots` if the scene starts differ, send selects, then VO (user records) and build.
+## Reels: now and next (checked in Metricool Fri 25 Dec)
+Published: `save_vs_like` Mon 21 Dec, `barber_chair` Wed 23 Dec, `one_comment` Thu 24 Dec. File URLs and post ids are in each run's `posted.md`; build notes in its `log.md`.
+
+| Slot (ET) | Idea | State |
+|---|---|---|
+| Mon 28 Dec 2:00 pm (Tue 29 Dec 12:30 am IST) | I-069 `trend_vs_demand`, MOFU, joker s01-s07, 26.7 s | **SCHEDULED**, Metricool 483650346, auto-publish. The only post in the queue. **Open question to the user (25 Dec): hold it?** The simulated clarity test gave its script 5/10 |
+| Wed 30 Dec 12:30 pm | I-014 "Why your first product should be small", BOFU, DM BUILD | suggested, not picked, nothing built. No price range on screen |
+| Thu 31 Dec 12:30 pm (optional) | I-086 "You teach like a barber with no bookings.", TOFU | suggested, not picked |
+| Mon 4 Jan 2:00 pm | I-016 "Validate before you build", MOFU | picked, not built |
+| Wed 6 Jan 12:30 pm | I-035, TOFU | suggested. Alternative offered 25 Dec: script "Your shop is packed. There's nothing on the shelves." (9/10 in the same test), waiting for the user |
+| Thu 7 Jan 12:30 pm | I-010 "What happens when you DM BUILD", BOFU | suggested. The `dm_build` run was planned on brands (rests until 18 Jan), so it needs a new group |
+
+- Brief: `content/weeks/2026-W53.md`. New from the user on 25 Dec: study competitors first, plain story, clarity test, and scenes bend to the script (`content-plan/reference/competitors.md`, `motion/reference/refit.md`).
+- Also waiting on the user: save the six viral twists to the bank? They and the shop script are at the end of `content/weeks/2026-W53.md`.
+- **Reach is the big problem:** the last three reels reached 0-6 people each, `monkey_jar` 113 (cycle-01 Review table). Too little data to say which script works.
 - Job 1 fixes (account review): `content/calendar/cycle-01_2026-12-07.md` "Account review Fri 18 Dec"; rules in `.claude/skills/content-plan/reference/monthly.md` (reel shape) and `research.md` (Account data, E1/E2/E6).
-- **Build sessions (LaunchBACK env, started 18 Dec):** save_vs_like session_011miDLwHBH6RDQ29wxZKHvB, barber_chair session_011miDLxuA1tgU5VgRxtNxiu, one_comment session_011miDLuCipzhvY6o68YLpCP. Each logs its steps to `gen/runs/<run>/log.md`. Resume checks run every 2 h and each turns itself off when its final is delivered.
 - **Profile audit (18 Dec):** pins and bio/name/link fixes P1-P5 are in strategy spec §10. The user does these by hand in the app.
-- **Friday content brief routine:** its 18 Dec run (W52 brief + bank I-086..I-100, commit 656ded1) could not push, because abnoryx/launchback isn't in the routine's sources. Its Mon 21 / Wed 23 / Thu 24 picks (I-010..I-012) are stale: the user picked I-086..I-088 in chat. Its idea IDs collide with those. Add the repo to the routine's sources before the 25 Dec run.
+- **Friday content brief routine:** can't push, because abnoryx/launchback isn't in its sources (failed 18 and 25 Dec; the user adds it at claude.ai/code/routines). The 25 Dec brief was recovered into main the same day. Check the "Monthly cycle draft" routine (Mon 4 Jan) for the same gap; it also lacks the Metricool connector.
 
 ## Rescene from video only: scream (PARKED by the user, 25 Dec)
 - EarnEdits reel "The Scream", no .aep: 12 scenes rebuilt in `gen/runs/scream` (`build.py`, `plates.mjs`, `assets.py`, `track.json`, `motion_plan.md`), measurements in `extract/runs/scream`. Assets are private in `/home/user/tpl/lib/scream` (not in git).
@@ -75,49 +80,51 @@ Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md
 | When (ET) | Reel / run | Post id | State |
 |---|---|---|---|
 | Thu 4 Dec 12:30 pm | monkey_jar | m17968wvzh70y0bapwxg6zrz8x8karrc | published a week early; **the user deletes it** |
-| Mon 7 Dec 6:00 pm | michelin_gen | m17403r668tv3r4jxkekq1r63s8k606x | scheduled (user: fine) |
-| Wed 9 Dec 12:30 pm | forty_hours_sells | m178be6ha1rk7ptc7dw0xhzqjx8k7cc8 | scheduled. **Caption v2** (`gen/runs/forty_hours_sells/caption.md`) is waiting for the user's yes before the PATCH |
-| Fri 11 Dec 12:30 pm | monkey_jar | m170rct3rfhgp5qx7r9m7cv2e98khp6r | scheduled |
-| Mon 14 Dec 2:00 pm | wrong_views (final 1080p) | m174hbgc0m7yzrh2tdtnv2mnf98kkftg | scheduled (user: "Yes go on", 6 Dec) |
-| Wed 16 Dec 12:30 pm | free_value (final 1080p, CPU render) | m172rnzcngtcdqz9darhrq15518kpdt8 | scheduled (user: "Yes", 8 Dec) |
-| Mon 28 Dec 2:00 pm | `trend_vs_demand` | I-069 MOFU, CTA Save (takes the slot of the I-013 carousel, which needs a new date) | joker s01-s07 | 26.73 s | **SCHEDULED** Metricool 483650346, auto-publish, first comment set (posted.md). Final 1080p, all scenes full-res, gen.qc --final PASS; Blob https://rwdmnb7vmqy4rnof.public.blob.vercel-storage.com/posts/trend_vs_demand_1080p-xQ1hWocqCG7qKuOWxIV207SZ9Iyt88.mp4. VO take 2 (Nathaniel C). Encoder note: the engine writes BT.601, so the final is converted to BT.709 and capped at 22 Mbps. |
+| Mon 7 Dec 6:00 pm | michelin_gen | m17403r668tv3r4jxkekq1r63s8k606x | published |
+| Wed 9 Dec 12:30 pm | forty_hours_sells | m178be6ha1rk7ptc7dw0xhzqjx8k7cc8 | published. **Caption v2** (`gen/runs/forty_hours_sells/caption.md`) is waiting for the user's yes before the PATCH |
+| Thu 10 Dec 12:30 pm | monkey_jar | m170rct3rfhgp5qx7r9m7cv2e98khp6r | published |
+| Mon 14 Dec 2:00 pm | wrong_views (final 1080p) | m174hbgc0m7yzrh2tdtnv2mnf98kkftg | published |
+| Wed 16 Dec 12:30 pm | free_value (final 1080p, CPU render) | m172rnzcngtcdqz9darhrq15518kpdt8 | published |
+
+Encoder note (from trend_vs_demand): the engine writes BT.601, so a final is converted to BT.709 and capped at 22 Mbps.
 
 ## Runs
 | Run | Group | State | Next |
 |---|---|---|---|
-| **free_value** | stop | **Scheduled Wed 16 Dec 12:30 pm ET** (post m172rnzcngtcdqz9darhrq15518kpdt8, see `posted.md`). Final 1080p rendered on local CPU (`cpu_final/`, s12 trimmed to 41 frames; Kaggle job render-free-value sat queued 6 h+). gen.qc --final PASS. Usage recorded. Not in git: renders. | none (posted reel in PostZen) |
+| free_value | stop | Published Wed 16 Dec (`posted.md`) | none |
 | course_outline | sells | **Dropped 7 Dec**: reused the sells scenes of forty_hours_sells. Superseded by free_value. Ignore Kaggle job render-course-outline. | none |
-| wrong_views | psych | Script v2/v3, 3 takes, placements 1–4, mixes exist; quad_out restored 5 Dec | User picks a take, then align, place, render, qc, Edit Lab |
+| wrong_views | psych | Published Mon 14 Dec | none |
 | forty_hours_sells | sells | Shipped (9 Dec) | Caption v2 yes/no |
-| monkey_jar | hormozi | Shipped (11 Dec) | none |
+| monkey_jar | hormozi | Shipped (10 Dec) | none |
 | michelin_gen | gen | Shipped (7 Dec) | none |
 
 **`joker`** (Why Joker Is Better Than Batman, 8 scenes, 430 f @15 fps): **DONE 22 Dec.** User approved round 1 ("Looks good"). Full-res master `/home/user/tpl/lib/joker/batch/final/joker_1080p.mp4` (local CPU, ~1 h; not in git or the Kaggle backup). In the library, all 8 scenes approved; Planner preview in Blob. The Kaggle job `render-joker-final` was still queued: ignore it.
 Open with the user: (1) keep or remove the project's brightness flicker (about 2 % every frame, all scenes; the reel is steady), see `extract/BATCH_LEARNINGS.md`; (2) optional clean Joker reel (theirs has captions over the bottom 23 %). Stand-in fonts: Montserrat Black (Newscrash), Holtwood One (Goudy Stout). The user colours the Drive folder red (no edit right from here).
 
-**Groups resting** (7 days, `python3 -m gen.usage`): sells until 7 Dec, hormozi until 8 Dec. The user will add more EarnEdits sets.
+**Groups resting** (30 days; `python3 -m gen.usage` is the truth). On 25 Dec only `gen` is free. Next: sells 30 Dec, hormozi 31 Dec, psych 6 Jan, stop 7 Jan, brands 18 Jan, biz 19 Jan, noupfront 20 Jan, joker 23 Jan. Cycle 2 wants 12 reels, so it needs more sets or a shorter rest (user decides).
 
-## Accounts and limits (5 Dec)
-- **ElevenLabs:** free plan, ~1,660 chars left, resets Tue 8 Dec. No API library voices, so the user records takes.
-- **vidIQ:** ~125 credits.
-- **Higgsfield:** ~3.7 credits left (11 Dec). MAGI-2 = cheapest image-to-video (2.5 cr/s); Seedance 2.5 7 cr/s.
+## Accounts and limits (25 Dec)
+- **ElevenLabs:** free plan, no API library voices, so the user records takes (Nathaniel C).
+- **vidIQ:** 1 credit, renews Sat 2 Jan (cap 150).
+- **Higgsfield:** 1.2 credits left. MAGI-2 = cheapest image-to-video (2.5 cr/s); Seedance 2.5 7 cr/s.
 - **Kaggle:** T4 queue can run 30 min to 2 h. Use local CPU for small re-renders.
 
 ## Engine cache gotcha (7 Dec)
 `/tmp/engine-cache` caches stills by basename (`still_<name>.png`) and video footage by id (`v<id>_<ms>`, `all_v<id>`). After swapping an image, delete those for the swapped ids or the old image renders.
 
 ## Open items
-- Every set in `/home/user/tpl/lib` (gen, hormozi, sells) has a reel posting 7-10 Dec.
+- Queue job `rs-noupfront-20261213` is still `queued` in `jobs/queue.json`, but noupfront is already done and used: skip it, or the user removes it in the app.
 - Stop set is now in `/home/user/tpl/lib/stop` (17 shots; rebuild: `python3 -m extract.rescene_batch <zip> <reel> stop --local --until 7`, bought, not in git). Used by free_value.
 - noupfront ("No Upfront Payment = No Project", Drive folder red): `/home/user/tpl/lib/noupfront` (10 scenes, 25 fps, not in git). Round 1 540p done; user asked 2026-12-11 to make it look exactly like the posted reel -> engine fixes (see extract/LEARNINGS 12-11), r2 re-render done: `batch/r2/noupfront_540p_r2.mp4` (chunks in `batch/r2/parts`, 25 frames each, resumable; chunks 575-725 re-rendered after the CC Spotlight cone x3 fix, old copies in `parts/old_spot`). r3 (gamma-correct Deep Glow, user asked for the reel's glow/smoke) DONE 2026-12-12 and sent: `batch/r3/noupfront_540p_r3.mp4` (783 frames; parts in `batch/r3/parts`; s08/s09 chunks 475/500/650/675 must render ALONE, pairs lose the WebGL context). Remaining gaps vs reel: "scams" glitch colours (Digital Glitch comp effects), ring glow a bit weak. FINAL sent 2026-12-12: `batch/final/noupfront_540p_final.mp4` = r3 + ffmpeg post pass (user re-opened texturing for this reel: grunge texture x0.45, procedural smoke screen 7%->25% from 29.2 s, vignette PI/4.4, luma grain 13, reel audio); textures + `tex.py` in `batch/final/`. 1080p FINAL sent 2026-12-12 (user asked for full res): r4 = `--preview 1080` chunks in `batch/r4/parts` (heavy 475-700 run alone, ~60-90 s/frame), same post pass with textures scaled -> `batch/final/noupfront_1080_final.mp4` (1080x1920, 781 frames, 310 MB). Not fixable from the .aep: tree, smiling masks, credits/barcode/smoke, green s10 bg, Benzin-ExtraBold (paid font). Not built yet: Puppet, Digital Glitch comp effects, Smart Bounce / Mister Horse expressions. In the library 2026-12-13 (user approved): all 10 scenes `approved`, scores vs reel from the 1080p final in `batch/pub/batch.md` (SSIM 0.49-0.73; s08/s06 lowest), previews cut from the final, embed + Kaggle backup done (restored first, newer local files merged back). `lib/stopb` (manifest only, from Kaggle) looks like a test copy; not deleted. Model scale in `lib/noupfront/modelopts.json`.
 - brands ("Brands Are Beliefs", Drive folder red): DONE 2026-12-12. User approved round 1; full-res final `/home/user/tpl/lib/brands/batch/final/brands_1080p.mp4` (540p in `batch/r1`). In the library: all 17 scenes approved (s01 low SSIM = generated water plate, s02 = star grain). Previews + embed + backup done. s01 water = Higgsfield plate (`assets/s01_plate_magi.mp4`, patch `notes/s01_plate_patch.py`). Missing paid fonts: Tusker Grotesk, ROUND8-FOUR, JMH Typewriter, AdobeHandwriting. S_DistortChroma not implemented.
 - biz ("Your Business Doesn't Need You", Drive folder red): DONE 2026-12-13. Full-res final `/home/user/tpl/lib/biz/batch/final/biz_1080p.mp4` (CPU; the Kaggle backup job render-biz-final was still queued, ignore it). Mean SSIM 0.896; all 12 scenes in the library as approved (s06 0.73 = grain only). s07 dynamic island layer removed (user). s12 grade = real MB Looks LUT + baked Colorista/Shoulder + `vig` in `assets/luts.json[1675|1]` (fitted copy `luts.fitted.json`). Open: outro icon glow weaker than the reel (Deep Glow output bug, all sets: extract/LEARNINGS 12-13). Missing: nothing.
+- `site/lib/planner.test.ts`: 2 of 8 tests fail on main ("links only user-picked ideas by date", "schedule moves idea"), seen 25 Dec, not looked into.
 - `zz_site_test`: a throw-away template (the library site that could delete it was removed 14 Dec; delete it in git if wanted).
 - Logo PNGs (`library/assets/logo/*.png`) are missing, so there's no logo sting. Ask the user to re-send them.
 - Leftovers from the audit (`reports/SKILL_AUDIT_2026-12-05.md`): slots keyed by string (B21), and the alignment-loss threshold.
 
 ## wrong_views FX tests (2026-12-05)
-- Reel is at round 5 (`renders/wrong_views_r5_540p.mp4`); nothing posted or scheduled.
+- Published Mon 14 Dec. The FX tests below were for round 5.
 - `gen/runs/wrong_views/fx.py` + `build.py fx=<name> [first5]`: radial, mblur, matchcut, swipe, texture, heat, dolly (video 6), `fx=all`. Project JSONs in `fx/`, renders via `fx/render_all.sh` (CPU, 4 chunks, resumable; stitch manually with ffmpeg concat if `out/` is empty).
 - Engine additions: blend ids 9001-9004, Radial Blur quality (0004), `ADBE Motion Blur` directional blur.
 - Approximations: heat = Turbulent Displace (no displacement-map pass); texture strength via opacity/blend; dolly = real camera + whole-scene focus-pull blur (no per-depth DOF).

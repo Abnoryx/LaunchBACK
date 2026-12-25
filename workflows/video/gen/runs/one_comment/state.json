@@ -1,9 +1,9 @@
 {
  "run": "one_comment",
  "kind": "gen",
- "step": "Post",
- "wait": "done",
- "updated": "2026-12-20T05:39",
+ "step": "done",
+ "wait": "",
+ "updated": "2026-12-25T14:08",
  "history": [
   [
    "Preflight",
@@ -32,6 +32,10 @@
   [
    "Post",
    "2026-12-20T05:39"
+  ],
+  [
+   "done",
+   "2026-12-25T14:08"
   ]
  ]
 }

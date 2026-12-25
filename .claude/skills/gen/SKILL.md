@@ -1,7 +1,7 @@
 ---
 name: gen
 model: opusplan
-description: "Turn a full video script or an idea into a finished LaunchBack reel: vidIQ idea + script fitted to ONE group of rescened template scenes, voice-over (Jack John via ElevenLabs or the user's own take), EarnEdits SFX, music, QC gate, Edit Lab, post via Metricool, and learn from every note. Use whenever the user types /gen, pastes a script and asks for a video/reel/short, or asks to make a video from a script or idea — even if they don't say 'gen'."
+description: "Turn a full video script or an idea into a finished LaunchBack reel: vidIQ idea + script fitted to ONE group of rescened template scenes, voice-over (the user's own take, usually ElevenLabs Nathaniel C), EarnEdits SFX, music, QC gate, Edit Lab, post via Metricool, and learn from every note. Use whenever the user types /gen, pastes a script and asks for a video/reel/short, or asks to make a video from a script or idea — even if they don't say 'gen'."
 ---
 # /gen: script in, finished reel out
 

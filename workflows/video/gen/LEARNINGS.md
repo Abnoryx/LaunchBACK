@@ -1,7 +1,20 @@
 # /gen learnings (read before every run; `gen.learn note` appends here automatically)
 
+## Start here: what the user keeps saying (sorted from the log, 25 Dec 2026; update it when a pattern changes)
+| Pattern | Their words | So, every time |
+|---|---|---|
+| Confusing story (barber_chair 19 Dec, all recent reels 25 Dec) | "it's soo confusing", "very confusing to the average content creator" | Competitor study, plain story, clarity test before they see a script (`content-plan/reference/competitors.md`) |
+| Movement looks AI (three nowhere_to_land rounds, parcel_loop) | "very stiff", "looks very ai", "weird stops", "kinda meh and still kinda aiiey" | `motion` skill: no dead stops, no wobble on everything, one real physical move. `gen.motion` PASS alone isn't enough |
+| Text and its holder don't match (forty_hours, one_comment twice) | "Highlight thing doesn't fit the word" | Re-fit every box, bar and highlight to the new words (`fit_marks`) |
+| Fake-looking pictures (free_value) | "Use real free images, not AI slop" | Real screenshot or photo first, generated last |
+| Extra changes nobody asked for (saved_to_start) | "keep everything the same just do what I said" | One instruction = one change |
+| Scenes reused without warning (course_outline) | "why didn't you tell me" | Check `gen.usage` and say it first |
+| Idea treated as approved (course_outline) | "I never approved the idea wtf" | Only the user picks; suggested is not picked |
+
+**Approved, copy these:** nowhere_to_land round 4 ("This looks good"), send_it_loop ("Yea looks good"), joker round 1 ("Looks good").
+
 ## Standing rules (from the Michelin build and research)
-- Hook: <=10 words, a curiosity gap, hero word + camera move in frame 1. Shots 1.5-3 s, a new element every <=0.5 s.
+- Hook: <=9 words (18 Dec; was 10), a curiosity gap, hero word + camera move in frame 1. Shots 1.5-3 s, a new element every <=0.5 s.
 - Text = VO, 1-5 words at a time; one caption style everywhere; big type, phone safe margins.
 - Visual spine: 2 recurring props + 1 motif carried through the story; paper <-> dark flips every 1-3 shots;
   <=3 invert flashes; always end on the LaunchBack logo sting.

@@ -5,7 +5,7 @@ Files: `content/weeks/<ISO-week>.md` (the brief) and `content/ideas/bank.md` (ev
 Runs by hand (`/content-plan`) or from the Friday scheduled task (it stops after the push; the user picks).
 
 ## Steps
-1. **Load:** the cycle row(s) for the week (stage, type, working idea), last Monday's review, the **saved ideas in the bank**, and `workflows/video/gen/vidiq_context.md` (brand/ICP pack; its CTA line still says "Comment SHOW": the CTA is now **DM BUILD**).
+1. **Load:** the cycle row(s) for the week (stage, type, working idea), last Monday's review, the **saved ideas in the bank**, and `workflows/video/gen/vidiq_context.md` (brand/ICP pack).
 2. **Check credits:** `vidiq_balance` (free). Budget **20 credits a week**; the plan renews 2 Jan 2027. If under 10, write the brief from the bank only, say so, and stop.
 3. **Research, one `vidiq_instagram_tiktok_outlier_search` (5 credits) per stage in the week**, never more than 3:
    - `platforms:["instagram"]`, `descriptionLanguage:["en"]`, `followersMax` 120000, `sort: outlier_score`, `resultsPerPlatform` 6.

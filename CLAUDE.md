@@ -70,4 +70,19 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 **Video workflows:** before any work under `workflows/video/`, read `workflows/video/REQUIREMENTS.md` (the user's standing rules) and `workflows/video/HANDOFF.md` (current state, live/scheduled posts, how to restore what is not in git). Skills: `/rescene` (reel -> templates), `/gen` (script -> reel), `motion` (how anything moves, with a check, and how to refit a template scene that does not suit the idea), `metricool` (posting, scheduling and analytics through the Metricool connector); each has a short SKILL.md plus `reference/` files read at the step that needs them. Keep REQUIREMENTS and HANDOFF current yourself so every new chat starts with full context — the user should never need to paste a handoff. Replies: short, structured, status block at the end.
 
+**Learning loop (user, 2026-12-25: "set yourself up in a way that you get better by every use"):** every job, without being asked.
+1. **Before:** read the learnings file for the job (table) and say in one line which past notes apply.
+2. **During:** the user corrects, rejects or approves something -> log it in the same turn: their exact words, then what changed.
+3. **Same correction twice** -> a log line wasn't enough. Make it a rule in REQUIREMENTS or the skill, and an automatic check where code can test it (`gen.learn note --rule`, `gen/rules.json`, `gen.motion`). A new rule replaces the old one everywhere: grep for the old wording and fix every copy.
+4. **After:** update HANDOFF and `posts.json`, commit, push. Work that isn't on `main` is lost to the next chat; if a push is refused, say so first in the reply.
+5. **Mondays, or the first content job of the week:** read Metricool (read-only) and fill the cycle file's Review table. With under ~100 people reached, write "too few to judge" and change nothing.
+
+| Job | Read first and write to |
+|---|---|
+| `/gen` reels, scripts | `workflows/video/gen/LEARNINGS.md` via `python3 -m gen.learn note` |
+| `/rescene` | `workflows/video/extract/BATCH_LEARNINGS.md`; engine gaps in `extract/LEARNINGS.md` |
+| Motion | "Verdicts" in `.claude/skills/motion/reference/evidence.md` |
+| Ideas, calendar | bank status (`content/ideas/bank.md`) and the cycle file's Review table |
+| How the user wants to work | `workflows/video/REQUIREMENTS.md` |
+
 **Git:** all pushes go to `main` unless the user says otherwise (user rule, 2026-12-01). Merge `origin/main` in first; never force-push `main`.

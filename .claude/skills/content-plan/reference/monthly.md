@@ -19,7 +19,7 @@ File: `content/calendar/cycle-NN_<start-date>.md`. A row = slot date, stage, typ
 - Optional rows (holidays: weak days): mark "optional", skip if the asset isn't ready, then recheck the 80%.
 
 ## Capacity check (do it before locking a cycle)
-- Reels = `/gen` builds. A template group rests 7 days (`python3 -m gen.usage`), so N reels a week needs N groups. Groups seen on 6 Dec: gen, sells, hormozi (psych/stop to be restored). More EarnEdits sets are on the way.
+- Reels = `/gen` builds. A template group rests 30 days (user, 7 Dec; `python3 -m gen.usage`), so N reels a week needs N groups. Groups seen on 6 Dec: gen, sells, hormozi (psych/stop to be restored). More EarnEdits sets are on the way.
 - Cycle 1 needs 8 new reel builds (about 2 a week); cycle 2 needs 12 (3 a week = every slot). If the groups can't cover it, say so before the cycle starts, don't downgrade to carousels silently.
 - Variety risk: only 3 groups means 3 looks; the house style layer holds them together.
 

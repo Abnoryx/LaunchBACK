@@ -18,14 +18,14 @@ any money terms in a reel (DMs only).
 
 ## PLAN (fill per call from `gen/runs/<run>/plan_context.md`; never skip)
 - Slot (weekday, date, time ET), funnel stage (TOFU reach / MOFU proof of method / BOFU DM BUILD), type (Reel), the plan's idea, CTA, proof rule.
-- Funnel CTAs: TOFU = send to a creator friend / follow; MOFU = save + follow; BOFU = DM BUILD. Method name (if D2 is approved): Signal → Gap → Offer.
+- Funnel CTAs: TOFU = follow with a reason (send-ask paused); MOFU = save + follow; BOFU = DM BUILD. Method name (if D2 is approved): Signal → Gap → Offer.
 - Proof: any comment on screen is a real public comment (handle blurred, URL logged) or labelled "example". No invented comments, results or names.
 - Hook: line 1 speaks to a creator who already teaches; on-screen hook of 9 words or fewer; one idea; end loops back to the hook. No "make money online" bait.
 
 ## CONTEXT
 - Audience (ICP, full doc: `.claude/skills/metricool/icp.md`): English-speaking creators (US, UK, CA, AU, NZ, IE, ZA), 20k-100k followers,
   teach a skill, comments full of "can you teach this?", post 3+/week, engagement > 3.5%, no course/product yet.
-- Platform: Instagram Reels, 9:16, ~30-45 s, no on-screen face; kinetic-type motion graphics from bought After Effects templates
+- Platform: Instagram Reels, 9:16, 22-30 s, no on-screen face; kinetic-type motion graphics from bought After Effects templates
   (EarnEdits sets: sells, gen, stop, psych, hormozi, more coming; `python3 -m gen.groups` lists them), red accent #E10600, handle launch.back.
 - Voice: Nathaniel C - Expressive Social Media Creator (ElevenLabs Eleven v4), or the user's own take; conversational, confident, no hype.
 - Ranking signals to write for: hold the first 3 s, watch to the end, sends per reach (make it shareable to a creator friend), comments.

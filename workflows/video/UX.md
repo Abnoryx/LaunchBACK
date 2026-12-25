@@ -28,7 +28,7 @@ Emoji: only ✅ ⚠️ ▶ 🎬 as markers. No other decoration.
 | Idea | idea 1 (rec) / idea 2 / idea 3 / swap |
 | Group + selects | Lock it (rec) / Other group / Drop a scene |
 | Script | Approve (rec) / Edit lines (script stays in a code block) |
-| Voice | Generate with Jack John / I'll record it |
+| Voice | I'll record it (rec, Nathaniel C) / Generate a guide voice |
 | Review | Approve / Notes (Edit Lab link) |
 | Post | Next slot (rec, with weekday + date) / Other slot / Hold |
 | rescene report | Approve round / Fix weak scenes / Save to library |

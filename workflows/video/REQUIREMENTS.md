@@ -141,4 +141,4 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - **Job runner fires on events (user 2026-12-18):** no hourly schedule. The app wakes the runner through its API trigger when it adds a job (`site/lib/fire.ts`).
 - **Posting slots (user 2026-12-06):** ONLY Mon 2:00 pm ET, Wed 12:30 pm ET, Thu 12:30 pm ET (Friday dropped, Thursday researched replacement). Never post any other day or time. Details + sources: `.claude/skills/metricool/SKILL.md` "When to post".
 
-- **SFX pack in git (12-08):** the EarnEdits SFX pack lives in `library/sfx/` (private repo; user asked to save it so no chat asks again). Exception to 'bought media never in git' for SFX only; templates, fonts and renders still stay out.
+- **SFX pack in git (12-08):** the EarnEdits SFX pack lives in `library/sfx/` (the GitHub repo is public, checked 25 Dec; making it private is the user's call; user asked to save it so no chat asks again). Exception to 'bought media never in git' for SFX only; templates, fonts and renders still stay out.
