@@ -1,0 +1,2 @@
+# Preflight (270 px, 30 fps, no original to compare with: every picture is ours)
+- Pass 1 (26 Dec): auto PASS. Eye pass found and fixed: s02 wall was mostly one painting; double picture on the frame of each camera cut inside s05, s06, s17 (camera now switches between two shutters); s06 looked empty (pots now pull paint strokes open); s11 first word cut at the top; s12 "He" cut at the left; s16 looked like the poster scene of forty_hours_sells (now painted canvases). Samples 2 to 4, whips showed echoes.

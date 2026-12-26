@@ -1,14 +1,15 @@
+"""Scene 1 on the bought template: its camera and timing, our studio. usage: python3 s01.py <art dir> <out.json>"""
 import json,sys
-A='/tmp/look3/assets/'; T='/home/user/tpl/lib/sells/templates/shot_01.json'
-sys.path.insert(0,'/home/user/LaunchBACK/workflows/video')
+A=sys.argv[1].rstrip('/')+'/'; OUT=sys.argv[2]; T='/home/user/tpl/lib/sells/templates/shot_01.json'
+sys.path.insert(0,__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','..','..')))
 full=json.load(open(T)); ink=[.09,.07,.06]
 tx={x['id']:' ' for x in full['template']['params']['texts']}
 tx['scene 1/21']={'text':'Bob Ross did','size':80,'fill':ink}; tx['scene 1/20']={'text':'his TV show','size':112,'fill':ink}; tx['Just to sell Comp 1/0']={'text':'for free.','size':200,'fill':[.80,.04,.02]}
 foot={str(x['id']):A+'blank.png' for x in full['template']['params']['footage'] if x['name'].lower().endswith(('png','jpg'))}
 foot.update({'290':A+'wall.png','56':A+'easel.png','267':A+'brush.png'})
-json.dump(dict(texts=tx,accent='#E10600',ease='quad_out',footage=foot,fit=False),open('/tmp/look3/p.json','w'))
-from extract.aep_template import apply; apply(T,'/tmp/look3/p.json','/tmp/look3/s01.json')
-d=json.load(open('/tmp/look3/s01.json')); C={c['name']:c for c in d['comps']}
+json.dump(dict(texts=tx,accent='#E10600',ease='quad_out',footage=foot,fit=False),open(OUT+'.params','w'))
+from extract.aep_template import apply; apply(T,OUT+'.params',OUT)
+d=json.load(open(OUT)); C={c['name']:c for c in d['comps']}
 off={'scene 1':[2,3,4,7,10,11,12,13,14,15,22,23,24,25,28],'psper':list(range(8)),'8th reel':[48,49,50,51,52,64]}
 def setp(l,m,f):
     def w(ps):
@@ -58,4 +59,4 @@ def setk(l,m,ks):
 TX,TY=222,158   # tip offset from the image centre at 100% (tip is up right in the file; turned so it points down left)
 setk(S[6],'ADBE Geometry2-0007',[(1.267,184.0),(T0,171.0),(1.52,163.0),(1.70,172.0),(1.88,164.0),(T1,170.0),(2.5,192.0)])
 setk(S[6],'ADBE Position',[(1.267,[420.0,CY-260.0,-60.0]),(T0,[484.0,CY-108.0,-20.0]),(T1,[880.0,CY-100.0,-20.0]),(2.16,[886.0,CY-104.0,-22.0]),(2.75,[1330.0,CY-420.0,-90.0])])
-json.dump(d,open('/tmp/look3/s01.json','w'))
+json.dump(d,open(OUT,'w'))
