@@ -1,0 +1,158 @@
+{
+ "group": "psych",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "hero_word",
+   "template": "hero_word",
+   "seconds": 3.23,
+   "original": [
+    "ever",
+    "WONDER",
+    "why",
+    "test drive",
+    "work so",
+    "well",
+    "?"
+   ],
+   "text": "Every January, your followers ask the same question."
+  },
+  {
+   "scene": "disc_brain",
+   "template": "disc_brain",
+   "seconds": 1.47,
+   "original": [
+    "it’s called",
+    "Endowment",
+    "effect"
+   ],
+   "text": "\"Where do I start?\""
+  },
+  {
+   "scene": "word_panel",
+   "template": "word_panel",
+   "seconds": 2.0,
+   "original": [
+    "Once",
+    "something",
+    "feels like it’s",
+    "YOURS"
+   ],
+   "text": "You answer it again, one DM at a time."
+  },
+  {
+   "scene": "hand_flame",
+   "template": "hand_flame",
+   "seconds": 1.63,
+   "original": [
+    "don’t wanna",
+    "Let it Go"
+   ],
+   "text": "You answer it again, one DM at a time."
+  },
+  {
+   "scene": "word_prop_pop",
+   "template": "word_prop_pop",
+   "seconds": 3.2,
+   "original": [
+    "Apple",
+    "let you",
+    "iphone 15",
+    "use the phone",
+    "before you",
+    "buy"
+   ],
+   "text": "More people ask. You type it again."
+  },
+  {
+   "scene": "calendar_flip",
+   "template": "calendar_flip",
+   "seconds": 3.07,
+   "original": [
+    "Casper",
+    "gives you",
+    "nights to",
+    "sleep",
+    "on it"
+   ],
+   "text": "So in 2027, answer it once."
+  },
+  {
+   "scene": "statement_flip",
+   "template": "statement_flip",
+   "seconds": 2.97,
+   "original": [
+    "This isn’t just",
+    "marketing",
+    "it’s",
+    "psychology"
+   ],
+   "text": "Make it a short course."
+  },
+  {
+   "scene": "dark_docs",
+   "template": "dark_docs",
+   "seconds": 2.57,
+   "original": [
+    "let people",
+    "experience",
+    "your",
+    "product"
+   ],
+   "text": "Every step, in the right order."
+  },
+  {
+   "scene": "brain_collage",
+   "template": "brain_collage",
+   "seconds": 2.03,
+   "original": [
+    "&",
+    "it becomes\ntheirs",
+    "In their",
+    "mind",
+    "Brain"
+   ],
+   "text": "Next time someone asks where to start, send them the course."
+  },
+  {
+   "scene": "flythrough_words",
+   "template": "flythrough_words",
+   "seconds": 2.37,
+   "original": [
+    "that’s how",
+    "you sell",
+    "without",
+    "selling"
+   ],
+   "text": "Next time someone asks where to start, send them the course."
+  },
+  {
+   "scene": "needle_solo",
+   "template": "needle_solo",
+   "seconds": 1.7,
+   "original": [
+    "follow for more",
+    "insight",
+    "that\nmove the",
+    "Needle"
+   ],
+   "text": "Follow, and we'll show you how to make yours."
+  },
+  {
+   "scene": "share_card",
+   "template": "share_card",
+   "seconds": 1.93,
+   "original": [
+    "Share this",
+    "SHARE",
+    "with",
+    "someone",
+    "who",
+    "needs",
+    "it"
+   ],
+   "text": "Follow, and we'll show you how to make yours."
+  }
+ ]
+}

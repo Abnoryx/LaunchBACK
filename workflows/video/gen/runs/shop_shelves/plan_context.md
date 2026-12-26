@@ -16,3 +16,5 @@ You teach on Instagram and people like it. They ask for a course and you have no
 
 ## Why not I-086
 Same message, but "a barber with no bookings" was heard as a barber nobody wants (simulated listener, 7/10), the opposite of the point.
+
+**REJECTED by the user 26 Dec: "Pick a different idea". Replaced by `january_question`.**

@@ -1,0 +1,104 @@
+[
+ {
+  "scene": "01",
+  "covers": [
+   "S1"
+  ],
+  "start": 0,
+  "dur": 3.23,
+  "line": "[direct, no lead-in] Every January, your followers ask the same question.",
+  "onscreen": "EVERY JANUARY / your followers ask / the same question",
+  "word_budget": 7.9
+ },
+ {
+  "scene": "02",
+  "covers": [
+   "S2"
+  ],
+  "start": 3.23,
+  "dur": 1.47,
+  "line": "[curious] \"Where do I start?\"",
+  "onscreen": "WHERE DO I / START?",
+  "word_budget": 3.6
+ },
+ {
+  "scene": "03",
+  "covers": [
+   "S3",
+   "S4"
+  ],
+  "start": 4.7,
+  "dur": 3.63,
+  "line": "[tired] You answer it again, one DM at a time.",
+  "onscreen": "You answer it / AGAIN / one DM at a time",
+  "word_budget": 8.9
+ },
+ {
+  "scene": "05",
+  "covers": [
+   "S5"
+  ],
+  "start": 8.33,
+  "dur": 3.2,
+  "line": "[dry] More people ask. You type it again.",
+  "onscreen": "the same answer, typed again",
+  "word_budget": 7.8
+ },
+ {
+  "scene": "07",
+  "covers": [
+   "S7"
+  ],
+  "start": 11.53,
+  "dur": 3.07,
+  "line": "[confident] So in 2027, answer it once.",
+  "onscreen": "2025 / 2026 / 2027 / answer it once",
+  "word_budget": 7.5
+ },
+ {
+  "scene": "08",
+  "covers": [
+   "S8"
+  ],
+  "start": 14.6,
+  "dur": 2.97,
+  "line": "Make it a short course.",
+  "onscreen": "a short / course",
+  "word_budget": 7.3
+ },
+ {
+  "scene": "09",
+  "covers": [
+   "S9"
+  ],
+  "start": 17.57,
+  "dur": 2.57,
+  "line": "Every step, in the right order.",
+  "onscreen": "every step / in the right order",
+  "word_budget": 6.3
+ },
+ {
+  "scene": "10",
+  "covers": [
+   "S10",
+   "S11"
+  ],
+  "start": 20.14,
+  "dur": 4.4,
+  "line": "[warm] Next time someone asks where to start, send them the course.",
+  "onscreen": "next time someone asks / send them the course",
+  "word_budget": 10.8
+ },
+ {
+  "scene": "12",
+  "covers": [
+   "S12",
+   "S13"
+  ],
+  "start": 24.54,
+  "dur": 3.63,
+  "line": "Follow, and we'll show you how to make yours.",
+  "onscreen": "FOLLOW @launch.back / how to make yours",
+  "word_budget": 8.9
+ }
+]
