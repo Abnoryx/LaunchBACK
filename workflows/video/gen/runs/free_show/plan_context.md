@@ -1,5 +1,5 @@
 # Plan context: free_show (Sat 26 Dec 2026, round 3)
-Replaces `january_question`. NOT approved yet: idea, script, posting time. The user did pick the SET.
+Replaces `january_question`. Approved 26 Dec: set, idea and script ("Yes that's a great idea", replying to the post with the full script). NOT approved: posting time.
 
 The user's words (26 Dec, through another project; the later one wins):
 1. "Use the oldest one but make it look unique so it doesn't look repeated"

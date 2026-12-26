@@ -1,13 +1,17 @@
 {
  "run": "free_show",
  "kind": "gen",
- "step": "Script",
- "wait": "idea, script, voice take",
- "updated": "2026-12-26T18:12",
+ "step": "Voice",
+ "wait": "voice take",
+ "updated": "2026-12-26T18:24",
  "history": [
   [
    "Script",
    "2026-12-26T18:12"
+  ],
+  [
+   "Voice",
+   "2026-12-26T18:24"
   ]
  ]
 }

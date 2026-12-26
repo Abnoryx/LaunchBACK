@@ -5,6 +5,11 @@
    "date": "2026-12-26",
    "note": "Use the template from the reel that has 0 views",
    "change": "Set = sells (forty_hours_sells, 0 views in Metricool). Replaces 'Use the oldest one but make it look unique so it doesn't look repeated'; the unique part stays: every picture and colour replaced, only camera moves and timing kept."
+  },
+  {
+   "date": "2026-12-26",
+   "note": "Yes that's a great idea\nMake it look unique as I said matter of fact elaborate on that and save it to repo (always when reusing a video make it look unique using the skills so it doesn't look repeated)",
+   "change": "Idea and script approved (I-116). New standing rule written out in .claude/skills/gen/reference/unique.md, with pointers in REQUIREMENTS, the gen skill and refit.md."
   }
  ],
  "status": "draft"

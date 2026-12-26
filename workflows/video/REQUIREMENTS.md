@@ -70,6 +70,10 @@ These rules came from the user; dates are when each was said. Keep this file cur
   - Drop a scene only when sure, and say which and why (12-01).
   - One filler scene is allowed only for a real gap.
 - **No same group twice in a row:** a group rests **30 days** after use (11-28; 7 days until 12-07, then 30 days: user "it's gonna be too soon"). Ledger: `gen.usage`.
+- **Reused set = new look, always (12-26):** "Make it look unique as I said matter of fact elaborate on that and save it to repo (always when reusing a video make it look unique using the skills so it doesn't look repeated)".
+  - Any set an earlier reel of ours used, also after its 30 days of rest. The camera moves, scene lengths and ease stay. The first frame, place, light, colours, every picture and prop, how the words sit, and the action in the opening, turn and ending are new.
+  - One world taken from the new story, with one thing that grows through the reel. New colours or new words alone don't count.
+  - Check: old and new side by side, scene by scene, sound off. Any pair that looks alike is redone. How: `.claude/skills/gen/reference/unique.md`.
 - **Script fits the template (12-07):** write the VO script to the chosen template group's own scene count and timing (one line per scene, sized to each scene's length) BEFORE the user records. A take recorded for another group's timing is re-recorded, not forced. Reason: sync.
 - **One ease:** `gen/config.json` `ease`, currently `quad_out` (11-24). The user never asked to remove it (12-05).
 - **Texturing: DROPPED (user 2026-12-06 "Forget texturing").** No texture work, plans, sheets or lab features unless the user re-opens it. `library/texturing.md` is archived only.

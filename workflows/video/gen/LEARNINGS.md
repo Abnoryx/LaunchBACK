@@ -10,6 +10,7 @@
 | Extra changes nobody asked for (saved_to_start) | "keep everything the same just do what I said" | One instruction = one change |
 | Scenes reused without warning (course_outline) | "why didn't you tell me" | Check `gen.usage` and say it first |
 | Same lecture in a new costume (shop and January ideas, both 26 Dec) | "Pick a different idea", "I need a better idea brev" | Don't pitch "people ask you, you have nothing to sell, make a course" with an invented picture again. Start from a true story with a surprise in line 1, checked with sources, and offer 3 that differ in story, not just wording |
+| Reused set that looks repeated (26 Dec, said three times) | "make it look unique so it doesn't look repeated" | New world for every reused set: `.claude/skills/gen/reference/unique.md` |
 | Idea treated as approved (course_outline) | "I never approved the idea wtf" | Only the user picks; suggested is not picked |
 
 **Approved, copy these:** nowhere_to_land round 4 ("This looks good"), send_it_loop ("Yea looks good"), joker round 1 ("Looks good").
@@ -96,3 +97,5 @@
 - 2026-12-26 january_question: "I'm pretty sure we didn't use the generation effect one, like the car sliding on the very first one we rescened" -> checked: the car is The Psychology Trick S1, used in wrong_views (Mon 14 Dec) with a receipt instead of the car; Generation Effect used in michelin_gen (Mon 7 Dec); early release asked
 - 2026-12-26 january_question: "I need a better idea brev" -> Second idea turned down in one day. Both were the same lecture: people ask you, you have nothing to sell, make a course, told through an invented picture. Round 3 ideas are true stories with a surprise in the first line (free_show).
 - 2026-12-26 free_show: "Use the template from the reel that has 0 views" -> Set = sells (forty_hours_sells, 0 views in Metricool). Replaces 'Use the oldest one but make it look unique so it doesn't look repeated'; the unique part stays: every picture and colour replaced, only camera moves and timing kept.
+- 2026-12-26 free_show: "Yes that's a great idea
+Make it look unique as I said matter of fact elaborate on that and save it to repo (always when reusing a video make it look unique using the skills so it doesn't look repeated)" -> Idea and script approved (I-116). New standing rule written out in .claude/skills/gen/reference/unique.md, with pointers in REQUIREMENTS, the gen skill and refit.md.

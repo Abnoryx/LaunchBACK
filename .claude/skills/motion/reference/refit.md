@@ -16,7 +16,7 @@ Write the line, then answer yes or no:
 | 4 | **World:** does it look like the scenes next to it (look, light, detail)? | A toy prop among real photos |
 | 5 | **Odd:** would a stranger ask "why is that there"? | An empty slot, a holder too big for its word, a pose with no reason |
 
-All yes = use it as it is. Never refit a scene that already works.
+All yes = use it as it is. Never refit a scene that already works. One exception: a set we used before gets a new look even where the scene fits (`../../gen/reference/unique.md`, user 26 Dec).
 Three or more "no" on the same scene = first check whether the LINE is the problem. No picture saves a confusing line; say so to the user. If the line is clear (it passed the clarity test), keep it and change the scene (user, 25 Dec).
 
 **Did the user name the change themselves? Then do exactly that and skip this whole file** (24 Dec: "keep everything the same just do what I said").
