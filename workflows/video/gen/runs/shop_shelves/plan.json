@@ -1,0 +1,248 @@
+{
+ "group": "gen",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "gen/s01",
+   "template": "gen/s01",
+   "seconds": 2.61,
+   "original": [
+    "If you want people",
+    "Actually remember \nyour brand ."
+   ],
+   "text": "Your Instagram is a shop"
+  },
+  {
+   "scene": "gen/s02",
+   "template": "gen/s02",
+   "seconds": 1.78,
+   "original": [
+    "earnera.co",
+    "If you want people",
+    "You need them to do one thing",
+    "1",
+    "THINK",
+    "!!",
+    "Actually remember \nyour brand ."
+   ],
+   "text": "with nothing to buy."
+  },
+  {
+   "scene": "gen/s03",
+   "template": "gen/s03",
+   "seconds": 0.56,
+   "original": [
+    "9:41",
+    "Sunday 11 September 2025",
+    "THINK",
+    "!!",
+    "2",
+    "earnera.co",
+    "“Effect”",
+    "3",
+    "“Generation”",
+    "earnera",
+    "This is the..."
+   ],
+   "text": "You teach."
+  },
+  {
+   "scene": "gen/s04",
+   "template": "gen/s04",
+   "seconds": 1.44,
+   "original": [
+    "9:41",
+    "Sunday 11 September 2025",
+    "THINK",
+    "!!",
+    "2",
+    "earnera.co",
+    "“Effect”",
+    "3",
+    "“Generation”",
+    "earnera",
+    "This is the..."
+   ],
+   "text": "People love it."
+  },
+  {
+   "scene": "gen/s05",
+   "template": "gen/s05",
+   "seconds": 3.39,
+   "original": [
+    "9:41",
+    "Sunday 11 September 2025",
+    "File",
+    "Edit",
+    "Search",
+    "Help",
+    "Notepad",
+    "General -",
+    "THINK",
+    "!!",
+    "2",
+    "earnera.co",
+    "“Effect”",
+    "3",
+    "“Generation”",
+    "earnera",
+    "This is the...",
+    "Understand your message",
+    "My PC",
+    "Files",
+    "Recycle Bin",
+    "Project",
+    "When your audience,",
+    "puts in a little effort ."
+   ],
+   "text": "They ask: Do you have a course?"
+  },
+  {
+   "scene": "gen/s06",
+   "template": "gen/s06",
+   "seconds": 2.22,
+   "original": [
+    "File",
+    "Edit",
+    "Search",
+    "Help",
+    "Notepad",
+    "General -",
+    "Understand your message",
+    "My PC",
+    "earnera",
+    "Files",
+    "Recycle Bin",
+    "Project",
+    "earnera.co",
+    "When your audience,",
+    "puts in a little effort .",
+    "Their brain remembers \nit longer.",
+    "BRAIN"
+   ],
+   "text": "You say no, and they leave."
+  },
+  {
+   "scene": "gen/s07",
+   "template": "gen/s07",
+   "seconds": 1.44,
+   "original": [
+    "does this perfectly",
+    "Nike",
+    "show athletes",
+    "They don’t just"
+   ],
+   "text": "More followers won’t fix that."
+  },
+  {
+   "scene": "gen/s08",
+   "template": "gen/s08",
+   "seconds": 1.56,
+   "original": [
+    "show athletes",
+    "They don’t just"
+   ],
+   "text": "It’s just a bigger crowd"
+  },
+  {
+   "scene": "gen/s09",
+   "template": "gen/s09",
+   "seconds": 2.83,
+   "original": [
+    "Apple",
+    "show athletes",
+    "They don’t just",
+    "your own.",
+    "thinking about",
+    "so you start",
+    "Read 12:30 PM",
+    "they show inner battles",
+    "Micheal Jordan"
+   ],
+   "text": "in an empty shop."
+  },
+  {
+   "scene": "gen/s10",
+   "template": "gen/s10",
+   "seconds": 1.28,
+   "original": [
+    "Apple",
+    "does it too",
+    "on",
+    "Shot",
+    "The"
+   ],
+   "text": "So put one course"
+  },
+  {
+   "scene": "gen/s11",
+   "template": "gen/s11",
+   "seconds": 0.83,
+   "original": [
+    "Apple",
+    "does it too",
+    "on",
+    "Shot",
+    "The",
+    "viewers",
+    "imagine",
+    "Makes",
+    "campaign",
+    "ABOUT",
+    "EARNERA",
+    "iPhone"
+   ],
+   "text": "on"
+  },
+  {
+   "scene": "gen/s12",
+   "template": "gen/s12",
+   "seconds": 2.17,
+   "original": [
+    "on",
+    "Shot",
+    "The",
+    "Thier own",
+    "Ceativity.",
+    "viewers",
+    "imagine",
+    "Makes",
+    "campaign",
+    "ABOUT",
+    "EARNERA",
+    "iPhone",
+    "AND"
+   ],
+   "text": "the shelf."
+  },
+  {
+   "scene": "gen/s13",
+   "template": "gen/s13",
+   "seconds": 2.39,
+   "original": [
+    "Thier own",
+    "Ceativity.",
+    "AND"
+   ],
+   "text": "Make it about what people ask you most."
+  },
+  {
+   "scene": "gen/s14",
+   "template": "gen/s14",
+   "seconds": 2.94,
+   "original": [
+    "you’re finishing it \nin your head.",
+    "Watching the ad",
+    "You’re not just",
+    "4 days ago",
+    "View all comments",
+    "That tiny bit of effort?",
+    "earnera.co",
+    "Song - Original audio",
+    "That’s what makes a message unforgettable."
+   ],
+   "text": "Follow to learn how to make yours."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "run": "shop_shelves",
+ "kind": "gen",
+ "step": "Script",
+ "wait": "idea, script, template set, voice take",
+ "updated": "2026-12-26T16:07",
+ "history": [
+  [
+   "Script",
+   "2026-12-26T16:07"
+  ]
+ ]
+}

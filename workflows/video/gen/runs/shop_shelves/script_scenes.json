@@ -1,0 +1,74 @@
+[
+ {
+  "scene": "01",
+  "covers": "01-02",
+  "start": 0,
+  "dur": 4.39,
+  "line": "[direct, no lead-in] Your Instagram is a shop with nothing to buy.",
+  "onscreen": "A SHOP WITH NOTHING TO BUY (button cards) / NOTHING TO BUY (highlight)",
+  "word_budget": 10.8
+ },
+ {
+  "scene": "03",
+  "covers": "03-04",
+  "start": 4.389,
+  "dur": 2.0,
+  "line": "[warm] You teach. People love it.",
+  "onscreen": "PEOPLE LOVE IT / follower notifications, labelled example",
+  "word_budget": 4.9
+ },
+ {
+  "scene": "05",
+  "covers": "05",
+  "start": 6.389,
+  "dur": 3.39,
+  "line": "[curious] They ask, \"Do you have a course?\"",
+  "onscreen": "typed: Do you have a course? / pop-up: Nothing here yet",
+  "word_budget": 8.3
+ },
+ {
+  "scene": "06",
+  "covers": "06",
+  "start": 9.778,
+  "dur": 2.22,
+  "line": "[flat] You say no, and they leave.",
+  "onscreen": "pinned shop note: SORRY, NOTHING YET",
+  "word_budget": 5.4
+ },
+ {
+  "scene": "07",
+  "covers": "07",
+  "start": 12.0,
+  "dur": 1.44,
+  "line": "[firm] More followers won't fix that.",
+  "onscreen": "MORE FOLLOWERS / won't fix that",
+  "word_budget": 3.5
+ },
+ {
+  "scene": "08",
+  "covers": "08-09",
+  "start": 13.444,
+  "dur": 4.39,
+  "line": "It's just a bigger crowd in an empty shop.",
+  "onscreen": "bigger crowd / empty shop",
+  "word_budget": 10.8
+ },
+ {
+  "scene": "10",
+  "covers": "10-13",
+  "start": 17.833,
+  "dur": 6.67,
+  "line": "[confident] So put one course on the shelf. Make it about what people ask you most.",
+  "onscreen": "ONE COURSE / ON THE SHELF / make it about / what people ask you most",
+  "word_budget": 16.3
+ },
+ {
+  "scene": "14",
+  "covers": "14",
+  "start": 24.5,
+  "dur": 2.94,
+  "line": "[warm] Follow to learn how to make yours.",
+  "onscreen": "FOLLOW @launch.back",
+  "word_budget": 7.2
+ }
+]
