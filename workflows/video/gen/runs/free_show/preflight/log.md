@@ -3,3 +3,4 @@
 - Pass 2 (26 Dec): auto PASS. Fixed: first frame of ten scenes was a double picture (no camera before 0 s); lens blur off in s09.
 - Side by side with forty_hours_sells: only the poster scene looked alike, redone.
 - Blind test (one fresh Opus advisor, stills only): gave the story back right, incl. who it is for. Its complaints, all fixed: s06 bars looked like sliders and showed nothing (now weekly paintings + hearts), s16 showed no class (now the class plan lands on the empty easel), s15 read as a wall (boards turned, mat with fringes, bigger prints), s07 patch too faint, s12 words too small, s04 half-painted canvases looked like pictures that didn't load.
+- Pass 3 (26 Dec): auto PASS, eye pass over all frames strips and cuts: nothing to fix. One repeated frame at 16.97 s sits between two moves in s06. 480p render started.
