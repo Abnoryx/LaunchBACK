@@ -3,7 +3,7 @@
 Read `REQUIREMENTS.md` (rules) and the skill you're using. Replies follow `UX.md` (since Fri 11 Dec: header bar, buttons, `gen.state` home/resume/board). History lives in git log and `gen/LEARNINGS.md`, not here.
 
 ## Setup in a new container
-1. **Private templates:** `cd workflows/video && python3 -m kgl.tpl_backup restore`. This brings back the fonts, reels, zips, lib notes and previews into `/home/user/tpl`, from the private Kaggle dataset (`KAGGLE_USER` comes from the environment).
+1. **Private templates:** `cd workflows/video && python3 -m kgl.tpl_backup restore`. This brings back the fonts, reels, zips, lib notes and previews into `/home/user/tpl`, from the private Kaggle dataset (`KAGGLE_USER` comes from the environment). Gap found 26 Dec: the `sells` pictures are not in that backup (`render_footage` has only luts.json), so a straight reuse of `sells` needs the user's Sells zip; `free_show` replaces every picture and does not.
    - Without it, renders silently fall back to other fonts and `gen.check` fails.
    - Never run `backup` before `restore`; the script refuses.
 2. **Engine:** `npm ci` in `workflows/video`. For local renders, also `apt-get install -y ghostscript imagemagick`.
@@ -34,7 +34,7 @@ Published: `save_vs_like` Mon 21 Dec, `barber_chair` Wed 23 Dec, `one_comment` T
 |---|---|---|
 | Mon 28 Dec 2:00 pm (Tue 29 Dec 12:30 am IST) | I-069 `trend_vs_demand`, MOFU, joker s01-s07, 26.7 s | **SCHEDULED**, Metricool 483650346, auto-publish. The only post in the queue. User chose "Let it post" on 25 Dec, knowing the simulated clarity test gave its script 5/10. Leave it alone |
 | Wed 30 Dec 12:30 pm | I-014 "Why your first product should be small", BOFU, DM BUILD | PARKED by the user 26 Dec, don't ask. Nothing built. No price range on screen |
-| Thu 31 Dec 12:30 pm (11:00 pm IST) | Proposed 26 Dec: I-104 "Every January, your followers ask the same question.", TOFU, run `january_question`, group psych without S6, 28.2 s, night-drive look with the car | user asked for this date (26 Dec) and rejected the shop idea ("Pick a different idea"). **Waiting for: idea + script, early release of psych (rests until 6 Jan), voice take.** Not picked, not scheduled |
+| Thu 31 Dec 12:30 pm (11:00 pm IST) | Proposed 26 Dec (round 3): I-116 "Bob Ross did his TV show for free.", TOFU, run `free_show`, group `sells` (picked by the user: "the template from the reel that has 0 views"), 13 scenes, 28.3 s, painter's studio look; look test of s01 done | shop and January ideas both turned down 26 Dec. **Waiting for: idea + script, voice take** (target Sun 27 Dec 10 PM IST, last safe Mon 28 Dec 10 PM IST). Not picked, not scheduled |
 | Mon 4 Jan 2:00 pm | I-016 "Validate before you build", MOFU | picked, not built |
 | Wed 6 Jan 12:30 pm | I-035, TOFU | suggested. Alternative offered 25 Dec: script "Your shop is packed. There's nothing on the shelves." (9/10 in the same test), waiting for the user |
 | Thu 7 Jan 12:30 pm | I-010 "What happens when you DM BUILD", BOFU | suggested. The `dm_build` run was planned on brands (rests until 18 Jan), so it needs a new group |

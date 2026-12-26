@@ -1,0 +1,98 @@
+{
+ "group": "sells",
+ "ease": "quad_out",
+ "keep_original_handoffs": true,
+ "scenes": [
+  {
+   "scene": "s01",
+   "template": "s01",
+   "seconds": 2.53,
+   "original": [],
+   "text": "Bob Ross did his TV show for free."
+  },
+  {
+   "scene": "s02",
+   "template": "s02",
+   "seconds": 0.8,
+   "original": [],
+   "text": "Bob Ross did his TV show for free."
+  },
+  {
+   "scene": "s08",
+   "template": "s08",
+   "seconds": 0.87,
+   "original": [],
+   "text": "Why?"
+  },
+  {
+   "scene": "s12",
+   "template": "s12",
+   "seconds": 2.4,
+   "original": [],
+   "text": "Because he also taught painting classes,"
+  },
+  {
+   "scene": "s09",
+   "template": "s09",
+   "seconds": 1.47,
+   "original": [],
+   "text": "and the show is how people found his classes."
+  },
+  {
+   "scene": "s15",
+   "template": "s15",
+   "seconds": 2.0,
+   "original": [],
+   "text": "and the show is how people found his classes."
+  },
+  {
+   "scene": "s04",
+   "template": "s04",
+   "seconds": 1.07,
+   "original": [],
+   "text": "Now look at your page."
+  },
+  {
+   "scene": "s05",
+   "template": "s05",
+   "seconds": 3.07,
+   "original": [],
+   "text": "Your free posts are the show."
+  },
+  {
+   "scene": "s06",
+   "template": "s06",
+   "seconds": 4.0,
+   "original": [],
+   "text": "You teach every week, and people love it."
+  },
+  {
+   "scene": "s11",
+   "template": "s11",
+   "seconds": 2.0,
+   "original": [],
+   "text": "But when they want more, there's nothing to join."
+  },
+  {
+   "scene": "s07",
+   "template": "s07",
+   "seconds": 1.83,
+   "original": [],
+   "text": "But when they want more, there's nothing to join."
+  },
+  {
+   "scene": "s16",
+   "template": "s16",
+   "seconds": 1.77,
+   "original": [],
+   "text": "So make them a class."
+  },
+  {
+   "scene": "s17",
+   "template": "s17",
+   "seconds": 4.5,
+   "original": [],
+   "text": "Follow, and we'll show you how to make your first one."
+  }
+ ]
+}

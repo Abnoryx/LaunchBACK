@@ -24,3 +24,6 @@ Every January followers ask a teacher "where do I start?". They answer each DM b
 
 ## Clarity test (one simulated listener per version, not audience data)
 8/10, 8/10, then 8.5/10 with nothing lost. After the last test one word changed on its advice: "You teach it again" -> "You answer it again".
+
+## Turned down (26 Dec, round 3)
+The user: "I need a better idea brev". Replaced by `free_show`. Shared fault with `shop_shelves`: the same lecture (people ask, you have nothing to sell, make a course) told with an invented picture, no true story, no surprise, thin proof.

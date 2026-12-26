@@ -1,13 +1,17 @@
 {
  "run": "january_question",
  "kind": "gen",
- "step": "Script",
- "wait": "idea, script, early release of psych, voice take",
- "updated": "2026-12-26T16:20",
+ "step": "done",
+ "wait": "",
+ "updated": "2026-12-26T18:12",
  "history": [
   [
    "Script",
    "2026-12-26T16:20"
+  ],
+  [
+   "done",
+   "2026-12-26T18:12"
   ]
  ]
 }

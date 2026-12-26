@@ -1,0 +1,11 @@
+{
+ "run": "free_show",
+ "notes": [
+  {
+   "date": "2026-12-26",
+   "note": "Use the template from the reel that has 0 views",
+   "change": "Set = sells (forty_hours_sells, 0 views in Metricool). Replaces 'Use the oldest one but make it look unique so it doesn't look repeated'; the unique part stays: every picture and colour replaced, only camera moves and timing kept."
+  }
+ ],
+ "status": "draft"
+}

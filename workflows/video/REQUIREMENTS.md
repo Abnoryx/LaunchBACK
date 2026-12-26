@@ -114,6 +114,7 @@ These rules came from the user; dates are when each was said. Keep this file cur
 - **Selects:** send `selects.mp4` before the build sign-off (11-28).
 - **Plan first** (12-07): `/gen` reads the content plan (slot, funnel stage, type, idea, CTA, proof rule) before making anything, and the script follows the stage's rules. Details: `.claude/skills/gen/SKILL.md` step P.
 - **Competitors first, then clear (12-25):** ideas and scripts start from what did well for competitors, and an average content creator must understand the reel on the first watch (user: "our last reels are honestly very confusing to the average content creator"). Steps: `.claude/skills/content-plan/reference/competitors.md`.
+- **Ideas are true stories with a surprise, not another lecture (12-26):** two ideas in a row were turned down ("Pick a different idea", "I need a better idea brev"); both said "people ask you, you have nothing to sell, make a course" through an invented picture. Pitch 3 ideas with different stories, facts checked, and say where the proof is thin.
 - **Virality check** (12-13): every future reel goes through the Higgsfield virality predictor after `gen.qc` PASS, before it is sent for review. Details: `.claude/skills/gen/SKILL.md` step F2.
 - **/gen first-try flow** (12-01): brief, vidIQ top 5 ideas, the user picks, template, script fitted to slots, approval, VO, build, `gen.qc` PASS, Edit Lab, post after a yes.
 - **Posting:**

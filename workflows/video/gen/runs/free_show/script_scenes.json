@@ -1,0 +1,115 @@
+[
+ {
+  "scene": "01",
+  "covers": [
+   "s01",
+   "s02"
+  ],
+  "start": 0,
+  "dur": 3.33,
+  "line": "[plain, a little surprised] Bob Ross did his TV show for free.",
+  "onscreen": "Bob Ross did / his TV show / for free.",
+  "word_budget": 8.2
+ },
+ {
+  "scene": "08",
+  "covers": [
+   "s08"
+  ],
+  "start": 3.33,
+  "dur": 0.87,
+  "line": "[curious] Why?",
+  "onscreen": "Why?",
+  "word_budget": 2.1
+ },
+ {
+  "scene": "12",
+  "covers": [
+   "s12"
+  ],
+  "start": 4.2,
+  "dur": 2.4,
+  "line": "[matter-of-fact] Because he also taught painting classes,",
+  "onscreen": "painting classes",
+  "word_budget": 5.9
+ },
+ {
+  "scene": "09",
+  "covers": [
+   "s09",
+   "s15"
+  ],
+  "start": 6.6,
+  "dur": 3.47,
+  "line": "and the show is how people found his classes.",
+  "onscreen": "the show / found his classes",
+  "word_budget": 8.5
+ },
+ {
+  "scene": "04",
+  "covers": [
+   "s04"
+  ],
+  "start": 10.07,
+  "dur": 1.07,
+  "line": "[turn to them] Now look at your page.",
+  "onscreen": "your page",
+  "word_budget": 2.6
+ },
+ {
+  "scene": "05",
+  "covers": [
+   "s05"
+  ],
+  "start": 11.14,
+  "dur": 3.07,
+  "line": "Your free posts are the show.",
+  "onscreen": "your free posts = the show",
+  "word_budget": 7.5
+ },
+ {
+  "scene": "06",
+  "covers": [
+   "s06"
+  ],
+  "start": 14.21,
+  "dur": 4.0,
+  "line": "[warm] You teach every week, and people love it.",
+  "onscreen": "every week / people love it",
+  "word_budget": 9.8
+ },
+ {
+  "scene": "11",
+  "covers": [
+   "s11",
+   "s07"
+  ],
+  "start": 18.21,
+  "dur": 3.83,
+  "line": "[slower] But when they want more, there's nothing to join.",
+  "onscreen": "they want more / nothing to join",
+  "word_budget": 9.4
+ },
+ {
+  "scene": "16",
+  "covers": [
+   "s16"
+  ],
+  "start": 22.04,
+  "dur": 1.77,
+  "line": "[confident] So make them a class.",
+  "onscreen": "MAKE THEM A CLASS",
+  "word_budget": 4.3
+ },
+ {
+  "scene": "17",
+  "covers": [
+   "s17"
+  ],
+  "start": 23.81,
+  "dur": 4.5,
+  "line": "[friendly] Follow, and we'll show you how to make your first one.",
+  "onscreen": "Follow / your first class",
+  "word_budget": 11.0
+ }
+]
