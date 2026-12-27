@@ -53,6 +53,9 @@ def tune(n,pd):
     for c,i,dx,dy in POS.get(n,[]):
         p=pos(lay(c,i))
         for q in (p['k'] if p.get('k') else [p]): q['v']=[q['v'][0]+dx,q['v'][1]+dy]+list(q['v'][2:])
+    if n==1:   # red underline as long as "for free.", not "Just to sell"
+        l=json.dumps(lay('scene 1',8)); assert l.count('299.37726, 529.04419')==1
+        q=next(c for c in pd['comps'] if c['name']=='scene 1')['layers']; k=next(j for j,x in enumerate(q) if x['i']==8); q[k]=json.loads(l.replace('299.37726, 529.04419','64.0, 532.4'))
     if n==16:   # cream paper -> pale blue paper
         for g in lay('scene 13',20)['props']:
             for e in (g['c'] if g.get('m')=='ADBE Effect Parade' else []):

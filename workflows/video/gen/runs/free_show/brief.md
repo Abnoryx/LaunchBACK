@@ -9,7 +9,7 @@ All paintings: Art Institute of Chicago, public domain (CC0), via api.artic.edu 
 | Polaroid | Self-Portrait with palette, Frédéric Bazille, 1865-66 (110661) |
 | Book cover | Distant View of Niagara Falls, Thomas Cole, 1830 (90048), our lettering |
 | Photo wall | portraits 110661, 14650, 14655, 15708, 16600, 24684, 27307, 44775, 69003, 80607, 862, 864, 94840, 94841 |
-| Poster | 68388, 110661, 62393, 72801, 57163, 151108 |
+| Poster | 57163, 110661, 4783, 80607, 90048, 62393, 43145, 151108, 81545, 68388, and the TV above |
 
 Bob Ross is only named: no photo, likeness or painting of his. None of these paintings is his, and nothing on screen may say it is.
 To rebuild: download the pictures into `/tmp/ph`, run `pictures_v2.py`, then `build_v2.py` (needs `/home/user/tpl` restored and the set's Footage folder linked as `lib/sells/assets`).

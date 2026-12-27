@@ -9,3 +9,9 @@
 `--ref` is the reel the set came from, cut to the same scenes. 270 px, 30 fps, 4 samples.
 - Pass 1: s12 auto PASS, book title too faint on the painting (now a plain cream cover top). s09 FAIL, 5 pops: our faces changed one at a time, the original flips all at once (now the same frames). s16 auto PASS, but its tiles stood still where the original's flip and move (now ten paintings on the original's flip frames, a real TV, bigger THEM / MAKE / CLASS words).
 - Pass 2: s12 auto PASS and eye pass clean, nothing to fix. s09 flips now line up with the original by eye; the check still flags those flips as pops because ours are in colour. Found: the original ends on a crowd of small faces, ours stayed on big ones (now splits into 16 at the same frame).
+- Pass 1 (s01): eye pass, red underline was as long as the old "Just to sell" (now as long as "for free."). 2 pops at frames 62 and 66 are the set's own picture flipping edge-on, same frames, allowed.
+- Pass 3 (s09): crowd split was one flip late (fixed, last 8 frames redrawn). Every flip compared frame by frame with the original: same frames. The 5 pops at 9 to 18 are those flips, allowed. Clean.
+- Pitfall: a test copy of the picture script overwrote two finished backgrounds with half-done ones (blue board went grey). Caught by comparing a still with the last pass. All pictures are now rebuilt from scratch and match.
+- Pass 2 (s01, second half redrawn after the underline fix): auto PASS, clean, blue matches pass 1.
+- Pass 2 (s16): auto PASS, eye pass: one snowy painting vanished on the pale paper (swapped for a haystack at sunset). Pass 3, those frames redrawn: clean.
+- All four clean on 27 Dec, 480p started after that.

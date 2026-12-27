@@ -95,9 +95,9 @@ if __name__=='__main__':
     for n in range(N):
         fr=Image.new('RGB',(720,1280),(225,225,225))
         step+=n in flips
-        if n<33:
+        if n<31:
             for c,(x,y) in enumerate(cells): fr.paste(F_[ids[(c+5*step)%len(ids)]],(x,y))
-        else:   # like the clip: the wall splits into a crowd at frame 33
+        else:   # like the clip: the wall splits into a crowd at frame 31
             for c in range(16): fr.paste(small[ids[(c*3+c//4+5*step)%len(ids)]],(4+(c%4)*179,4+(c//4)*319))
         ff.stdin.write(fr.tobytes())
     ff.stdin.close(); ff.wait()
@@ -110,7 +110,7 @@ if __name__=='__main__':
     og=next(S+x['name'] for x in json.load(open('/home/user/tpl/lib/sells/templates/shot_16.json'))['template']['params']['footage'] if str(x['id'])=='1686')
     raw=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',og,'-vf','scale=72:128,format=gray','-f','rawvideo','-'],capture_output=True).stdout,np.uint8).reshape(-1,128,72).astype(int)
     df=np.abs(np.diff(raw,axis=0)).mean((1,2)); flips={0}|{k+1 for k,v in enumerate(df) if v>14}; print('1686 flips',sorted(flips)[:30],'of',len(raw)); step=-1
-    pics=[ImageEnhance.Brightness(cover(L(i),720,1280,cx,cy,z)).enhance(1.35) for i,cx,cy,z in ((57163,.5,.4,1),(110661,.42,.3,1.1),(4783,.6,.5,1),(80607,.45,.42,1),(90048,.6,.5,1),(62393,.6,.4,1),(43145,.35,.4,1),(151108,.5,.4,1),(86998,.45,.5,1),(68388,.6,.5,1))]
+    pics=[ImageEnhance.Brightness(cover(L(i),720,1280,cx,cy,z)).enhance(1.35) for i,cx,cy,z in ((57163,.5,.4,1),(110661,.42,.3,1.1),(4783,.6,.5,1),(80607,.45,.42,1),(90048,.6,.5,1),(62393,.6,.4,1),(43145,.35,.4,1),(151108,.5,.4,1),(81545,.42,.5,1),(68388,.6,.5,1))]
     ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','30','-i','-','-c:v','libx264','-crf','14','-g','12','-pix_fmt','yuv420p',O+'s_1686.mp4'],stdin=subprocess.PIPE)
     for n in range(len(raw)):
         step+=n in flips; ff.stdin.write(pics[step%len(pics)].tobytes())
