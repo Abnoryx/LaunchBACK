@@ -2,8 +2,8 @@
  "run": "free_show",
  "kind": "gen",
  "step": "Preflight",
- "wait": "",
- "updated": "2026-12-27T04:40",
+ "wait": "okay on the new look (4 scenes)",
+ "updated": "2026-12-27T06:19",
  "history": [
   [
    "Script",
@@ -16,6 +16,10 @@
   [
    "Preflight",
    "2026-12-27T04:40"
+  ],
+  [
+   "Preflight",
+   "2026-12-27T06:19"
   ]
  ]
 }
