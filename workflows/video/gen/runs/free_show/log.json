@@ -25,6 +25,11 @@
    "date": "2026-12-27",
    "note": "Quick yes or no... Did the generate skill flllow the repo exactly? Like the pre flight tests and shit?",
    "change": "Answer was no: preflight ran without --ref, pictures were drawn instead of real first, the 480p was started before the last eye check ended, gen.qc and the virality check had not run and he wasn't told. From now on every preview message names any step that was skipped, unasked."
+  },
+  {
+   "date": "2026-12-27",
+   "note": "all bots must read full instructions and memory and the repo or skill its designated to before doing any work / And follow it throughout",
+   "change": "Added to CLAUDE.md 'Read every rule first' (now also project instructions and memory). In this run: a 480p render started before the 270 px check rounds was stopped and the rounds done first."
   }
  ],
  "status": "draft"

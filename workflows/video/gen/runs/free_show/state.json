@@ -1,9 +1,9 @@
 {
  "run": "free_show",
  "kind": "gen",
- "step": "Voice",
- "wait": "voice take",
- "updated": "2026-12-26T18:24",
+ "step": "Preflight",
+ "wait": "",
+ "updated": "2026-12-27T04:40",
  "history": [
   [
    "Script",
@@ -12,6 +12,10 @@
   [
    "Voice",
    "2026-12-26T18:24"
+  ],
+  [
+   "Preflight",
+   "2026-12-27T04:40"
   ]
  ]
 }
