@@ -18,3 +18,4 @@
 
 ## The other nine scenes (27 Dec, after the okay on the look)
 - Motion check: 8th reel PASS on all nine. Inside the scenes, s02, s04, s05 and s17 are flagged exactly like the untouched template (same movement, not ours).
+- Pass 1: s08, s15, s11 auto PASS. s07 flagged for one extra cut at frame 53: that is the set's own white line-art handoff, visible now because our background is pale blue, allowed. s04 auto PASS, but by eye the captions were half as long as the set's and "your page." was too small (both fixed). The film edge on s04, s07 and s08 still had the film maker's name (now launch.back). s15 was too dark, then washed out (deeper blue curve).

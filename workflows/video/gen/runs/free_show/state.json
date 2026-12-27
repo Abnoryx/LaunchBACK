@@ -2,8 +2,8 @@
  "run": "free_show",
  "kind": "gen",
  "step": "Preflight",
- "wait": "okay on the new look (4 scenes)",
- "updated": "2026-12-27T06:19",
+ "wait": "your voice take, by Mon 28 Dec 10 PM IST",
+ "updated": "2026-12-27T08:03",
  "history": [
   [
    "Script",
@@ -20,6 +20,10 @@
   [
    "Preflight",
    "2026-12-27T06:19"
+  ],
+  [
+   "Preflight",
+   "2026-12-27T08:03"
   ]
  ]
 }

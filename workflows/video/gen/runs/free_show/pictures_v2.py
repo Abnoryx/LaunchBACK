@@ -131,9 +131,19 @@ c=Image.new('RGBA',(600,600),(0,0,0,0)); c.alpha_composite(S9,((600-S9.width)//2
 VID='/home/user/LaunchBACK/workflows/video/'; mark=Image.open(VID+'library/assets/launchback_mark.png').convert('RGBA'); mark=mark.crop(mark.getbbox())
 for o,w,k in (('s_mark.png',512,.7),('s_1914b.png',1024,.55)):
     q=mark.copy(); q.thumbnail((int(w*k),)*2,Image.LANCZOS); c=Image.new('RGBA',(w,w),(0,0,0,0)); c.alpha_composite(q,((w-q.width)//2,(w-q.height)//2)); c.save(O+o)
-fr=Image.open(S+'7b5fa151219f73421cdf5def86583fba (1).jpg').convert('RGB'); a=np.array(fr); b=int(a.shape[1]*.11); a[:,:b]=8; a[:,-b:]=8; Image.fromarray(a).save(O+'s_947.png')
+fr=Image.open(S+'7b5fa151219f73421cdf5def86583fba (1).jpg').convert('RGB'); a=np.array(fr); on=(a[:,80:108].max(2)>60).any(1); ys=np.where(on)[0]
+runs=[]   # printed film-brand name on the left band -> ours, same place and colour
+for y in ys:
+    if runs and y-runs[-1][1]<30: runs[-1][1]=y
+    else: runs.append([y,y])
+for y0,y1 in runs:
+    if y1-y0<120: continue
+    xs=np.where((a[y0:y1+1,75:115].max(2)>60).any(0))[0]+75; col=tuple(int(v) for v in np.median(a[y0:y1+1,75:115][a[y0:y1+1,75:115].max(2)>150],axis=0)); print('film name',y0,y1,xs[0],xs[-1],col)
+    a[y0-3:y1+4,75:115]=0; f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',60); w=int(f.getlength('LAUNCH.BACK 400')); t=Image.new('RGB',(w,64)); ImageDraw.Draw(t).text((0,0),'LAUNCH.BACK 400',font=f,fill=col); t=t.crop(t.getbbox())
+    t=t.resize((y1-y0,xs[-1]-xs[0]+1),Image.LANCZOS).rotate(90,expand=True); im=Image.fromarray(a); im.paste(t,(int(xs[0]),int(y0))); a=np.array(im)
+Image.fromarray(a).save(O+'s_947.png')
 im=cover(L(90333),720,1280,.505,.46,1.22); a=np.asarray(im).astype(np.float32)*1.25; l=a@np.array([.3,.59,.11],np.float32); a=.55*a+.45*l[...,None]*np.array([.55,.85,1.75],np.float32)
-g=np.interp(np.arange(1280),[0,250,420,760,900,1280],[.55,.42,.40,.42,.62,.8])[:,None,None]; Image.fromarray((a*g*1.6).clip(0,255).astype(np.uint8)).save(O+'s_1674.png')
+g=np.interp(np.arange(1280),[0,250,420,760,900,1280],[.55,.42,.40,.42,.62,.8])[:,None,None]; a=(a*g*1.6).clip(0,255)/255; a=a**1.35*1.12*np.array([.92,.98,1.22],np.float32); Image.fromarray((a.clip(0,1)*255).astype(np.uint8)).save(O+'s_1674.png')
 p=cover(L(110661),600,600,.56,.13,2.1); mk=Image.new('L',(2400,2400),0); ImageDraw.Draw(mk).ellipse([0,0,2399,2399],fill=255); p=ImageEnhance.Brightness(p).enhance(1.45); p.putalpha(mk.resize((600,600),Image.LANCZOS)); p.save(O+'s_713.png')
 from PIL import ImageSequence
 g=Image.open(S+'ec065b89d758f757fc2de597612648d2.gif'); fr=[]

@@ -5,8 +5,17 @@
 | s12 | Because he also taught | polaroid, book sliding in, red ring | blue mat, a painted portrait of a painter, book "PAINTING CLASSES" |
 | s09 | and the show is how | wall of flipping faces | painted portraits in colour on blue |
 | s16 | make them a class. | poster with picture tiles | pale blue paper, paintings that flip, a real old TV |
+| s02 | for free. | graph paper, camera frame, flying cut-outs | blue paper, real old TVs instead of emojis, a painting instead of the banknote |
+| s08 | Why? | stacked word on black | blue echoes, our name on the film edge |
+| s15 | people found his classes. | person on a floor from above | a real painting of an art class (1880s), slow push-in |
+| s04 | Now look at your page. | drifting wall of text | pale blue, a painter's own captions |
+| s05 | Your free posts are the show. | two chat boxes with a glow | blue glow, painted portrait as the avatar |
+| s06 | You teach every week, and people love it. | balls rolling over a grid | blue wall, blue and cream balls |
+| s11 | But when they want more, | white viewfinder frame | blue |
+| s07 | there's nothing to join. | words, then the flip to light | flips to pale blue |
+| s17 | Follow, and we'll show you how to make your first one. | button, hand, follow card | blue button, launch.back card |
 
-The other nine follow once this look is okayed. Pictures: `pictures_v2.py`, scenes: `build_v2.py`, credits in `brief.md`.
+Look okayed 27 Dec ("Yes, build the rest"). Pictures: `pictures_v2.py`, scenes: `build_v2.py`, credits in `brief.md`.
 
 # Old table (rejected version)
 **Whole reel:** `forty_hours_sells` used this set black with a red glow, a clock and a phone. Ours is one daylight painter's studio: cream wall, wood, canvas, real paint colours, red only for the key word. One landscape gets more painted as the reel goes on and is finished at "make them a class". The last scene is a second, blank canvas: theirs. Only the camera moves and the timing of the set stay.

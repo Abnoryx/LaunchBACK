@@ -20,17 +20,17 @@ TX={1:{'Just to sell Comp 1/0':'for free.','psper/3':'Bob Ross','psper/4':'TV','
     12:{'scene 12/12':'Because he','scene 12/11':'also taught'},
     9:{'scene 9/14':'and the show ','scene 9/12':'is how'},
     16:{'scene 13/8':'MAKE','scene 13/9':'THEM','scene 13/10':'A','scene 13/11':'CLASS'}}
-CAP=['How to paint a sky in ten minutes. The three brushes I use for everything. Why your greens look muddy.','A tree in five strokes. How I mix a warm grey. What to do when a painting goes wrong.','Paint along: a quiet lake at sunset. The one colour every beginner forgets.']
+CAP=['How to paint a sky in ten minutes with only three brushes, and why your clouds keep going flat.\nThe one colour every beginner forgets, and how I mix it from two tubes you have already.\n','A quiet lake at sunset, painted from start to finish. Paint along with me and take your time.\nWhat to do when a painting goes wrong halfway, and the five strokes that make a tree look real.\n']
 TX.update({2:{'scene 2/1':'launch.back'},8:{f'scene 8/{i}':'Why' for i in range(5,14)},
     15:{'8th reel/23':'people found ','8th reel/24':'his','8th reel/26':'classes.'},
-    4:{'scene 4/21':'Now look at','scene 4/20':'your page.',**{f'scene 4/{i}':CAP[i%3] for i in (2,7,8,9,10,11,12)}},
+    4:{'scene 4/21':'Now look at','scene 4/20':'your page.',**{f'scene 4/{i}':CAP[i%2] for i in (2,7,8,9,10,11,12)}},
     5:{'scene 5/24':'Your free posts','scene 5/4':'are the show.'},
     6:{'scene 6/12':'You teach','scene 6/10':'every week,','scene 6/9':'and people ','scene 6/11':'love it.'},
     11:{'scene 11/12':'But when','scene 11/14':'they want','scene 11/6':'more,'},
     7:{'scene 7/4':"there's nothing",'scene 7/3':'to join.'},
     17:{'scene 14/2':'| |','scene 14/37':'Follow','scene 14/28':'launch.back','scene 14/26':"and we'll show you",'scene 14/27':"and we'll show you",'scene 14/18':'launch.back','scene 14/16':'Follow',
         'scene 14/15':'how to make','scene 14/6':'Start with the thing you already teach','scene 14/13':'your first one.','scene 14/5':'A small class, built from your posts'}})
-SIZE={(16,'scene 13/9'):290,(16,'scene 13/8'):320,(16,'scene 13/11'):345,(11,'scene 11/6'):190,(11,'scene 11/14'):74}
+SIZE={(4,'scene 4/20'):84,(16,'scene 13/9'):290,(16,'scene 13/8'):320,(16,'scene 13/11'):345,(11,'scene 11/6'):190,(11,'scene 11/14'):74}
 POS={16:[('scene 13',15,220,0)],1:[('scene 1',21,0,-55),('scene 1',20,0,93)],7:[('scene 7',3,120,0)],11:[('scene 11',6,60,14)]}
 def g2b(n):   # leftover greens (glows, solids, gradients) -> blue: swap G and B
     if isinstance(n,list):
