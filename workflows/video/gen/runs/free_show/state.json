@@ -1,9 +1,9 @@
 {
  "run": "free_show",
  "kind": "gen",
- "step": "Preflight",
- "wait": "your voice take, by Mon 28 Dec 10 PM IST",
- "updated": "2026-12-27T08:03",
+ "step": "Post",
+ "wait": "your scheduling yes for Thu 31 Dec, 12:30 pm ET",
+ "updated": "2026-12-27T12:46",
  "history": [
   [
    "Script",
@@ -24,6 +24,14 @@
   [
    "Preflight",
    "2026-12-27T08:03"
+  ],
+  [
+   "Review",
+   "2026-12-27T11:22"
+  ],
+  [
+   "Post",
+   "2026-12-27T12:46"
   ]
  ]
 }

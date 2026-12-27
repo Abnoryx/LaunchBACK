@@ -29,3 +29,4 @@
 - s11 again: auto PASS (steady left-edge band is the set's own frame), eye pass clean, nothing touches. All 13 clean on 27 Dec, 480p started.
 480p whole reel without voice (27 Dec): 849 frames, 28.3 s, gen.qc PASS (0 failures; pops at 66, 207-216 allowed with reasons). Layout check skipped by the tool (no work/manifest.json in this run). Voice checks and virality check wait for the take. Edit Lab built, tests passed twice, registered.
 Pitfall: the Edit Lab tests time out while a render uses all cores. Run them after the render.
+1080p final (27 Dec): local CPU, 28 parts, --samples 4, 3 at a time, 1 h 30 min (s01, s02, s06 about 40 s a frame). 849 frames, SSIM 0.989 to the approved 480p, gen.qc --final PASS, -14.4 LUFS, peak -2.0. Kaggle GPU sat queued the whole time.
