@@ -43,5 +43,10 @@
   "group": "joker",
   "run": "trend_vs_demand",
   "date": "2026-12-24"
+ },
+ {
+  "group": "sells",
+  "run": "free_show",
+  "date": "2026-12-27"
  }
 ]

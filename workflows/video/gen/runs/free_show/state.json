@@ -1,9 +1,9 @@
 {
  "run": "free_show",
  "kind": "gen",
- "step": "Post",
- "wait": "your scheduling yes for Thu 31 Dec, 12:30 pm ET",
- "updated": "2026-12-27T12:46",
+ "step": "done",
+ "wait": "",
+ "updated": "2026-12-27T13:16",
  "history": [
   [
    "Script",
@@ -32,6 +32,10 @@
   [
    "Post",
    "2026-12-27T12:46"
+  ],
+  [
+   "done",
+   "2026-12-27T13:16"
   ]
  ]
 }
