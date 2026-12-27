@@ -31,7 +31,7 @@ TX.update({2:{'scene 2/1':'launch.back'},8:{f'scene 8/{i}':'Why' for i in range(
     17:{'scene 14/2':'| |','scene 14/37':'Follow','scene 14/28':'launch.back','scene 14/26':"and we'll show you",'scene 14/27':"and we'll show you",'scene 14/18':'launch.back','scene 14/16':'Follow',
         'scene 14/15':'how to make','scene 14/6':'Start with the thing you already teach','scene 14/13':'your first one.','scene 14/5':'A small class, built from your posts'}})
 SIZE={(4,'scene 4/20'):84,(16,'scene 13/9'):290,(16,'scene 13/8'):320,(16,'scene 13/11'):345,(11,'scene 11/6'):190,(11,'scene 11/14'):74}
-POS={16:[('scene 13',15,220,0)],1:[('scene 1',21,0,-55),('scene 1',20,0,93)],7:[('scene 7',3,120,0)],11:[('scene 11',6,60,14)]}
+POS={16:[('scene 13',15,220,0)],1:[('scene 1',21,0,-55),('scene 1',20,0,93)],7:[('scene 7',3,120,0)],11:[('scene 11',6,110,34)]}
 def g2b(n):   # leftover greens (glows, solids, gradients) -> blue: swap G and B
     if isinstance(n,list):
         if len(n) in (3,4) and all(isinstance(v,(int,float)) for v in n) and all(0<=v<=1 for v in n[:3]) and n[1]>n[0]+.04 and n[1]>=n[2]: n[1],n[2]=n[2],n[1]; return
@@ -84,6 +84,14 @@ def tune(n,pd):
     def fx(l,name): return next(e for g in l['props'] if g.get('m')=='ADBE Effect Parade' for e in g['c'] if e['n']==name)
     def tint(l,black,white):
         for x in fx(l,'Tint')['c'][:2]: x['v']=(black if x['n']=='Map Black To' else white)+[0.0]
+    def lift(o):   # pure screen blue reads almost black: our #1F5EFF hue instead, dark parts a bit lighter
+        if isinstance(o,list):
+            st=len(o)==5; c=o[2:] if st else o[:3]
+            if len(o) in (3,4,5) and all(isinstance(v,(int,float)) for v in o) and all(0<=v<=1 for v in c) and c[2]>.05 and c[0]<.3*c[2] and c[1]<.36*c[2]:
+                b=min(1,c[2]*1.25); o[2 if st else 0:5 if st else 3]=[.12*b,.37*b,b]; return
+            for v in o: lift(v)
+        elif isinstance(o,dict):
+            for v in o.values(): lift(v)
     def text(l,**kw):
         l['text'].update({{'size':'font_size','fill':'fill_color'}[k]:v for k,v in kw.items()})
         for g in l['props']:
@@ -115,15 +123,9 @@ def tune(n,pd):
             if g.get('m')=='ADBE Effect Parade': g['c']=[t if e['n']=='Invert' else e for e in g['c']]
         tint(l,[.76,.86,.97],[.0,.02,.08])
     if n==17:   # light words on the blue pill
-        def lift(o):   # pure screen blue reads almost black: our #1F5EFF hue instead, dark parts a bit lighter
-            if isinstance(o,list):
-                st=len(o)==5; c=o[2:] if st else o[:3]
-                if len(o) in (3,4,5) and all(isinstance(v,(int,float)) for v in o) and all(0<=v<=1 for v in c) and c[2]>.05 and c[0]<.3*c[2] and c[1]<.36*c[2]:
-                    b=min(1,c[2]*1.25); o[2 if st else 0:5 if st else 3]=[.12*b,.37*b,b]; return
-                for v in o: lift(v)
-            elif isinstance(o,dict):
-                for v in o.values(): lift(v)
         lift(next(q for q in pd['comps'] if q['name']=='scene 14')['layers']); [lift(q) for q in pd['footage'] if q.get('color')]
+        for q in pd['footage']:   # deep navy, not black
+            if q.get('color') and q.get('name','').startswith('Dark Green Solid'): q['color']=[.02,.072,.205]+list(q['color'][3:])
         for ri in (34,33):   # small pill hugs its words
             for r in holders._rects(lay('scene 14',ri)['props'],[]):
                 sz=next(x for x in r['c'] if x['m']=='ADBE Vector Rect Size'); w=max(v[0] for v in holders._vals(sz))
@@ -132,6 +134,10 @@ def tune(n,pd):
         for i in (37,38,28,16,26,27): text(lay('scene 14',i),fill=[.95,.97,1.0])
         fx(lay('scene 14',43),'Fill')['c'][2]['v']=[.95,.97,1.0,1.0]
     if n==5:
+        lift(next(q for q in pd['comps'] if q['name']=='scene 5')['layers']); [lift(q) for q in pd['footage'] if q.get('color')]
+        fx(lay('scene 5',27),'Fill')['c'][2]['v']=[.10,.42,1.0,1.0]   # the glow, as bright as the set's
+        q=next(x for g in lay('scene 5',27)['props'] if g.get('m')=='ADBE Transform Group' for x in g['c'] if x['m']=='ADBE Opacity')
+        for k in (q['k'] if q.get('k') else [q]): k['v']=min(100,(k['v'][0] if isinstance(k['v'],list) else k['v'])*1.9)
         text(lay('scene 5',24),size=54,fill=[.93,.96,1.0]); text(lay('scene 5',4),size=81); drop(lay('scene 5',13),'Color Balance (HLS)')
         for q in [pos(lay('scene 5',4))]:
             for k in (q['k'] if q.get('k') else [q]): k['v']=[k['v'][0],k['v'][1]+16]+list(k['v'][2:])
