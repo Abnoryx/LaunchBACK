@@ -40,6 +40,16 @@
    "date": "2026-12-27",
    "note": "Yep looks good",
    "change": "Full voiceless 480p approved 27 Dec: 9 Dec scenes with same layout and moves, real museum pictures, blue light. Visuals locked; only the voice take is left."
+  },
+  {
+   "date": "2026-12-27",
+   "note": "Yea ok generate the vo and go ahead",
+   "change": "Voice generated with Nathaniel C through the ElevenLabs connector (works on the free plan, ~460 credits a take; the plain API does not). Take 1 read too fast for the scenes, take 2 with [slowly], [pause] and ellipses fits; words unchanged."
+  },
+  {
+   "date": "2026-12-27",
+   "note": "Bruh you forgot the full res?",
+   "change": "He expected the full-res render to start as soon as he okayed the visuals. Started at once here plus Kaggle."
   }
  ],
  "status": "draft"
