@@ -124,3 +124,21 @@ a=np.array(Image.open(S+'7b5fa151219f73421cdf5def86583fba (1).jpg').convert('RGB
 fr=Image.open(S+'camera winder frame.jpg').convert('RGB'); d=ImageDraw.Draw(fr); ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',17)
 for x0,y0,x1,y1 in ((10,122,190,148),(325,122,500,148),(270,1140,452,1166)): d.rectangle([x0,y0,x1,y1],fill=(0,0,0)); d.text((x0+4,y0+3),'LAUNCH.BACK 400',font=ft,fill=(235,235,235))
 fr.save(O+'s_467.png')
+
+# --- the other nine scenes
+S9=Image.open('/tmp/v2/red/tv_cut.png').convert('RGBA'); S9=S9.crop(S9.getbbox()); S9.thumbnail((590,590),Image.LANCZOS)
+c=Image.new('RGBA',(600,600),(0,0,0,0)); c.alpha_composite(S9,((600-S9.width)//2,(600-S9.height)//2)); c.save(O+'s_458.png')
+VID='/home/user/LaunchBACK/workflows/video/'; mark=Image.open(VID+'library/assets/launchback_mark.png').convert('RGBA'); mark=mark.crop(mark.getbbox())
+for o,w,k in (('s_mark.png',512,.7),('s_1914b.png',1024,.55)):
+    q=mark.copy(); q.thumbnail((int(w*k),)*2,Image.LANCZOS); c=Image.new('RGBA',(w,w),(0,0,0,0)); c.alpha_composite(q,((w-q.width)//2,(w-q.height)//2)); c.save(O+o)
+fr=Image.open(S+'7b5fa151219f73421cdf5def86583fba (1).jpg').convert('RGB'); a=np.array(fr); b=int(a.shape[1]*.11); a[:,:b]=8; a[:,-b:]=8; Image.fromarray(a).save(O+'s_947.png')
+im=cover(L(90333),720,1280,.505,.46,1.22); a=np.asarray(im).astype(np.float32)*1.25; l=a@np.array([.3,.59,.11],np.float32); a=.55*a+.45*l[...,None]*np.array([.55,.85,1.75],np.float32)
+g=np.interp(np.arange(1280),[0,250,420,760,900,1280],[.55,.42,.40,.42,.62,.8])[:,None,None]; Image.fromarray((a*g*1.6).clip(0,255).astype(np.uint8)).save(O+'s_1674.png')
+p=cover(L(110661),600,600,.56,.13,2.1); mk=Image.new('L',(2400,2400),0); ImageDraw.Draw(mk).ellipse([0,0,2399,2399],fill=255); p=ImageEnhance.Brightness(p).enhance(1.45); p.putalpha(mk.resize((600,600),Image.LANCZOS)); p.save(O+'s_713.png')
+from PIL import ImageSequence
+g=Image.open(S+'ec065b89d758f757fc2de597612648d2.gif'); fr=[]
+for f in ImageSequence.Iterator(g):
+    h=np.array(f.convert('RGB').convert('HSV')); m=(h[...,1]>64); h[...,0][m]=157; fr.append(Image.fromarray(h,'HSV').convert('RGB'))
+fr[0].save(O+'b_745.gif',save_all=True,append_images=fr[1:],loop=0,duration=g.info.get('duration',40),disposal=2)
+lg=np.asarray(Image.open(S+'line graph.jpg').convert('RGB')).astype(np.float32); l=lg@np.array([.3,.59,.11],np.float32); l=l/np.percentile(l,90)*250   # graph paper in our blue light
+Image.fromarray((l[...,None]*np.array([.74,.85,.97],np.float32)).clip(0,255).astype(np.uint8)).save(O+'b_624.jpg',quality=93)

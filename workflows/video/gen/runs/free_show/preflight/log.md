@@ -15,3 +15,6 @@
 - Pass 2 (s01, second half redrawn after the underline fix): auto PASS, clean, blue matches pass 1.
 - Pass 2 (s16): auto PASS, eye pass: one snowy painting vanished on the pale paper (swapped for a haystack at sunset). Pass 3, those frames redrawn: clean.
 - All four clean on 27 Dec, 480p started after that.
+
+## The other nine scenes (27 Dec, after the okay on the look)
+- Motion check: 8th reel PASS on all nine. Inside the scenes, s02, s04, s05 and s17 are flagged exactly like the untouched template (same movement, not ours).

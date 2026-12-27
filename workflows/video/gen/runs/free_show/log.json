@@ -30,6 +30,11 @@
    "date": "2026-12-27",
    "note": "all bots must read full instructions and memory and the repo or skill its designated to before doing any work / And follow it throughout",
    "change": "Added to CLAUDE.md 'Read every rule first' (now also project instructions and memory). In this run: a 480p render started before the 270 px check rounds was stopped and the rounds done first."
+  },
+  {
+   "date": "2026-12-27",
+   "note": "Chose \"Yes, build the rest\" on \"Use this look for the whole 31 December reel?\"",
+   "change": "Look APPROVED: the set's own scenes and movement, real public-domain paintings, blue light. Rebuild the other 9 the same way."
   }
  ],
  "status": "draft"

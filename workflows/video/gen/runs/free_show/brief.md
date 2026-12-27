@@ -13,3 +13,5 @@ All paintings: Art Institute of Chicago, public domain (CC0), via api.artic.edu 
 
 Bob Ross is only named: no photo, likeness or painting of his. None of these paintings is his, and nothing on screen may say it is.
 To rebuild: download the pictures into `/tmp/ph`, run `pictures_v2.py`, then `build_v2.py` (needs `/home/user/tpl` restored and the set's Footage folder linked as `lib/sells/assets`).
+
+Added 27 Dec for the other nine scenes: art class behind "people found his classes": An Alcove in the Art Students' League, Charles Courtney Curran, 1888 (90333). Floating TVs: the same TV photo. Chat portrait: self-portrait with palette, Bazille (110661). Graph paper, balls, buttons: the set's own, recoloured.
