@@ -142,8 +142,11 @@ for y0,y1 in runs:
     a[y0-3:y1+4,75:115]=0; f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',60); w=int(f.getlength('LAUNCH.BACK 400')); t=Image.new('RGB',(w,64)); ImageDraw.Draw(t).text((0,0),'LAUNCH.BACK 400',font=f,fill=col); t=t.crop(t.getbbox())
     t=t.resize((y1-y0,xs[-1]-xs[0]+1),Image.LANCZOS).rotate(90,expand=True); im=Image.fromarray(a); im.paste(t,(int(xs[0]),int(y0))); a=np.array(im)
 Image.fromarray(a).save(O+'s_947.png')
-im=cover(L(90333),720,1280,.505,.46,1.22); a=np.asarray(im).astype(np.float32)*1.25; l=a@np.array([.3,.59,.11],np.float32); a=.55*a+.45*l[...,None]*np.array([.55,.85,1.75],np.float32)
-g=np.interp(np.arange(1280),[0,250,420,760,900,1280],[.55,.42,.40,.42,.62,.8])[:,None,None]; a=(a*g*1.6).clip(0,255)/255; a=a**1.35*1.12*np.array([.92,.98,1.22],np.float32); Image.fromarray((a.clip(0,1)*255).astype(np.uint8)).save(O+'s_1674.png')
+im=cover(L(90333),720,1280,.505,.46,1.22); a=np.asarray(im).astype(np.float32)/255; l=a@np.array([.3,.59,.11],np.float32); lo,hi=np.percentile(l,[2,99.2]); a=((a-lo)/(hi-lo)).clip(0,1); l=((l-lo)/(hi-lo)).clip(0,1)
+t=l*l*(3-2*l); a=a*(t/np.maximum(l,.02))[...,None]*.5+a*.5   # more contrast, own colours kept, blue in the shadows
+a=a*np.array([.80,.80,1.0],np.float32)*(.35+.65*l[...,None])+l[...,None]**.6*np.array([.07,.17,.62],np.float32)*.95+np.array([.015,.025,.10],np.float32)
+yy,xx=np.mgrid[0:1280,0:720].astype(np.float32); v=1-.55*np.clip(np.hypot((xx-370)/520,(yy-560)/760)-.45,0,1); v*=np.interp(yy,[0,230,300,420,520,1280],[1,.72,.62,.72,1,1])
+Image.fromarray(((a*v[...,None]).clip(0,1)*255).astype(np.uint8)).save(O+'s_1674.png')
 p=cover(L(110661),600,600,.56,.13,2.1); mk=Image.new('L',(2400,2400),0); ImageDraw.Draw(mk).ellipse([0,0,2399,2399],fill=255); p=ImageEnhance.Brightness(p).enhance(1.45); p.putalpha(mk.resize((600,600),Image.LANCZOS)); p.save(O+'s_713.png')
 from PIL import ImageSequence
 g=Image.open(S+'ec065b89d758f757fc2de597612648d2.gif'); fr=[]

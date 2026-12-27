@@ -88,23 +88,51 @@ def tune(n,pd):
         l['text'].update({{'size':'font_size','fill':'fill_color'}[k]:v for k,v in kw.items()})
         for g in l['props']:
             if g.get('m')=='ADBE Text Properties': g['c'][0]['v'].update(kw)
+    def grad(o,a,b):
+        if isinstance(o,dict):
+            if o.get('_gradient'): o['colors'][0][2:]=a; o['colors'][-1][2:]=b; return 1
+            return sum(grad(v,a,b) for v in o.values())
+        return sum(grad(v,a,b) for v in o) if isinstance(o,list) else 0
     if n==15:   # still painting where footage moved: slow push-in
         l=lay('8th reel',27); sc=next(x for g in l['props'] if g.get('m')=='ADBE Transform Group' for x in g['c'] if x['m']=='ADBE Scale'); v0=sc.pop('v'); a,b=27.23333,29.23333
         v1=[v0[0]*1.08,v0[1]*1.08]+list(v0[2:]); e=[[(y-x)/(b-a),33.333] for x,y in zip(v0,v1)]
         sc['k']=[dict(t=a,v=v0,ie=e,oe=e,**{'in':6612,'out':6612}),dict(t=b,v=v1,ie=e,oe=e,**{'in':6612,'out':6612})]
     if n==6:   # blue wall, white and blue balls
-        tint(lay('scene 6',20),[.02,.05,.14],[.72,.82,.93])
-        for i in range(14,20): fx(lay('scene 6',i),'Fill')['c'][2]['v']=[.04,.12,.55,1.0] if i in (14,19) else [.93,.95,.98,1.0]
+        tint(lay('scene 6',20),[.01,.04,.12],[.70,.86,1.0])
+        for i in range(14,20):
+            b=i in (14,19); fx(lay('scene 6',i),'Fill')['off']=True   # flat fill off, so the ball's own shading shows
+            if b:   # the set's dark balls have one flat colour: borrow the pale balls' shaded fill
+                L=lay('scene 6',i); r=json.loads(json.dumps(next(g for g in lay('scene 6',15)['props'] if g.get('m')=='ADBE Root Vectors Group'))); L['props']=[r if g.get('m')=='ADBE Root Vectors Group' else g for g in L['props']]
+            assert grad([g for g in lay('scene 6',i)['props'] if g.get('m')=='ADBE Root Vectors Group'],[.01,.04,.30] if b else [.36,.40,.48],[.06,.24,.95] if b else [.86,.90,.95])
+            next(x for x in fx(lay('scene 6',i),'CC Light Sweep')['c'] if x.get('n')=='Light Color')['v']=[.30,.45,1.0,1.0] if b else [.42,.43,.44,1.0]
+        for i,z,dy in ((9,102,9),(10,102,9),(11,100,5),(12,102,6)):   # short lines: bigger letters fill the gap between the balls
+            text(lay('scene 6',i),size=z)
+            q=pos(lay('scene 6',i))
+            for k in (q['k'] if q.get('k') else [q]): k['v']=[k['v'][0],k['v'][1]+dy]+list(k['v'][2:])
     if n==7:   # the flip to white -> a flip to the pale blue
         t=json.loads(json.dumps(TINT)); l=lay('scene 7',2)
         for g in l['props']:
             if g.get('m')=='ADBE Effect Parade': g['c']=[t if e['n']=='Invert' else e for e in g['c']]
         tint(l,[.76,.86,.97],[.0,.02,.08])
     if n==17:   # light words on the blue pill
+        def lift(o):   # pure screen blue reads almost black: our #1F5EFF hue instead, dark parts a bit lighter
+            if isinstance(o,list):
+                st=len(o)==5; c=o[2:] if st else o[:3]
+                if len(o) in (3,4,5) and all(isinstance(v,(int,float)) for v in o) and all(0<=v<=1 for v in c) and c[2]>.05 and c[0]<.3*c[2] and c[1]<.36*c[2]:
+                    b=min(1,c[2]*1.25); o[2 if st else 0:5 if st else 3]=[.12*b,.37*b,b]; return
+                for v in o: lift(v)
+            elif isinstance(o,dict):
+                for v in o.values(): lift(v)
+        lift(next(q for q in pd['comps'] if q['name']=='scene 14')['layers']); [lift(q) for q in pd['footage'] if q.get('color')]
+        for ri in (34,33):   # small pill hugs its words
+            for r in holders._rects(lay('scene 14',ri)['props'],[]):
+                sz=next(x for x in r['c'] if x['m']=='ADBE Vector Rect Size'); w=max(v[0] for v in holders._vals(sz))
+                for q in (sz['k'] if sz.get('k') else [sz]): q['v']=[q['v'][0]*.89]+list(q['v'][1:])
+                holders._addx(next(x for x in r['c'] if x['m']=='ADBE Vector Rect Position'),-w*.055)
         for i in (37,38,28,16,26,27): text(lay('scene 14',i),fill=[.95,.97,1.0])
         fx(lay('scene 14',43),'Fill')['c'][2]['v']=[.95,.97,1.0,1.0]
     if n==5:
-        text(lay('scene 5',4),size=81); drop(lay('scene 5',13),'Color Balance (HLS)')
+        text(lay('scene 5',24),size=54,fill=[.93,.96,1.0]); text(lay('scene 5',4),size=81); drop(lay('scene 5',13),'Color Balance (HLS)')
         for q in [pos(lay('scene 5',4))]:
             for k in (q['k'] if q.get('k') else [q]): k['v']=[k['v'][0],k['v'][1]+16]+list(k['v'][2:])
     if n==8:   # red echoes -> blue
@@ -126,7 +154,7 @@ def tune(n,pd):
             for e in (g['c'] if g.get('m')=='ADBE Effect Parade' else []):
                 for x in e['c']:
                     if x['m'].endswith('0002') and isinstance(x.get('v'),list): x['v']=[.72,.82,.93,1.0]
-holders.HOLDERS[5][1]['k']={4:1.92}; holders.HOLDERS[17][0]['k']={28:.8}; holders.HOLDERS[17][1]['k']={26:.8,27:.8}; holders.HOLDERS[17][2]['k']={18:.68}   # "are the show." is short: bigger letters keep the bubble's size
+holders.HOLDERS[5][1]['k']={4:1.92}; holders.HOLDERS[17][0]['k']={28:.8}; holders.HOLDERS[17][1]['k']={26:.8,27:.8}; holders.HOLDERS[17][2]['k']={18:.76}   # "are the show." is short: bigger letters keep the bubble's size
 ORDER=(1,2,8,12,9,15,4,5,6,11,7,16,17)
 if __name__=='__main__':
     for n in [int(a) for a in sys.argv[1:]] or ORDER: print(n,build(n))
