@@ -26,3 +26,6 @@
 - Pass 3: s15 and s05 auto PASS, eye pass clean.
 - Pass 3: s17 auto PASS, eye pass clean.
 - Whole reel, all 13 scenes in our order next to the original cut the same way: every handoff falls on the same frame. The check lists cuts at 126, 166, 205 to 237: those are the hard cut into s12, the zoom inside s12 and the s09 face flips, all present in ours on the same frame, only softer because our pictures are in colour (looked at one by one). Found: in s11 "more," touched "they want" (moved clear), s11 goes round again.
+- s11 again: auto PASS (steady left-edge band is the set's own frame), eye pass clean, nothing touches. All 13 clean on 27 Dec, 480p started.
+480p whole reel without voice (27 Dec): 849 frames, 28.3 s, gen.qc PASS (0 failures; pops at 66, 207-216 allowed with reasons). Layout check skipped by the tool (no work/manifest.json in this run). Voice checks and virality check wait for the take. Edit Lab built, tests passed twice, registered.
+Pitfall: the Edit Lab tests time out while a render uses all cores. Run them after the render.

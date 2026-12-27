@@ -63,5 +63,10 @@
   "url": "https://claude.ai/artifact/TNDunVL9DszkY74eVeNis1",
   "title": "The Scream Edit Lab",
   "kind": "rescene"
+ },
+ "free_show": {
+  "url": "https://claude.ai/artifact/4HACdu56ncjewwTqEWiDrt",
+  "title": "Bob Ross reel Edit Lab",
+  "kind": "gen"
  }
 }

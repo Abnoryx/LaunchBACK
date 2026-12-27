@@ -1,0 +1,32 @@
+[
+ {
+  "from": 60,
+  "to": 68,
+  "why": "s01 loose picture flips edge-on: the set's own flip, same frames, checked by eye against the original and allowed on 9 Dec too (27 Dec)"
+ },
+ {
+  "from": 207,
+  "to": 216,
+  "why": "s09 faces flip on the exact frames of the original clip; flagged because ours are in colour, checked by eye (27 Dec)"
+ },
+ {
+  "from": 658,
+  "to": 660,
+  "why": "s07 white line-art handoff at the end: the set's own, seen as a cut because our background is pale blue"
+ },
+ {
+  "from": 125,
+  "to": 127,
+  "why": "s08 to s12: hard cut on the same frame, dark to dark in ours, looked at one by one (27 Dec)"
+ },
+ {
+  "from": 165,
+  "to": 167,
+  "why": "s12 zoom: same frames, softer in blue than in green and orange, looked at one by one (27 Dec)"
+ },
+ {
+  "from": 204,
+  "to": 238,
+  "why": "s09 face flips and the white slips: same frames, softer because ours are in colour, looked at one by one (27 Dec)"
+ }
+]
