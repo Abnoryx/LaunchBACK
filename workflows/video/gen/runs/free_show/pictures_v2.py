@@ -21,6 +21,7 @@ def warp(src,quad,size):
     for (X,Y),(x,y) in zip(quad,[(0,0),(w,0),(w,h),(0,h)]):
         A+= [[X,Y,1,0,0,0,-x*X,-x*Y],[0,0,0,X,Y,1,-y*X,-y*Y]]; B+=[x,y]
     c=np.linalg.solve(np.array(A,float),np.array(B,float)); return src.transform(size,Image.PERSPECTIVE,c,Image.BICUBIC)
+
 # --- the pictures
 L=lambda i:H+f'{i}.jpg'
 # --- TV
@@ -32,7 +33,7 @@ b=np.asarray(im).astype(np.float32); refl=np.clip(b-95,0,255)*.55; al=np.asarray
 scan=(1-.10*(np.arange(im.size[1])%6<3))[:,None,None]; tvp=np.clip(b*(1-al)+(np.clip(w*scan+14,0,255)+refl)*al,0,255).astype(np.uint8)
 t=Image.fromarray(tvp); 
 br=t.crop((1560,1045,1712,1135)); t.paste(br.filter(ImageFilter.GaussianBlur(14)),(1560,1045))   # maker's name off
-mk=Image.new('L',im.size,0); d=ImageDraw.Draw(mk)
+t.save('/tmp/v2/tv_full.png'); mk=Image.new('L',im.size,0); d=ImageDraw.Draw(mk)
 d.polygon([(22,130),(40,95),(80,86),(1880,208),(1935,225),(1955,265),(1925,600),(1880,905),(1862,985),(1836,1170),(1800,1196),(1460,1210),(120,1214),(80,1195),(68,1140),(30,500)],fill=255)
 d.line([(706,118),(712,48),(735,33),(1290,72),(1303,95),(1285,160)],fill=255,width=30,joint='curve')
 mk=mk.filter(ImageFilter.GaussianBlur(2)); t.putalpha(mk); t.save(O+'tv_cut.png')
@@ -40,10 +41,9 @@ sq=Image.new('RGBA',(1024,1024),(0,0,0,0)); tt=t.crop((0,20,1981,1230)); tt=tt.r
 # --- board, mat, paper -> blue
 blue(S+'idea board.png','b_54.png'); blue(S+'board.jpg','b_1407.png',True)
 # --- polaroid: the painter with his palette
-a=cover(L(110661),1050,1050,.42,.30,1.0); a=ImageEnhance.Brightness(a).enhance(1.35); a.save(O+'s_1429.png')
+a=cover(L(110661),1050,1050,.42,.30,1.0); a=ImageEnhance.Brightness(a).enhance(1.6); a.save(O+'s_1429.png')
 # --- book: real landscape cover
-bk=cover(L(90048),1538,2175,.62,.5); bk=ImageEnhance.Brightness(bk).enhance(1.4); g=np.asarray(bk).astype(np.float32); y=np.linspace(0,1,2175)[:,None,None]
-g*=1-.72*np.clip(1.25-abs(y-.30)/.30,0,1); bk=Image.fromarray(g.clip(0,255).astype(np.uint8)); bk.save('/tmp/v2/book_base.png')
+bk=Image.new('RGB',(1538,2175),(246,232,200)); pc=cover(L(90048),1538,1020,.62,.55); pc=ImageEnhance.Brightness(pc).enhance(1.35); bk.paste(pc,(0,1155))
 # mat: navy base, warm cream lines, maker's text off
 a=np.asarray(Image.open(S+'board.jpg').convert('RGB')).astype(np.float32); ln=np.clip((a[...,0]-25)/130,0,1)[...,None]; lum=(a.mean(-1)/75)[...,None]
 o=(np.array([30,74,158])*np.clip(lum,.6,1.4))*(1-ln)+np.array([224,206,170])*ln; o=o.clip(0,255).astype(np.uint8); mi=Image.fromarray(o); W_,H_=mi.size
@@ -63,7 +63,7 @@ def line(t,y,w,fill):
     s=100
     while d.textlength(t,font=f(s+5))<w: s+=5
     d.text((bk.width/2,y),t,font=f(s),fill=fill,anchor='mm'); return s
-print(line('PAINTING',470,1260,(255,250,235)),line('CLASSES',985,1260,(255,250,235)))
+print(line('PAINTING',345,1300,(20,34,74)),line('CLASSES',835,1300,(176,24,18)))
 sp=np.asarray(bk).astype(np.float32); sp[:,:46]*=.72; sp[:,46:56]*=1.12; Image.fromarray(sp.clip(0,255).astype(np.uint8)).save(O+'s_1409.png')
 # newspaper headline
 nw=Image.open(S+'f1f3e9e07658e1fd741f6b3be42d7506.jpg').convert('RGB'); print(nw.size)
@@ -88,9 +88,17 @@ if __name__=='__main__':
     ids=[69003,110661,80607,15708,14655,864,16600,14650,27307,94840,24684,44775,862,94841]
     cw,ch=354,634; cells=[(4,4),(362,4),(4,642),(362,642)]; N=288; ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','-','-c:v','libx264','-crf','14','-g','12','-pix_fmt','yuv420p',O+'s_959.mp4'],stdin=subprocess.PIPE)
     F_={i:face(i,cw,ch) for i in ids}
+    small={i:F_[i].resize((175,315),Image.LANCZOS) for i in ids}
+    og=next(S+x['name'] for x in json.load(open('/home/user/tpl/lib/sells/templates/shot_09.json'))['template']['params']['footage'] if str(x['id'])=='959')
+    raw=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',og,'-vf','scale=72:128,format=gray','-f','rawvideo','-'],capture_output=True).stdout,np.uint8).reshape(-1,128,72).astype(int)
+    df=np.abs(np.diff(raw,axis=0)).mean((1,2)); flips={0}|{k+1 for k,v in enumerate(df) if v>12}; print('flip frames',sorted(flips)[:24],'of',len(raw)); step=-1
     for n in range(N):
         fr=Image.new('RGB',(720,1280),(225,225,225))
-        for c,(x,y) in enumerate(cells): fr.paste(F_[ids[(c+4*((n+c*6)//24)+(n+c*6)//24)%len(ids)]],(x,y))
+        step+=n in flips
+        if n<33:
+            for c,(x,y) in enumerate(cells): fr.paste(F_[ids[(c+5*step)%len(ids)]],(x,y))
+        else:   # like the clip: the wall splits into a crowd at frame 33
+            for c in range(16): fr.paste(small[ids[(c*3+c//4+5*step)%len(ids)]],(4+(c%4)*179,4+(c//4)*319))
         ff.stdin.write(fr.tobytes())
     ff.stdin.close(); ff.wait()
     sh=Image.new('RGB',(177*14,317)); [sh.paste(F_[i].resize((177,317)),(177*k,0)) for k,i in enumerate(ids)]; sh.save('/tmp/v2/faces.jpg')
@@ -98,7 +106,15 @@ if __name__=='__main__':
     cover(L(68388),1920,1080).save(O+'s_1698.png'); im=Image.new('RGB',(720,1280),(225,225,225))
     for c,(x,y) in enumerate(cells): im.paste(F_[ids[c]],(x,y))
     im.save(O+'s_1692.png'); cover(L(110661),720,1280,.42,.4,1.25).save(O+'s_1690.png'); cover(L(62393),720,1280,.65,.45,1.1).save(O+'s_1696.png')
-    cover(L(151108),720,1280).save(O+'s_1700.png'); cover(L(72801),736,414).save(O+'s_1694.png'); cover(L(57163),720,1280).save(O+'s_1686.png')
+    cover(L(151108),720,1280).save(O+'s_1700.png'); tvs=Image.open('/tmp/v2/tv_full.png').convert('RGB').crop((0,60,1981,1174)); ImageEnhance.Brightness(cover(tvs,736,414)).enhance(1.45).save(O+'s_1694.png')
+    og=next(S+x['name'] for x in json.load(open('/home/user/tpl/lib/sells/templates/shot_16.json'))['template']['params']['footage'] if str(x['id'])=='1686')
+    raw=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',og,'-vf','scale=72:128,format=gray','-f','rawvideo','-'],capture_output=True).stdout,np.uint8).reshape(-1,128,72).astype(int)
+    df=np.abs(np.diff(raw,axis=0)).mean((1,2)); flips={0}|{k+1 for k,v in enumerate(df) if v>14}; print('1686 flips',sorted(flips)[:30],'of',len(raw)); step=-1
+    pics=[ImageEnhance.Brightness(cover(L(i),720,1280,cx,cy,z)).enhance(1.35) for i,cx,cy,z in ((57163,.5,.4,1),(110661,.42,.3,1.1),(4783,.6,.5,1),(80607,.45,.42,1),(90048,.6,.5,1),(62393,.6,.4,1),(43145,.35,.4,1),(151108,.5,.4,1),(86998,.45,.5,1),(68388,.6,.5,1))]
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','30','-i','-','-c:v','libx264','-crf','14','-g','12','-pix_fmt','yuv420p',O+'s_1686.mp4'],stdin=subprocess.PIPE)
+    for n in range(len(raw)):
+        step+=n in flips; ff.stdin.write(pics[step%len(pics)].tobytes())
+    ff.stdin.close(); ff.wait()
     cover(L(16823),720,1280,.6,.5).save(O+'s_1656.png')
 
 g=np.asarray(Image.open(S+'grunge.jpg').convert('L').resize((2120,1414))).astype(np.float32); Image.fromarray((g[...,None]*np.array([.50,.78,1.45])).clip(0,255).astype(np.uint8)).save(O+'s_1092.png')

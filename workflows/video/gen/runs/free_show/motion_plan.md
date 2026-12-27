@@ -1,4 +1,7 @@
-# Motion plan (camera moves and lengths come from the Sells set; everything below is ours)
+# Motion plan v2 (27 Dec): nothing moves differently
+The scenes are the set's own, so camera, timing, eases and flips stay exactly as they were. Only the pictures, words, backdrop colour and light change. Picture flips land on the same frames as the footage they replace.
+
+# Old motion plan (the version Abraham rejected on 27 Dec, kept until the new look is okayed)
 | Scene | The ONE hero | What moves it | What rests |
 |---|---|---|---|
 | s01 | the brush writing "for free." | arm path + the stroke behind it | easel, wall |

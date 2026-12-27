@@ -8,12 +8,13 @@ P=lambda f:os.path.join(R,f)
 SW={1:{'1914':'s_1914.png','54':'b_54.png','267':'s_267.png','218':'s_218.png','467':'s_467.png'},
     12:{'1429':'s_1429.png','1409':'s_1409.png','1407':'b_1407.png','1656':'s_1656.png','1652':'s_1652.png'},
     9:{'959':'s_959.mp4','1092':'s_1092.png'},
-    16:{k:f's_{k}.png' for k in ('1698','1692','1690','1696','1700','1694','1686','467')}}
+    16:{k:f's_{k}.png' for k in ('1698','1692','1690','1696','1700','1694','467')}}
+SW[16]['1686']='s_1686.mp4'
 TX={1:{'Just to sell Comp 1/0':'for free.','psper/3':'Bob Ross','psper/4':'TV','psper/5':'free','psper/6':'Host :\nOn :\nEntry : ','reminder/2':'Paint along','reminder/3':'at home !!','scene 1/21':'Bob Ross did','scene 1/20':'his TV show'},
     12:{'scene 12/12':'Because he','scene 12/11':'also taught'},
     9:{'scene 9/14':'and the show ','scene 9/12':'is how'},
     16:{'scene 13/8':'MAKE','scene 13/9':'THEM','scene 13/10':'A','scene 13/11':'CLASS'}}
-SIZE={(16,'scene 13/9'):290,(16,'scene 13/8'):320}
+SIZE={(16,'scene 13/9'):290,(16,'scene 13/8'):320,(16,'scene 13/11'):345}
 POS={16:[('scene 13',15,220,0)],1:[('scene 1',21,0,-55),('scene 1',20,0,93)]}
 def g2b(n):   # leftover greens (glows, solids, gradients) -> blue: swap G and B
     if isinstance(n,list):

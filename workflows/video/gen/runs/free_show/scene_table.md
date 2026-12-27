@@ -1,4 +1,14 @@
-# Scenes and twists (built 26 Dec 2026, `build.py`)
+# Scenes v2 (27 Dec): same scenes as `forty_hours_sells`, new pictures and light
+| Scene | Line | Stays | Changed |
+|---|---|---|---|
+| s01 | Bob Ross did his TV show for free. | opening board: page, notes, newspaper, camera | blue light, real museum paintings, our words on the page |
+| s12 | Because he also taught | polaroid, book sliding in, red ring | blue mat, a painted portrait of a painter, book "PAINTING CLASSES" |
+| s09 | and the show is how | wall of flipping faces | painted portraits in colour on blue |
+| s16 | make them a class. | poster with picture tiles | pale blue paper, paintings that flip, a real old TV |
+
+The other nine follow once this look is okayed. Pictures: `pictures_v2.py`, scenes: `build_v2.py`, credits in `brief.md`.
+
+# Old table (rejected version)
 **Whole reel:** `forty_hours_sells` used this set black with a red glow, a clock and a phone. Ours is one daylight painter's studio: cream wall, wood, canvas, real paint colours, red only for the key word. One landscape gets more painted as the reel goes on and is finished at "make them a class". The last scene is a second, blank canvas: theirs. Only the camera moves and the timing of the set stay.
 
 | Scene | Seconds | Line | Was | Now |

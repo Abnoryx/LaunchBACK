@@ -4,3 +4,8 @@
 - Side by side with forty_hours_sells: only the poster scene looked alike, redone.
 - Blind test (one fresh Opus advisor, stills only): gave the story back right, incl. who it is for. Its complaints, all fixed: s06 bars looked like sliders and showed nothing (now weekly paintings + hearts), s16 showed no class (now the class plan lands on the empty easel), s15 read as a wall (boards turned, mat with fringes, bigger prints), s07 patch too faint, s12 words too small, s04 half-painted canvases looked like pictures that didn't load.
 - Pass 3 (26 Dec): auto PASS, eye pass over all frames strips and cuts: nothing to fix. One repeated frame at 16.97 s sits between two moves in s06. 480p render started.
+
+# Preflight v2 (27 Dec): the set's own scenes with our real pictures and blue light. Look test on s01, s12, s09, s16 only
+`--ref` is the reel the set came from, cut to the same scenes. 270 px, 30 fps, 4 samples.
+- Pass 1: s12 auto PASS, book title too faint on the painting (now a plain cream cover top). s09 FAIL, 5 pops: our faces changed one at a time, the original flips all at once (now the same frames). s16 auto PASS, but its tiles stood still where the original's flip and move (now ten paintings on the original's flip frames, a real TV, bigger THEM / MAKE / CLASS words).
+- Pass 2: s12 auto PASS and eye pass clean, nothing to fix. s09 flips now line up with the original by eye; the check still flags those flips as pops because ours are in colour. Found: the original ends on a crowd of small faces, ours stayed on big ones (now splits into 16 at the same frame).
